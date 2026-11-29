@@ -1513,7 +1513,16 @@ async function voiceGen(m){
     $('#vgAll').onclick = () => modal('Tạo lại toàn bộ giọng đọc?', `Sẽ tạo lại ${AUDIO_PHRASES.length} câu, mất khoảng 10–15 phút.`, 'Tạo lại', () => run(AUDIO_PHRASES.slice()));
   };
   let lib = null;
-  const libs = async () => lib || (lib = await Promise.all([import('https://cdn.jsdelivr.net/npm/@mintplex-labs/piper-tts-web@1.0.5/+esm'), import('https://cdn.jsdelivr.net/npm/@breezystack/lamejs@1.2.7/+esm')]));
+  const PIPER_ESM = 'https://cdn.jsdelivr.net/npm/@mintplex-labs/piper-tts-web@1.0.5/+esm';
+  const libs = async () => {
+    if(lib) return lib;
+    // Lấy đúng phiên bản onnxruntime mà thư viện đang dùng để tải file .wasm khớp phiên bản
+    const src = await fetch(PIPER_ESM).then(r=>r.text()).catch(()=>'');
+    const ov = (src.match(/onnxruntime-web@([0-9.]+)/) || [])[1] || '1.27.0';
+    const [T, L] = await Promise.all([import(PIPER_ESM), import('https://cdn.jsdelivr.net/npm/@breezystack/lamejs@1.2.7/+esm')]);
+    await T.TtsSession.create({voiceId:PIPER_VOICE, wasmPaths:{onnxWasm:`https://cdn.jsdelivr.net/npm/onnxruntime-web@${ov}/dist/`, piperData:T.WASM_BASE + '.data', piperWasm:T.WASM_BASE + '.wasm'}, progress:p => p && p.total && msg(`Đang tải giọng… ${Math.round(p.loaded*100/p.total)}%`)});
+    return (lib = [T, L]);
+  };
   const msg = t => { const e = $('#vgMsg'); if(e) e.textContent = t; };
   const toMp3 = async (wav, L) => {
     const buf = await wav.arrayBuffer(), dv = new DataView(buf);
