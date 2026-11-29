@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://amiinstitut.github.io/sitemap.xml
