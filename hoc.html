@@ -782,7 +782,7 @@ function renderSide(){
 function applyTheme(){ document.documentElement.setAttribute('data-theme', S.dark ? 'dark' : 'light'); }
 function renderTop(){
   const el = $('#top'); if(!el || document.body.classList.contains('gated')) return;
-  el.innerHTML = `<a class="brand" href="index.html" title="Về trang AMI Institut"><span class="lg">a<b>.</b></span><span class="bn">AMI <em>Institut</em></span></a>
+  el.innerHTML = `<a class="brand" href="index.html" title="Về trang AMI Institut"><span class="lg">a<b>.</b></span><span class="bn">ami <em>Institut</em></span></a>
     <span class="hello">· Chào cậu, <button id="nm" title="Đổi tên">${esc(S.name)}</button>${ic('edit')}</span>
     <div class="chips">
       <button class="chip" id="vchip" title="Chọn giọng đọc tiếng Pháp">${ic('vol')} <span>${(TTS_URL || Object.keys(VMAP).length) ? 'Giọng Pháp AMI' : frVoice ? esc(frVoice.name.replace(/^(Microsoft|Google)\s+/,'').replace(/\s*-\s*French.*$/i,'').replace(/Online \(Natural\)/i,'').trim()) : 'Chưa có giọng Pháp'}</span></button>
@@ -1420,7 +1420,7 @@ async function pushNow(){
 setInterval(()=>{ if(SESSION && !document.hidden) pushNow(); }, 120000);
 document.addEventListener('visibilitychange', ()=>{ if(document.hidden) pushNow(); });
 
-function gate(html){ document.body.classList.add('gated'); $('#main').innerHTML = html; $('#side').innerHTML = ''; $('#top').innerHTML = `<a class="brand" href="index.html"><span class="lg">a<b>.</b></span><span class="bn">AMI <em>Institut</em></span></a>`; }
+function gate(html){ document.body.classList.add('gated'); $('#main').innerHTML = html; $('#side').innerHTML = ''; $('#top').innerHTML = `<a class="brand" href="index.html"><span class="lg">a<b>.</b></span><span class="bn">ami <em>Institut</em></span></a>`; }
 function loginScreen(err){
   gate(`<div class="gate card">
     <span class="lg big">a<b>.</b></span>
