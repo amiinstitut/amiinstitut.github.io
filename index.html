@@ -28,7 +28,7 @@
   --red:#C8102E; --red-dark:#9E0C24; --red-soft:#FDECEE;
   --ink:#1F2937; --ink-2:#4B5563; --ink-3:#6B7280;
   --line:#E7E2DC; --bg:#FFFFFF; --bg-warm:#FAF7F3;
-  --navy:#1E2A44; --navy-2:#2C3B5E; --navy-soft:#EAEEF6; --sand:#F5EDE3; --gold:#B8893B; --gold-soft:#F6EBD5; --sage:#5E7D6B;
+  --navy:#2D4F86; --navy-2:#3E69AA; --navy-soft:#E8EFF9; --sand:#F5EDE3; --gold:#B8893B; --gold-soft:#F6EBD5; --sage:#5E7D6B;
   --serif:'Fraunces', Georgia, serif; --sans:'Inter', system-ui, -apple-system, sans-serif;
   --r:14px; --max:1160px;
 }
@@ -575,7 +575,8 @@ header.shrink{box-shadow:0 8px 24px -18px rgba(30,42,68,.5)}
 /* lý do */
 .why{transition:transform .25s,box-shadow .25s,border-color .25s}
 .why:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 18px 30px -24px rgba(30,42,68,.5)}
-.why .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--navy-soft);color:var(--navy);margin-bottom:14px}
+.why .ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:var(--red-soft);color:var(--red);margin-bottom:14px;position:relative}
+.why .ic::after{content:"";position:absolute;right:8px;bottom:8px;width:7px;height:7px;border-radius:50%;background:var(--navy)}
 .why .ic svg{width:24px;height:24px}
 /* hệ sinh thái */
 .eco-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -633,9 +634,30 @@ header.shrink{box-shadow:0 8px 24px -18px rgba(30,42,68,.5)}
 @media(max-width:900px){.prog-grid,.eco-grid,.blog-grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.open-row{grid-template-columns:1fr 1fr}.open-row:first-child{display:none}}
 @media(max-width:560px){.prog-grid,.eco-grid,.blog-grid{grid-template-columns:1fr}.stat b{font-size:38px}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.prog .pcard,.fab .f-reg::after,.seat i,.wave path{animation:none}.wave path{stroke-dashoffset:0}}
+
+/* bộ icon kiểu logo ami: ô vuông bo góc, nét đỏ, chấm tròn */
+.aic{position:relative;display:inline-grid;place-items:center;width:52px;height:52px;border-radius:15px;background:#fff;border:1px solid var(--line);color:var(--red);flex:none}
+.aic svg{width:26px;height:26px}
+.aic::after{content:"";position:absolute;right:9px;bottom:9px;width:7px;height:7px;border-radius:50%;background:var(--navy)}
+.aic.lg{width:58px;height:58px;border-radius:17px;background:var(--red-soft);border-color:transparent}
+.aic.lg svg{width:28px;height:28px}
+.aic.xl{width:72px;height:72px;border-radius:20px;background:#fff;border-color:transparent;box-shadow:0 10px 24px -16px rgba(45,79,134,.5)}
+.aic.xl svg{width:34px;height:34px}.aic.xl::after{width:9px;height:9px;right:11px;bottom:11px}
+.aic.onc{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.25);color:#fff}
+.aic.onc::after{background:var(--gold)}
+.pcard.c2 .aic.onc::after{background:#fff}
+.pcard.c3 .aic.onc{background:#fff;border-color:var(--line);color:var(--red)}
+.pcard .pbadge{display:none}
+.eco .aic.lg{transition:background .35s,color .35s}
+.eco:hover .aic.lg{background:rgba(255,255,255,.14);color:#fff}.eco:hover .aic::after{background:var(--gold)}
+.ii{width:20px;height:20px;stroke:currentColor}
+.hc-facts li span{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--red-soft);color:var(--red)}
+.hc-facts li span .ii{width:17px;height:17px}
+.fab .ii{width:22px;height:22px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-abc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18 7 6l4 12M4.5 14h5"/><path d="M14 6h3.5a2.5 2.5 0 0 1 0 5H14zM14 11h4a3 3 0 0 1 0 6h-4z"/></symbol><symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/></symbol><symbol id="i-cards" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="13" height="16" rx="3"/><path d="M4 7v11a3 3 0 0 0 3 3h9"/><path d="M11 9.5h5M11 13h3"/></symbol><symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14.5 7.5l2 2"/><path d="M13 20h7"/></symbol><symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol><symbol id="i-game" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r=".9" fill="currentColor"/><circle cx="17.8" cy="13.8" r=".9" fill="currentColor"/></symbol><symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V11"/><path d="M21.5 9v5"/></symbol><symbol id="i-exam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2.5 2.5 0 0 0-2.5 2.5v13A2.5 2.5 0 0 0 7 21h10a2.5 2.5 0 0 0 2.5-2.5V8.5z"/><path d="M14 3v5.5h5.5"/><path d="m8.5 14 2 2 4-4.5"/></symbol><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/><path d="M9 7h6M9 10.5h4"/></symbol><symbol id="i-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3 11l7 2.5L12.5 21z"/><path d="M10 13.5 21 4"/></symbol><symbol id="i-medal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14.5" r="6"/><path d="M8.5 9.5 6 3h4.5L12 7M15.5 9.5 18 3h-4.5L12 7"/><path d="m12 12 .9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2-1.4-1.4 2-.3z"/></symbol><symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6 6 0 0 0-4-5.6"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.1-4.2A8.5 8.5 0 1 1 20.5 12z"/><path d="M8.5 11h7M8.5 14h4"/></symbol><symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol></defs></svg>
 
 <header>
   <div class="wrap nav">
@@ -701,9 +723,9 @@ header.shrink{box-shadow:0 8px 24px -18px rgba(30,42,68,.5)}
           <a href="#lien-he" class="opt hot"><span class="tag">Lên trình nhanh</span><div class="n">3<span>buổi / tuần</span></div><div class="t">Học nhanh, sớm đủ trình để thi</div></a>
         </div>
         <ul class="hc-facts">
-          <li><span>🎥</span>Học online qua Zoom</li>
-          <li><span>👥</span>Tối đa 5 học viên mỗi lớp</li>
-          <li><span>🕘</span>Bạn cho AMI biết giờ rảnh, AMI xếp lớp hợp lịch của bạn</li>
+          <li><span><svg class="ii"><use href="#i-video"/></svg></span>Học online qua Zoom</li>
+          <li><span><svg class="ii"><use href="#i-users"/></svg></span>Tối đa 5 học viên mỗi lớp</li>
+          <li><span><svg class="ii"><use href="#i-clock"/></svg></span>Bạn cho AMI biết giờ rảnh, AMI xếp lớp hợp lịch của bạn</li>
         </ul>
         <a href="#lien-he" class="btn btn-red" style="width:100%;justify-content:center;margin-top:20px">Giữ chỗ ngay</a>
       </div>
@@ -713,9 +735,9 @@ header.shrink{box-shadow:0 8px 24px -18px rgba(30,42,68,.5)}
 
   <div class="prog">
     <div class="wrap prog-grid">
-      <a class="pcard c1 reveal" href="#khoa-hoc"><span class="pbadge">🎓</span><h3>Khóa trình độ A0 → B1</h3><p>Học từ bảng chữ cái đến giao tiếp tự tin, lớp tối đa 5 người qua Zoom.</p><span class="go">Xem khóa học →</span></a>
-      <a class="pcard c2 reveal d1" href="#lien-he"><span class="pbadge">📝</span><h3>Luyện thi DELF · TCF</h3><p>Bám cấu trúc đề thi, luyện đủ 4 kỹ năng, có đề thi thử chấm điểm.</p><span class="go">Nhận tư vấn →</span></a>
-      <a class="pcard c3 reveal d2" href="hoc.html" target="_blank" rel="noopener"><span class="pbadge">📱</span><h3>App học miễn phí</h3><p>Bài học A1, phát âm, từ vựng, ôn tập và mini game, học mọi lúc trên điện thoại.</p><span class="go">Vào app →</span></a>
+      <a class="pcard c1 reveal" href="#khoa-hoc"><span class="aic onc"><svg><use href="#i-cap"/></svg></span><h3>Khóa trình độ A0 → B1</h3><p>Học từ bảng chữ cái đến giao tiếp tự tin, lớp tối đa 5 người qua Zoom.</p><span class="go">Xem khóa học →</span></a>
+      <a class="pcard c2 reveal d1" href="#lien-he"><span class="aic onc"><svg><use href="#i-exam"/></svg></span><h3>Luyện thi DELF · TCF</h3><p>Bám cấu trúc đề thi, luyện đủ 4 kỹ năng, có đề thi thử chấm điểm.</p><span class="go">Nhận tư vấn →</span></a>
+      <a class="pcard c3 reveal d2" href="hoc.html" target="_blank" rel="noopener"><span class="aic onc"><svg><use href="#i-phone"/></svg></span><h3>App học miễn phí</h3><p>Bài học A1, phát âm, từ vựng, ôn tập và mini game, học mọi lúc trên điện thoại.</p><span class="go">Vào app →</span></a>
     </div>
   </div>
 
@@ -737,7 +759,7 @@ header.shrink{box-shadow:0 8px 24px -18px rgba(30,42,68,.5)}
         <h2>App học tiếng Pháp miễn phí cho mọi người</h2>
         <p>Đăng nhập bằng Google là học được ngay: 29 bài A1 theo Unité – Leçon, giọng đọc Pháp, phiên âm IPA, ôn tập và mini game.</p>
       </div>
-      <div class="free-grid"><a class="free-card" href="hoc.html#phon" target="_blank" rel="noopener"><div class="fc-top"><span style="font-size:30px">🔤</span><span class="free">Miễn phí</span></div><h3>Phát âm & chữ cái</h3><p class="muted">6 buổi nền tảng: nguyên âm, âm mũi, chữ R, nối âm, có bài luyện nghe.</p><span class="go">Học ngay →</span></a><a class="free-card" href="hoc.html#vocab" target="_blank" rel="noopener"><div class="fc-top"><span style="font-size:30px">📚</span><span class="free">Miễn phí</span></div><h3>Kho từ vựng 10 chủ đề</h3><p class="muted">134 từ A1 kèm câu ví dụ và giọng đọc Pháp, tự thêm từ vào sổ tay.</p><span class="go">Học ngay →</span></a><a class="free-card" href="hoc.html#flash" target="_blank" rel="noopener"><div class="fc-top"><span style="font-size:30px">🃏</span><span class="free">Miễn phí</span></div><h3>Flashcard 3D</h3><p class="muted">Lật thẻ ghi nhớ, tự động đọc, đánh dấu từ đã thuộc để nhận XP.</p><span class="go">Học ngay →</span></a><a class="free-card" href="hoc.html#write" target="_blank" rel="noopener"><div class="fc-top"><span style="font-size:30px">✍️</span><span class="free">Miễn phí</span></div><h3>Luyện viết</h3><p class="muted">Chính tả nghe – viết và chia 12 động từ thông dụng thì hiện tại.</p><span class="go">Học ngay →</span></a><a class="free-card" href="hoc.html#speak" target="_blank" rel="noopener"><div class="fc-top"><span style="font-size:30px">🎙️</span><span class="free">Miễn phí</span></div><h3>Luyện phát âm</h3><p class="muted">Ghi âm, máy chấm điểm từng từ và gợi ý cách sửa phát âm.</p><span class="go">Học ngay →</span></a><a class="free-card" href="hoc.html#games" target="_blank" rel="noopener"><div class="fc-top"><span style="font-size:30px">🎮</span><span class="free">Miễn phí</span></div><h3>6 mini game</h3><p class="muted">Ghép cặp, nghe & chọn, sắp xếp câu, le hay la, đúng/sai 60 giây.</p><span class="go">Học ngay →</span></a></div>
+      <div class="free-grid"><a class="free-card" href="hoc.html#phon" target="_blank" rel="noopener"><div class="fc-top"><span class="aic "><svg><use href="#i-abc"/></svg></span><span class="free">Miễn phí</span></div><h3>Phát âm & chữ cái</h3><p class="muted">6 buổi nền tảng: nguyên âm, âm mũi, chữ R, nối âm, có bài luyện nghe.</p><span class="go">Học ngay →</span></a><a class="free-card" href="hoc.html#vocab" target="_blank" rel="noopener"><div class="fc-top"><span class="aic "><svg><use href="#i-book"/></svg></span><span class="free">Miễn phí</span></div><h3>Kho từ vựng 10 chủ đề</h3><p class="muted">134 từ A1 kèm câu ví dụ và giọng đọc Pháp, tự thêm từ vào sổ tay.</p><span class="go">Học ngay →</span></a><a class="free-card" href="hoc.html#flash" target="_blank" rel="noopener"><div class="fc-top"><span class="aic "><svg><use href="#i-cards"/></svg></span><span class="free">Miễn phí</span></div><h3>Flashcard 3D</h3><p class="muted">Lật thẻ ghi nhớ, tự động đọc, đánh dấu từ đã thuộc để nhận XP.</p><span class="go">Học ngay →</span></a><a class="free-card" href="hoc.html#write" target="_blank" rel="noopener"><div class="fc-top"><span class="aic "><svg><use href="#i-pen"/></svg></span><span class="free">Miễn phí</span></div><h3>Luyện viết</h3><p class="muted">Chính tả nghe – viết và chia 12 động từ thông dụng thì hiện tại.</p><span class="go">Học ngay →</span></a><a class="free-card" href="hoc.html#speak" target="_blank" rel="noopener"><div class="fc-top"><span class="aic "><svg><use href="#i-mic"/></svg></span><span class="free">Miễn phí</span></div><h3>Luyện phát âm</h3><p class="muted">Ghi âm, máy chấm điểm từng từ và gợi ý cách sửa phát âm.</p><span class="go">Học ngay →</span></a><a class="free-card" href="hoc.html#games" target="_blank" rel="noopener"><div class="fc-top"><span class="aic "><svg><use href="#i-game"/></svg></span><span class="free">Miễn phí</span></div><h3>6 mini game</h3><p class="muted">Ghép cặp, nghe & chọn, sắp xếp câu, le hay la, đúng/sai 60 giây.</p><span class="go">Học ngay →</span></a></div>
       <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap"><a href="hoc.html" target="_blank" rel="noopener" class="btn btn-red">Vào app học miễn phí →</a><a href="#tai-lieu" class="btn btn-ghost">Bài học theo giáo trình</a></div>
     </div>
   </section>
@@ -767,10 +789,10 @@ header.shrink{box-shadow:0 8px 24px -18px rgba(30,42,68,.5)}
         <h2>Mọi thứ bạn cần để chinh phục tiếng Pháp</h2>
       </div>
       <div class="eco-grid">
-        <div class="eco reveal"><div class="ei">🎓</div><h3>Lớp tiếng Pháp</h3><p>Lộ trình A0 → B1 chuẩn CEFR, lớp nhỏ, giáo viên sửa lỗi từng người.</p><span class="tag2">Online qua Zoom</span></div>
-        <div class="eco reveal d1"><div class="ei">📝</div><h3>Luyện thi DELF · TCF</h3><p>Chiến lược làm bài từng phần thi, đề thi thử và chấm chữa bài viết, bài nói.</p><span class="tag2">A1 · A2 · B1</span></div>
-        <div class="eco reveal d2"><div class="ei">📱</div><h3>App học miễn phí</h3><p>Bài học theo Unité – Leçon, giọng đọc Pháp, phiên âm IPA, ôn tập và game.</p><span class="tag2">Học mỗi ngày 15 phút</span></div>
-        <div class="eco reveal d3"><div class="ei">✈️</div><h3>Tư vấn hồ sơ du học Pháp</h3><p>Giải đáp về chọn trường, hồ sơ và chứng chỉ tiếng Pháp cần cho du học.</p><span class="tag2">Hỏi miễn phí</span></div>
+        <div class="eco reveal"><span class="aic lg"><svg><use href="#i-cap"/></svg></span><h3>Lớp tiếng Pháp</h3><p>Lộ trình A0 → B1 chuẩn CEFR, lớp nhỏ, giáo viên sửa lỗi từng người.</p><span class="tag2">Online qua Zoom</span></div>
+        <div class="eco reveal d1"><span class="aic lg"><svg><use href="#i-exam"/></svg></span><h3>Luyện thi DELF · TCF</h3><p>Chiến lược làm bài từng phần thi, đề thi thử và chấm chữa bài viết, bài nói.</p><span class="tag2">A1 · A2 · B1</span></div>
+        <div class="eco reveal d2"><span class="aic lg"><svg><use href="#i-phone"/></svg></span><h3>App học miễn phí</h3><p>Bài học theo Unité – Leçon, giọng đọc Pháp, phiên âm IPA, ôn tập và game.</p><span class="tag2">Học mỗi ngày 15 phút</span></div>
+        <div class="eco reveal d3"><span class="aic lg"><svg><use href="#i-plane"/></svg></span><h3>Tư vấn hồ sơ du học Pháp</h3><p>Giải đáp về chọn trường, hồ sơ và chứng chỉ tiếng Pháp cần cho du học.</p><span class="tag2">Hỏi miễn phí</span></div>
       </div>
     </div>
   </section>
@@ -837,9 +859,9 @@ header.shrink{box-shadow:0 8px 24px -18px rgba(30,42,68,.5)}
         <h2>Bắt đầu tự học tiếng Pháp ngay hôm nay</h2>
       </div>
       <div class="blog-grid">
-        <a class="post reveal" href="hoc.html#phon" target="_blank" rel="noopener"><div class="pt" style="background:var(--navy-soft)">🔤</div><div class="pb"><span class="k">Phát âm</span><h3>Bảng chữ cái và các âm khó của tiếng Pháp</h3><p>Nguyên âm, âm mũi, chữ R và nối âm, có giọng đọc mẫu và bài luyện nghe.</p><span class="more">Học ngay →</span></div></a>
-        <a class="post reveal d1" href="hoc.html#lesson-a1-28" target="_blank" rel="noopener"><div class="pt" style="background:var(--gold-soft)">🏅</div><div class="pb"><span class="k">Thi chứng chỉ</span><h3>DELF A1 thi những gì?</h3><p>Cấu trúc 4 phần thi, điều kiện đỗ và các dạng bài thường gặp, có bài luyện mẫu.</p><span class="more">Xem bài →</span></div></a>
-        <a class="post reveal d2" href="hoc.html#vocab" target="_blank" rel="noopener"><div class="pt" style="background:var(--red-soft)">📚</div><div class="pb"><span class="k">Từ vựng</span><h3>Từ vựng A1 theo chủ đề</h3><p>Chào hỏi, gia đình, ăn uống, thành phố… kèm câu ví dụ, phiên âm và flashcard.</p><span class="more">Học ngay →</span></div></a>
+        <a class="post reveal" href="hoc.html#phon" target="_blank" rel="noopener"><div class="pt" style="background:var(--navy-soft)"><span class="aic xl"><svg><use href="#i-abc"/></svg></span></div><div class="pb"><span class="k">Phát âm</span><h3>Bảng chữ cái và các âm khó của tiếng Pháp</h3><p>Nguyên âm, âm mũi, chữ R và nối âm, có giọng đọc mẫu và bài luyện nghe.</p><span class="more">Học ngay →</span></div></a>
+        <a class="post reveal d1" href="hoc.html#lesson-a1-28" target="_blank" rel="noopener"><div class="pt" style="background:var(--gold-soft)"><span class="aic xl"><svg><use href="#i-medal"/></svg></span></div><div class="pb"><span class="k">Thi chứng chỉ</span><h3>DELF A1 thi những gì?</h3><p>Cấu trúc 4 phần thi, điều kiện đỗ và các dạng bài thường gặp, có bài luyện mẫu.</p><span class="more">Xem bài →</span></div></a>
+        <a class="post reveal d2" href="hoc.html#vocab" target="_blank" rel="noopener"><div class="pt" style="background:var(--red-soft)"><span class="aic xl"><svg><use href="#i-book"/></svg></span></div><div class="pb"><span class="k">Từ vựng</span><h3>Từ vựng A1 theo chủ đề</h3><p>Chào hỏi, gia đình, ăn uống, thành phố… kèm câu ví dụ, phiên âm và flashcard.</p><span class="more">Học ngay →</span></div></a>
       </div>
     </div>
   </section>
@@ -1003,10 +1025,10 @@ header.shrink{box-shadow:0 8px 24px -18px rgba(30,42,68,.5)}
 
 <div class="fab" id="fab">
   <a class="f-zalo" id="fab-zalo" hidden target="_blank" rel="noopener" aria-label="Nhắn Zalo">Zalo<span class="tip">Nhắn Zalo cho AMI</span></a>
-  <a class="f-fb" id="fab-fb" hidden target="_blank" rel="noopener" aria-label="Nhắn Messenger">💬<span class="tip">Nhắn Messenger</span></a>
-  <a class="f-app" href="hoc.html" target="_blank" rel="noopener" aria-label="Vào app học">📱<span class="tip">Vào app học miễn phí</span></a>
-  <a class="f-reg" href="#lien-he" aria-label="Đăng ký học thử">✍️<span class="tip">Đăng ký học thử</span></a>
-  <button class="f-top" id="fab-top" aria-label="Lên đầu trang">↑<span class="tip">Lên đầu trang</span></button>
+  <a class="f-fb" id="fab-fb" hidden target="_blank" rel="noopener" aria-label="Nhắn Messenger"><svg class="ii"><use href="#i-chat"/></svg><span class="tip">Nhắn Messenger</span></a>
+  <a class="f-app" href="hoc.html" target="_blank" rel="noopener" aria-label="Vào app học"><svg class="ii"><use href="#i-phone"/></svg><span class="tip">Vào app học miễn phí</span></a>
+  <a class="f-reg" href="#lien-he" aria-label="Đăng ký học thử"><svg class="ii"><use href="#i-pen"/></svg><span class="tip">Đăng ký học thử</span></a>
+  <button class="f-top" id="fab-top" aria-label="Lên đầu trang"><svg class="ii"><use href="#i-up"/></svg><span class="tip">Lên đầu trang</span></button>
 </div>
 
 <footer>
