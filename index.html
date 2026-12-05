@@ -664,12 +664,17 @@ header.shrink{box-shadow:0 8px 24px -18px rgba(30,42,68,.5)}
 .tb-k{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
 .tb-t strong{font-family:var(--serif);font-size:38px;font-weight:600;line-height:1.15}
 .tb-s{font-size:15.5px;opacity:.92}
-.tb-btn{background:#fff;color:var(--red);font-weight:800;font-size:18px;padding:16px 30px;border-radius:999px;white-space:nowrap;box-shadow:0 12px 26px -14px rgba(0,0,0,.45);animation:tbpulse 2.2s infinite}
-.testban:hover .tb-btn{background:var(--navy);color:#fff}
-@keyframes tbpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.tb-lv{display:grid;grid-template-columns:repeat(4,minmax(92px,1fr));gap:12px}
+.tb-l{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px 10px;border-radius:18px;text-decoration:none;color:#fff;background:rgba(255,255,255,.13);border:1.5px dashed rgba(255,255,255,.45)}
+.tb-l b{font-family:var(--serif);font-size:34px;font-weight:700;line-height:1}
+.tb-l i{font-style:normal;font-size:13px;font-weight:700;opacity:.85}
+.tb-l.on{background:#fff;color:var(--red);border:1.5px solid #fff;box-shadow:0 14px 28px -14px rgba(0,0,0,.5);animation:tbpulse 2.2s infinite}
+.tb-l.on i{opacity:1}
+.tb-l.on:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tb-l.soon{cursor:default}
 .menu a.nav-test{background:var(--red);color:#fff}.menu a.nav-test:hover{background:var(--red-dark);color:#fff}
-@media(max-width:640px){.tb-t strong{font-size:28px}.tb-btn{width:100%;text-align:center}}
-@media(prefers-reduced-motion:reduce){.testban,.tb-btn{animation:none}}
+@media(max-width:640px){.tb-t strong{font-size:28px}.tb-lv{width:100%;grid-template-columns:repeat(4,1fr);gap:8px}.tb-l{padding:12px 4px}.tb-l b{font-size:26px}.tb-l i{font-size:11.5px}}
+@media(prefers-reduced-motion:reduce){.testban,.tb-l.on{animation:none}}
 </style>
 </head>
 <body>
@@ -691,7 +696,7 @@ header.shrink{box-shadow:0 8px 24px -18px rgba(30,42,68,.5)}
       <a href="hoc.html" target="_blank" rel="noopener" style="color:var(--red);font-weight:700">Học miễn phí ✦</a>
       <a href="#tai-lieu" data-nav="tai-lieu">Giáo trình</a>
       <a href="#lien-he" data-nav="lien-he">Liên hệ</a>
-      <a href="test-a2.html" class="nav-test">Test A2 miễn phí</a>
+      <a href="#test-trinh-do" class="nav-test">Test trình độ</a>
       <a href="#diem" data-nav="diem" id="nav-diem" style="display:none">Điểm của tôi</a>
       <a href="#cham-bai" data-nav="cham-bai" id="nav-staff" style="display:none">Chấm bài</a>
     </nav>
@@ -706,13 +711,18 @@ header.shrink{box-shadow:0 8px 24px -18px rgba(30,42,68,.5)}
 <main>
 <!-- ================= HOME ================= -->
 <div class="view" id="v-home">
-  <a class="testban" href="test-a2.html">
+  <section class="testban" id="test-trinh-do">
     <div class="wrap tb-in">
       <span class="aic onc tb-ic"><svg><use href="#i-exam"/></svg></span>
-      <div class="tb-t"><span class="tb-k">Miễn phí · 40 phút · có điểm ngay</span><strong>Test trình độ tiếng Pháp A2</strong><span class="tb-s">Ngữ pháp, đọc hiểu chấm tự động · bài viết và bài nói có giáo viên AMI chấm</span></div>
-      <span class="tb-btn">Làm bài test ngay →</span>
+      <div class="tb-t"><span class="tb-k">Miễn phí · có điểm ngay</span><strong>Test trình độ tiếng Pháp</strong><span class="tb-s">Trắc nghiệm chấm tự động · bài viết và bài nói có giáo viên AMI chấm</span></div>
+      <div class="tb-lv">
+        <span class="tb-l soon"><b>A1</b><i>Sắp có</i></span>
+        <a class="tb-l on" href="test-a2.html"><b>A2</b><i>Làm ngay →</i></a>
+        <span class="tb-l soon"><b>B1</b><i>Sắp có</i></span>
+        <span class="tb-l soon"><b>B2</b><i>Sắp có</i></span>
+      </div>
     </div>
-  </a>
+  </section>
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
