@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+<script>document.documentElement.classList.add('js')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AMI Institut · Học tiếng Pháp online qua Zoom · Luyện thi DELF, TCF</title>
@@ -27,6 +28,7 @@
   --red:#C8102E; --red-dark:#9E0C24; --red-soft:#FDECEE;
   --ink:#1F2937; --ink-2:#4B5563; --ink-3:#6B7280;
   --line:#E7E2DC; --bg:#FFFFFF; --bg-warm:#FAF7F3;
+  --navy:#1E2A44; --navy-2:#2C3B5E; --navy-soft:#EAEEF6; --sand:#F5EDE3; --gold:#B8893B; --gold-soft:#F6EBD5; --sage:#5E7D6B;
   --serif:'Fraunces', Georgia, serif; --sans:'Inter', system-ui, -apple-system, sans-serif;
   --r:14px; --max:1160px;
 }
@@ -117,7 +119,7 @@ section{padding:80px 0}
 /* Why */
 .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .why{padding:28px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
-.why .n{font-family:var(--serif);font-size:15px;color:var(--red);font-weight:600}
+.why .n{font-family:var(--serif);font-size:15px;color:var(--gold);font-weight:600}
 .why h3{font-size:21px;margin:10px 0 8px}
 .why p{margin:0;font-size:15px;color:var(--ink-2)}
 
@@ -131,10 +133,10 @@ section{padding:80px 0}
 .course .sub{color:var(--ink-3);font-size:14px;margin-top:2px}
 .course .price{margin:22px 0 4px;font-family:var(--serif);font-size:30px;font-weight:600}
 .course .price small{font-family:var(--sans);font-size:14px;color:var(--ink-3);font-weight:500}
-.course .group{font-size:14px;color:var(--red);font-weight:600}
+.course .group{font-size:14px;color:var(--navy-2);font-weight:600}
 .course ul{list-style:none;padding:0;margin:22px 0 26px;flex:1}
 .course li{padding:7px 0 7px 26px;position:relative;font-size:15px;color:var(--ink-2)}
-.course li:before{content:"";position:absolute;left:4px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.course li:before{content:"";position:absolute;left:4px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
 .note{font-size:13px;color:var(--ink-3);margin-top:20px}
 
 /* Schedule table */
@@ -144,11 +146,11 @@ section{padding:80px 0}
 .sched tr:last-child td{border-bottom:0}
 
 /* CTA band */
-.band{background:var(--red);color:#fff;border-radius:24px;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.band{background:linear-gradient(120deg,var(--navy) 0%,var(--navy-2) 100%);position:relative;overflow:hidden;color:#fff;border-radius:24px;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
 .band h2{font-size:34px;color:#fff}
 .band p{margin:8px 0 0;opacity:.9}
-.band .btn{background:#fff;color:var(--red)}
-.band .btn:hover{background:var(--ink);color:#fff}
+.band .btn{background:var(--red);color:#fff}
+.band .btn:hover{background:#fff;color:var(--red)}
 
 /* ---------- Library ---------- */
 .lib-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
@@ -249,7 +251,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--red-soft);border
 .ok-msg{display:none;background:#F0FDF4;border:1px solid #BBF7D0;color:#166534;padding:14px 16px;border-radius:10px;font-size:14px;margin-top:14px}
 
 /* Footer */
-footer{background:var(--ink);color:#D1D5DB;padding:56px 0 30px;margin-top:40px}
+footer{background:var(--navy);color:#D1D5DB;padding:56px 0 30px;margin-top:40px}
 .f-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:32px}
 footer .logo-full{color:#fff}
 footer h4{color:#fff;font-size:14px;margin:0 0 14px;font-weight:600}
@@ -383,7 +385,7 @@ audio{max-width:100%;height:40px}
 .rec-out audio{margin-top:6px}
 .recording{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}
 .sk-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--bg-warm);border-radius:14px;padding:14px 18px;margin-top:6px}
-.free-sec{background:var(--bg-warm)}
+.free-sec{background:var(--sand)}
 .free-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .free-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;color:var(--ink);transition:.15s}
 .free-card:hover{border-color:var(--red);transform:translateY(-2px);box-shadow:0 16px 30px -24px rgba(200,16,46,.6)}
@@ -530,6 +532,107 @@ h3.lvl{font-size:inherit}
 .sched-flex .sf.hot{border-color:var(--red);box-shadow:0 0 0 3px rgba(200,16,46,.08)}
 .sched-flex .k{font-weight:700;font-size:20px;color:var(--red);margin-bottom:6px}
 .sched-flex p{margin:0;color:var(--ink-2)}
+
+/* ====== Trang chủ mở rộng: màu phụ, hiệu ứng, phần mới ====== */
+.eyebrow.gold{color:var(--gold)}
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+header{transition:box-shadow .25s,padding .25s}
+header.shrink{box-shadow:0 8px 24px -18px rgba(30,42,68,.5)}
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,var(--gold-soft) 0%,transparent 70%);pointer-events:none}
+.deco-dots{position:absolute;pointer-events:none;width:120px;height:120px;background-image:radial-gradient(var(--navy) 1.6px,transparent 1.8px);background-size:16px 16px;opacity:.12}
+.wave{display:block;width:180px;height:24px;margin:14px 0 0}
+.wave path{stroke:var(--red);stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:260;stroke-dashoffset:260;animation:wavein 1.6s .4s ease forwards}
+@keyframes wavein{to{stroke-dashoffset:0}}
+/* 3 chương trình */
+.prog{padding:20px 0 70px;background:linear-gradient(180deg,var(--bg-warm) 0%,#fff 100%)}
+.prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pcard{position:relative;border-radius:24px;padding:30px 28px 26px;min-height:230px;display:flex;flex-direction:column;color:#fff;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.pcard:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 26px 40px -26px rgba(30,42,68,.6)}
+.pcard .pbadge{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:rgba(255,255,255,.14);position:relative}
+.pcard .pbadge::after{content:"";position:absolute;right:-6px;bottom:4px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.pcard.c3 .pbadge{background:#fff}
+.pcard h3{font-size:26px;margin:14px 0 8px;color:inherit}
+.pcard p{margin:0 0 18px;font-size:15px;opacity:.88}
+.pcard .go{margin-top:auto;font-weight:600}
+.pcard.c1{background:var(--navy)}.pcard.c2{background:var(--red)}.pcard.c3{background:var(--sand);color:var(--navy)}
+.pcard.c3 .go{color:var(--red)}
+.pcard::after{content:"";position:absolute;right:-30px;bottom:-30px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.08)}
+.pcard.c3::after{background:rgba(30,42,68,.06)}
+.prog .pcard{animation:floaty 6s ease-in-out infinite}.prog .pcard:nth-child(2){animation-delay:-2s}.prog .pcard:nth-child(3){animation-delay:-4s}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -6px}}
+/* dải số liệu */
+.stats{background:var(--navy);color:#fff;border-radius:28px;padding:34px 30px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative;overflow:hidden}
+.stats::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--red)}
+.stat{text-align:center}
+.stat b{display:block;font-family:var(--serif);font-size:48px;font-weight:600;line-height:1.05}
+.stat b small{font-size:.55em;color:var(--gold-soft)}
+.stat>span{font-size:14px;color:#C8D0E0}
+.fab [hidden]{display:none}
+.stats-sec{padding:0 0 40px}
+/* lý do */
+.why{transition:transform .25s,box-shadow .25s,border-color .25s}
+.why:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 18px 30px -24px rgba(30,42,68,.5)}
+.why .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--navy-soft);color:var(--navy);margin-bottom:14px}
+.why .ic svg{width:24px;height:24px}
+/* hệ sinh thái */
+.eco-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.eco{position:relative;border:1px solid var(--line);border-radius:20px;padding:26px 22px;background:#fff;overflow:hidden;transition:color .35s,border-color .35s;z-index:0}
+.eco::before{content:"";position:absolute;inset:0;background:var(--navy);transform:translateY(101%);transition:transform .4s cubic-bezier(.2,.7,.2,1);z-index:-1}
+.eco:hover{color:#fff;border-color:var(--navy)}.eco:hover::before{transform:none}
+.eco .ei{font-size:30px}.eco h3{font-size:21px;margin:12px 0 8px}.eco p{margin:0;font-size:14.5px;color:var(--ink-2);transition:color .35s}
+.eco:hover p{color:#D5DCEA}.eco .tag2{display:inline-block;margin-top:14px;font-size:12px;font-weight:700;color:var(--gold)}
+/* lịch khai giảng */
+.open-wrap{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.open-row{display:grid;grid-template-columns:1.2fr 1.4fr 1fr auto;gap:14px;align-items:center;padding:18px 22px;border-top:1px solid var(--line)}
+.open-row:first-child{border-top:0;background:var(--navy-soft);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--navy-2)}
+.open-row b{font-family:var(--serif);font-size:19px}
+.seat{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--sage);background:#E6EFE9;border-radius:999px;padding:5px 11px;white-space:nowrap}
+.seat i{width:8px;height:8px;border-radius:50%;background:var(--sage);animation:livepulse 1.8s infinite}
+.seat.hot{color:var(--red);background:var(--red-soft)}.seat.hot i{background:var(--red)}
+/* cảm nhận */
+.tst-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.tst{flex:0 0 min(420px,86%);scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
+.tst q{display:block;font-family:var(--serif);font-size:18px;line-height:1.5}.tst .who{margin-top:16px;font-weight:700}.tst .res{color:var(--gold);font-size:14px}
+/* góc tự học */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.post{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);color:var(--ink);transition:transform .25s,box-shadow .25s}
+.post:hover{transform:translateY(-4px);box-shadow:0 20px 34px -26px rgba(30,42,68,.55)}
+.post .pt{height:120px;display:grid;place-items:center;font-size:44px;transition:transform .5s}
+.post:hover .pt{transform:scale(1.08)}
+.post .pb{padding:20px 22px 22px}.post h3{font-size:20px;margin:6px 0 8px}.post p{margin:0;font-size:14.5px;color:var(--ink-2)}
+.post .k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.post .more{display:block;margin-top:14px;color:var(--red);font-weight:600}
+/* hỏi đáp mượt */
+.faq details{transition:border-color .25s,box-shadow .25s}
+.faq details[open]{border-color:var(--navy-2);box-shadow:0 12px 26px -22px rgba(30,42,68,.6)}
+.faq summary::after{transition:transform .3s}
+.faq details[open] summary::after{content:'+';transform:rotate(45deg)}
+.faq details p{animation:faqin .35s ease}
+@keyframes faqin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* nút nổi */
+.fab{position:fixed;right:18px;bottom:22px;z-index:40;display:flex;flex-direction:column;gap:10px}
+.fab a,.fab button{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:0;cursor:pointer;color:#fff;font-size:22px;box-shadow:0 10px 20px -10px rgba(30,42,68,.6);transition:transform .2s;position:relative}
+.fab a:hover,.fab button:hover{transform:scale(1.08)}
+.fab .f-reg{background:var(--red)}.fab .f-app{background:var(--navy)}.fab .f-zalo{background:#0068FF;font-size:13px;font-weight:800}.fab .f-fb{background:#0084FF}
+.fab .f-top{background:#fff;color:var(--navy);border:1px solid var(--line);opacity:0;pointer-events:none;transition:opacity .3s}
+.fab .f-top.on{opacity:1;pointer-events:auto}
+.fab .f-reg::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--red);animation:ring 2s infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+.fab .tip{position:absolute;right:62px;white-space:nowrap;background:var(--navy);color:#fff;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:8px;opacity:0;transform:translateX(6px);transition:.2s;pointer-events:none}
+.fab a:hover .tip,.fab button:hover .tip{opacity:1;transform:none}
+/* form chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chips label{margin:0;cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500;background:#fff;transition:.15s}
+.chips input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
+@media(max-width:900px){.prog-grid,.eco-grid,.blog-grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.open-row{grid-template-columns:1fr 1fr}.open-row:first-child{display:none}}
+@media(max-width:560px){.prog-grid,.eco-grid,.blog-grid{grid-template-columns:1fr}.stat b{font-size:38px}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.prog .pcard,.fab .f-reg::after,.seat i,.wave path{animation:none}.wave path{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
@@ -568,6 +671,7 @@ h3.lvl{font-size:inherit}
     <div class="wrap hero-grid">
       <div>
         <div class="slogan">Apprendre Mieux Ici</div>
+        <svg class="wave" viewBox="0 0 180 24" aria-hidden="true"><path d="M2 12 Q 17 2 32 12 T 62 12 T 92 12 T 122 12 T 152 12 T 178 12"/></svg>
         <h1>Học tiếng Pháp online,<br>lớp nhỏ <em>tối đa 5 người</em></h1>
         <p class="lead">Lộ trình rõ ràng từ con số 0 đến B1, hướng tới các kỳ thi DELF và TCF. Mỗi buổi học đều có tài liệu và từ vựng riêng để bạn ôn lại bất cứ lúc nào.</p>
         <div class="hero-cta">
@@ -607,12 +711,31 @@ h3.lvl{font-size:inherit}
     </div>
   </div>
 
+  <div class="prog">
+    <div class="wrap prog-grid">
+      <a class="pcard c1 reveal" href="#khoa-hoc"><span class="pbadge">🎓</span><h3>Khóa trình độ A0 → B1</h3><p>Học từ bảng chữ cái đến giao tiếp tự tin, lớp tối đa 5 người qua Zoom.</p><span class="go">Xem khóa học →</span></a>
+      <a class="pcard c2 reveal d1" href="#lien-he"><span class="pbadge">📝</span><h3>Luyện thi DELF · TCF</h3><p>Bám cấu trúc đề thi, luyện đủ 4 kỹ năng, có đề thi thử chấm điểm.</p><span class="go">Nhận tư vấn →</span></a>
+      <a class="pcard c3 reveal d2" href="hoc.html" target="_blank" rel="noopener"><span class="pbadge">📱</span><h3>App học miễn phí</h3><p>Bài học A1, phát âm, từ vựng, ôn tập và mini game, học mọi lúc trên điện thoại.</p><span class="go">Vào app →</span></a>
+    </div>
+  </div>
+
+  <div class="stats-sec">
+    <div class="wrap">
+      <div class="stats reveal">
+        <div class="stat"><b><span data-count="5">0</span></b><span>học viên tối đa mỗi lớp</span></div>
+        <div class="stat"><b><span data-count="60">0</span></b><span>buổi từ con số 0 đến A2</span></div>
+        <div class="stat"><b><span data-count="29">0</span></b><span>bài A1 miễn phí trong app</span></div>
+        <div class="stat"><b><span data-count="100">0</span><small>%</small></b><span>học online, ở đâu cũng học được</span></div>
+      </div>
+    </div>
+  </div>
+
   <section class="free-sec">
     <div class="wrap">
       <div class="sec-head">
         <div class="eyebrow">Học miễn phí</div>
-        <h2>App học tiếng Pháp miễn phí, không cần đăng ký</h2>
-        <p>Theo dõi tiến độ, chuỗi ngày học và điểm XP ngay trên máy của bạn. Học mỗi ngày 15 phút để giữ lửa.</p>
+        <h2>App học tiếng Pháp miễn phí cho mọi người</h2>
+        <p>Đăng nhập bằng Google là học được ngay: 29 bài A1 theo Unité – Leçon, giọng đọc Pháp, phiên âm IPA, ôn tập và mini game.</p>
       </div>
       <div class="free-grid"><a class="free-card" href="hoc.html#phon" target="_blank" rel="noopener"><div class="fc-top"><span style="font-size:30px">🔤</span><span class="free">Miễn phí</span></div><h3>Phát âm & chữ cái</h3><p class="muted">6 buổi nền tảng: nguyên âm, âm mũi, chữ R, nối âm, có bài luyện nghe.</p><span class="go">Học ngay →</span></a><a class="free-card" href="hoc.html#vocab" target="_blank" rel="noopener"><div class="fc-top"><span style="font-size:30px">📚</span><span class="free">Miễn phí</span></div><h3>Kho từ vựng 10 chủ đề</h3><p class="muted">134 từ A1 kèm câu ví dụ và giọng đọc Pháp, tự thêm từ vào sổ tay.</p><span class="go">Học ngay →</span></a><a class="free-card" href="hoc.html#flash" target="_blank" rel="noopener"><div class="fc-top"><span style="font-size:30px">🃏</span><span class="free">Miễn phí</span></div><h3>Flashcard 3D</h3><p class="muted">Lật thẻ ghi nhớ, tự động đọc, đánh dấu từ đã thuộc để nhận XP.</p><span class="go">Học ngay →</span></a><a class="free-card" href="hoc.html#write" target="_blank" rel="noopener"><div class="fc-top"><span style="font-size:30px">✍️</span><span class="free">Miễn phí</span></div><h3>Luyện viết</h3><p class="muted">Chính tả nghe – viết và chia 12 động từ thông dụng thì hiện tại.</p><span class="go">Học ngay →</span></a><a class="free-card" href="hoc.html#speak" target="_blank" rel="noopener"><div class="fc-top"><span style="font-size:30px">🎙️</span><span class="free">Miễn phí</span></div><h3>Luyện phát âm</h3><p class="muted">Ghi âm, máy chấm điểm từng từ và gợi ý cách sửa phát âm.</p><span class="go">Học ngay →</span></a><a class="free-card" href="hoc.html#games" target="_blank" rel="noopener"><div class="fc-top"><span style="font-size:30px">🎮</span><span class="free">Miễn phí</span></div><h3>6 mini game</h3><p class="muted">Ghép cặp, nghe & chọn, sắp xếp câu, le hay la, đúng/sai 60 giây.</p><span class="go">Học ngay →</span></a></div>
       <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap"><a href="hoc.html" target="_blank" rel="noopener" class="btn btn-red">Vào app học miễn phí →</a><a href="#tai-lieu" class="btn btn-ghost">Bài học theo giáo trình</a></div>
@@ -626,16 +749,31 @@ h3.lvl{font-size:inherit}
         <h2>Học ít người hơn, tiến bộ rõ hơn</h2>
       </div>
       <div class="why-grid">
-        <div class="why"><div class="n">01</div><h3>Lớp nhỏ</h3><p>Tối đa 5 bạn mỗi lớp, ai cũng được nói và được sửa lỗi trong từng buổi.</p></div>
-        <div class="why"><div class="n">02</div><h3>Thi DELF &amp; TCF</h3><p>Lộ trình bám theo khung A1, A2, B1 để bạn sẵn sàng cho các kỳ thi DELF và TCF.</p></div>
-        <div class="why"><div class="n">03</div><h3>Tài liệu theo bài</h3><p>Từ vựng, flashcard, bài tập cho từng buổi học, mở trên điện thoại là ôn được.</p></div>
-        <div class="why"><div class="n">04</div><h3>Lịch học linh hoạt</h3><p>2 hoặc 3 buổi mỗi tuần, khung giờ xếp theo lịch của bạn. Học ở đâu cũng được.</p></div>
+        <div class="why reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6 6 0 0 0-4-5.6"/></svg></div><div class="n">01</div><h3>Lớp nhỏ</h3><p>Tối đa 5 bạn mỗi lớp, ai cũng được nói và được sửa lỗi trong từng buổi.</p></div>
+        <div class="why reveal d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></div><div class="n">02</div><h3>Thi DELF &amp; TCF</h3><p>Lộ trình bám theo khung A1, A2, B1 để bạn sẵn sàng cho các kỳ thi DELF và TCF.</p></div>
+        <div class="why reveal d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11v17H5.5A2.5 2.5 0 0 0 3 22.5z"/><path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H13v17h5.5a2.5 2.5 0 0 1 2.5 2.5z"/></svg></div><div class="n">03</div><h3>Tài liệu theo bài</h3><p>Từ vựng, flashcard, bài tập cho từng buổi học, mở trên điện thoại là ôn được.</p></div>
+        <div class="why reveal d3"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="n">04</div><h3>Lịch học linh hoạt</h3><p>2 hoặc 3 buổi mỗi tuần, khung giờ xếp theo lịch của bạn. Học ở đâu cũng được.</p></div>
       </div>
       <div class="ph zoom-photo" data-label="images/lop-hoc-zoom.jpg
 Ảnh chụp một buổi học qua Zoom"><img src="images/lop-hoc-zoom.jpg" alt="Một buổi học tiếng Pháp qua Zoom tại AMI Institut"></div>
     </div>
   </section>
 
+
+  <section class="warm">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow gold">Hệ sinh thái AMI</div>
+        <h2>Mọi thứ bạn cần để chinh phục tiếng Pháp</h2>
+      </div>
+      <div class="eco-grid">
+        <div class="eco reveal"><div class="ei">🎓</div><h3>Lớp tiếng Pháp</h3><p>Lộ trình A0 → B1 chuẩn CEFR, lớp nhỏ, giáo viên sửa lỗi từng người.</p><span class="tag2">Online qua Zoom</span></div>
+        <div class="eco reveal d1"><div class="ei">📝</div><h3>Luyện thi DELF · TCF</h3><p>Chiến lược làm bài từng phần thi, đề thi thử và chấm chữa bài viết, bài nói.</p><span class="tag2">A1 · A2 · B1</span></div>
+        <div class="eco reveal d2"><div class="ei">📱</div><h3>App học miễn phí</h3><p>Bài học theo Unité – Leçon, giọng đọc Pháp, phiên âm IPA, ôn tập và game.</p><span class="tag2">Học mỗi ngày 15 phút</span></div>
+        <div class="eco reveal d3"><div class="ei">✈️</div><h3>Tư vấn hồ sơ du học Pháp</h3><p>Giải đáp về chọn trường, hồ sơ và chứng chỉ tiếng Pháp cần cho du học.</p><span class="tag2">Hỏi miễn phí</span></div>
+      </div>
+    </div>
+  </section>
 
   <section>
     <div class="wrap">
@@ -671,6 +809,38 @@ h3.lvl{font-size:inherit}
     <a href="#lien-he" class="btn btn-ghost" style="justify-content:center">Đăng ký tư vấn</a></div>
 </div>
       <div style="text-align:center;margin-top:30px"><a href="#khoa-hoc" class="btn btn-ghost">Xem chi tiết khóa học &amp; học phí →</a></div>
+    </div>
+  </section>
+
+  <section class="warm" id="lich-khai-giang">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow gold">Lịch khai giảng</div>
+        <h2>Các lớp đang nhận đăng ký</h2>
+        <p>Lớp mở khi đủ từ 2 học viên. Giờ học do cả nhóm cùng chọn.</p>
+      </div>
+      <div class="open-wrap reveal" id="openings"></div>
+    </div>
+  </section>
+
+  <section id="cam-nhan" hidden>
+    <div class="wrap">
+      <div class="sec-head"><div class="eyebrow">Cảm nhận</div><h2>Học viên nói gì về AMI</h2></div>
+      <div class="tst-track" id="tst"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow gold">Góc tự học</div>
+        <h2>Bắt đầu tự học tiếng Pháp ngay hôm nay</h2>
+      </div>
+      <div class="blog-grid">
+        <a class="post reveal" href="hoc.html#phon" target="_blank" rel="noopener"><div class="pt" style="background:var(--navy-soft)">🔤</div><div class="pb"><span class="k">Phát âm</span><h3>Bảng chữ cái và các âm khó của tiếng Pháp</h3><p>Nguyên âm, âm mũi, chữ R và nối âm, có giọng đọc mẫu và bài luyện nghe.</p><span class="more">Học ngay →</span></div></a>
+        <a class="post reveal d1" href="hoc.html#lesson-a1-28" target="_blank" rel="noopener"><div class="pt" style="background:var(--gold-soft)">🏅</div><div class="pb"><span class="k">Thi chứng chỉ</span><h3>DELF A1 thi những gì?</h3><p>Cấu trúc 4 phần thi, điều kiện đỗ và các dạng bài thường gặp, có bài luyện mẫu.</p><span class="more">Xem bài →</span></div></a>
+        <a class="post reveal d2" href="hoc.html#vocab" target="_blank" rel="noopener"><div class="pt" style="background:var(--red-soft)">📚</div><div class="pb"><span class="k">Từ vựng</span><h3>Từ vựng A1 theo chủ đề</h3><p>Chào hỏi, gia đình, ăn uống, thành phố… kèm câu ví dụ, phiên âm và flashcard.</p><span class="more">Học ngay →</span></div></a>
+      </div>
     </div>
   </section>
 
@@ -802,6 +972,12 @@ h3.lvl{font-size:inherit}
           <div><label for="f-name">Họ và tên</label><input id="f-name" required placeholder="Nguyễn Văn A"></div>
           <div><label for="f-phone">Số điện thoại / Zalo</label><input id="f-phone" required placeholder="09xx xxx xxx"></div>
         </div>
+        <label>Bạn là</label>
+        <div class="chips" id="f-who"><label><input type="radio" name="who" value="Sinh viên"><span>Sinh viên</span></label><label><input type="radio" name="who" value="Người đi làm"><span>Người đi làm</span></label><label><input type="radio" name="who" value="Học sinh"><span>Học sinh</span></label><label><input type="radio" name="who" value="Phụ huynh"><span>Phụ huynh</span></label></div>
+        <label>Trình độ hiện tại</label>
+        <div class="chips" id="f-lv"><label><input type="radio" name="lv" value="Mới bắt đầu"><span>Mới bắt đầu</span></label><label><input type="radio" name="lv" value="A1"><span>A1</span></label><label><input type="radio" name="lv" value="A2"><span>A2</span></label><label><input type="radio" name="lv" value="B1 trở lên"><span>B1 trở lên</span></label><label><input type="radio" name="lv" value="Cần kiểm tra"><span>Cần kiểm tra</span></label></div>
+        <label>Hình thức</label>
+        <div class="chips" id="f-mode"><label><input type="radio" name="mode" value="Lớp nhóm" checked><span>Lớp nhóm (≤5)</span></label><label><input type="radio" name="mode" value="Kèm 1-1"><span>Kèm 1-1</span></label></div>
         <label for="f-course">Khóa học quan tâm</label>
         <select id="f-course">
           <option>A0–A2 trọn khóa</option><option>A1</option><option>A2</option><option>B1 (có ôn DELF B1)</option><option>Luyện thi TCF</option><option>Chưa biết, cần tư vấn</option>
@@ -824,6 +1000,14 @@ h3.lvl{font-size:inherit}
 </div>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
+
+<div class="fab" id="fab">
+  <a class="f-zalo" id="fab-zalo" hidden target="_blank" rel="noopener" aria-label="Nhắn Zalo">Zalo<span class="tip">Nhắn Zalo cho AMI</span></a>
+  <a class="f-fb" id="fab-fb" hidden target="_blank" rel="noopener" aria-label="Nhắn Messenger">💬<span class="tip">Nhắn Messenger</span></a>
+  <a class="f-app" href="hoc.html" target="_blank" rel="noopener" aria-label="Vào app học">📱<span class="tip">Vào app học miễn phí</span></a>
+  <a class="f-reg" href="#lien-he" aria-label="Đăng ký học thử">✍️<span class="tip">Đăng ký học thử</span></a>
+  <button class="f-top" id="fab-top" aria-label="Lên đầu trang">↑<span class="tip">Lên đầu trang</span></button>
+</div>
 
 <footer>
   <div class="wrap">
@@ -1926,7 +2110,9 @@ $('#form').addEventListener('submit', async e=>{
   e.preventDefault();
   const msg = $('#ok-msg'), btn = e.target.querySelector('button[type=submit]');
   if(!SCRIPT_URL){ msg.style.display='block'; return; }
-  const data = {name:$('#f-name').value, phone:$('#f-phone').value, course:$('#f-course').value, time:$('#f-time').value, note:$('#f-note').value};
+  const pick = n => (document.querySelector(`input[name="${n}"]:checked`)||{}).value || '';
+  const extra = [pick('who') && 'Là: '+pick('who'), pick('lv') && 'Trình độ: '+pick('lv'), pick('mode') && 'Hình thức: '+pick('mode')].filter(Boolean).join(' · ');
+  const data = {name:$('#f-name').value, phone:$('#f-phone').value, course:$('#f-course').value, time:$('#f-time').value, note:[extra, $('#f-note').value].filter(Boolean).join(' · ')};
   btn.disabled = true; btn.textContent = 'Đang gửi…';
   try{
     await fetch(SCRIPT_URL, {method:'POST', mode:'no-cors', body:JSON.stringify(data)});
@@ -1972,6 +2158,40 @@ $('#burger').onclick = ()=>$('#menu').classList.toggle('open');
 window.addEventListener('hashchange', route);
 route();
 initAuth();
+
+/* ============ TRANG CHỦ: lịch khai giảng, cảm nhận, nút nổi, hiệu ứng ============ */
+const ZALO_URL = '';      // ví dụ: https://zalo.me/09xxxxxxxx  (để trống thì ẩn nút)
+const MESSENGER_URL = ''; // ví dụ: https://m.me/tenfanpage      (để trống thì ẩn nút)
+const OPENINGS = [        // sửa trực tiếp ở đây khi có lớp mới
+  {lv:'A1 · Sơ cấp', who:'Người mới bắt đầu', when:'Tháng 12/2026 · 2–3 buổi/tuần', seats:'Đang nhận đăng ký'},
+  {lv:'A0 → A2 trọn khóa', who:'Từ con số 0, mục tiêu DELF A2', when:'Tháng 12/2026 · 2–3 buổi/tuần', seats:'Ưu đãi nhóm 2+', hot:true},
+  {lv:'A2 · Sơ cấp', who:'Đã học xong A1', when:'Mở khi đủ 2 học viên', seats:'Đang nhận đăng ký'},
+  {lv:'B1 · Trung cấp', who:'Có ôn thi DELF B1', when:'Mở khi đủ 2 học viên', seats:'Đang nhận đăng ký'},
+];
+const TESTIMONIALS = [    // chỉ thêm học viên thật, đã đồng ý: {q:'…', who:'Tên', res:'Kết quả'}
+];
+(function(){
+  const o = document.getElementById('openings');
+  if(o) o.innerHTML = `<div class="open-row"><span>Lớp</span><span>Dành cho</span><span>Thời gian</span><span>Trạng thái</span></div>`
+    + OPENINGS.map(x=>`<div class="open-row"><b>${x.lv}</b><span class="muted">${x.who}</span><span>${x.when}</span><span><span class="seat ${x.hot?'hot':''}"><i></i>${x.seats}</span></span></div>`).join('');
+  if(TESTIMONIALS.length){ const t = document.getElementById('cam-nhan'); t.hidden = false;
+    document.getElementById('tst').innerHTML = TESTIMONIALS.map(x=>`<div class="tst"><q>${x.q}</q><div class="who">${x.who}</div><div class="res">${x.res||''}</div></div>`).join(''); }
+  const z = document.getElementById('fab-zalo'), f = document.getElementById('fab-fb');
+  if(ZALO_URL){ z.href = ZALO_URL; z.hidden = false; } if(MESSENGER_URL){ f.href = MESSENGER_URL; f.hidden = false; }
+  const top = document.getElementById('fab-top'), hd = document.querySelector('header');
+  top.onclick = () => window.scrollTo({top:0, behavior:'smooth'});
+  const onScroll = () => { const y = window.scrollY; top.classList.toggle('on', y > 600); if(hd) hd.classList.toggle('shrink', y > 10); };
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const count = el => { const n = +el.dataset.count; if(reduce){ el.textContent = n; return; } const t0 = performance.now(), d = 1400;
+    const step = t => { const k = Math.min(1, (t - t0)/d), e = 1 - Math.pow(1-k, 3); el.textContent = Math.round(n*e); if(k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; e.target.classList.add('in');
+      e.target.querySelectorAll('[data-count]').forEach(count); io.unobserve(e.target); }), {threshold:.15});
+    const watch = () => document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+    watch(); window.addEventListener('hashchange', ()=>setTimeout(watch, 50));
+  } else document.querySelectorAll('.reveal').forEach(el=>{ el.classList.add('in'); el.querySelectorAll('[data-count]').forEach(count); });
+})();
 </script>
 
 </body>
