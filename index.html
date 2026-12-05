@@ -654,6 +654,22 @@ header.shrink{box-shadow:0 8px 24px -18px rgba(30,42,68,.5)}
 .hc-facts li span{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--red-soft);color:var(--red)}
 .hc-facts li span .ii{width:17px;height:17px}
 .fab .ii{width:22px;height:22px}
+
+/* banner Test A2 */
+.testban{display:block;background:linear-gradient(110deg,var(--red) 0%,#E0354F 45%,var(--navy-2) 100%);background-size:200% 100%;animation:tbshift 8s ease-in-out infinite alternate;color:#fff;text-decoration:none}
+@keyframes tbshift{to{background-position:100% 0}}
+.tb-in{display:flex;align-items:center;gap:22px;padding:26px 24px;flex-wrap:wrap}
+.tb-ic.aic{width:68px;height:68px;border-radius:20px}.tb-ic svg{width:34px;height:34px}
+.tb-t{flex:1;min-width:260px;display:flex;flex-direction:column;gap:2px}
+.tb-k{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.tb-t strong{font-family:var(--serif);font-size:38px;font-weight:600;line-height:1.15}
+.tb-s{font-size:15.5px;opacity:.92}
+.tb-btn{background:#fff;color:var(--red);font-weight:800;font-size:18px;padding:16px 30px;border-radius:999px;white-space:nowrap;box-shadow:0 12px 26px -14px rgba(0,0,0,.45);animation:tbpulse 2.2s infinite}
+.testban:hover .tb-btn{background:var(--navy);color:#fff}
+@keyframes tbpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.menu a.nav-test{background:var(--red);color:#fff}.menu a.nav-test:hover{background:var(--red-dark);color:#fff}
+@media(max-width:640px){.tb-t strong{font-size:28px}.tb-btn{width:100%;text-align:center}}
+@media(prefers-reduced-motion:reduce){.testban,.tb-btn{animation:none}}
 </style>
 </head>
 <body>
@@ -675,6 +691,7 @@ header.shrink{box-shadow:0 8px 24px -18px rgba(30,42,68,.5)}
       <a href="hoc.html" target="_blank" rel="noopener" style="color:var(--red);font-weight:700">Học miễn phí ✦</a>
       <a href="#tai-lieu" data-nav="tai-lieu">Giáo trình</a>
       <a href="#lien-he" data-nav="lien-he">Liên hệ</a>
+      <a href="test-a2.html" class="nav-test">Test A2 miễn phí</a>
       <a href="#diem" data-nav="diem" id="nav-diem" style="display:none">Điểm của tôi</a>
       <a href="#cham-bai" data-nav="cham-bai" id="nav-staff" style="display:none">Chấm bài</a>
     </nav>
@@ -689,6 +706,13 @@ header.shrink{box-shadow:0 8px 24px -18px rgba(30,42,68,.5)}
 <main>
 <!-- ================= HOME ================= -->
 <div class="view" id="v-home">
+  <a class="testban" href="test-a2.html">
+    <div class="wrap tb-in">
+      <span class="aic onc tb-ic"><svg><use href="#i-exam"/></svg></span>
+      <div class="tb-t"><span class="tb-k">Miễn phí · 40 phút · có điểm ngay</span><strong>Test trình độ tiếng Pháp A2</strong><span class="tb-s">Ngữ pháp, đọc hiểu chấm tự động · bài viết và bài nói có giáo viên AMI chấm</span></div>
+      <span class="tb-btn">Làm bài test ngay →</span>
+    </div>
+  </a>
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
