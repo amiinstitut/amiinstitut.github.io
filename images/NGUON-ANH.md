@@ -8,5 +8,12 @@
 | khoa-a1.jpg | https://unsplash.com/photos/people-enjoy-a-parisian-cafe-on-a-sunny-day-MLwpAb1tGGA | Markus Winkler | Unsplash License |
 | khoa-a2.jpg | https://unsplash.com/photos/a-close-up-of-a-map-on-a-table-o13boYCGD2M | Etienne Girardet | Unsplash License |
 | khoa-b1.jpg | https://www.pexels.com/photo/girl-student-studying-in-the-library-9489771/ | Yaroslav Shuraev | Pexels License |
+| cahier-livre.jpg | https://www.pexels.com/photo/book-opened-on-white-surface-selective-focus-photography-46274/ | Pexels | Pexels License |
+| cahier-stylo.jpg | https://www.pexels.com/photo/black-ballpoint-on-top-of-white-printer-paper-197293/ | Pexels | Pexels License |
+| cahier-chaise.jpg | https://www.pexels.com/photo/brown-wooden-chair-beside-white-wall-7193706/ | Karolina Grabowska (kaboompics) | Pexels License |
+| cahier-ordinateur.jpg | https://www.pexels.com/photo/laptop-on-the-desk-18096280/ | Emre Akyol | Pexels License |
+| cahier-table.jpg | https://www.pexels.com/photo/empty-wooden-table-and-chairs-standing-by-a-concrete-wall-19959073/ | halimek | Pexels License |
+| cahier-cahier.jpg | https://www.pexels.com/photo/white-spiral-notebook-and-pen-on-a-plain-white-background-6193318/ | Katrin Bolovtsova | Pexels License |
+| cahier-salut.jpg | https://www.pexels.com/photo/happy-woman-waving-goodbye-5537576/ | Zen Chung | Pexels License |
 
 Ảnh đã được cắt khung và nén lại cho web. Lưu ý: không dùng các ảnh này làm "học viên AMI" hay lời chứng thực.
