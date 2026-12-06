@@ -492,7 +492,7 @@ details.lgoals summary{cursor:pointer;font-weight:700;font-size:14px}details.lgo
 /* ===== Cahier d'exercices ===== */
 .tool.soon{opacity:.6;pointer-events:none}
 .lhead .chlink{margin-left:auto;align-self:center}
-.chsum{position:sticky;top:64px;z-index:5;padding:12px 16px}
+.chsum{padding:12px 16px}
 .chsec{margin:26px 0 8px}
 .chband{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:9px 16px;border-radius:12px;background:linear-gradient(90deg,var(--red) 0%,var(--red-mid) 55%,transparent 100%);color:#fff;font-size:17px;letter-spacing:.06em;text-transform:uppercase}
 .chband small{font-size:13px;letter-spacing:0;text-transform:none;opacity:.9;font-weight:500}
@@ -513,13 +513,13 @@ details.lgoals summary{cursor:pointer;font-weight:700;font-size:14px}details.lgo
 /* word search */
 .wsrow{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
 .ws{display:grid;grid-template-columns:repeat(var(--n),34px);gap:3px;user-select:none}
-.wc{width:34px;height:34px;border:1px solid var(--line);border-radius:7px;background:var(--card);font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;padding:0}
-.wc.my{background:var(--amber-soft)}
-.wc.sel{outline:2px solid var(--red);outline-offset:-2px}
-.wc.fd{background:var(--green-soft);border-color:#16A34A;color:#166534}
-.wc.my.fd{background:#FDE68A}
-.wc.no{background:var(--red-soft)}
-.wc.miss{border-color:var(--red);color:var(--red)}
+.wsc{width:34px;height:34px;border:1px solid var(--line);border-radius:7px;background:var(--card);font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;padding:0}
+.wsc.my{background:var(--amber-soft)}
+.wsc.sel{outline:2px solid var(--red);outline-offset:-2px}
+.wsc.fd{background:var(--green-soft);border-color:#16A34A;color:#166534}
+.wsc.my.fd{background:#FDE68A}
+.wsc.no{background:var(--red-soft)}
+.wsc.miss{border-color:var(--red);color:var(--red)}
 .wsside{flex:1;min-width:200px}
 .wsl{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 .wsl span{padding:5px 10px;border-radius:999px;background:var(--chip);font-family:var(--serif);font-size:15px}
@@ -556,12 +556,40 @@ details.lgoals summary{cursor:pointer;font-weight:700;font-size:14px}details.lgo
 .obj input{font:inherit;font-size:16px;border:0;border-top:1.5px solid var(--line);padding:10px 12px;background:transparent;color:var(--ink);font-family:var(--serif)}
 .obj input.ok{background:var(--green-soft)}.obj input.bad{background:var(--red-soft)}
 .obj .corr{margin:0;padding:4px 12px 8px}
-@media(max-width:700px){.bubs,.objs{grid-template-columns:1fr 1fr}.pr{grid-template-columns:1fr}.ws{grid-template-columns:repeat(var(--n),30px)}.wc{width:30px;height:30px;font-size:14px}.chsum{top:56px}}
+@media(max-width:700px){.bubs,.objs{grid-template-columns:1fr 1fr}.pr{grid-template-columns:1fr}.ws{grid-template-columns:repeat(var(--n),30px)}.wsc{width:30px;height:30px;font-size:14px}.chsum{top:56px}}
 .bub{justify-content:flex-start;text-align:left}.bub .bt{flex:1}
 .chex select{width:auto;display:inline-block;min-width:150px;margin:2px 4px}
 .prs select{width:100%;margin:0}
 .bkl li>div.fr:first-of-type{line-height:2.1}
 .bub input{width:auto;flex:none;padding:0;margin:4px 0 0}
+
+/* cahier v2 */
+.lsn{display:flex;flex-direction:column;gap:10px}
+.ls{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.lsh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.lsn-n{font-weight:800;color:var(--ink3)}.lst{font-size:16px;margin-left:6px}
+.lso{display:flex;flex-wrap:wrap;gap:6px}
+.lso button,.lso button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+.lso button.on{background:var(--ink);color:#fff;border-color:var(--ink)}.lso button.right{box-shadow:0 0 0 2px #16A34A}
+.dgs,.dgp{display:flex;flex-direction:column;gap:6px}.dgs{min-height:60px;padding:10px;border:1.5px dashed var(--line);border-radius:14px;margin-bottom:10px}
+.dgl{display:flex;gap:10px;align-items:baseline;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:9px 12px;font:inherit;color:var(--ink);cursor:pointer}
+.dgl b{flex:none;min-width:64px;font-size:13px;color:var(--red)}.dgl .fr{font-size:15.5px}
+.dgans{margin-top:10px;background:var(--chip);border-radius:12px;padding:10px 12px;font-size:14.5px;display:flex;flex-direction:column;gap:4px}.dgans .btn{align-self:flex-start;margin-top:6px}
+.spk{display:flex;flex-direction:column;gap:10px}
+.sp{border:1.5px solid var(--line);border-radius:14px;padding:12px}.spt{font-size:19px}.spa{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.btn.live{background:var(--red);color:#fff;animation:pulse 1.2s infinite}
+.fin{display:flex;flex-direction:column;gap:8px}
+.fl{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:14px;background:var(--chip)}
+.fl.me{background:var(--red-soft);flex-direction:row-reverse;text-align:right}
+.fp{flex:none;font-size:12.5px;font-weight:800;color:var(--ink3);min-width:46px;padding-top:3px}
+.fb2{flex:1;display:flex;flex-direction:column;gap:2px}.fb2 .fr{font-size:16px}.fb2 small{font-size:12.5px}
+.fbk{width:auto!important;display:inline-block;min-width:90px;padding:4px 8px!important;font-family:var(--serif);font-size:16px;border-radius:8px!important;margin:0 2px}
+.fbk.ok{background:var(--green-soft);border-color:#16A34A}.fbk.bad{background:var(--red-soft);border-color:var(--red)}
+.chex .acc{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}.chex .acc button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 9px;font:inherit;cursor:pointer;color:var(--ink)}
+#finplay{margin-top:10px}
+
+/* ảnh minh họa từ vựng */
+.lvimg{flex:none;width:64px;height:48px;border-radius:10px;object-fit:cover}
+.wcimg{width:100%;height:110px;object-fit:cover;border-radius:12px;margin-bottom:8px}
 
 </style>
 </head>
@@ -1369,41 +1397,65 @@ const IPA = {"bonjour":"bɔ̃ʒuʁ","Bonjour, madame !":"bɔ̃ʒuʁ madam","bons
    Các dạng: bubbles (chọn câu tiếng Pháp) · search (ô chữ tìm từ) · sort (xếp vào cột)
              bank (điền từ cho sẵn) · pairs (ghép câu hỏi – câu trả lời) · free (tự viết, có tiêu chí)
              objects (viết tên đồ vật với un/une) */
+/* Ảnh minh họa danh từ (khóa = danh từ bỏ mạo từ). Hiện có: Leçon 1 */
+const VIMG = { livre:'images/cahier-livre.jpg', cahier:'images/cahier-cahier.jpg', stylo:'images/cahier-stylo.jpg', table:'images/cahier-table.jpg',
+  chaise:'images/cahier-chaise.jpg', ordinateur:'images/cahier-ordinateur.jpg', madame:'images/v-madame.jpg', monsieur:'images/v-monsieur.jpg' };
+const nounKey = fr => String(fr).split(' / ')[0].replace(/\s*\(.*\)/,'').replace(/^(un|une|des|le|la|les)\s+/i,'').replace(/^l[’']\s*/i,'').replace(/[!?.]+$/,'').trim().toLowerCase();
+const vimgOf = fr => VIMG[nounKey(fr)] || '';
 const CAHIER = {
  'a1-02': { secs: [
-  { h:'Le français', vi:'Nhận ra tiếng Pháp', ex:[
-    { t:'bubbles', n:1, q:'Lisez. Qui parle français ? Cochez les bonnes réponses.', vi:'Đọc. Ai đang nói tiếng Pháp? Đánh dấu các câu đúng (có 2 câu).',
-      items:[['Hello! I’m Tom. And you?',0],['Bonjour ! Moi, c’est Linh. Et toi ?',1],['Ciao! Sono Marco. E tu?',0],['Hallo! Ich heiße Anna. Und du?',0],['Salut ! Je m’appelle Hugo.',1],['¡Buenas! Soy Lucía. ¿Y tú?',0]] }
-  ]},
-  { h:'Les salutations', vi:'Lời chào', img:'images/cahier-salut.jpg', ex:[
-    { t:'search', n:2, q:'Trouvez cinq salutations dans la grille.', vi:'Tìm 5 lời chào trong ô chữ: bấm chữ cái đầu rồi chữ cái cuối của từ. Tìm xong, các ô tô vàng ghép thành một từ bí mật.',
-      grid:['ABONSOIRC','BIENTOTAG','OEIMNNBUE','SALUTSORD','DSRSSLNEC','EDMIRSJVF','TAGTNEOOU','ACTILCUII','TNFNHURRU'],
-      words:[['BONJOUR',2,6,8,6,'Bonjour'],['BONSOIR',0,1,0,7,'Bonsoir'],['SALUT',3,0,3,4,'Salut'],['AUREVOIR',1,7,8,7,'Au revoir'],['BIENTOT',1,0,1,6,'À bientôt']],
-      mystery:{cells:[[2,3],[2,8],[5,4],[7,1],[7,3]], word:'MERCI', vi:'cảm ơn'} },
-    { t:'sort', n:3, q:'Écoutez. C’est formel ou informel ?', vi:'Nghe và xếp mỗi câu vào cột: lịch sự (với người lạ, thầy cô) hay thân mật (với bạn bè).',
+  { h:'1 · Écouter', vi:'Nghe hiểu', img:'images/cahier-salut.jpg', ex:[
+    { t:'listen', n:1, q:'Écoutez et choisissez la bonne situation.', vi:'Nghe câu nói rồi chọn tình huống phù hợp. Bấm 🔊 để nghe lại, 🐢 để nghe chậm.',
+      items:[['Bonsoir, madame Leroy.',['Buổi sáng, chào một người bạn','Buổi tối, chào một bà lớn tuổi','Chia tay đồng nghiệp'],1],
+             ['Salut, Léo ! Ça va ?',['Chào hỏi một người bạn','Chào giám đốc','Chào khách hàng lần đầu gặp'],0],
+             ['Au revoir, à demain !',['Gặp nhau lần đầu','Tạm biệt, hẹn mai gặp lại','Hỏi tên người khác'],1],
+             ['Comment vous vous appelez ?',['Hỏi tên một cách lịch sự','Hỏi thăm sức khỏe','Chúc một ngày tốt lành'],0],
+             ['C’est un ordinateur.',['Đây là một quyển vở','Đây là một cái bàn','Đây là một cái máy tính'],2]] },
+    { t:'sort', n:2, q:'Écoutez. C’est formel ou informel ?', vi:'Nghe và xếp mỗi câu vào cột: lịch sự (với người lạ, thầy cô) hay thân mật (với bạn bè).',
       cols:['Lịch sự · vous','Thân mật · tu'],
-      items:[['Salut, Léa ! Ça va ?',1],['Bonjour, madame.',0],['Comment vous vous appelez ?',0],['Comment tu t’appelles ?',1],['Bonsoir, monsieur Martin.',0],['Salut ! Moi, c’est Nam.',1]] },
-    { t:'bank', n:4, q:'Complétez avec : bonjour · bonsoir · salut · au revoir · bonne journée', vi:'Hoàn thành hội thoại với các từ cho sẵn (mỗi từ dùng một lần).',
+      items:[['Salut, Léa ! Ça va ?',1],['Bonjour, madame.',0],['Comment vous vous appelez ?',0],['Comment tu t’appelles ?',1],['Bonsoir, monsieur Martin.',0],['Salut ! Moi, c’est Nam.',1]] }
+  ]},
+  { h:'2 · Parler', vi:'Nói', ex:[
+    { t:'dlgorder', n:3, q:'Remettez le dialogue dans l’ordre.', vi:'Xếp lại hội thoại theo đúng thứ tự: bấm lần lượt từng câu, bấm câu đã chọn để bỏ ra.',
+      lines:[['Lucas','Bonjour ! Je m’appelle Lucas. Et toi ?'],['Mai','Salut, Lucas ! Moi, c’est Mai.'],['Lucas','Enchanté, Mai !'],['Mai','Enchantée ! Ça va ?'],['Lucas','Ça va bien, merci. Bon, au revoir !'],['Mai','Au revoir, à bientôt !']] },
+    { t:'pairs', n:4, q:'Associez la question et la réponse.', vi:'Ghép mỗi câu với câu đáp phù hợp.',
+      pairs:[['Comment tu t’appelles ?','Je m’appelle Nam. Et toi ?'],['Comment vous vous appelez ?','Je m’appelle Claire Martin.'],['Enchanté !','Enchantée !'],['Salut, ça va ?','Ça va bien, merci !'],['Au revoir !','À bientôt !']] },
+    { t:'speak', n:5, q:'Lisez à voix haute.', vi:'Nghe mẫu rồi đọc to từng câu, máy chấm phát âm. Mỗi câu đạt từ 60% là qua (cần Chrome hoặc Edge và micro).',
+      items:['Bonjour, madame.','Je m’appelle Linh. Enchantée !','C’est une chaise.'] }
+  ]},
+  { h:'3 · Lire et écrire', vi:'Đọc – Viết', ex:[
+    { t:'bank', n:6, q:'Complétez avec : bonjour · bonsoir · salut · au revoir · bonne journée', vi:'Hoàn thành hội thoại với các từ cho sẵn (mỗi từ dùng một lần).',
       bank:['Bonjour','Bonsoir','Salut','Au revoir','Bonne journée'], ex:['– À bientôt, Paul !','– Oui, à bientôt, Marie !'],
       lines:[
         ['☀️ 8 h, à la boulangerie', '– ', 'Bonjour', ', madame ! Une baguette, s’il vous plaît.', '– Bonjour, monsieur ! Voilà.'],
         ['🌙 20 h, au restaurant', '– ', 'Bonsoir', ', monsieur Durand. Vous allez bien ?', '– Très bien, merci. Bonsoir, madame Ming.'],
         ['🏫 Dans la cour', '– ', 'Salut', ', Minh ! Ça va ?', '– Ça va, et toi ?'],
         ['👋 À la fin du cours', '– ', 'Au revoir', ', monsieur ! À demain !', '– Au revoir, Emma.'],
-        ['🛍️ Au magasin', '– Merci et ', 'Bonne journée', ' !', '– Merci, vous aussi !']] }
-  ]},
-  { h:'Les présentations', vi:'Giới thiệu bản thân', ex:[
-    { t:'pairs', n:5, q:'Associez la question et la réponse.', vi:'Ghép mỗi câu với câu đáp phù hợp.',
-      pairs:[['Comment tu t’appelles ?','Je m’appelle Nam. Et toi ?'],['Comment vous vous appelez ?','Je m’appelle Claire Martin.'],['Enchanté !','Enchantée !'],['Salut, ça va ?','Ça va bien, merci !'],['Au revoir !','À bientôt !']] },
-    { t:'free', n:6, q:'Présentez-vous.', vi:'Tự giới thiệu: chào, nói tên của bạn, rồi hỏi lại người kia.', start:'Bonjour ! ',
-      need:[['Có lời chào','\\b(bonjour|bonsoir|salut)\\b'],['Nói tên mình','je m.?appelle|moi,? c.?est'],['Hỏi lại người kia','et (toi|vous)|comment (tu t.?appelles|vous vous appelez)']],
-      model:'Bonjour ! Je m’appelle Linh. Enchantée ! Et vous, comment vous vous appelez ?' }
-  ]},
-  { h:'Les objets de la classe', vi:'Đồ vật trong lớp học', ex:[
+        ['🛍️ Au magasin', '– Merci et ', 'Bonne journée', ' !', '– Merci, vous aussi !']] },
     { t:'objects', n:7, q:'Écrivez le nom des objets avec un ou une.', vi:'Viết tên đồ vật kèm un / une. Từ gợi ý: livre · cahier · stylo · chaise · table · ordinateur',
       items:[['images/cahier-livre.jpg',['un livre']],['images/cahier-stylo.jpg',['un stylo']],['images/cahier-chaise.jpg',['une chaise']],['images/cahier-ordinateur.jpg',['un ordinateur']],['images/cahier-table.jpg',['une table']],['images/cahier-cahier.jpg',['un cahier']]] },
     { t:'sort', n:8, q:'Un ou une ?', vi:'Chọn mạo từ đúng cho mỗi từ.', cols:['un','une'], noSay:true,
-      items:[['… crayon',0],['… tablette',1],['… tableau',0],['… porte',1],['… sac',0],['… fenêtre',1]] }
+      items:[['… crayon',0],['… tablette',1],['… tableau',0],['… porte',1],['… sac',0],['… fenêtre',1]] },
+    { t:'free', n:9, q:'Présentez-vous.', vi:'Tự giới thiệu: chào, nói tên của bạn, rồi hỏi lại người kia.', start:'Bonjour ! ',
+      need:[['Có lời chào','\\b(bonjour|bonsoir|salut)\\b'],['Nói tên mình','je m.?appelle|moi,? c.?est'],['Hỏi lại người kia','et (toi|vous)|comment (tu t.?appelles|vous vous appelez)']],
+      model:'Bonjour ! Je m’appelle Linh. Enchantée ! Et vous, comment vous vous appelez ?' }
+  ]},
+  { h:'4 · Mission', vi:'Thử thách cuối bài', ex:[
+    { t:'final', n:10, q:'Premier cours chez ami Institut', vi:'20 h, lớp tiếng Pháp online của AMI. Bạn tên là Linh, gặp cô giáo Claire và bạn cùng lớp Hugo. Gõ phần còn thiếu để hoàn thành hội thoại.',
+      lines:[['Claire','Bonsoir à tous ! Je m’appelle Claire. Je suis votre professeure.','Chào cả lớp! Cô tên là Claire, cô là giáo viên của các em.'],
+             ['Linh','{}, madame !',null,['bonsoir']],
+             ['Claire','Comment vous vous appelez ?','Em tên là gì?'],
+             ['Linh','Je {} Linh.',null,['m’appelle','m\'appelle']],
+             ['Claire','Enchantée, Linh !','Rất vui được gặp em, Linh!'],
+             ['Linh','{} !',null,['enchantée','enchanté']],
+             ['Hugo','Salut, Linh ! Moi, c’est Hugo. Ça va ?','Chào Linh! Mình là Hugo. Khỏe không?'],
+             ['Linh','{}, Hugo ! Ça va bien, merci.',null,['salut']],
+             ['Claire','📖 Qu’est-ce que c’est ?','Đây là cái gì?'],
+             ['Linh','C’est {} livre.',null,['un']],
+             ['Claire','🪑 Et ça ?','Còn cái này?'],
+             ['Linh','C’est {} chaise.',null,['une']],
+             ['Claire','Très bien ! Au revoir et bonne soirée !','Tốt lắm! Tạm biệt và chúc buổi tối vui vẻ!'],
+             ['Linh','{}, madame ! À bientôt !',null,['au revoir']]] }
   ]}
  ]}
 };
@@ -1438,6 +1490,70 @@ function pCahier(m, id){
     box.querySelector('[data-redo]').onclick = () => { delete res[e.n]; build(e); summary(); };
     summary(); };
   const R = {
+    listen(e, box){
+      box.innerHTML = frame(e, `<div class="lsn">${e.items.map(([t,o],i)=>`<div class="ls" data-i="${i}"><div class="lsh"><span class="lsn-n">${'abcde'[i]}.</span><button class="btn sm" data-say="${esc(t)}">${ic('vol','ic-red')} Nghe</button><button class="btn sm" data-say="${esc(t)}" data-rate=".6">🐢</button><span class="fr lst" hidden>${esc(t)}</span></div><div class="lso">${o.map((x,k)=>`<button data-k="${k}">${esc(x)}</button>`).join('')}</div></div>`).join('')}</div>`);
+      box.querySelectorAll('.ls').forEach(row=>row.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ if(box.dataset.locked) return; row.querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('on', x===b)); row.dataset.pick = b.dataset.k; }));
+      box.querySelector('[data-chk]').onclick = () => { box.dataset.locked = 1; let ok = 0;
+        box.querySelectorAll('.ls').forEach(row=>{ const a = e.items[+row.dataset.i][2], good = +row.dataset.pick === a; if(good) ok++;
+          row.classList.add(good?'ok':'bad'); row.querySelector('.lst').hidden = false; row.querySelectorAll('[data-k]').forEach(x=>{ x.disabled = true; if(+x.dataset.k===a) x.classList.add('right'); }); });
+        finish(e, box, ok, e.items.length); };
+    },
+    dlgorder(e, box){
+      const n = e.lines.length; let ord = shuffle(e.lines.map((_,i)=>i)); if(ord.every((v,i)=>v===i)) ord.reverse();
+      let pick = [];
+      const dr = () => {
+        const locked = !!box.dataset.locked;
+        box.querySelector('.dgo').innerHTML = `<div class="dgs">${pick.map((j,k)=>`<button class="dgl ${locked?(j===k?'ok':'bad'):''}" data-p="${k}"><b>${k+1}. ${esc(e.lines[j][0])}</b><span class="fr">${esc(e.lines[j][1])}</span></button>`).join('') || '<p class="muted sm">Bấm các câu bên dưới theo đúng thứ tự…</p>'}</div>
+          <div class="dgp">${ord.filter(j=>!pick.includes(j)).map(j=>`<button class="dgl" data-t="${j}"><b>${esc(e.lines[j][0])}</b><span class="fr">${esc(e.lines[j][1])}</span></button>`).join('')}</div>`;
+        if(locked) return;
+        box.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ pick.push(+b.dataset.t); dr(); });
+        box.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ pick.splice(+b.dataset.p, 1); dr(); });
+      };
+      box.innerHTML = frame(e, `<div class="dgo"></div>`); dr();
+      box.querySelector('[data-chk]').onclick = () => { if(pick.length < n){ toast('Hãy xếp đủ ' + n + ' câu trước khi kiểm tra.'); return; }
+        box.dataset.locked = 1; dr(); const ok = pick.filter((j,k)=>j===k).length;
+        box.querySelector('.dgo').insertAdjacentHTML('beforeend', `<div class="dgans"><b>Thứ tự đúng:</b>${e.lines.map(([p,t],k)=>`<div><b>${k+1}. ${esc(p)}:</b> <span class="fr">${esc(t)}</span></div>`).join('')}<button class="btn sm" id="dgplay${e.n}">${ic('play','ic-red')} Nghe cả hội thoại</button></div>`);
+        $('#dgplay'+e.n).onclick = () => sayQ(e.lines.map(x=>x[1]));
+        finish(e, box, ok, n); };
+    },
+    speak(e, box){
+      const sc = e.items.map(()=>null);
+      box.innerHTML = frame(e, `${SR?'':'<p class="note sm">Trình duyệt này chưa chấm được giọng nói. Bạn hãy đọc to rồi tự đánh giá bằng nút “Tôi đã đọc đúng”.</p>'}<div class="spk">${e.items.map((t,i)=>`<div class="sp" data-i="${i}"><div class="fr spt">${esc(t)}</div>${ipaHTML(t)}<div class="spa"><button class="btn sm" data-say="${esc(t)}">${ic('vol','ic-red')} Nghe mẫu</button><button class="btn sm" data-say="${esc(t)}" data-rate=".6">🐢</button>${SR?`<button class="btn pri sm" data-rec>${ic('mic')} Đọc</button><button class="btn sm" data-self title="Dùng khi micro không hoạt động">Tự chấm ✓</button>`:`<button class="btn pri sm" data-self>✓ Tôi đã đọc đúng</button>`}<span class="sps"></span></div></div>`).join('')}</div>`);
+      box.querySelectorAll('.sp').forEach(row=>{ const i = +row.dataset.i, t = e.items[i], out = row.querySelector('.sps');
+        const self = row.querySelector('[data-self]'); if(self) self.onclick = () => { sc[i] = 100; out.innerHTML = '<b class="okc">✓</b>'; };
+        const rb = row.querySelector('[data-rec]'); if(!rb) return;
+        rb.onclick = () => { if(box.dataset.locked) return; let r; try{ r = new SR(); }catch(err){ return; }
+          rb.classList.add('live'); rb.innerHTML = `${ic('mic')} Đang nghe…`; stopSpeech(); r.lang = 'fr-FR'; r.maxAlternatives = 3; let got = false;
+          const done = () => { rb.classList.remove('live'); rb.innerHTML = `${ic('mic')} Đọc lại`; };
+          r.onresult = ev => { got = true; done(); let best = 0, heard = '';
+            [...ev.results[0]].forEach(a=>{ const v = similarity(t, a.transcript); if(v >= best){ best = v; heard = a.transcript; } });
+            const v = Math.round(best*100); sc[i] = Math.max(sc[i]||0, v);
+            out.innerHTML = `<b class="${v>=60?'okc':'badc'}">${v}%</b> <span class="muted sm">«${esc(heard)}»</span>`; };
+          r.onerror = () => { if(!got){ got = true; done(); toast('Chưa nghe rõ, thử lại nhé.'); } };
+          r.onend = () => { if(!got){ got = true; done(); } };
+          r.start(); };
+      });
+      box.querySelector('[data-chk]').onclick = () => { if(sc.every(v=>v==null)){ toast('Hãy đọc ít nhất một câu trước khi kiểm tra.'); return; }
+        box.dataset.locked = 1; let ok = 0;
+        box.querySelectorAll('.sp').forEach((row,i)=>{ const good = (sc[i]||0) >= 60; if(good) ok++; row.classList.add(good?'ok':'bad'); });
+        finish(e, box, ok, e.items.length); };
+    },
+    final(e, box){
+      let k = 0;
+      box.innerHTML = frame(e, `<div class="fin">${e.lines.map(([p,t,vi,ans])=>{ const me = !!ans; const html = me ? esc(t).replace('{}', `<input class="fbk" data-k="${k++}" autocomplete="off" autocapitalize="off" spellcheck="false" size="9">`) : esc(t);
+          return `<div class="fl ${me?'me':''}"><span class="fp">${esc(p)}</span><div class="fb2"><span class="fr">${html}</span>${vi?`<small class="muted">${esc(vi)}</small>`:''}</div>${me?'':`<button class="say" data-say="${esc(t.replace(/^\S*[📖🪑]\s*/u,''))}" aria-label="Nghe">${ic('vol')}</button>`}</div>`; }).join('')}</div>
+        <div class="acc">${ACCENTS.map(a=>`<button data-acc="${a}">${a}</button>`).join('')}</div>`);
+      let last = null; box.querySelectorAll('.fbk').forEach(inp=>inp.onfocus=()=>{ last = inp; });
+      box.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{ const inp = last || box.querySelector('.fbk'); if(!inp || inp.disabled) return; const p = inp.selectionStart ?? inp.value.length; inp.value = inp.value.slice(0,p) + b.dataset.acc + inp.value.slice(inp.selectionEnd ?? p); inp.focus(); inp.selectionStart = inp.selectionEnd = p+1; });
+      const answers = e.lines.filter(x=>x[3]).map(x=>x[3]);
+      box.querySelector('[data-chk]').onclick = () => { box.dataset.locked = 1; let ok = 0;
+        box.querySelectorAll('.fbk').forEach(inp=>{ const a = answers[+inp.dataset.k], v = noAcc(norm(inp.value)), good = a.some(x=>noAcc(norm(x))===v); if(good) ok++;
+          inp.disabled = true; inp.classList.add(good?'ok':'bad'); if(!good){ inp.insertAdjacentHTML('afterend', `<span class="corr">${esc(a[0])}</span>`); } });
+        const full = e.lines.map(([p,t,vi,ans])=> ans ? t.replace('{}', ans[0]).replace(/^(\w)/, c=>c.toUpperCase()) : t.replace(/^\S*[📖🪑]\s*/u,''));
+        box.querySelector('.fin').insertAdjacentHTML('afterend', `<button class="btn sm" id="finplay">${ic('play','ic-red')} Nghe cả hội thoại</button>`);
+        $('#finplay').onclick = () => sayQ(full);
+        finish(e, box, ok, answers.length); };
+    },
     bubbles(e, box){
       box.innerHTML = frame(e, `<div class="bubs">${e.items.map(([t],i)=>`<label class="bub"><input type="checkbox" data-i="${i}"><span class="bl">${'abcdef'[i]}.</span><span class="bt">${esc(t)}</span></label>`).join('')}</div>`);
       box.querySelector('[data-chk]').onclick = () => { let ok = 0;
@@ -1448,12 +1564,12 @@ function pCahier(m, id){
     search(e, box){
       const N = e.grid.length, found = new Set(); let a = null;
       const mys = new Set(e.mystery.cells.map(([r,c])=>r+','+c));
-      box.innerHTML = frame(e, `<div class="wsrow"><div class="ws" style="--n:${N}">${e.grid.map((row,r)=>[...row].map((ch,c)=>`<button class="wc ${mys.has(r+','+c)?'my':''}" data-r="${r}" data-c="${c}">${ch}</button>`).join('')).join('')}</div>
+      box.innerHTML = frame(e, `<div class="wsrow"><div class="ws" style="--n:${N}">${e.grid.map((row,r)=>[...row].map((ch,c)=>`<button class="wsc ${mys.has(r+','+c)?'my':''}" data-r="${r}" data-c="${c}">${ch}</button>`).join('')).join('')}</div>
         <div class="wsside"><div class="wsl">${e.words.map(w=>`<span data-w="${w[0]}">${esc(w[5])}</span>`).join('')}</div>
         <label class="f">Từ bí mật (${e.mystery.word.length} chữ cái ô vàng):</label><input class="wsm" maxlength="${e.mystery.word.length+2}" autocomplete="off" autocapitalize="characters" placeholder="${'_ '.repeat(e.mystery.word.length).trim()}"></div></div>`);
-      const cell = (r,c) => box.querySelector(`.wc[data-r="${r}"][data-c="${c}"]`);
+      const cell = (r,c) => box.querySelector(`.wsc[data-r="${r}"][data-c="${c}"]`);
       const line = (r1,c1,r2,c2) => { if(r1!==r2 && c1!==c2) return null; const out = [], dr = Math.sign(r2-r1), dc = Math.sign(c2-c1); let r = r1, c = c1; for(;;){ out.push([r,c]); if(r===r2&&c===c2) break; r+=dr; c+=dc; } return out; };
-      box.querySelectorAll('.wc').forEach(b=>b.onclick=()=>{ if(box.dataset.locked) return; const r = +b.dataset.r, c = +b.dataset.c;
+      box.querySelectorAll('.wsc').forEach(b=>b.onclick=()=>{ if(box.dataset.locked) return; const r = +b.dataset.r, c = +b.dataset.c;
         if(!a){ a = [r,c]; b.classList.add('sel'); return; }
         cell(a[0],a[1]).classList.remove('sel');
         const w = e.words.find(([_,r1,c1,r2,c2])=>(r1===a[0]&&c1===a[1]&&r2===r&&c2===c)||(r2===a[0]&&c2===a[1]&&r1===r&&c1===c));
@@ -1994,7 +2110,7 @@ function vbody(){
   $$('[data-del]').forEach(b=>b.onclick=()=>{ S.custom = S.custom.filter(c=>`so-tay-${c.id}`!==b.dataset.del); save(); vbody(); });
 }
 function wordCard(w){
-  return `<div class="card wc" data-wid="${w.id}"><div class="tg"><span>${esc(w.tname)}</span><span class="b2">${sayBtn(w.fr)}${w.ex?`<button class="say" data-say="${esc(w.ex)}" aria-label="Nghe câu ví dụ" title="Nghe câu ví dụ">${ic('play')}</button>`:''}${w.custom?`<button class="say" data-del="${w.id}" aria-label="Xóa" title="Xóa khỏi sổ tay">✕</button>`:''}</span></div>
+  return `<div class="card wc" data-wid="${w.id}">${vimgOf(w.fr)?`<img class="wcimg" src="${vimgOf(w.fr)}" alt="" loading="lazy">`:''}<div class="tg"><span>${esc(w.tname)}</span><span class="b2">${sayBtn(w.fr)}${w.ex?`<button class="say" data-say="${esc(w.ex)}" aria-label="Nghe câu ví dụ" title="Nghe câu ví dụ">${ic('play')}</button>`:''}${w.custom?`<button class="say" data-del="${w.id}" aria-label="Xóa" title="Xóa khỏi sổ tay">✕</button>`:''}</span></div>
     <div class="fw">${frHTML(w)}</div>${ipaHTML(w.fr)}<div class="vw">${esc(w.vi)}</div>${w.ex?`<div class="exf">${esc(w.ex)}</div>${ipaHTML(w.ex)}<div class="exv">${esc(w.exvi)}</div>`:''}
     <div class="kn"><button class="kbtn ${S.known[w.id]?'on':''}" data-known="${w.id}">${S.known[w.id]?'✓ Đã thuộc từ này':'Đánh dấu đã thuộc (+15 XP)'}</button></div></div>`;
 }
@@ -2669,7 +2785,7 @@ function pLesson(m, id){
   const drawVocab = () => {
     const v = l.vocab || [];
     $('#lbody').innerHTML = v.length ? `<div class="ginfo"><span class="pill">${v.length} từ & cụm từ</span><button class="btn sm" id="vall">${ic('play','ic-red')} Nghe tất cả</button></div>
-      <div class="lvocab">${v.map(([fr,vi])=>`<button class="lv" data-say="${esc(fr)}"><div><div class="fw">${esc(fr)}</div>${ipaHTML(fr)}<div class="vw">${esc(vi)}</div></div><span class="say">${ic('vol')}</span></button>`).join('')}</div>${nextTab()}`
+      <div class="lvocab">${v.map(([fr,vi])=>`<button class="lv ${vimgOf(fr)?'hasimg':''}" data-say="${esc(fr)}">${vimgOf(fr)?`<img class="lvimg" src="${vimgOf(fr)}" alt="" loading="lazy">`:''}<div><div class="fw">${esc(fr)}</div>${ipaHTML(fr)}<div class="vw">${esc(vi)}</div></div><span class="say">${ic('vol')}</span></button>`).join('')}</div>${nextTab()}`
       : `<p class="muted">Buổi này là buổi ôn tập, không có từ mới. Chuyển sang phần bài tập nhé.</p>${nextTab()}`;
     if($('#vall')) $('#vall').onclick = () => sayQ(v.map(x=>x[0]));
     bindNext();
@@ -2794,7 +2910,7 @@ function pOntap(m){
         <p class="muted">${studied ? `Từ vựng trong ${studied} bài đã học · từ hay sai được hỏi lại nhiều hơn` : 'Dùng từ vựng của bài đầu tiên'}</p></div>
         <a class="btn pri" href="#review">${ic('play')} Bắt đầu ôn tập</a></div>
       <h3 class="sech">Bài tập theo leçon · Cahier d’exercices</h3>
-      <div class="tools">${(LESSONS[S.level||'A1']||[]).filter(l=>CAHIER[l.id]).map(l=>{ const c = cahierSt(l.id); return `<a class="card tool" href="#cahier-${l.id}"><span class="sico t-red">${ic('pen')}</span><div><b>${esc(l.lc)} · <span class="fr">${esc(l.title)}</span></b><span class="muted sm">${c.done?`✓ Đã hoàn thành · ${Math.round(c.best*100)}%`:'8 bài tập theo dạng sách bài tập'}</span></div>${ic('right')}</a>`; }).join('')}
+      <div class="tools">${(LESSONS[S.level||'A1']||[]).filter(l=>CAHIER[l.id]).map(l=>{ const c = cahierSt(l.id); return `<a class="card tool" href="#cahier-${l.id}"><span class="sico t-red">${ic('pen')}</span><div><b>${esc(l.lc)} · <span class="fr">${esc(l.title)}</span></b><span class="muted sm">${c.done?`✓ Đã hoàn thành · ${Math.round(c.best*100)}%`:`${CAHIER[l.id].secs.reduce((n,s)=>n+s.ex.length,0)} bài · nghe, nói, đọc, viết`}</span></div>${ic('right')}</a>`; }).join('')}
         <div class="card tool soon"><span class="sico">${ic('layers')}</span><div><b>Các leçon tiếp theo</b><span class="muted sm">Sắp có</span></div></div></div>
       <h3 class="sech">Bài tập truyền thống</h3>
       <div class="tools">${tools.map(([h,i,t,d,c])=>`<a class="card tool" href="${h}"><span class="sico ${c}">${ic(i)}</span><div><b>${t}</b><span class="muted sm">${d}</span></div>${ic('right')}</a>`).join('')}</div>
