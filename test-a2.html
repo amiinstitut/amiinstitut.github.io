@@ -213,7 +213,7 @@ const KEY2 = 'CACADAACBB', KEY3 = 'BCADB';   // đáp án (phần trắc nghiệ
 const AUTO1 = /^[ABCD]{5}$/.test(KEY1);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const opts = (name, o) => `<div class="opts${o.every(t=>!t)?' abcd':''}">${o.map((t,i)=>`<label class="opt"><input type="radio" name="${name}" value="${L[i]}"><span class="l">${L[i]}</span>${t?`<span>${esc(t)}</span>`:''}</label>`).join('')}</div>`;
-document.getElementById('q1').innerHTML = Q1.map((q,i)=>`<div class="q"><div class="qt"><span>${i+1}.</span>${esc(q[0])}</div><div class="aud"><audio controls preload="none" src="test-audio/a2-q${i+1}.mp3" data-left="2"></audio><span class="al">Còn 2 lượt nghe</span></div>${opts('l'+(i+1), q[1])}</div>`).join('');
+document.getElementById('q1').innerHTML = Q1.map((q,i)=>`<div class="q"><div class="qt"><span>${i+1}.</span>${esc(q[0])}</div><div class="aud"><audio controls preload="none" src="a2-q${i+1}.mp3" data-left="2"></audio><span class="al">Còn 2 lượt nghe</span></div>${opts('l'+(i+1), q[1])}</div>`).join('');
 document.querySelectorAll('.aud audio').forEach(a=>{
   const lab = a.nextElementSibling;
   a.addEventListener('play', ()=>{ document.querySelectorAll('.aud audio').forEach(o=>{ if(o!==a) o.pause(); });
