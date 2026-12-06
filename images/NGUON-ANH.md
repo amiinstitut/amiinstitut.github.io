@@ -61,3 +61,27 @@ Tất cả từ Pexels (giấy phép Pexels, dùng miễn phí):
 - dh-amthuc.jpg — https://www.pexels.com/photo/33393555/
 - dh-totnghiep.jpg — https://www.pexels.com/photo/8106623/
 - dh-nhanvan.jpg — https://www.pexels.com/photo/10744384/
+
+
+## 20 trường tiêu biểu (du-hoc-phap.html)
+Ảnh từ Wikimedia Commons, đã cắt và thu nhỏ. Ghi công: tên file · tác giả · giấy phép · link gốc.
+- tr-saclay.jpg — Bâtiment Pascal (bâtiment 530).jpg · Ludovic Pauchard · CC BY 3.0 fr · https://commons.wikimedia.org/wiki/File%3AB%C3%A2timent_Pascal_(b%C3%A2timent_530).jpg
+- tr-psl.jpg — Entrée ENS 45 rue d'ulm.JPG · LPLT · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File%3AEntr%C3%A9e_ENS_45_rue_d'ulm.JPG
+- tr-sorbonne.jpg — Entrée Campus Pierre et Marie Curie - Sorbonne Université.jpg · RT59RC · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File%3AEntr%C3%A9e_Campus_Pierre_et_Marie_Curie_-_Sorbonne_Universit%C3%A9.jpg
+- tr-cite.jpg — Université de Paris VII.jpg · ZSSY · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File%3AUniversit%C3%A9_de_Paris_VII.jpg
+- tr-p1.jpg — Université Paris 1 Panthéon - Sorbonne. Entrée du Centre Panthéon (1).JPG · Jean-Pierre Bazard Jpbazard · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File%3AUniversit%C3%A9_Paris_1_Panth%C3%A9on_-_Sorbonne._Entr%C3%A9e_du_Centre_Panth%C3%A9on_(1).JPG
+- tr-stras.jpg — Palais Universitaire de Strasbourg (6).jpg · Nguyễn Mai Trang · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File%3APalais_Universitaire_de_Strasbourg_(6).jpg
+- tr-uga.jpg — UGA Avenue Centrale et Sciences Po Grenoble.jpg · Agenomp · CC0 · https://commons.wikimedia.org/wiki/File%3AUGA_Avenue_Centrale_et_Sciences_Po_Grenoble.jpg
+- tr-amu.jpg — Faculté des Sciences - Aix-Marseille Université.jpg · Bertrand SOUBEYRAND · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File%3AFacult%C3%A9_des_Sciences_-_Aix-Marseille_Universit%C3%A9.jpg
+- tr-ubx.jpg — Passerelle, université Bordeaux-I.jpg · Cjp24 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File%3APasserelle%2C_universit%C3%A9_Bordeaux-I.jpg
+- tr-lyon1.jpg — UCB-Lyon-1, Campus La Doua, bâtiment Charles-Darwin 06.jpg · Cayambe · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File%3AUCB-Lyon-1%2C_Campus_La_Doua%2C_b%C3%A2timent_Charles-Darwin_06.jpg
+- tr-x.jpg — Ecole Polytechnique France seen from lake DSC03389.JPG · David Monniaux · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File%3AEcole_Polytechnique_France_seen_from_lake_DSC03389.JPG
+- tr-cs.jpg — Les bâtiments Bouygues et Eiffel de CentraleSupelec le 2 septembre 2024.jpg · SupelecCentrale · CC0 · https://commons.wikimedia.org/wiki/File%3ALes_b%C3%A2timents_Bouygues_et_Eiffel_de_CentraleSupelec_le_2_septembre_2024.jpg
+- tr-insa.jpg — Villeurbanne - INSA Lyon - Bâtiment et esplanade premier cycle.jpg · Romainbehar · CC0 · https://commons.wikimedia.org/wiki/File%3AVilleurbanne_-_INSA_Lyon_-_B%C3%A2timent_et_esplanade_premier_cycle.jpg
+- tr-mines.jpg — École nationale supérieure des Mines de Paris 2.jpg · Celette · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File%3A%C3%89cole_nationale_sup%C3%A9rieure_des_Mines_de_Paris_2.jpg
+- tr-isae.jpg — SUPAERO Ecole - panoramio.jpg · oswaldo bautista · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File%3ASUPAERO_Ecole_-_panoramio.jpg
+- tr-hec.jpg — Chateau, HEC Paris, Jouy-en-Josas, South view 20160501 1.jpg · DXR · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File%3AChateau%2C_HEC_Paris%2C_Jouy-en-Josas%2C_South_view_20160501_1.jpg
+- tr-essec.jpg — ESSEC campus Cergy.PNG · Malambo2008 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File%3AESSEC_campus_Cergy.PNG
+- tr-escp.jpg — Escp-Paris.jpg ·  · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File%3AEscp-Paris.jpg
+- tr-spo.jpg — IEP de Paris, 27 rue Saint-Guillaume, Paris 7e.jpg · Celette · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File%3AIEP_de_Paris%2C_27_rue_Saint-Guillaume%2C_Paris_7e.jpg
+- tr-em: dùng lại dh-lyon.jpg (Pexels)
