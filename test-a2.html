@@ -62,30 +62,36 @@ input:focus,textarea:focus{outline:2px solid var(--navy-2);outline-offset:1px;bo
 .prog{position:sticky;top:64px;z-index:9;height:5px;background:var(--line)}
 .prog i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
 .err{color:var(--red);font-weight:600;margin-top:12px}
-.score{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.score{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
 .score div{background:var(--bg-warm);border-radius:16px;padding:16px}.score b{display:block;font-family:var(--serif);font-size:34px;color:var(--navy)}.score span{font-size:13px;color:var(--ink-3)}
 .score .tot{background:var(--navy);color:#fff}.score .tot b{color:#fff}.score .tot span{color:#DCE5F3}
 .opt.right{border-color:var(--green);background:#EAF7EF}.opt.right .l{background:var(--green);border-color:var(--green);color:#fff}
 .opt.wrong{border-color:var(--red);background:var(--red-soft)}.opt.wrong .l{background:var(--red);border-color:var(--red);color:#fff}
 .q .res{font-size:14px;font-weight:600;margin-top:8px}.q .res.ok{color:var(--green)}.q .res.no{color:var(--red)}
 form.graded .opt{pointer-events:none}
-@media(max-width:640px){.score{grid-template-columns:1fr}}
+@media(max-width:640px){.score{grid-template-columns:1fr 1fr}}
 .done{text-align:center;padding:40px 28px}
 .done .big{font-size:56px}
 footer{text-align:center;color:var(--ink-3);font-size:14px;padding:30px 0 50px}
 @media(max-width:640px){.hero h1{font-size:32px}.parts{grid-template-columns:1fr 1fr}.grid2,.opts{grid-template-columns:1fr}.card{padding:20px}}
+.aud{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 12px}
+.aud audio{flex:1;min-width:240px;max-width:460px;height:42px}
+.aud .al{font-size:13px;font-weight:600;color:var(--ink-3)}
+.aud.used .al{color:var(--red)}
+.opts.abcd{grid-template-columns:repeat(4,1fr)}
+.opts.abcd .opt{justify-content:center}
 </style>
 </head>
 <body>
-<header><div class="wrap hd"><a class="logo" href="index.html"><i>a<b>.</b></i>AMI Institut</a><span class="timer" id="timer" title="Thời gian còn lại (gợi ý)">⏱ 40:00</span></div></header>
+<header><div class="wrap hd"><a class="logo" href="index.html"><i>a<b>.</b></i>AMI Institut</a><span class="timer" id="timer" title="Thời gian còn lại (gợi ý)">⏱ 45:00</span></div></header>
 <div class="prog"><i id="bar"></i></div>
 
 <div class="hero"><div class="wrap">
   <span class="k">Miễn phí · Test de niveau</span>
   <h1>Test trình độ tiếng Pháp A2</h1>
-  <p>Làm bài trực tuyến khoảng 40 phút. Phần ngữ pháp và đọc hiểu được <b>chấm tự động ngay khi nộp</b>. Bài viết và bài nói do giáo viên AMI chấm, kết quả gửi bạn trong 24 giờ.</p>
+  <p>Làm bài trực tuyến khoảng 45 phút, nên dùng tai nghe. Phần nghe, ngữ pháp và đọc hiểu được <b>chấm tự động ngay khi nộp</b>. Bài viết và bài nói do giáo viên AMI chấm, kết quả gửi bạn trong 24 giờ.</p>
   <div class="parts">
-    <div class="off"><b>Nghe</b>5 phút · làm cùng giáo viên</div>
+    <div><b>Nghe</b>5 câu · 5 phút</div>
     <div><b>Ngữ pháp & từ vựng</b>10 câu · 10 phút</div>
     <div><b>Đọc hiểu</b>5 câu · 10 phút</div>
     <div><b>Viết</b>120–150 từ · 20 phút</div>
@@ -104,7 +110,12 @@ footer{text-align:center;color:var(--ink-3);font-size:14px;padding:30px 0 50px}
     </div>
   </div>
 
-  <div class="card"><div class="note">🎧 <b>Phần 1 · Nghe</b> và 🎙 <b>Phần 5 · Nói</b> (mỗi phần 5 phút) bạn sẽ làm cùng giáo viên AMI trong buổi gặp ngắn qua Zoom. Hôm nay bạn làm 3 phần bên dưới.</div></div>
+  <div class="card"><div class="note">🎙 <b>Phần 5 · Nói</b> (5 phút) bạn sẽ làm cùng giáo viên AMI trong buổi gặp ngắn qua Zoom. Hôm nay bạn làm 4 phần bên dưới.</div></div>
+
+  <div class="card" id="p1">
+    <div class="ph"><span class="n">1</span><div><h2>Compréhension orale</h2><small>Nghe hiểu · mỗi đoạn được nghe tối đa 2 lần</small></div></div>
+    <div id="q1"></div>
+  </div>
 
   <div class="card" id="p2">
     <div class="ph"><span class="n">2</span><div><h2>Grammaire et lexique</h2><small>Ngữ pháp & từ vựng · chọn một đáp án đúng</small></div></div>
@@ -127,13 +138,13 @@ footer{text-align:center;color:var(--ink-3);font-size:14px;padding:30px 0 50px}
   <div class="card" style="text-align:center">
     <button class="btn" type="submit" id="sb">Nộp bài test →</button>
     <div class="err" id="er" hidden></div>
-    <p style="color:var(--ink-3);font-size:14px;margin:12px 0 0">Nộp bài là bạn xem ngay điểm ngữ pháp và đọc hiểu. Bài viết được gửi về AMI để giáo viên chấm.</p>
+    <p style="color:var(--ink-3);font-size:14px;margin:12px 0 0">Nộp bài là bạn xem ngay điểm phần trắc nghiệm. Bài viết được gửi về AMI để giáo viên chấm.</p>
   </div>
 </form>
 
 <div class="wrap" id="ok" hidden><div class="card done"><div class="big">🎉</div><h2>Bạn đã nộp bài!</h2>
   <div class="score" id="sc"></div>
-  <p>Giáo viên AMI sẽ chấm <b>bài viết</b> và liên hệ trong vòng 24 giờ để hẹn 10 phút làm phần <b>Nghe</b> và <b>Nói</b> qua Zoom, rồi gửi kết quả đầy đủ /50 cùng gợi ý lớp phù hợp.</p>
+  <p>Giáo viên AMI sẽ chấm <b>bài viết</b> và liên hệ trong vòng 24 giờ để hẹn 5 phút làm phần <b>Nói</b> qua Zoom, rồi gửi kết quả đầy đủ /50 cùng gợi ý lớp phù hợp.</p>
   <p><button class="btn ghost" type="button" id="rv">Xem lại bài và đáp án</button></p>
   <p><a class="btn" href="index.html">Về trang chủ</a> <a class="btn ghost" href="hoc.html">Vào app học miễn phí</a></p></div></div>
 
@@ -189,10 +200,27 @@ const Q3 = [
  [D.moulin, "Que fête la ville de Saint-Clair-sur-Loire ?", ['L\'ouverture d\'un nouveau musée.','L\'anniversaire d\'un habitant célèbre.','La création d\'une association.','La fin de la restauration d\'un monument.']],
  [D.tel, "Pourquoi le téléphone portable est-il interdit à l'école et au collège ?", ['Les téléphones coûtent trop cher aux familles.','Les élèves sont plus attentifs en classe.','Les professeurs préfèrent les tablettes.','Les parents ont voté cette loi.']],
 ];
+const Q1 = [
+ ["Écoutez l'extrait sonore et les 4 propositions. Choisissez la bonne réponse.", ['','','','']],
+ ["Écoutez l'extrait sonore et les 4 propositions. Choisissez la bonne réponse.", ['','','','']],
+ ["Écoutez le document sonore et la question. Choisissez la bonne réponse.", ["C'est près de chez elles.","Elles aiment l'endroit.","L'entrée est gratuite.","Il y a beaucoup d'activités."]],
+ ["Écoutez le document sonore et la question. Choisissez la bonne réponse.", ["Il y a beaucoup de spectateurs.","Les équipes jouent encore.","Les sportifs sont fatigués.","On a annulé la rencontre."]],
+ ["Écoutez le document sonore et la question. Choisissez la bonne réponse.", ["Il emploie du personnel étranger.","Il ouvre des restaurants dans le monde.","Il se passionne pour la cuisine asiatique.","Il voyage pour découvrir des recettes."]],
+];
 const L = ['A','B','C','D'];
+const KEY1 = '?????';   // đáp án phần Nghe: thay ? bằng A/B/C/D để tự chấm; còn ? thì giáo viên chấm
 const KEY2 = 'CACADAACBB', KEY3 = 'BCADB';   // đáp án (phần trắc nghiệm tự chấm)
+const AUTO1 = /^[ABCD]{5}$/.test(KEY1);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const opts = (name, o) => `<div class="opts">${o.map((t,i)=>`<label class="opt"><input type="radio" name="${name}" value="${L[i]}"><span class="l">${L[i]}</span><span>${esc(t)}</span></label>`).join('')}</div>`;
+const opts = (name, o) => `<div class="opts${o.every(t=>!t)?' abcd':''}">${o.map((t,i)=>`<label class="opt"><input type="radio" name="${name}" value="${L[i]}"><span class="l">${L[i]}</span>${t?`<span>${esc(t)}</span>`:''}</label>`).join('')}</div>`;
+document.getElementById('q1').innerHTML = Q1.map((q,i)=>`<div class="q"><div class="qt"><span>${i+1}.</span>${esc(q[0])}</div><div class="aud"><audio controls preload="none" src="test-audio/a2-q${i+1}.mp3" data-left="2"></audio><span class="al">Còn 2 lượt nghe</span></div>${opts('l'+(i+1), q[1])}</div>`).join('');
+document.querySelectorAll('.aud audio').forEach(a=>{
+  const lab = a.nextElementSibling;
+  a.addEventListener('play', ()=>{ document.querySelectorAll('.aud audio').forEach(o=>{ if(o!==a) o.pause(); });
+    if(a.dataset.started) return; if(+a.dataset.left<=0){ a.pause(); return; } a.dataset.started = 1; });
+  a.addEventListener('ended', ()=>{ delete a.dataset.started; a.dataset.left = +a.dataset.left - 1; const n = +a.dataset.left;
+    lab.textContent = n>0 ? 'Còn '+n+' lượt nghe' : 'Đã hết lượt nghe'; if(n<=0){ a.controls = false; a.closest('.aud').classList.add('used'); } else a.currentTime = 0; });
+});
 document.getElementById('q2').innerHTML = Q2.map((q,i)=>`<div class="q"><div class="qt"><span>${i+1}.</span>${esc(q[0])}</div>${opts('g'+(i+1), q[1])}</div>`).join('');
 document.getElementById('q3').innerHTML = Q3.map((q,i)=>`<div class="q"><div class="doc">${q[0]}</div><div class="qt"><span>${i+1}.</span>${esc(q[1])}</div>${opts('c'+(i+1), q[2])}</div>`).join('');
 
@@ -200,14 +228,14 @@ const wr = document.getElementById('wr'), wc = document.getElementById('wc');
 const words = () => wr.value.trim().split(/\s+/).filter(Boolean).length;
 const pick = n => (document.querySelector(`input[name="${n}"]:checked`)||{}).value || '-';
 function progress(){
-  let n = 0; for(let i=1;i<=10;i++) if(pick('g'+i)!=='-') n++; for(let i=1;i<=5;i++) if(pick('c'+i)!=='-') n++;
+  let n = 0; for(let i=1;i<=5;i++) if(pick('l'+i)!=='-') n++; for(let i=1;i<=10;i++) if(pick('g'+i)!=='-') n++; for(let i=1;i<=5;i++) if(pick('c'+i)!=='-') n++;
   const w = words(); n += Math.min(1, w/120);
-  document.getElementById('bar').style.width = (n/16*100) + '%';
+  document.getElementById('bar').style.width = (n/21*100) + '%';
   wc.textContent = w + ' mot' + (w>1?'s':''); wc.className = 'wc ' + (w===0?'':(w>=120&&w<=150?'ok':'bad'));
 }
 document.getElementById('tf').addEventListener('input', progress);
 
-let left = 40*60; const tm = document.getElementById('timer');
+let left = 45*60; const tm = document.getElementById('timer');
 const tick = setInterval(()=>{ left = Math.max(0, left-1); const m = Math.floor(left/60), s = left%60;
   tm.textContent = '⏱ ' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0'); tm.classList.toggle('warn', left < 300);
   if(!left){ clearInterval(tick); tm.textContent = '⏱ Hết giờ – hãy nộp bài'; } }, 1000);
@@ -216,17 +244,17 @@ const t0 = Date.now();
 document.getElementById('tf').addEventListener('submit', async e => {
   e.preventDefault();
   const er = document.getElementById('er'), nm = document.getElementById('nm').value.trim(), ph = document.getElementById('ph').value.trim();
-  const miss = []; for(let i=1;i<=10;i++) if(pick('g'+i)==='-') miss.push('2.'+i); for(let i=1;i<=5;i++) if(pick('c'+i)==='-') miss.push('3.'+i);
+  const miss = []; for(let i=1;i<=5;i++) if(pick('l'+i)==='-') miss.push('1.'+i); for(let i=1;i<=10;i++) if(pick('g'+i)==='-') miss.push('2.'+i); for(let i=1;i<=5;i++) if(pick('c'+i)==='-') miss.push('3.'+i);
   if(!nm || !ph){ er.hidden = false; er.textContent = 'Vui lòng điền họ tên và số điện thoại ở đầu bài.'; document.getElementById('nm').focus(); return; }
   if(miss.length && !confirm('Bạn chưa làm các câu: ' + miss.join(', ') + '. Vẫn nộp bài?')) return;
-  const p2 = Array.from({length:10},(_,i)=>(i+1)+pick('g'+(i+1))).join(' '), p3 = Array.from({length:5},(_,i)=>(i+1)+pick('c'+(i+1))).join(' ');
+  const p1 = Array.from({length:5},(_,i)=>(i+1)+pick('l'+(i+1))).join(' '), p2 = Array.from({length:10},(_,i)=>(i+1)+pick('g'+(i+1))).join(' '), p3 = Array.from({length:5},(_,i)=>(i+1)+pick('c'+(i+1))).join(' ');
   const mins = Math.round((Date.now()-t0)/60000);
-  let s2 = 0, s3 = 0; for(let i=0;i<10;i++) if(pick('g'+(i+1))===KEY2[i]) s2++; for(let i=0;i<5;i++) if(pick('c'+(i+1))===KEY3[i]) s3 += 2;
-  const note = `TEST A2 · Điểm tự chấm: Ngữ pháp ${s2}/10 · Đọc hiểu ${s3}/10 · Email: ${document.getElementById('em').value.trim()||'-'} · Đã học: ${document.getElementById('lv').value.trim()||'-'} · Thời gian: ${mins} phút\nP2: ${p2}\nP3: ${p3}\nP4 – cần chấm (${words()} mots): ${wr.value.trim()}`;
+  let s1 = 0, s2 = 0, s3 = 0; if(AUTO1) for(let i=0;i<5;i++) if(pick('l'+(i+1))===KEY1[i]) s1 += 2; for(let i=0;i<10;i++) if(pick('g'+(i+1))===KEY2[i]) s2++; for(let i=0;i<5;i++) if(pick('c'+(i+1))===KEY3[i]) s3 += 2;
+  const note = `TEST A2 · Điểm tự chấm: Nghe ${AUTO1?s1+'/10':'cần chấm'} · Ngữ pháp ${s2}/10 · Đọc hiểu ${s3}/10 · Email: ${document.getElementById('em').value.trim()||'-'} · Đã học: ${document.getElementById('lv').value.trim()||'-'} · Thời gian: ${mins} phút\nP1 (nghe): ${p1}\nP2: ${p2}\nP3: ${p3}\nP4 – cần chấm (${words()} mots): ${wr.value.trim()}`;
   const b = document.getElementById('sb'); b.disabled = true; b.textContent = 'Đang gửi…'; er.hidden = true;
   try{
     await fetch(FORM_URL, {method:'POST', mode:'no-cors', body: JSON.stringify({name:nm, phone:ph, course:'Test trình độ A2 (online)', time:new Date().toLocaleString('vi-VN'), note})});
-    clearInterval(tick); grade(s2, s3);
+    clearInterval(tick); grade(s1, s2, s3);
   }catch(err){ b.disabled = false; b.textContent = 'Nộp bài test →'; er.hidden = false; er.textContent = 'Không gửi được, bạn kiểm tra mạng rồi thử lại nhé.'; }
 });
 function mark(name, key){
@@ -235,11 +263,13 @@ function mark(name, key){
   const q = document.querySelector(`input[name="${name}"]`).closest('.q'), ok = pick(name)===key;
   q.insertAdjacentHTML('beforeend', `<div class="res ${ok?'ok':'no'}">${ok?'✓ Đúng':'✗ Đáp án đúng: '+key}</div>`);
 }
-function grade(s2, s3){
+function grade(s1, s2, s3){
+  if(AUTO1) for(let i=0;i<5;i++) mark('l'+(i+1), KEY1[i]);
   for(let i=0;i<10;i++) mark('g'+(i+1), KEY2[i]); for(let i=0;i<5;i++) mark('c'+(i+1), KEY3[i]);
   const f = document.getElementById('tf'); f.classList.add('graded'); f.hidden = true;
   document.getElementById('sb').closest('.card').hidden = true; wr.readOnly = true;
-  document.getElementById('sc').innerHTML = `<div><b>${s2}/10</b><span>Ngữ pháp & từ vựng</span></div><div><b>${s3}/10</b><span>Đọc hiểu</span></div><div class="tot"><b>${s2+s3}/20</b><span>Phần trắc nghiệm · ${s2+s3>=14?'Nền tảng A2 khá tốt':s2+s3>=8?'Đang ở giữa A1 và A2':'Nên củng cố lại A1'}</span></div>`;
+  const tot = AUTO1 ? s1+s2+s3 : s2+s3, max = AUTO1 ? 30 : 20, r = tot/max;
+  document.getElementById('sc').innerHTML = `<div><b>${AUTO1?s1+'/10':'…'}</b><span>Nghe hiểu${AUTO1?'':' · giáo viên chấm'}</span></div><div><b>${s2}/10</b><span>Ngữ pháp & từ vựng</span></div><div><b>${s3}/10</b><span>Đọc hiểu</span></div><div class="tot"><b>${tot}/${max}</b><span>Phần trắc nghiệm · ${r>=.7?'Nền tảng A2 khá tốt':r>=.4?'Đang ở giữa A1 và A2':'Nên củng cố lại A1'}</span></div>`;
   document.getElementById('ok').hidden = false; window.scrollTo({top:0, behavior:'smooth'});
   document.getElementById('rv').onclick = () => { f.hidden = false; f.scrollIntoView({behavior:'smooth'}); };
 }
