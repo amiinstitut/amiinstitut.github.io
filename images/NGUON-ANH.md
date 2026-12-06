@@ -85,3 +85,17 @@ Tất cả từ Pexels (giấy phép Pexels, dùng miễn phí):
 - tr-escp.jpg — Escp-Paris.jpg ·  · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File%3AEscp-Paris.jpg
 - tr-spo.jpg — IEP de Paris, 27 rue Saint-Guillaume, Paris 7e.jpg · Celette · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File%3AIEP_de_Paris%2C_27_rue_Saint-Guillaume%2C_Paris_7e.jpg
 - tr-em: dùng lại dh-lyon.jpg (Pexels)
+
+
+## Leçon 2 · từ vựng (hoc.html)
+- v-calendrier.jpg — Pexels https://www.pexels.com/photo/35013837/
+- v-week-end.jpg — Pexels https://www.pexels.com/photo/7658907/
+- v-adresse-e-mail.jpg — Pexels https://www.pexels.com/photo/7439136/
+- v-numero-de-telephone.jpg — Pexels https://www.pexels.com/photo/207602/
+- v-portable.jpg — Pexels https://www.pexels.com/photo/1769106/
+- v-chiffre.jpg — Pexels https://www.pexels.com/photo/1329296/
+- v-clavier.jpg — Pexels https://www.pexels.com/photo/4065748/
+- v-professeur.jpg — Pexels https://www.pexels.com/photo/8617773/
+- v-eleve.jpg — Pexels https://www.pexels.com/photo/31155018/
+- v-etudiant.jpg — Pexels https://www.pexels.com/photo/8199161/
+- v-arobase.jpg — ami tự vẽ (ký hiệu @ trên nền xanh ngọc)
