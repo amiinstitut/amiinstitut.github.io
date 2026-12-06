@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Test trình độ A2 miễn phí · ami Institut</title>
-<meta name="description" content="Làm bài test trình độ tiếng Pháp A2 miễn phí của ami Institut: ngữ pháp, từ vựng, đọc hiểu và viết. Giáo viên AMI chấm và gửi kết quả cho bạn.">
+<meta name="description" content="Làm bài test trình độ tiếng Pháp A2 miễn phí của ami Institut: ngữ pháp, từ vựng, đọc hiểu và viết. Giáo viên ami chấm và gửi kết quả cho bạn.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C8102E'/%3E%3Ctext x='29' y='46' font-family='Georgia' font-size='40' font-weight='700' fill='white' text-anchor='middle'%3Ea%3C/text%3E%3Ccircle cx='47' cy='42' r='4' fill='%231F2937'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -82,7 +82,7 @@ footer{text-align:center;color:var(--ink-3);font-size:14px;padding:30px 0 50px}
 .opts.abcd .opt{justify-content:center}
 .q>.qt>span{margin-right:8px;white-space:nowrap}
 .sq{margin-top:10px}.sq .qt{font-weight:600}
-.ami{font-size:1.33em;line-height:1;letter-spacing:-.01em}
+.ami{font-size:1.33em;line-height:1;letter-spacing:-.01em;text-transform:none}
 </style>
 </head>
 <body>
@@ -92,7 +92,7 @@ footer{text-align:center;color:var(--ink-3);font-size:14px;padding:30px 0 50px}
 <div class="hero"><div class="wrap">
   <span class="k">Miễn phí · Test de niveau</span>
   <h1>Test trình độ tiếng Pháp A2</h1>
-  <p>Làm bài trực tuyến khoảng 45 phút, nên dùng tai nghe. Phần nghe, ngữ pháp và đọc hiểu được <b>chấm tự động ngay khi nộp</b>. Bài viết và bài nói do giáo viên AMI chấm, kết quả gửi bạn trong 24 giờ.</p>
+  <p>Làm bài trực tuyến khoảng 45 phút, nên dùng tai nghe. Phần nghe, ngữ pháp và đọc hiểu được <b>chấm tự động ngay khi nộp</b>. Bài viết và bài nói do giáo viên <span class="ami">ami</span> chấm, kết quả gửi bạn trong 24 giờ.</p>
   <div class="parts">
     <div><b>Nghe</b>5 đoạn · 8 câu · 6 phút</div>
     <div><b>Ngữ pháp & từ vựng</b>10 câu · 10 phút</div>
@@ -104,7 +104,7 @@ footer{text-align:center;color:var(--ink-3);font-size:14px;padding:30px 0 50px}
 
 <form class="wrap" id="tf" novalidate>
   <div class="card">
-    <div class="ph"><span class="n">i</span><div><h2>Thông tin của bạn</h2><small>Để AMI gửi kết quả cho bạn</small></div></div>
+    <div class="ph"><span class="n">i</span><div><h2>Thông tin của bạn</h2><small>Để <span class="ami">ami</span> gửi kết quả cho bạn</small></div></div>
     <div class="grid2">
       <div><label class="f" for="nm">Họ và tên *</label><input type="text" id="nm" required autocomplete="name"></div>
       <div><label class="f" for="ph">Số điện thoại / Zalo *</label><input type="tel" id="ph" required autocomplete="tel"></div>
@@ -113,7 +113,7 @@ footer{text-align:center;color:var(--ink-3);font-size:14px;padding:30px 0 50px}
     </div>
   </div>
 
-  <div class="card"><div class="note">🎙 <b>Phần 5 · Nói</b> (5 phút) bạn sẽ làm cùng giáo viên AMI trong buổi gặp ngắn qua Zoom. Hôm nay bạn làm 4 phần bên dưới.</div></div>
+  <div class="card"><div class="note">🎙 <b>Phần 5 · Nói</b> (5 phút) bạn sẽ làm cùng giáo viên <span class="ami">ami</span> trong buổi gặp ngắn qua Zoom. Hôm nay bạn làm 4 phần bên dưới.</div></div>
 
   <div class="card" id="p1">
     <div class="ph"><span class="n">1</span><div><h2>Compréhension orale</h2><small>Nghe hiểu · mỗi đoạn nghe tối đa 2 lần · trả lời theo câu hỏi viết trên trang</small></div></div>
@@ -141,13 +141,13 @@ footer{text-align:center;color:var(--ink-3);font-size:14px;padding:30px 0 50px}
   <div class="card" style="text-align:center">
     <button class="btn" type="submit" id="sb">Nộp bài test →</button>
     <div class="err" id="er" hidden></div>
-    <p style="color:var(--ink-3);font-size:14px;margin:12px 0 0">Nộp bài là bạn xem ngay điểm phần trắc nghiệm. Bài viết được gửi về AMI để giáo viên chấm.</p>
+    <p style="color:var(--ink-3);font-size:14px;margin:12px 0 0">Nộp bài là bạn xem ngay điểm phần trắc nghiệm. Bài viết được gửi về <span class="ami">ami</span> để giáo viên chấm.</p>
   </div>
 </form>
 
 <div class="wrap" id="ok" hidden><div class="card done"><div class="big">🎉</div><h2>Bạn đã nộp bài!</h2>
   <div class="score" id="sc"></div>
-  <p>Giáo viên AMI sẽ chấm <b>bài viết</b> và liên hệ trong vòng 24 giờ để hẹn 5 phút làm phần <b>Nói</b> qua Zoom, rồi gửi kết quả đầy đủ /50 cùng gợi ý lớp phù hợp.</p>
+  <p>Giáo viên <span class="ami">ami</span> sẽ chấm <b>bài viết</b> và liên hệ trong vòng 24 giờ để hẹn 5 phút làm phần <b>Nói</b> qua Zoom, rồi gửi kết quả đầy đủ /50 cùng gợi ý lớp phù hợp.</p>
   <p><button class="btn ghost" type="button" id="rv">Xem lại bài và đáp án</button></p>
   <p><a class="btn" href="index.html">Về trang chủ</a> <a class="btn ghost" href="hoc.html">Vào app học miễn phí</a></p></div></div>
 
