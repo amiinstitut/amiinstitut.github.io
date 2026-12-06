@@ -42,3 +42,22 @@
 | v-projecteur.jpg | https://www.pexels.com/photo/6062806/ | Pexels | Pexels License |
 
 Ảnh đã được cắt khung và nén lại cho web. Lưu ý: không dùng các ảnh này làm "học viên AMI" hay lời chứng thực.
+
+
+## Trang Du học Pháp (du-hoc-phap.html)
+Tất cả từ Pexels (giấy phép Pexels, dùng miễn phí):
+- dh-hero.jpg — https://www.pexels.com/photo/35285461/
+- dh-sorbonne.jpg — https://www.pexels.com/photo/16626961/
+- dh-luat.jpg — https://www.pexels.com/photo/22575013/
+- dh-pantheon.jpg — https://www.pexels.com/photo/11911944/
+- dh-lyon.jpg — https://www.pexels.com/photo/16632276/
+- dh-kysu.jpg — https://www.pexels.com/photo/9242841/
+- dh-kinhte.jpg — https://www.pexels.com/photo/39879541/
+- dh-thoitrang.jpg — https://www.pexels.com/photo/7779763/
+- dh-yduoc.jpg — https://www.pexels.com/photo/32213307/
+- dh-cntt.jpg — https://www.pexels.com/photo/574077/
+- dh-kientruc.jpg — https://www.pexels.com/photo/7883882/
+- dh-khoahoc.jpg — https://www.pexels.com/photo/8443078/
+- dh-amthuc.jpg — https://www.pexels.com/photo/33393555/
+- dh-totnghiep.jpg — https://www.pexels.com/photo/8106623/
+- dh-nhanvan.jpg — https://www.pexels.com/photo/10744384/
