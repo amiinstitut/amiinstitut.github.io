@@ -15,5 +15,7 @@
 | cahier-table.jpg | https://www.pexels.com/photo/empty-wooden-table-and-chairs-standing-by-a-concrete-wall-19959073/ | halimek | Pexels License |
 | cahier-cahier.jpg | https://www.pexels.com/photo/white-spiral-notebook-and-pen-on-a-plain-white-background-6193318/ | Katrin Bolovtsova | Pexels License |
 | cahier-salut.jpg | https://www.pexels.com/photo/happy-woman-waving-goodbye-5537576/ | Zen Chung | Pexels License |
+| v-madame.jpg | https://www.pexels.com/photo/7225159/ | Pexels | Pexels License |
+| v-monsieur.jpg | https://www.pexels.com/photo/36712860/ | Pexels | Pexels License |
 
 Ảnh đã được cắt khung và nén lại cho web. Lưu ý: không dùng các ảnh này làm "học viên AMI" hay lời chứng thực.
