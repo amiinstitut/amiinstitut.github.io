@@ -591,6 +591,77 @@ details.lgoals summary{cursor:pointer;font-weight:700;font-size:14px}details.lgo
 .lvimg{flex:none;width:64px;height:48px;border-radius:10px;object-fit:cover}
 .wcimg{width:100%;height:110px;object-fit:cover;border-radius:12px;margin-bottom:8px}
 
+/* LIQUID-GLASS */
+/* ===================== LIQUID GLASS (kiểu iOS) ===================== */
+:root{
+  --glass:rgba(255,255,255,.52); --glass-2:rgba(255,255,255,.72); --glass-line:rgba(255,255,255,.75); --glass-edge:rgba(255,255,255,.95);
+  --glass-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 -1px 0 rgba(255,255,255,.25) inset, 0 18px 40px -22px rgba(60,20,40,.35), 0 2px 6px -2px rgba(60,20,40,.08);
+  --blur:saturate(180%) blur(22px);
+  --card:rgba(255,255,255,.58); --chip:rgba(255,255,255,.55); --line:rgba(255,255,255,.7); --r:26px;
+}
+[data-theme="dark"]{
+  --glass:rgba(28,30,40,.5); --glass-2:rgba(36,38,52,.7); --glass-line:rgba(255,255,255,.12); --glass-edge:rgba(255,255,255,.22);
+  --glass-shadow:0 1px 0 rgba(255,255,255,.14) inset, 0 18px 40px -22px rgba(0,0,0,.7);
+  --card:rgba(30,32,44,.55); --chip:rgba(255,255,255,.07); --line:rgba(255,255,255,.1);
+}
+body{background:#F6EEF1;background-image:
+  radial-gradient(42vw 42vw at 88% 4%, rgba(232,48,86,.32), transparent 62%),
+  radial-gradient(38vw 38vw at 6% 32%, rgba(84,132,214,.30), transparent 62%),
+  radial-gradient(34vw 34vw at 70% 78%, rgba(226,170,80,.26), transparent 62%),
+  radial-gradient(30vw 30vw at 20% 96%, rgba(200,16,46,.20), transparent 62%);
+  background-attachment:fixed}
+[data-theme="dark"] body{background:#0B0D14;background-image:
+  radial-gradient(42vw 42vw at 88% 4%, rgba(225,29,72,.35), transparent 62%),
+  radial-gradient(38vw 38vw at 6% 32%, rgba(62,105,170,.35), transparent 62%),
+  radial-gradient(34vw 34vw at 70% 78%, rgba(184,137,59,.22), transparent 62%)}
+/* bề mặt kính */
+.card,.top,.modal,.lsteps button,.chip,.btn:not(.pri),.opt,.lv,.tool,.sr,.ls,.bub,.dgl,.sp,.obj,.prs .pq,.wc,.pnode .pb,.gate.card{
+  background:var(--glass)!important;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  border:1px solid var(--glass-line)!important;box-shadow:var(--glass-shadow)}
+.card,.top,.modal{border-radius:var(--r)}
+.top{border-radius:999px;padding:10px 14px 10px 12px;position:sticky;top:12px;z-index:30}
+.btn,.chip{border-radius:999px}
+.btn:not(.pri):hover,.tool:hover,.lv:hover,.opt:hover{background:var(--glass-2)!important;transform:translateY(-1px)}
+.btn,.tool,.lv,.opt{transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s,box-shadow .2s}
+.btn:active,.tool:active,.lv:active,.opt:active{transform:scale(.97)}
+/* nút chính: kính đỏ bóng */
+.btn.pri{border-radius:999px;background:linear-gradient(180deg,rgba(240,64,98,.95),rgba(200,16,46,.95))!important;border:1px solid rgba(255,255,255,.35)!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 -6px 14px -6px rgba(120,0,20,.35) inset,0 12px 26px -12px rgba(200,16,46,.85)}
+.btn.pri:hover{filter:brightness(1.06)}
+/* thanh điều hướng nổi kiểu kính tối */
+.side{background:rgba(24,26,38,.55)!important;-webkit-backdrop-filter:saturate(180%) blur(26px);backdrop-filter:saturate(180%) blur(26px);
+  border:1px solid rgba(255,255,255,.18);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 24px 50px -20px rgba(0,0,0,.55)}
+.side a.on{background:linear-gradient(180deg,rgba(240,64,98,.95),rgba(200,16,46,.95));box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 10px 22px -8px rgba(225,29,72,.8)}
+.side a:hover{background:rgba(255,255,255,.12)}
+/* khối nổi bật */
+.revhero{background:linear-gradient(135deg,rgba(28,32,48,.78),rgba(52,40,70,.72))!important;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid rgba(255,255,255,.18)!important}
+.nextc{background:linear-gradient(135deg,rgba(253,236,239,.75),rgba(255,255,255,.5))!important;border:1px solid rgba(255,255,255,.8)!important}
+[data-theme="dark"] .nextc{background:linear-gradient(135deg,rgba(90,20,40,.5),rgba(30,32,44,.5))!important}
+.chband{border-radius:999px;background:linear-gradient(90deg,rgba(200,16,46,.92),rgba(232,72,104,.75) 55%,rgba(255,255,255,0))!important;box-shadow:0 1px 0 rgba(255,255,255,.4) inset}
+.toast{background:rgba(24,26,38,.7);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid rgba(255,255,255,.18);border-radius:999px}
+.modal-bg{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* ô nhập liệu */
+input,select,textarea{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.8);box-shadow:0 1px 2px rgba(60,20,40,.06) inset}
+[data-theme="dark"] input,[data-theme="dark"] select,[data-theme="dark"] textarea{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+/* trạng thái đúng/sai vẫn rõ trên nền kính */
+.chex .ok:not(.okc),.opt.ok{background:rgba(220,252,231,.75)!important;border-color:#16A34A!important}
+.chex .bad:not(.badc),.opt.bad{background:rgba(254,226,226,.75)!important;border-color:var(--red)!important}
+.lsteps button.on{background:linear-gradient(180deg,rgba(253,236,239,.9),rgba(255,255,255,.6))!important;border-color:rgba(200,16,46,.45)!important}
+.sr .sb button.on,.lso button.on{background:rgba(31,41,55,.88);border-color:transparent}
+/* điện thoại: thanh tab nổi dạng viên thuốc */
+@media(max-width:860px){
+  .top{position:static;border-radius:24px}
+  .side{border-radius:28px;bottom:14px}
+}
+@media (prefers-reduced-transparency: reduce){
+  .card,.top,.side,.btn,.chip,.tool,.lv,.opt{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#fff!important}
+}
+.chip.cta-top{background:linear-gradient(180deg,rgba(240,64,98,.95),rgba(200,16,46,.95))!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 8px 18px -10px rgba(200,16,46,.8)}
+.puh{background:linear-gradient(135deg,rgba(214,28,62,.9),rgba(176,14,44,.82))!important;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid rgba(255,255,255,.3)!important;box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 18px 36px -20px rgba(160,10,40,.7)!important;border-radius:var(--r)!important}
+.side{background:rgba(24,26,38,.64)!important}
+.side a:not(.on){color:#C9CFDB}
+[data-theme="dark"] .lsteps button.on{background:linear-gradient(180deg,rgba(120,20,44,.6),rgba(40,30,50,.5))!important;border-color:rgba(240,64,98,.5)!important}
+
 </style>
 </head>
 <body>
