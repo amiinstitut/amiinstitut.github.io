@@ -80,6 +80,8 @@ footer{text-align:center;color:var(--ink-3);font-size:14px;padding:30px 0 50px}
 .aud.used .al{color:var(--red)}
 .opts.abcd{grid-template-columns:repeat(4,1fr)}
 .opts.abcd .opt{justify-content:center}
+.q>.qt>span{margin-right:8px;white-space:nowrap}
+.sq{margin-top:10px}.sq .qt{font-weight:600}
 </style>
 </head>
 <body>
@@ -91,7 +93,7 @@ footer{text-align:center;color:var(--ink-3);font-size:14px;padding:30px 0 50px}
   <h1>Test trình độ tiếng Pháp A2</h1>
   <p>Làm bài trực tuyến khoảng 45 phút, nên dùng tai nghe. Phần nghe, ngữ pháp và đọc hiểu được <b>chấm tự động ngay khi nộp</b>. Bài viết và bài nói do giáo viên AMI chấm, kết quả gửi bạn trong 24 giờ.</p>
   <div class="parts">
-    <div><b>Nghe</b>5 câu · 5 phút</div>
+    <div><b>Nghe</b>5 đoạn · 8 câu · 6 phút</div>
     <div><b>Ngữ pháp & từ vựng</b>10 câu · 10 phút</div>
     <div><b>Đọc hiểu</b>5 câu · 10 phút</div>
     <div><b>Viết</b>120–150 từ · 20 phút</div>
@@ -113,7 +115,7 @@ footer{text-align:center;color:var(--ink-3);font-size:14px;padding:30px 0 50px}
   <div class="card"><div class="note">🎙 <b>Phần 5 · Nói</b> (5 phút) bạn sẽ làm cùng giáo viên AMI trong buổi gặp ngắn qua Zoom. Hôm nay bạn làm 4 phần bên dưới.</div></div>
 
   <div class="card" id="p1">
-    <div class="ph"><span class="n">1</span><div><h2>Compréhension orale</h2><small>Nghe hiểu · mỗi đoạn được nghe tối đa 2 lần</small></div></div>
+    <div class="ph"><span class="n">1</span><div><h2>Compréhension orale</h2><small>Nghe hiểu · mỗi đoạn nghe tối đa 2 lần · trả lời theo câu hỏi viết trên trang</small></div></div>
     <div id="q1"></div>
   </div>
 
@@ -200,20 +202,28 @@ const Q3 = [
  [D.moulin, "Que fête la ville de Saint-Clair-sur-Loire ?", ['L\'ouverture d\'un nouveau musée.','L\'anniversaire d\'un habitant célèbre.','La création d\'une association.','La fin de la restauration d\'un monument.']],
  [D.tel, "Pourquoi le téléphone portable est-il interdit à l'école et au collège ?", ['Les téléphones coûtent trop cher aux familles.','Les élèves sont plus attentifs en classe.','Les professeurs préfèrent les tablettes.','Les parents ont voté cette loi.']],
 ];
-const Q1 = [
- ["Écoutez l'extrait sonore et les 4 propositions. Choisissez la bonne réponse.", ['','','','']],
- ["Écoutez l'extrait sonore et les 4 propositions. Choisissez la bonne réponse.", ['','','','']],
- ["Écoutez le document sonore et la question. Choisissez la bonne réponse.", ["C'est près de chez elles.","Elles aiment l'endroit.","L'entrée est gratuite.","Il y a beaucoup d'activités."]],
- ["Écoutez le document sonore et la question. Choisissez la bonne réponse.", ["Il y a beaucoup de spectateurs.","Les équipes jouent encore.","Les sportifs sont fatigués.","On a annulé la rencontre."]],
- ["Écoutez le document sonore et la question. Choisissez la bonne réponse.", ["Il emploie du personnel étranger.","Il ouvre des restaurants dans le monde.","Il se passionne pour la cuisine asiatique.","Il voyage pour découvrir des recettes."]],
+const Q1 = [   // [số file audio, lời dẫn, [[câu hỏi, [A,B,C,D]], …]]
+ [1, "Écoutez l'extrait sonore et les 4 propositions. Choisissez la bonne réponse.", [["", ['','','','']]]],
+ [2, "Écoutez l'extrait sonore et les 4 propositions. Choisissez la bonne réponse.", [["", ['','','','']]]],
+ [3, "Écoutez le document sonore, puis répondez aux questions écrites ci-dessous.", [
+   ["D'où viennent ces personnes ?", ["Elles habitent à côté du Mont-Saint-Michel.","Elles ont fait 250 km pour venir.","Elles sont arrivées en avion de l'étranger.","Elles travaillent au Mont-Saint-Michel."]],
+   ["Combien de fois sont-elles déjà venues ?", ["C'est leur première visite.","C'est leur deuxième visite.","Au moins dix fois.","Elles ne s'en souviennent pas."]]]],
+ [4, "Écoutez le document sonore, puis répondez aux questions écrites ci-dessous.", [
+   ["Quel est le score du match ?", ["0 à 0.","1 à 1.","1 à 0 pour Marseille.","2 à 1 pour Paris."]],
+   ["À quel moment du match sommes-nous ?", ["Avant le coup d'envoi.","À la fin de la première mi-temps.","Au début de la seconde mi-temps.","Après le coup de sifflet final."]]]],
+ [5, "Écoutez le document sonore, puis répondez aux questions écrites ci-dessous.", [
+   ["Qui est Pierre Pavie ?", ["Le chef cuisinier.","Un client fidèle.","Le patron du restaurant.","Un serveur équatorien."]],
+   ["Où a-t-il voyagé dans sa jeunesse ?", ["En Amérique du Sud.","En Asie et au Moyen-Orient.","En Afrique de l'Ouest.","En Europe du Nord."]]]],
 ];
+const N1 = Q1.reduce((n,g)=>n+g[2].length, 0);   // 8 câu nghe
 const L = ['A','B','C','D'];
-const KEY1 = '?????';   // đáp án phần Nghe: thay ? bằng A/B/C/D để tự chấm; còn ? thì giáo viên chấm
+const KEY1 = 'AABCBCCB';   // đáp án phần Nghe (8 câu)
 const KEY2 = 'CACADAACBB', KEY3 = 'BCADB';   // đáp án (phần trắc nghiệm tự chấm)
-const AUTO1 = /^[ABCD]{5}$/.test(KEY1);
+const AUTO1 = new RegExp('^[ABCD]{'+N1+'}$').test(KEY1);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const opts = (name, o) => `<div class="opts${o.every(t=>!t)?' abcd':''}">${o.map((t,i)=>`<label class="opt"><input type="radio" name="${name}" value="${L[i]}"><span class="l">${L[i]}</span>${t?`<span>${esc(t)}</span>`:''}</label>`).join('')}</div>`;
-document.getElementById('q1').innerHTML = Q1.map((q,i)=>`<div class="q"><div class="qt"><span>${i+1}.</span>${esc(q[0])}</div><div class="aud"><audio controls preload="none" src="a2-q${i+1}.mp3" data-left="2"></audio><span class="al">Còn 2 lượt nghe</span></div>${opts('l'+(i+1), q[1])}</div>`).join('');
+let k1 = 0;
+document.getElementById('q1').innerHTML = Q1.map(([f,intro,qs],gi)=>`<div class="q"><div class="qt"><span>Doc. ${gi+1}</span>${esc(intro)}</div><div class="aud"><audio controls preload="none" src="a2-q${f}.mp3" data-left="2"></audio><span class="al">Còn 2 lượt nghe</span></div>${qs.map(([t,o])=>{ k1++; return `<div class="sq">${t?`<div class="qt"><span>${k1}.</span>${esc(t)}</div>`:`<div class="qt"><span>${k1}.</span>Chọn câu trả lời đúng (A, B, C, D) theo audio.</div>`}${opts('l'+k1, o)}</div>`; }).join('')}</div>`).join('');
 document.querySelectorAll('.aud audio').forEach(a=>{
   const lab = a.nextElementSibling;
   a.addEventListener('play', ()=>{ document.querySelectorAll('.aud audio').forEach(o=>{ if(o!==a) o.pause(); });
@@ -228,9 +238,9 @@ const wr = document.getElementById('wr'), wc = document.getElementById('wc');
 const words = () => wr.value.trim().split(/\s+/).filter(Boolean).length;
 const pick = n => (document.querySelector(`input[name="${n}"]:checked`)||{}).value || '-';
 function progress(){
-  let n = 0; for(let i=1;i<=5;i++) if(pick('l'+i)!=='-') n++; for(let i=1;i<=10;i++) if(pick('g'+i)!=='-') n++; for(let i=1;i<=5;i++) if(pick('c'+i)!=='-') n++;
+  let n = 0; for(let i=1;i<=N1;i++) if(pick('l'+i)!=='-') n++; for(let i=1;i<=10;i++) if(pick('g'+i)!=='-') n++; for(let i=1;i<=5;i++) if(pick('c'+i)!=='-') n++;
   const w = words(); n += Math.min(1, w/120);
-  document.getElementById('bar').style.width = (n/21*100) + '%';
+  document.getElementById('bar').style.width = (n/(N1+16)*100) + '%';
   wc.textContent = w + ' mot' + (w>1?'s':''); wc.className = 'wc ' + (w===0?'':(w>=120&&w<=150?'ok':'bad'));
 }
 document.getElementById('tf').addEventListener('input', progress);
@@ -244,12 +254,12 @@ const t0 = Date.now();
 document.getElementById('tf').addEventListener('submit', async e => {
   e.preventDefault();
   const er = document.getElementById('er'), nm = document.getElementById('nm').value.trim(), ph = document.getElementById('ph').value.trim();
-  const miss = []; for(let i=1;i<=5;i++) if(pick('l'+i)==='-') miss.push('1.'+i); for(let i=1;i<=10;i++) if(pick('g'+i)==='-') miss.push('2.'+i); for(let i=1;i<=5;i++) if(pick('c'+i)==='-') miss.push('3.'+i);
+  const miss = []; for(let i=1;i<=N1;i++) if(pick('l'+i)==='-') miss.push('1.'+i); for(let i=1;i<=10;i++) if(pick('g'+i)==='-') miss.push('2.'+i); for(let i=1;i<=5;i++) if(pick('c'+i)==='-') miss.push('3.'+i);
   if(!nm || !ph){ er.hidden = false; er.textContent = 'Vui lòng điền họ tên và số điện thoại ở đầu bài.'; document.getElementById('nm').focus(); return; }
   if(miss.length && !confirm('Bạn chưa làm các câu: ' + miss.join(', ') + '. Vẫn nộp bài?')) return;
-  const p1 = Array.from({length:5},(_,i)=>(i+1)+pick('l'+(i+1))).join(' '), p2 = Array.from({length:10},(_,i)=>(i+1)+pick('g'+(i+1))).join(' '), p3 = Array.from({length:5},(_,i)=>(i+1)+pick('c'+(i+1))).join(' ');
+  const p1 = Array.from({length:N1},(_,i)=>(i+1)+pick('l'+(i+1))).join(' '), p2 = Array.from({length:10},(_,i)=>(i+1)+pick('g'+(i+1))).join(' '), p3 = Array.from({length:5},(_,i)=>(i+1)+pick('c'+(i+1))).join(' ');
   const mins = Math.round((Date.now()-t0)/60000);
-  let s1 = 0, s2 = 0, s3 = 0; if(AUTO1) for(let i=0;i<5;i++) if(pick('l'+(i+1))===KEY1[i]) s1 += 2; for(let i=0;i<10;i++) if(pick('g'+(i+1))===KEY2[i]) s2++; for(let i=0;i<5;i++) if(pick('c'+(i+1))===KEY3[i]) s3 += 2;
+  let s1 = 0, s2 = 0, s3 = 0; if(AUTO1){ let c = 0; for(let i=0;i<N1;i++) if(pick('l'+(i+1))===KEY1[i]) c++; s1 = Math.round(c*10/N1*2)/2; } for(let i=0;i<10;i++) if(pick('g'+(i+1))===KEY2[i]) s2++; for(let i=0;i<5;i++) if(pick('c'+(i+1))===KEY3[i]) s3 += 2;
   const note = `TEST A2 · Điểm tự chấm: Nghe ${AUTO1?s1+'/10':'cần chấm'} · Ngữ pháp ${s2}/10 · Đọc hiểu ${s3}/10 · Email: ${document.getElementById('em').value.trim()||'-'} · Đã học: ${document.getElementById('lv').value.trim()||'-'} · Thời gian: ${mins} phút\nP1 (nghe): ${p1}\nP2: ${p2}\nP3: ${p3}\nP4 – cần chấm (${words()} mots): ${wr.value.trim()}`;
   const b = document.getElementById('sb'); b.disabled = true; b.textContent = 'Đang gửi…'; er.hidden = true;
   try{
@@ -260,11 +270,11 @@ document.getElementById('tf').addEventListener('submit', async e => {
 function mark(name, key){
   document.querySelectorAll(`input[name="${name}"]`).forEach(inp=>{ const o = inp.closest('.opt');
     if(inp.value===key) o.classList.add('right'); else if(inp.checked) o.classList.add('wrong'); });
-  const q = document.querySelector(`input[name="${name}"]`).closest('.q'), ok = pick(name)===key;
+  const q = document.querySelector(`input[name="${name}"]`).closest('.sq, .q'), ok = pick(name)===key;
   q.insertAdjacentHTML('beforeend', `<div class="res ${ok?'ok':'no'}">${ok?'✓ Đúng':'✗ Đáp án đúng: '+key}</div>`);
 }
 function grade(s1, s2, s3){
-  if(AUTO1) for(let i=0;i<5;i++) mark('l'+(i+1), KEY1[i]);
+  if(AUTO1) for(let i=0;i<N1;i++) mark('l'+(i+1), KEY1[i]);
   for(let i=0;i<10;i++) mark('g'+(i+1), KEY2[i]); for(let i=0;i<5;i++) mark('c'+(i+1), KEY3[i]);
   const f = document.getElementById('tf'); f.classList.add('graded'); f.hidden = true;
   document.getElementById('sb').closest('.card').hidden = true; wr.readOnly = true;
