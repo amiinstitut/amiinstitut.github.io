@@ -17,5 +17,28 @@
 | cahier-salut.jpg | https://www.pexels.com/photo/happy-woman-waving-goodbye-5537576/ | Zen Chung | Pexels License |
 | v-madame.jpg | https://www.pexels.com/photo/7225159/ | Pexels | Pexels License |
 | v-monsieur.jpg | https://www.pexels.com/photo/36712860/ | Pexels | Pexels License |
+| v-crayon.jpg | https://www.pexels.com/photo/3444630/ | Pexels | Pexels License |
+| v-gomme.jpg | https://www.pexels.com/photo/35202/ | Pexels | Pexels License |
+| v-regle.jpg | https://www.pexels.com/photo/6281140/ | Pexels | Pexels License |
+| v-taille-crayon.jpg | https://www.pexels.com/photo/254717/ | Pexels | Pexels License |
+| v-trousse.jpg | https://www.pexels.com/photo/3731255/ | Pexels | Pexels License |
+| v-feutre.jpg | https://www.pexels.com/photo/14197645/ | Pexels | Pexels License |
+| v-surligneur.jpg | https://www.pexels.com/photo/6192512/ | Pexels | Pexels License |
+| v-ciseaux.jpg | https://www.pexels.com/photo/8250803/ | Pexels | Pexels License |
+| v-feuille.jpg | https://www.pexels.com/photo/5420988/ | Pexels | Pexels License |
+| v-classeur.jpg | https://www.pexels.com/photo/34293528/ | Pexels | Pexels License |
+| v-dictionnaire.jpg | https://www.pexels.com/photo/32368063/ | Pexels | Pexels License |
+| v-calculatrice.jpg | https://www.pexels.com/photo/5921494/ | Pexels | Pexels License |
+| v-sac-a-dos.jpg | https://www.pexels.com/photo/37580640/ | Pexels | Pexels License |
+| v-tableau.jpg | https://www.pexels.com/photo/8500618/ | Pexels | Pexels License |
+| v-craie.jpg | https://www.pexels.com/photo/5748813/ | Pexels | Pexels License |
+| v-porte.jpg | https://www.pexels.com/photo/11886022/ | Pexels | Pexels License |
+| v-fenetre.jpg | https://www.pexels.com/photo/9361627/ | Pexels | Pexels License |
+| v-horloge.jpg | https://www.pexels.com/photo/37808313/ | Pexels | Pexels License |
+| v-salle-de-classe.jpg | https://www.pexels.com/photo/36650154/ | Pexels | Pexels License |
+| v-tablette.jpg | https://www.pexels.com/photo/38639/ | Pexels | Pexels License |
+| v-telephone.jpg | https://www.pexels.com/photo/569062/ | Pexels | Pexels License |
+| v-ecran.jpg | https://www.pexels.com/photo/9300770/ | Pexels | Pexels License |
+| v-projecteur.jpg | https://www.pexels.com/photo/6062806/ | Pexels | Pexels License |
 
 Ảnh đã được cắt khung và nén lại cho web. Lưu ý: không dùng các ảnh này làm "học viên AMI" hay lời chứng thực.
