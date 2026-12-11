@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test trình độ A1 miễn phí · ami Institut</title>
+<meta name="description" content="Làm bài test trình độ tiếng Pháp A1 miễn phí của ami Institut: ngữ pháp, từ vựng, đọc hiểu và viết. Giáo viên ami chấm và gửi kết quả cho bạn.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C8102E'/%3E%3Ctext x='29' y='46' font-family='Georgia' font-size='40' font-weight='700' fill='white' text-anchor='middle'%3Ea%3C/text%3E%3Ccircle cx='47' cy='42' r='4' fill='%231F2937'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#C8102E;--red-soft:#FDECEE;--ink:#1F2937;--ink-2:#4B5563;--ink-3:#6B7280;--line:#E7E2DC;--bg-warm:#FAF7F3;--navy:#2D4F86;--navy-2:#3E69AA;--navy-soft:#E8EFF9;--sand:#F5EDE3;--gold:#B8893B;--green:#16A34A;
+--serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg-warm);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2;margin:0}
+a{color:var(--red)}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--serif);font-weight:600;font-size:20px}
+.logo i{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--red);color:#fff;font-style:normal;font-size:22px}
+.logo i b{color:var(--ink)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;background:var(--navy-soft);color:var(--navy);padding:7px 14px;border-radius:999px;font-size:15px}
+.timer.warn{background:var(--red-soft);color:var(--red)}
+.hero{background:linear-gradient(120deg,var(--navy),var(--navy-2));color:#fff;padding:46px 0 40px}
+.hero .k{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.15);padding:5px 12px;border-radius:999px}
+.hero h1{font-size:44px;margin:14px 0 10px}
+.hero p{margin:0;color:#DCE5F3;font-size:17px;max-width:620px}
+.parts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:26px}
+.parts div{background:rgba(255,255,255,.12);border-radius:14px;padding:12px;font-size:13px}
+.parts b{display:block;font-size:15px}
+.parts .off{opacity:.6}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;margin:22px 0}
+.ph{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.ph .n{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--red-soft);color:var(--red);font-family:var(--serif);font-size:22px;font-weight:600;position:relative;flex:none}
+.ph .n::after{content:"";position:absolute;right:6px;bottom:6px;width:6px;height:6px;border-radius:50%;background:var(--navy)}
+.ph h2{font-size:24px}.ph small{display:block;color:var(--ink-3);font-family:var(--sans);font-size:14px;font-weight:500}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.f{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--navy-2);outline-offset:1px;border-color:transparent}
+.q{padding:18px 0;border-top:1px dashed var(--line)}
+.q:first-of-type{border-top:0}
+.q .qt{font-weight:600;margin-bottom:10px;white-space:pre-line}
+.q .qt span{display:inline-block;min-width:26px;color:var(--red);font-family:var(--serif)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;transition:.15s;background:#fff}
+.opt:hover{border-color:var(--navy-2)}
+.opt input{position:absolute;opacity:0}
+.opt .l{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);font-weight:700;font-size:13px;flex:none;color:var(--ink-3)}
+.opt:has(input:checked){border-color:var(--navy);background:var(--navy-soft)}
+.opt:has(input:checked) .l{background:var(--navy);border-color:var(--navy);color:#fff}
+.opt:has(input:focus-visible){outline:2px solid var(--red);outline-offset:2px}
+.doc{background:var(--bg-warm);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:16px 18px;margin:8px 0 14px;font-size:15px;white-space:pre-line}
+.doc b{font-family:var(--serif)}
+.note{background:var(--navy-soft);color:var(--navy);border-radius:14px;padding:14px 16px;font-size:15px}
+.wc{font-size:14px;color:var(--ink-3);margin-top:6px}.wc.ok{color:var(--green)}.wc.bad{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:15px 28px;font:inherit;font-weight:700;font-size:17px;cursor:pointer;background:var(--red);color:#fff;text-decoration:none}
+.btn:hover{background:#9E0C24}.btn[disabled]{opacity:.6;cursor:wait}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.prog{position:sticky;top:64px;z-index:9;height:5px;background:var(--line)}
+.prog i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.err{color:var(--red);font-weight:600;margin-top:12px}
+.score{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
+.score div{background:var(--bg-warm);border-radius:16px;padding:16px}.score b{display:block;font-family:var(--serif);font-size:34px;color:var(--navy)}.score span{font-size:13px;color:var(--ink-3)}
+.score .tot{background:var(--navy);color:#fff}.score .tot b{color:#fff}.score .tot span{color:#DCE5F3}
+.opt.right{border-color:var(--green);background:#EAF7EF}.opt.right .l{background:var(--green);border-color:var(--green);color:#fff}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}.opt.wrong .l{background:var(--red);border-color:var(--red);color:#fff}
+.q .res{font-size:14px;font-weight:600;margin-top:8px}.q .res.ok{color:var(--green)}.q .res.no{color:var(--red)}
+form.graded .opt{pointer-events:none}
+@media(max-width:640px){.score{grid-template-columns:1fr 1fr}}
+.done{text-align:center;padding:40px 28px}
+.done .big{font-size:56px}
+footer{text-align:center;color:var(--ink-3);font-size:14px;padding:30px 0 50px}
+@media(max-width:640px){.hero h1{font-size:32px}.parts{grid-template-columns:1fr 1fr}.grid2,.opts{grid-template-columns:1fr}.card{padding:20px}}
+.aud{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 12px}
+.aud audio{flex:1;min-width:240px;max-width:460px;height:42px}
+.aud .al{font-size:13px;font-weight:600;color:var(--ink-3)}
+.aud.used .al{color:var(--red)}
+.opts.abcd{grid-template-columns:repeat(4,1fr)}
+.opts.abcd .opt{justify-content:center}
+.q>.qt>span{margin-right:8px;white-space:nowrap}
+.sq{margin-top:10px}.sq .qt{font-weight:600}
+.ami{font-size:1.33em;line-height:1;letter-spacing:-.01em;text-transform:none}
+</style>
+</head>
+<body>
+<header><div class="wrap hd"><a class="logo" href="index.html"><i>a<b>.</b></i><span class="ami">ami</span> Institut</a><span class="timer" id="timer" title="Thời gian còn lại (gợi ý)">⏱ 30:00</span></div></header>
+<div class="prog"><i id="bar"></i></div>
+
+<div class="hero"><div class="wrap">
+  <span class="k">Miễn phí · Test de niveau</span>
+  <h1>Test trình độ tiếng Pháp A1</h1>
+  <p>Dành cho người đã học tiếng Pháp được vài tháng. Làm bài trực tuyến khoảng 30 phút. Phần ngữ pháp và đọc hiểu được <b>chấm tự động ngay khi nộp</b>. Bài viết và bài nói do giáo viên <span class="ami">ami</span> chấm, kết quả gửi bạn trong 24 giờ.</p>
+  <div class="parts">
+    <div><b>Ngữ pháp & từ vựng</b>10 câu · 10 phút</div>
+    <div><b>Đọc hiểu</b>5 câu · 10 phút</div>
+    <div><b>Viết</b>40–60 từ · 10 phút</div>
+    <div class="off"><b>Nghe</b>Sắp có</div>
+    <div class="off"><b>Nói</b>5 phút · qua Zoom</div>
+  </div>
+</div></div>
+
+<form class="wrap" id="tf" novalidate>
+  <div class="card">
+    <div class="ph"><span class="n">i</span><div><h2>Thông tin của bạn</h2><small>Để <span class="ami">ami</span> gửi kết quả cho bạn</small></div></div>
+    <div class="grid2">
+      <div><label class="f" for="nm">Họ và tên *</label><input type="text" id="nm" required autocomplete="name"></div>
+      <div><label class="f" for="ph">Số điện thoại / Zalo *</label><input type="tel" id="ph" required autocomplete="tel"></div>
+      <div><label class="f" for="em">Email</label><input type="email" id="em" autocomplete="email"></div>
+      <div><label class="f" for="lv">Bạn đã học tiếng Pháp bao lâu?</label><input type="text" id="lv" placeholder="VD: học xong A1, tự học 6 tháng…"></div>
+    </div>
+  </div>
+
+  <div class="card"><div class="note">🎙 <b>Phần Nói</b> (5 phút): Bạn sẽ giới thiệu bản thân và trả lời vài câu hỏi đơn giản cùng giáo viên <span class="ami">ami</span> trong buổi gặp ngắn qua Zoom. Phần <b>Nghe</b> sẽ được bổ sung sau. Hôm nay bạn làm 3 phần bên dưới.</div></div>
+
+  <div class="card" id="p2">
+    <div class="ph"><span class="n">1</span><div><h2>Grammaire et lexique</h2><small>Ngữ pháp & từ vựng · chọn một đáp án đúng</small></div></div>
+    <div id="q2"></div>
+  </div>
+
+  <div class="card" id="p3">
+    <div class="ph"><span class="n">2</span><div><h2>Compréhension écrite</h2><small>Đọc hiểu · đọc văn bản rồi chọn đáp án</small></div></div>
+    <div id="q3"></div>
+  </div>
+
+  <div class="card" id="p4">
+    <div class="ph"><span class="n">3</span><div><h2>Production écrite</h2><small>Viết · 40 đến 60 từ</small></div></div>
+    <div class="doc"><b>Sujet :</b> Vous arrivez dans un nouveau cours de français. Écrivez un message à la classe pour vous présenter : votre nom, votre âge, votre nationalité, votre ville, votre profession ou vos études, et ce que vous aimez faire.
+(40 mots minimum / 60 mots maximum)</div>
+    <textarea id="wr" rows="10" placeholder="Écrivez votre texte ici…"></textarea>
+    <div class="wc" id="wc">0 mot</div>
+  </div>
+
+  <div class="card" style="text-align:center">
+    <button class="btn" type="submit" id="sb">Nộp bài test →</button>
+    <div class="err" id="er" hidden></div>
+    <p style="color:var(--ink-3);font-size:14px;margin:12px 0 0">Nộp bài là bạn xem ngay điểm phần trắc nghiệm. Bài viết được gửi về <span class="ami">ami</span> để giáo viên chấm.</p>
+  </div>
+</form>
+
+<div class="wrap" id="ok" hidden><div class="card done"><div class="big">🎉</div><h2>Bạn đã nộp bài!</h2>
+  <div class="score" id="sc"></div>
+  <p>Giáo viên <span class="ami">ami</span> sẽ chấm <b>bài viết</b> và liên hệ trong vòng 24 giờ để hẹn 5 phút làm phần <b>Nói</b> qua Zoom, rồi gửi kết quả đầy đủ cùng gợi ý lớp phù hợp.</p>
+  <p><button class="btn ghost" type="button" id="rv">Xem lại bài và đáp án</button></p>
+  <p><a class="btn" href="index.html">Về trang chủ</a> <a class="btn ghost" href="hoc.html">Vào app học miễn phí</a></p></div></div>
+
+<footer>© 2026 <span class="ami">ami</span> Institut · Apprendre Mieux Ici</footer>
+
+<script>
+const FORM_URL = 'https://script.google.com/macros/s/AKfycbytaJhnHpYIQcmS9GicBFssV1CT4Cr4CUmeZ5ROFb049pKEBViAh-Wz5p3wvUscpagKTA/exec';
+const Q2 = [
+ ["– Comment tu t'appelles ?\n– Je …… Lucie.", ["t'appelles", "m'appelle", "s'appelle", "appelle"]],
+ ["Nous …… vietnamiens, et vous ?", ["avons", "êtes", "sommes", "sont"]],
+ ["J'habite …… Hanoï, dans le quartier de Ba Đình.", ["à", "en", "au", "dans"]],
+ ["– Tu as quel âge ?\n– J'…… vingt-deux ans.", ["suis", "fais", "as", "ai"]],
+ ["Il a …… sœur et deux frères.", ["un", "une", "des", "la"]],
+ ["Je n'aime pas …… thé, je préfère le café.", ["le", "du", "un", "de"]],
+ ["Ma voisine est très …… .", ["gentil", "gentils", "gentille", "gentilles"]],
+ ["– Il est quelle heure ?\n– Il est huit heures et …… .", ["demi", "quart", "moins", "minutes"]],
+ ["– Pardon madame, la gare, s'il vous plaît ?\n– …… la deuxième rue à droite.", ["Prendre", "Prenons", "Pris", "Prenez"]],
+ ["Le samedi, je …… au cinéma avec mes amis.", ["vais", "va", "allez", "aller"]],
+];
+const D = {
+ sms:"<b>Message de Camille</b>\nSalut Minh ! On fait un pique-nique au parc dimanche à midi. J'apporte les sandwichs. Toi, tu peux apporter des fruits et de l'eau ? Rendez-vous devant l'entrée du parc. Bisous !\nCamille",
+ appart:"<b>À louer – Appartement à Lyon</b>\n• 2 pièces, 45 m², 3ᵉ étage avec ascenseur\n• Cuisine équipée, grand balcon\n• Près du métro et des commerces\n• 750 € par mois\nContact : 06 24 18 57 30 (après 18 h)",
+ cafe:"<b>Café des Amis</b>\nOuvert du lundi au samedi, de 7 h à 20 h.\nFermé le dimanche.\nPetit-déjeuner : 6,50 € (café, jus d'orange, croissant)\nPlat du jour : 12 €\nWi-Fi gratuit pour les clients.",
+ carte:"Chers Papa et Maman,\nJe suis à Nice avec Sophie pour une semaine. Il fait très beau et chaud ! Le matin, on va à la plage. L'après-midi, on visite la ville. Hier, on a mangé une salade niçoise : délicieux ! Je rentre samedi en train.\nGros bisous,\nHugo",
+ cours:"<b>École de langues – Inscription</b>\nCours de français pour débutants\n• Le mardi et le jeudi, de 18 h 30 à 20 h\n• Début des cours : lundi 5 octobre\n• 10 étudiants maximum par classe\n• Inscription à l'accueil, du lundi au vendredi, avec une photo et une pièce d'identité"
+};
+const Q3 = [
+ [D.sms, "Que doit apporter Minh au pique-nique ?", ["Des sandwichs.", "Des fruits et de l'eau.", "Un gâteau.", "Rien."]],
+ [D.appart, "Quand peut-on téléphoner pour cet appartement ?", ["Le matin.", "À midi.", "Après 18 heures.", "Le dimanche seulement."]],
+ [D.cafe, "Quel jour le café est-il fermé ?", ["Le lundi.", "Le mercredi.", "Le samedi.", "Le dimanche."]],
+ [D.carte, "Que fait Hugo le matin ?", ["Il va à la plage.", "Il visite la ville.", "Il prend le train.", "Il travaille."]],
+ [D.cours, "Que faut-il apporter pour s'inscrire ?", ["Un livre de français.", "Une photo et une pièce d'identité.", "Un ordinateur.", "10 euros."]],
+];
+const Q1 = [];   // phần Nghe: sẽ thêm khi có file audio (dạng như test-a2.html)
+const N1 = Q1.reduce((n,g)=>n+g[2].length, 0);   // 8 câu nghe
+const L = ['A','B','C','D'];
+const KEY1 = '';   // đáp án phần Nghe (thêm sau)
+const KEY2 = 'BCADBACBDA', KEY3 = 'BCDAB';   // đáp án (phần trắc nghiệm tự chấm)
+const AUTO1 = N1 > 0 && new RegExp('^[ABCD]{'+N1+'}$').test(KEY1);
+const WMIN = 40, WMAX = 60;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const opts = (name, o) => `<div class="opts${o.every(t=>!t)?' abcd':''}">${o.map((t,i)=>`<label class="opt"><input type="radio" name="${name}" value="${L[i]}"><span class="l">${L[i]}</span>${t?`<span>${esc(t)}</span>`:''}</label>`).join('')}</div>`;
+let k1 = 0;
+if(document.getElementById('q1')) document.getElementById('q1').innerHTML = Q1.map(([f,intro,qs],gi)=>`<div class="q"><div class="qt"><span>Doc. ${gi+1}</span>${esc(intro)}</div><div class="aud"><audio controls preload="none" src="a2-q${f}.mp3" data-left="2"></audio><span class="al">Còn 2 lượt nghe</span></div>${qs.map(([t,o])=>{ k1++; return `<div class="sq">${t?`<div class="qt"><span>${k1}.</span>${esc(t)}</div>`:`<div class="qt"><span>${k1}.</span>Chọn câu trả lời đúng (A, B, C, D) theo audio.</div>`}${opts('l'+k1, o)}</div>`; }).join('')}</div>`).join('');
+document.querySelectorAll('.aud audio').forEach(a=>{
+  const lab = a.nextElementSibling;
+  a.addEventListener('play', ()=>{ document.querySelectorAll('.aud audio').forEach(o=>{ if(o!==a) o.pause(); });
+    if(a.dataset.started) return; if(+a.dataset.left<=0){ a.pause(); return; } a.dataset.started = 1; });
+  a.addEventListener('ended', ()=>{ delete a.dataset.started; a.dataset.left = +a.dataset.left - 1; const n = +a.dataset.left;
+    lab.textContent = n>0 ? 'Còn '+n+' lượt nghe' : 'Đã hết lượt nghe'; if(n<=0){ a.controls = false; a.closest('.aud').classList.add('used'); } else a.currentTime = 0; });
+});
+document.getElementById('q2').innerHTML = Q2.map((q,i)=>`<div class="q"><div class="qt"><span>${i+1}.</span>${esc(q[0])}</div>${opts('g'+(i+1), q[1])}</div>`).join('');
+document.getElementById('q3').innerHTML = Q3.map((q,i)=>`<div class="q"><div class="doc">${q[0]}</div><div class="qt"><span>${i+1}.</span>${esc(q[1])}</div>${opts('c'+(i+1), q[2])}</div>`).join('');
+
+const wr = document.getElementById('wr'), wc = document.getElementById('wc');
+const words = () => wr.value.trim().split(/\s+/).filter(Boolean).length;
+const pick = n => (document.querySelector(`input[name="${n}"]:checked`)||{}).value || '-';
+function progress(){
+  let n = 0; for(let i=1;i<=N1;i++) if(pick('l'+i)!=='-') n++; for(let i=1;i<=10;i++) if(pick('g'+i)!=='-') n++; for(let i=1;i<=5;i++) if(pick('c'+i)!=='-') n++;
+  const w = words(); n += Math.min(1, w/WMIN);
+  document.getElementById('bar').style.width = (n/(N1+16)*100) + '%';
+  wc.textContent = w + ' mot' + (w>1?'s':''); wc.className = 'wc ' + (w===0?'':(w>=WMIN&&w<=WMAX?'ok':'bad'));
+}
+document.getElementById('tf').addEventListener('input', progress);
+
+let left = 30*60; const tm = document.getElementById('timer');
+const tick = setInterval(()=>{ left = Math.max(0, left-1); const m = Math.floor(left/60), s = left%60;
+  tm.textContent = '⏱ ' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0'); tm.classList.toggle('warn', left < 300);
+  if(!left){ clearInterval(tick); tm.textContent = '⏱ Hết giờ – hãy nộp bài'; } }, 1000);
+const t0 = Date.now();
+
+document.getElementById('tf').addEventListener('submit', async e => {
+  e.preventDefault();
+  const er = document.getElementById('er'), nm = document.getElementById('nm').value.trim(), ph = document.getElementById('ph').value.trim();
+  const miss = []; for(let i=1;i<=N1;i++) if(pick('l'+i)==='-') miss.push('1.'+i); for(let i=1;i<=10;i++) if(pick('g'+i)==='-') miss.push('2.'+i); for(let i=1;i<=5;i++) if(pick('c'+i)==='-') miss.push('3.'+i);
+  if(!nm || !ph){ er.hidden = false; er.textContent = 'Vui lòng điền họ tên và số điện thoại ở đầu bài.'; document.getElementById('nm').focus(); return; }
+  if(miss.length && !confirm('Bạn chưa làm các câu: ' + miss.join(', ') + '. Vẫn nộp bài?')) return;
+  const p1 = Array.from({length:N1},(_,i)=>(i+1)+pick('l'+(i+1))).join(' '), p2 = Array.from({length:10},(_,i)=>(i+1)+pick('g'+(i+1))).join(' '), p3 = Array.from({length:5},(_,i)=>(i+1)+pick('c'+(i+1))).join(' ');
+  const mins = Math.round((Date.now()-t0)/60000);
+  let s1 = 0, s2 = 0, s3 = 0; if(AUTO1){ let c = 0; for(let i=0;i<N1;i++) if(pick('l'+(i+1))===KEY1[i]) c++; s1 = Math.round(c*10/N1*2)/2; } for(let i=0;i<10;i++) if(pick('g'+(i+1))===KEY2[i]) s2++; for(let i=0;i<5;i++) if(pick('c'+(i+1))===KEY3[i]) s3 += 2;
+  const note = `TEST A1 · Điểm tự chấm: ${AUTO1?'Nghe '+s1+'/10 · ':''}Ngữ pháp ${s2}/10 · Đọc hiểu ${s3}/10 · Email: ${document.getElementById('em').value.trim()||'-'} · Đã học: ${document.getElementById('lv').value.trim()||'-'} · Thời gian: ${mins} phút\n${N1?'P1 (nghe): '+p1+'\n':''}P2: ${p2}\nP3: ${p3}\nP4 – cần chấm (${words()} mots): ${wr.value.trim()}`;
+  const b = document.getElementById('sb'); b.disabled = true; b.textContent = 'Đang gửi…'; er.hidden = true;
+  try{
+    await fetch(FORM_URL, {method:'POST', mode:'no-cors', body: JSON.stringify({name:nm, phone:ph, course:'Test trình độ A1 (online)', time:new Date().toLocaleString('vi-VN'), note})});
+    clearInterval(tick); grade(s1, s2, s3);
+  }catch(err){ b.disabled = false; b.textContent = 'Nộp bài test →'; er.hidden = false; er.textContent = 'Không gửi được, bạn kiểm tra mạng rồi thử lại nhé.'; }
+});
+function mark(name, key){
+  document.querySelectorAll(`input[name="${name}"]`).forEach(inp=>{ const o = inp.closest('.opt');
+    if(inp.value===key) o.classList.add('right'); else if(inp.checked) o.classList.add('wrong'); });
+  const q = document.querySelector(`input[name="${name}"]`).closest('.sq, .q'), ok = pick(name)===key;
+  q.insertAdjacentHTML('beforeend', `<div class="res ${ok?'ok':'no'}">${ok?'✓ Đúng':'✗ Đáp án đúng: '+key}</div>`);
+}
+function grade(s1, s2, s3){
+  if(AUTO1) for(let i=0;i<N1;i++) mark('l'+(i+1), KEY1[i]);
+  for(let i=0;i<10;i++) mark('g'+(i+1), KEY2[i]); for(let i=0;i<5;i++) mark('c'+(i+1), KEY3[i]);
+  const f = document.getElementById('tf'); f.classList.add('graded'); f.hidden = true;
+  document.getElementById('sb').closest('.card').hidden = true; wr.readOnly = true;
+  const tot = AUTO1 ? s1+s2+s3 : s2+s3, max = AUTO1 ? 30 : 20, r = tot/max;
+  document.getElementById('sc').innerHTML = `${AUTO1?`<div><b>${s1}/10</b><span>Nghe hiểu</span></div>`:''}<div><b>${s2}/10</b><span>Ngữ pháp & từ vựng</span></div><div><b>${s3}/10</b><span>Đọc hiểu</span></div><div class="tot"><b>${tot}/${max}</b><span>Phần trắc nghiệm · ${r>=.7?'Nền tảng A1 khá tốt, có thể học tiếp A2':r>=.4?'Đang học A1, nên củng cố thêm':'Nên bắt đầu từ A0 – A1'}</span></div>`;
+  document.getElementById('ok').hidden = false; window.scrollTo({top:0, behavior:'smooth'});
+  document.getElementById('rv').onclick = () => { f.hidden = false; f.scrollIntoView({behavior:'smooth'}); };
+}
+</script>
+</body>
+</html>
