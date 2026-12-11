@@ -99,3 +99,57 @@ Tất cả từ Pexels (giấy phép Pexels, dùng miễn phí):
 - v-eleve.jpg — Pexels https://www.pexels.com/photo/31155018/
 - v-etudiant.jpg — Pexels https://www.pexels.com/photo/8199161/
 - v-arobase.jpg — ami tự vẽ (ký hiệu @ trên nền xanh ngọc)
+
+
+## Unité 2 · Leçon 3–5 · từ vựng và cahier (hoc.html)
+- v-medecin.jpg — Pexels https://www.pexels.com/photo/15962798/
+- v-infirmier.jpg — Pexels https://www.pexels.com/photo/6097985/
+- v-ingenieur.jpg — Pexels https://www.pexels.com/photo/28101526/
+- v-avocat.jpg — Pexels https://www.pexels.com/photo/8112112/
+- v-cuisinier.jpg — Pexels https://www.pexels.com/photo/24357593/
+- v-serveur.jpg — Pexels https://www.pexels.com/photo/6817136/
+- v-vendeur.jpg — Pexels https://www.pexels.com/photo/8422717/
+- v-journaliste.jpg — Pexels https://www.pexels.com/photo/33317197/
+- v-architecte.jpg — Pexels https://www.pexels.com/photo/9616959/
+- v-photographe.jpg — Pexels https://www.pexels.com/photo/16135635/
+- v-chanteur.jpg — Pexels https://www.pexels.com/photo/1625355/
+- v-acteur.jpg — Pexels https://www.pexels.com/photo/6895804/
+- v-employe.jpg — Pexels https://www.pexels.com/photo/8691820/
+- v-ville.jpg — Pexels https://www.pexels.com/photo/12666339/
+- v-capitale.jpg — Pexels https://www.pexels.com/photo/17976859/
+- v-quartier.jpg — Pexels https://www.pexels.com/photo/7937280/
+- v-rue.jpg — Pexels https://www.pexels.com/photo/19975678/
+- v-appartement.jpg — Pexels https://www.pexels.com/photo/9494898/
+- v-maison.jpg — Pexels https://www.pexels.com/photo/20296321/
+- v-immeuble.jpg — Pexels https://www.pexels.com/photo/9308434/
+- v-campagne.jpg — Pexels https://www.pexels.com/photo/33777987/
+- v-mer.jpg — Pexels https://www.pexels.com/photo/13370660/
+- v-montagne.jpg — Pexels https://www.pexels.com/photo/12393620/
+- v-centre-ville.jpg — Pexels https://www.pexels.com/photo/16438456/
+- v-banlieue.jpg — Pexels https://www.pexels.com/photo/14672017/
+- v-formulaire.jpg — Pexels https://www.pexels.com/photo/7567551/
+- v-carte-de-visite.jpg — Pexels https://www.pexels.com/photo/5706020/
+- v-printemps.jpg — Pexels https://www.pexels.com/photo/16000943/
+- v-ete.jpg — Pexels https://www.pexels.com/photo/5215756/
+- v-automne.jpg — Pexels https://www.pexels.com/photo/29013344/
+- v-hiver.jpg — Pexels https://www.pexels.com/photo/35713204/
+- v-anniversaire.jpg — Pexels https://www.pexels.com/photo/7155966/
+- v-gateau.jpg — Pexels https://www.pexels.com/photo/33759172/
+- v-bougie.jpg — Pexels https://www.pexels.com/photo/12065625/
+- v-cadeau.jpg — Pexels https://www.pexels.com/photo/1666070/
+- v-fete.jpg — Pexels https://www.pexels.com/photo/30682919/
+- v-ballon.jpg — Pexels https://www.pexels.com/photo/574282/
+- v-carte.jpg — Pexels https://www.pexels.com/photo/6366721/
+- v-drapeau-viet-nam.jpg — Wikimedia Commons, Flag of Vietnam.svg (public domain) https://commons.wikimedia.org/wiki/File:Flag_of_Vietnam.svg
+- v-drapeau-france.jpg — Wikimedia Commons, Flag of France.svg (public domain) https://commons.wikimedia.org/wiki/File:Flag_of_France.svg
+- v-drapeau-belgique.jpg — Wikimedia Commons, Flag of Belgium.svg (public domain) https://commons.wikimedia.org/wiki/File:Flag_of_Belgium.svg
+- v-drapeau-suisse.jpg — Wikimedia Commons, Flag of Switzerland.svg (public domain) https://commons.wikimedia.org/wiki/File:Flag_of_Switzerland.svg
+- v-drapeau-canada.jpg — Wikimedia Commons, Flag of Canada.svg (public domain) https://commons.wikimedia.org/wiki/File:Flag_of_Canada.svg
+- v-drapeau-italie.jpg — Wikimedia Commons, Flag of Italy.svg (public domain) https://commons.wikimedia.org/wiki/File:Flag_of_Italy.svg
+- v-drapeau-espagne.jpg — Wikimedia Commons, Flag of Spain.svg (public domain) https://commons.wikimedia.org/wiki/File:Flag_of_Spain.svg
+- v-drapeau-allemagne.jpg — Wikimedia Commons, Flag of Germany.svg (public domain) https://commons.wikimedia.org/wiki/File:Flag_of_Germany.svg
+- v-drapeau-angleterre.jpg — Wikimedia Commons, Flag of England.svg (public domain) https://commons.wikimedia.org/wiki/File:Flag_of_England.svg
+- v-drapeau-chine.jpg — Wikimedia Commons, Flag of the People's Republic of China.svg (public domain) https://commons.wikimedia.org/wiki/File:Flag_of_the_People's_Republic_of_China.svg
+- v-drapeau-japon.jpg — Wikimedia Commons, Flag of Japan.svg (public domain) https://commons.wikimedia.org/wiki/File:Flag_of_Japan.svg
+- v-drapeau-coree.jpg — Wikimedia Commons, Flag of South Korea.svg (public domain) https://commons.wikimedia.org/wiki/File:Flag_of_South_Korea.svg
+- v-drapeau-etats-unis.jpg — Wikimedia Commons, Flag of the United States.svg (public domain) https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States.svg
