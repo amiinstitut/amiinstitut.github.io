@@ -1170,7 +1170,7 @@ const AUDIO_PHRASES = ["bonjour","Bonjour, madame !","bonsoir","Bonsoir, monsieu
 */
 const LESSON_LEVELS = [
  {id:'A1', name:'A1 · Sơ cấp', sub:'Bắt đầu từ con số 0 · 30 buổi', desc:'Chào hỏi, giới thiệu bản thân, gia đình, thành phố, mua sắm, ăn uống, kể chuyện đơn giản. Mục tiêu: thi đỗ DELF A1 / TCF A1.'},
- {id:'A2', name:'A2 · Sơ cấp nâng cao', sub:'Sắp ra mắt', soon:true, desc:'Nói về quá khứ, kế hoạch, so sánh, đưa ra ý kiến trong các tình huống hằng ngày. Mục tiêu: DELF A2 / TCF A2.'},
+ {id:'A2', name:'A2 · Sơ cấp nâng cao', sub:'Unité 1–2 đã có · đang cập nhật', desc:'Nói về quá khứ, kế hoạch, so sánh, đưa ra ý kiến trong các tình huống hằng ngày. Mục tiêu: DELF A2 / TCF A2.'},
  {id:'B1', name:'B1 · Trung cấp', sub:'Sắp ra mắt', soon:true, desc:'Giao tiếp độc lập, trình bày quan điểm, viết thư và bài luận ngắn. Mục tiêu: DELF B1 / TCF B1.'}
 ];
 
@@ -4179,6 +4179,594 @@ const CAHIER = {
  ]}
 };
 
+/* ================= A2 ================= */
+const UNITS_A2 = [
+ {n:1, fr:'La vie étudiante', vi:'Cuộc sống sinh viên'},
+ {n:2, fr:'Il était une fois…', vi:'Truyện kể, truyền thuyết, tin vặt'}
+];
+const LESSONS_A2 = [
+/* ---------------- A2 · Unité 1 ---------------- */
+{id:'a2-01', s:31, unit:1, lc:'Leçon 1', title:'En pleine période d’examens', vi:'Nói việc đang làm: thì hiện tại tiếp diễn', theme:'teal',
+ goals:['Nói mình và bạn bè đang làm gì ngay lúc này','Từ chối lời mời một cách khéo léo vì đang bận','Dùng cấu trúc être en train de + động từ nguyên mẫu','Nói chuyện về mùa thi ở trường đại học'],
+ vocab:[['§','Mùa thi · Les examens'],['un examen','kỳ thi, bài thi'],['un partiel','bài thi giữa / cuối kỳ (đại học)'],['réviser','ôn bài'],['les révisions','việc ôn tập'],['une fiche de révision','phiếu tóm tắt để ôn'],['un exposé','bài thuyết trình'],['un mémoire','luận văn'],['rendre un devoir','nộp bài'],['la date limite','hạn chót'],['rattraper un cours','học bù một buổi'],['une note','điểm số'],['réussir un examen','thi đỗ'],['rater un examen','thi trượt'],
+  ['§','Ở trường · À la fac'],['la fac','trường đại học (thân mật)'],['un amphi','giảng đường lớn'],['un TD (travaux dirigés)','giờ bài tập, thảo luận'],['un camarade de classe','bạn cùng lớp'],['un groupe de travail','nhóm học'],['prendre des notes','ghi chép'],['photocopier','photo tài liệu'],
+  ['§','Cảm xúc · Les émotions'],['stressé / stressée','căng thẳng'],['débordé / débordée','ngập việc'],['épuisé / épuisée','kiệt sức'],['motivé / motivée','có động lực'],['concentré / concentrée','tập trung'],['avoir la tête ailleurs','đầu óc để đâu đâu'],
+  ['§','Từ chối khéo · Refuser poliment'],['Désolé, je ne peux pas.','Xin lỗi, mình không đi được.'],['Une autre fois ?','Để dịp khác nhé?'],['Je suis pris / prise ce soir.','Tối nay mình bận rồi.'],['Ce n’est pas le bon moment.','Bây giờ không phải lúc.']],
+ grammar:[
+  {h:'Être en train de + động từ nguyên mẫu', p:'Diễn tả hành động đang diễn ra ngay lúc nói (giống “đang” trong tiếng Việt). Chia être ở hiện tại + en train de + động từ nguyên mẫu. Trước nguyên âm: en train d’écrire.', ex:[['Je suis en train de réviser.','Mình đang ôn bài.'],['Elle est en train d’écrire son mémoire.','Cô ấy đang viết luận văn.'],['Nous sommes en train de préparer un exposé.','Bọn mình đang chuẩn bị bài thuyết trình.'],['Qu’est-ce que tu es en train de faire ?','Bạn đang làm gì thế?']]},
+  {h:'Động từ phản thân với en train de', p:'Đại từ phản thân đứng ngay trước động từ nguyên mẫu và đổi theo chủ ngữ: je suis en train de me préparer, tu es en train de te reposer, nous sommes en train de nous organiser.', ex:[['Je suis en train de me préparer.','Mình đang chuẩn bị.'],['Ils sont en train de s’organiser.','Họ đang sắp xếp với nhau.'],['Tu es en train de te reposer ?','Bạn đang nghỉ à?']]},
+  {h:'Phủ định và khi nào không cần en train de', p:'Phủ định bao quanh être: Je ne suis pas en train de dormir ! Thì hiện tại thường cũng có nghĩa “đang”; en train de dùng khi muốn nhấn mạnh hành động đang dở dang, nhất là khi giải thích vì sao mình bận.', ex:[['Je ne suis pas en train de dormir, je réfléchis !','Mình không ngủ đâu, mình đang suy nghĩ!'],['Désolée, je suis en train de rendre mon devoir.','Xin lỗi, mình đang nộp bài.'],['Il travaille. = Il est en train de travailler.','Anh ấy (đang) làm việc.']]}],
+ dialogue:{title:'Nhóm chat lớp tối trước kỳ thi', lines:[
+  ['Hugo','Salut tout le monde ! On va au café ce soir ?','Chào cả nhà! Tối nay đi cà phê không?'],
+  ['Linh','Désolée, Hugo, je suis en train de réviser pour le partiel de lundi.','Xin lỗi Hugo, mình đang ôn cho bài thi thứ Hai.'],
+  ['Hugo','Encore ? Et toi, Karim ?','Lại ôn à? Còn Karim?'],
+  ['Karim','Moi, je suis en train d’écrire mon exposé. La date limite, c’est demain !','Mình đang viết bài thuyết trình. Hạn chót là ngày mai!'],
+  ['Hugo','Et Sophie ? Elle ne répond pas.','Còn Sophie? Cô ấy không trả lời.'],
+  ['Linh','Elle est en train de photocopier les notes à la BU.','Cô ấy đang photo bài ghi ở thư viện.'],
+  ['Hugo','Vous êtes tous débordés…','Các bạn đều ngập việc hết…'],
+  ['Karim','Et toi, qu’est-ce que tu es en train de faire ?','Còn bạn, bạn đang làm gì?'],
+  ['Hugo','Euh… je suis en train de regarder une série.','Ờ… mình đang xem phim bộ.'],
+  ['Linh','Hugo ! Le partiel, c’est pour toi aussi !','Hugo! Bài thi cũng là của bạn đấy!'],
+  ['Hugo','D’accord, d’accord… Je ne suis plus en train de regarder la série !','Được rồi… mình không xem phim nữa đâu!']]},
+ ex:[
+  {t:'mcq', say:'Je suis en train de réviser.', q:'Người nói đang làm gì?', o:['Đang ôn bài','Sắp ôn bài','Vừa ôn bài xong'], a:0},
+  {t:'mcq', say:'Elle est en train de rendre son devoir.', q:'Cô ấy đang làm gì?', o:['Chép bài','Nộp bài','Sửa bài'], a:1},
+  {t:'mcq', q:'Nous ___ en train de préparer l’exposé.', o:['sommes','avons','allons'], a:0},
+  {t:'mcq', q:'Ils sont en train ___ écrire.', o:['de','d’','à'], a:1},
+  {t:'mcq', q:'Chọn câu đúng:', o:['Je suis en train de me reposer.','Je suis en train de te reposer.','Je me suis en train de reposer.'], a:0},
+  {t:'mcq', q:'“Je suis débordé” nghĩa là:', o:['Tôi đang rảnh','Tôi ngập việc','Tôi chán'], a:1},
+  {t:'mcq', q:'Bạn muốn từ chối khéo một lời mời:', o:['Non, je déteste ça.','Désolé, je suis pris ce soir. Une autre fois ?','Je suis en train de sortir.'], a:1},
+  {t:'fill', q:'Tu ___ en train de travailler ? (être)', a:['es']},
+  {t:'fill', q:'Vous êtes en train ___ prendre des notes ?', a:['de']},
+  {t:'fill', q:'Je ne ___ pas en train de dormir ! (être)', a:['suis']},
+  {t:'fill', q:'Elles sont en train de ___ préparer. (se)', a:['se']},
+  {t:'order', a:'Qu’est-ce que tu es en train de faire ?', vi:'Bạn đang làm gì thế?'},
+  {t:'order', a:'Je suis en train de réviser pour le partiel.', vi:'Mình đang ôn cho bài thi.'},
+  {t:'match', pairs:[['réviser','ôn bài'],['rendre un devoir','nộp bài'],['un amphi','giảng đường'],['la date limite','hạn chót'],['épuisé','kiệt sức']]}]},
+
+{id:'a2-02', s:32, unit:1, lc:'Leçon 2', title:'Mon campus, mes potes', vi:'Giới thiệu người và nơi chốn: qui, que, où', theme:'teal',
+ goals:['Giới thiệu bạn cùng phòng, thầy cô và các địa điểm trong trường','Nối hai câu bằng đại từ quan hệ qui, que, où','Định nghĩa một người hoặc một nơi mà không cần nhớ tên','Nói về đời sống ký túc xá'],
+ vocab:[['§','Nơi ở sinh viên · Le logement étudiant'],['une résidence universitaire','ký túc xá'],['une chambre individuelle','phòng đơn'],['un / une colocataire','bạn ở ghép'],['une coloc','căn hộ ở ghép (thân mật)'],['une cuisine commune','bếp chung'],['une laverie','phòng giặt'],['le règlement','nội quy'],
+  ['§','Địa điểm trong trường · Sur le campus'],['la BU (bibliothèque universitaire)','thư viện trường'],['le resto U','căng tin trường'],['une salle informatique','phòng máy tính'],['le secrétariat','văn phòng khoa'],['le bureau des relations internationales','phòng quan hệ quốc tế'],['un gymnase','nhà thể chất'],['une salle d’étude','phòng tự học'],
+  ['§','Con người · Les gens'],['un pote','bạn thân (thân mật)'],['un / une camarade','bạn cùng lớp'],['un étudiant étranger','sinh viên nước ngoài'],['un / une prof','giáo viên (thân mật)'],['un directeur / une directrice d’études','người phụ trách đào tạo'],['un tuteur / une tutrice','người kèm học'],['un / une nouvel(le) arrivant(e)','người mới đến'],
+  ['§','Hoạt động · Les activités'],['un club','câu lạc bộ'],['une association étudiante','hội sinh viên'],['s’inscrire à','đăng ký vào'],['faire partie de','là thành viên của'],['une soirée d’intégration','tiệc chào tân sinh viên'],['se faire des amis','kết bạn']],
+ grammar:[
+  {h:'Qui – thay cho chủ ngữ', p:'Qui thay cho người hoặc vật đã nhắc trước đó và làm CHỦ NGỮ của động từ theo sau. Ngay sau qui thường là một động từ. Qui không bao giờ rút gọn thành qu’.', ex:[['J’ai une colocataire. Elle vient du Japon. → J’ai une colocataire qui vient du Japon.','Mình có bạn cùng phòng (người mà) đến từ Nhật.'],['C’est un club qui organise des soirées.','Đó là câu lạc bộ (mà) tổ chức các buổi tiệc.'],['Le prof qui parle là-bas, c’est M. Leroy.','Thầy đang nói đằng kia là thầy Leroy.']]},
+  {h:'Que – thay cho tân ngữ', p:'Que thay cho người hoặc vật và làm TÂN NGỮ (bổ ngữ trực tiếp) của động từ theo sau. Sau que thường có một chủ ngữ mới (je, tu, on…). Trước nguyên âm: qu’.', ex:[['C’est la prof que j’adore.','Đó là cô giáo mà mình rất thích.'],['Le livre qu’on cherche est à la BU.','Cuốn sách mà bọn mình tìm có ở thư viện.'],['Voici le pote que j’ai rencontré au club.','Đây là người bạn mà mình quen ở câu lạc bộ.']]},
+  {h:'Où – thay cho nơi chốn (và thời gian)', p:'Où thay cho một nơi chốn: “nơi mà”. Cũng dùng cho thời gian: le jour où…, l’année où… (ngày mà, năm mà).', ex:[['C’est la salle où on fait les TD.','Đây là phòng nơi bọn mình học giờ bài tập.'],['La laverie où je lave mon linge est au sous-sol.','Phòng giặt nơi mình giặt đồ nằm ở tầng hầm.'],['Je me souviens du jour où je suis arrivée.','Mình nhớ cái ngày mà mình đến đây.']]}],
+ dialogue:{title:'Dẫn tân sinh viên đi một vòng ký túc xá', lines:[
+  ['Thảo','Bienvenue, Lucas ! Je suis Thảo, ta tutrice.','Chào mừng Lucas! Mình là Thảo, người kèm học của bạn.'],
+  ['Lucas','Merci ! C’est grand ici…','Cảm ơn! Ở đây rộng quá…'],
+  ['Thảo','Voilà la cuisine commune. C’est l’endroit où tout le monde se retrouve le soir.','Đây là bếp chung. Đó là nơi mọi người gặp nhau buổi tối.'],
+  ['Lucas','Et la fille qui fait la cuisine, c’est qui ?','Còn cô gái đang nấu ăn kia là ai?'],
+  ['Thảo','C’est Aiko, une étudiante qui vient de Tokyo. Elle fait des ramens que tout le monde adore !','Đó là Aiko, sinh viên đến từ Tokyo. Cô ấy nấu mì ramen mà ai cũng mê!'],
+  ['Lucas','Super ! Et là, c’est quoi ?','Tuyệt! Còn đằng kia là gì?'],
+  ['Thảo','C’est la laverie. Attention, c’est une machine qui ne marche pas bien.','Đó là phòng giặt. Cẩn thận, có một cái máy chạy không tốt.'],
+  ['Lucas','D’accord. Et où est-ce qu’on peut travailler au calme ?','Được rồi. Thế có thể học yên tĩnh ở đâu?'],
+  ['Thảo','Il y a une salle d’étude au premier étage. C’est la salle que je préfère.','Có phòng tự học ở tầng một. Đó là phòng mình thích nhất.'],
+  ['Lucas','Parfait. Et le club de foot que tu m’as conseillé ?','Hoàn hảo. Còn câu lạc bộ bóng đá mà bạn khuyên mình?'],
+  ['Thảo','Les inscriptions sont au gymnase, jeudi. Je viens avec toi !','Đăng ký ở nhà thể chất vào thứ Năm. Mình đi cùng bạn!']]},
+ ex:[
+  {t:'mcq', say:'C’est une étudiante qui vient de Tokyo.', q:'Bạn nghe thấy gì?', o:['Một sinh viên đến từ Tokyo','Một sinh viên sắp đi Tokyo','Một sinh viên thích Tokyo'], a:0},
+  {t:'mcq', q:'C’est la salle ___ on fait les TD.', o:['qui','que','où'], a:2},
+  {t:'mcq', q:'J’ai un colocataire ___ parle trois langues.', o:['qui','que','où'], a:0},
+  {t:'mcq', q:'C’est le livre ___ je cherche.', o:['qui','que','où'], a:1},
+  {t:'mcq', q:'Chọn câu đúng:', o:['C’est la prof qu’elle est sympa.','C’est la prof qui est sympa.','C’est la prof où est sympa.'], a:1},
+  {t:'mcq', q:'“Le resto U” là:', o:['Căng tin trường','Nhà hàng sang trọng','Phòng giặt'], a:0},
+  {t:'mcq', q:'Le jour ___ je suis arrivé, il pleuvait.', o:['que','où','qui'], a:1},
+  {t:'fill', q:'C’est un club ___ organise des soirées.', a:['qui']},
+  {t:'fill', q:'La BU est l’endroit ___ je travaille le mieux.', a:['où','ou']},
+  {t:'fill', q:'Le pote ___ j’ai invité arrive à 20 h.', a:['que']},
+  {t:'fill', q:'C’est la chanson ___ on écoute tout le temps.', a:['qu’','qu\'']},
+  {t:'order', a:'C’est la salle où on fait les TD.', vi:'Đây là phòng nơi bọn mình học giờ bài tập.'},
+  {t:'order', a:'J’ai une colocataire qui vient du Japon.', vi:'Mình có bạn cùng phòng đến từ Nhật.'},
+  {t:'match', pairs:[['la BU','thư viện trường'],['un / une colocataire','bạn ở ghép'],['la laverie','phòng giặt'],['s’inscrire à','đăng ký vào'],['un pote','bạn thân']]}]},
+
+{id:'a2-03', s:33, unit:1, lc:'Leçon 3', title:'Après le diplôme', vi:'Nói dự định tương lai: thì tương lai đơn', theme:'teal',
+ goals:['Nói dự định sau khi tốt nghiệp','Chia thì tương lai đơn (futur simple), kể cả động từ bất quy tắc','Đặt mốc thời gian: quand / dès que + tương lai, dans + khoảng thời gian','Phân biệt dự định chắc chắn và điều có thể xảy ra'],
+ vocab:[['§','Tốt nghiệp · Le diplôme'],['obtenir son diplôme','lấy bằng'],['la remise des diplômes','lễ trao bằng'],['une licence','bằng cử nhân'],['un master','bằng thạc sĩ'],['un doctorat','bằng tiến sĩ'],['une bourse','học bổng'],['un dossier de candidature','hồ sơ ứng tuyển'],
+  ['§','Bước tiếp theo · La suite'],['un stage','kỳ thực tập'],['un stagiaire / une stagiaire','thực tập sinh'],['une année de césure','năm nghỉ giữa (gap year)'],['postuler à','nộp đơn vào'],['un entretien','buổi phỏng vấn'],['un premier emploi','công việc đầu tiên'],['un CDD / un CDI','hợp đồng có thời hạn / không thời hạn'],['un volontariat','hoạt động tình nguyện dài hạn'],['partir à l’étranger','ra nước ngoài'],
+  ['§','Thời gian tương lai · Le futur'],['dans deux ans','hai năm nữa'],['l’année prochaine','năm sau'],['plus tard','sau này'],['un jour','một ngày nào đó'],['dès que','ngay khi'],['à partir de septembre','từ tháng Chín'],
+  ['§','Mức độ chắc chắn · Certitude'],['sûrement','chắc chắn'],['peut-être','có lẽ'],['j’espère','mình hy vọng'],['ça dépend de','còn tùy vào'],['avoir le projet de','có dự định']],
+ grammar:[
+  {h:'Futur simple: động từ đều', p:'Lấy động từ nguyên mẫu (bỏ -e cuối nếu là -re) + đuôi -ai, -as, -a, -ons, -ez, -ont. travailler → je travaillerai, finir → tu finiras, prendre → il prendra. Thì này dùng cho dự định, dự đoán, lời hứa.', ex:[['Je travaillerai à Paris.','Mình sẽ làm việc ở Paris.'],['Tu finiras ton master en juin.','Bạn sẽ học xong thạc sĩ vào tháng Sáu.'],['Nous partirons à l’étranger.','Bọn mình sẽ ra nước ngoài.'],['Ils prendront une année de césure.','Họ sẽ nghỉ một năm.']]},
+  {h:'Futur simple: động từ bất quy tắc', p:'Đuôi giống nhau, chỉ gốc thay đổi: être → ser-, avoir → aur-, aller → ir-, faire → fer-, pouvoir → pourr-, vouloir → voudr-, venir → viendr-, voir → verr-, savoir → saur-, devoir → devr-.', ex:[['Je serai professeure.','Mình sẽ làm giáo viên.'],['Nous aurons notre diplôme en juillet.','Bọn mình sẽ có bằng vào tháng Bảy.'],['Elle ira au Canada.','Cô ấy sẽ đi Canada.'],['Tu pourras venir à la remise des diplômes ?','Bạn sẽ đến dự lễ trao bằng được chứ?']]},
+  {h:'Quand / dès que + futur, dans + thời gian', p:'Khác tiếng Anh: sau quand (khi) và dès que (ngay khi), nếu nói về tương lai thì cũng dùng futur. Dans + khoảng thời gian = “… nữa” (tính từ bây giờ).', ex:[['Quand j’aurai mon diplôme, je chercherai un stage.','Khi có bằng, mình sẽ tìm chỗ thực tập.'],['Dès qu’elle sera à Lyon, elle m’appellera.','Ngay khi đến Lyon, cô ấy sẽ gọi cho mình.'],['Je partirai dans trois mois.','Ba tháng nữa mình sẽ đi.']]}],
+ dialogue:{title:'Ba sinh viên năm cuối nói về tương lai', lines:[
+  ['Nam','Dans six mois, on aura notre diplôme ! Vous ferez quoi après ?','Sáu tháng nữa là có bằng rồi! Các bạn sẽ làm gì sau đó?'],
+  ['Claire','Moi, je ferai un master à Montréal. J’ai déjà envoyé mon dossier.','Mình sẽ học thạc sĩ ở Montréal. Mình đã gửi hồ sơ rồi.'],
+  ['Nam','Génial ! Tu partiras quand ?','Tuyệt! Khi nào bạn đi?'],
+  ['Claire','Dès que j’aurai la réponse, je chercherai un logement. Je partirai sûrement en août.','Ngay khi có kết quả, mình sẽ tìm chỗ ở. Chắc mình sẽ đi vào tháng Tám.'],
+  ['Nam','Et toi, Mehdi ?','Còn bạn, Mehdi?'],
+  ['Mehdi','Moi, je prendrai une année de césure. Je voyagerai en Asie et je ferai du volontariat.','Mình sẽ nghỉ một năm. Mình sẽ đi du lịch châu Á và làm tình nguyện.'],
+  ['Claire','Tu viendras au Viêt Nam ?','Bạn sẽ đến Việt Nam chứ?'],
+  ['Mehdi','Bien sûr ! Nam, tu seras là ?','Tất nhiên! Nam, bạn sẽ ở đó chứ?'],
+  ['Nam','Peut-être. Je postulerai pour un stage à Hanoï. Quand je serai stagiaire, j’aurai moins de temps…','Có lẽ. Mình sẽ nộp đơn thực tập ở Hà Nội. Khi làm thực tập sinh, mình sẽ ít thời gian hơn…'],
+  ['Mehdi','Pas de problème. On mangera un phở ensemble le week-end !','Không sao. Cuối tuần mình sẽ cùng ăn phở!'],
+  ['Claire','Et un jour, on se retrouvera tous les trois à Paris. Promis ?','Và một ngày nào đó, cả ba ta sẽ gặp lại nhau ở Paris. Hứa nhé?']]},
+ ex:[
+  {t:'mcq', say:'Je ferai un master à Montréal.', q:'Người nói sẽ làm gì?', o:['Học thạc sĩ ở Montréal','Làm việc ở Montréal','Đi du lịch Montréal'], a:0},
+  {t:'mcq', say:'Je partirai dans trois mois.', q:'Khi nào người nói đi?', o:['Ba tháng trước','Ba tháng nữa','Trong suốt ba tháng'], a:1},
+  {t:'mcq', q:'Nous ___ notre diplôme en juillet. (avoir)', o:['aurons','avons','avrons'], a:0},
+  {t:'mcq', q:'Elle ___ au Canada l’année prochaine. (aller)', o:['allera','ira','va aller'], a:1},
+  {t:'mcq', q:'Quand je ___ à Paris, je t’appellerai.', o:['suis','serai','serais'], a:1},
+  {t:'mcq', q:'Futur của faire ở ngôi je là:', o:['je faisrai','je ferai','je fairai'], a:1},
+  {t:'mcq', q:'“Une année de césure” là:', o:['Năm cuối đại học','Năm nghỉ giữa quãng học','Năm thực tập'], a:1},
+  {t:'fill', q:'Tu ___ venir à la fête ? (pouvoir, futur)', a:['pourras']},
+  {t:'fill', q:'Je ___ professeure. (être, futur)', a:['serai']},
+  {t:'fill', q:'Ils ___ un stage. (chercher, futur)', a:['chercheront']},
+  {t:'fill', q:'___ qu’il aura la réponse, il partira. (ngay khi)', a:['Dès','Des']},
+  {t:'order', a:'Quand j’aurai mon diplôme, je chercherai un stage.', vi:'Khi có bằng, mình sẽ tìm chỗ thực tập.'},
+  {t:'order', a:'Nous partirons à l’étranger dans deux ans.', vi:'Hai năm nữa bọn mình sẽ ra nước ngoài.'},
+  {t:'match', pairs:[['être','je serai'],['avoir','j’aurai'],['aller','j’irai'],['faire','je ferai'],['venir','je viendrai']]}]},
+
+{id:'a2-04', s:33, unit:1, lc:'Atelier', atelier:true, title:'Écrire à un professeur', vi:'Viết email trang trọng cho giảng viên', theme:'teal',
+ goals:['Viết email lịch sự cho giảng viên: xin gia hạn, xin hẹn gặp','Dùng đúng câu mở đầu và câu kết trong email trang trọng','Trình bày lý do ngắn gọn, rõ ràng','Dùng futur simple để hứa hẹn'],
+ vocab:[['§','Mở đầu · Commencer'],['Madame, Monsieur,','Kính gửi Ông/Bà (không biết tên)'],['Chère Madame Martin,','Thưa cô Martin (đã quen)'],['Je me permets de vous écrire…','Em xin phép viết thư cho cô/thầy…'],['Je vous écris au sujet de…','Em viết thư về việc…'],['l’objet','tiêu đề email'],
+  ['§','Trình bày yêu cầu · Demander'],['Serait-il possible de… ?','Liệu có thể… không ạ?'],['un délai supplémentaire','thêm thời gian'],['reporter','hoãn, dời lại'],['un rendez-vous','cuộc hẹn'],['vos disponibilités','thời gian cô/thầy rảnh'],['un justificatif','giấy tờ chứng minh'],['un certificat médical','giấy khám bệnh'],
+  ['§','Kết thư · Terminer'],['Je vous remercie par avance.','Em xin cảm ơn trước.'],['Dans l’attente de votre réponse,','Trong khi chờ phản hồi của cô/thầy,'],['Je vous prie d’agréer mes salutations distinguées.','Trân trọng (rất trang trọng).'],['Cordialement,','Trân trọng,'],['Bien cordialement,','Trân trọng (thân thiện hơn),']],
+ dialogue:{title:'Email mẫu: xin gia hạn nộp bài', lines:[
+  ['Objet','Demande de délai – exposé de littérature','Tiêu đề: Xin gia hạn – bài thuyết trình văn học'],
+  ['Linh','Chère Madame Bernard,','Thưa cô Bernard,'],
+  ['Linh','Je me permets de vous écrire au sujet de l’exposé que je dois rendre vendredi.','Em xin phép viết thư cho cô về bài thuyết trình em phải nộp vào thứ Sáu.'],
+  ['Linh','Je suis malade depuis lundi et je suis en train de me soigner.','Em bị ốm từ thứ Hai và đang điều trị.'],
+  ['Linh','Serait-il possible d’avoir un délai supplémentaire de deux jours ?','Liệu em có thể xin thêm hai ngày không ạ?'],
+  ['Linh','Je vous enverrai l’exposé dimanche soir au plus tard, avec un certificat médical.','Em sẽ gửi cô bài chậm nhất là tối Chủ nhật, kèm giấy khám bệnh.'],
+  ['Linh','Je vous remercie par avance de votre compréhension.','Em xin cảm ơn cô trước vì đã thông cảm.'],
+  ['Linh','Bien cordialement,\nLinh Trần, groupe B','Trân trọng,\nTrần Linh, nhóm B']]},
+ write:{task:'Viết email (60–80 từ) cho thầy Dubois: bạn muốn xin một cuộc hẹn để hỏi về đề tài luận văn. Nêu lý do, đề xuất 2 thời điểm, cảm ơn và kết thư.',
+  model:'Objet : Demande de rendez-vous – mémoire\n\nMonsieur Dubois,\n\nJe me permets de vous écrire au sujet de mon mémoire. J’ai quelques questions sur le sujet que j’ai choisi.\nSerait-il possible de vous rencontrer cette semaine ? Je suis disponible mardi après-midi ou jeudi matin.\nJe vous remercie par avance.\n\nCordialement,\nNam Phạm, master 1'},
+ oral:[{task:'Gọi điện cho văn phòng khoa (secrétariat) để xin dời lịch thi vì bạn trùng lịch phỏng vấn thực tập.', model:'Bonjour, madame. Je m’appelle Nam Phạm, je suis en master 1.\nJe vous appelle au sujet de l’examen de jeudi. J’ai un entretien pour un stage le même jour.\nSerait-il possible de reporter mon examen ? Je vous enverrai la convocation de l’entreprise.\nMerci beaucoup, bonne journée !'}],
+ ex:[
+  {t:'mcq', q:'Bạn không biết tên người nhận. Mở đầu email thế nào?', o:['Salut !','Madame, Monsieur,','Cher ami,'], a:1},
+  {t:'mcq', q:'Câu nào lịch sự nhất để xin thêm thời gian?', o:['Je veux plus de temps.','Donnez-moi deux jours.','Serait-il possible d’avoir un délai supplémentaire ?'], a:2},
+  {t:'mcq', q:'“Je vous remercie par avance” dùng ở:', o:['Đầu email','Cuối email','Tiêu đề'], a:1},
+  {t:'mcq', q:'“Un justificatif” là:', o:['Giấy tờ chứng minh','Lời xin lỗi','Bài kiểm tra'], a:0},
+  {t:'mcq', q:'Kết thư phù hợp nhất với giảng viên:', o:['Bisous,','À plus !','Cordialement,'], a:2},
+  {t:'mcq', q:'“Je vous enverrai l’exposé dimanche.” Động từ ở thì:', o:['Hiện tại','Tương lai đơn','Quá khứ kép'], a:1},
+  {t:'fill', q:'Je me ___ de vous écrire au sujet de mon exposé.', a:['permets']},
+  {t:'fill', q:'Je vous écris au ___ de l’examen.', a:['sujet']},
+  {t:'fill', q:'Dans l’___ de votre réponse, …', a:['attente']},
+  {t:'order', a:'Je vous remercie par avance de votre réponse.', vi:'Em xin cảm ơn trước vì phản hồi của thầy/cô.'},
+  {t:'order', a:'Serait-il possible de reporter mon examen ?', vi:'Liệu có thể dời lịch thi của em không ạ?'},
+  {t:'match', pairs:[['reporter','hoãn, dời lại'],['un délai','thời hạn'],['vos disponibilités','thời gian rảnh của thầy/cô'],['l’objet','tiêu đề'],['Cordialement','Trân trọng']]}]},
+
+/* ---------------- A2 · Unité 2 ---------------- */
+{id:'a2-05', s:34, unit:2, lc:'Leçon 4', title:'Il était une fois', vi:'Tả bối cảnh trong truyện: thì imparfait', theme:'indigo',
+ goals:['Chia thì imparfait ở tất cả các ngôi','Tả bối cảnh, nhân vật, thời tiết trong một câu chuyện','Nói về thói quen trong quá khứ','Kể lại phần mở đầu của một truyện cổ tích'],
+ vocab:[['§','Truyện cổ tích · Les contes'],['un conte','truyện cổ tích'],['une légende','truyền thuyết'],['il était une fois…','ngày xửa ngày xưa…'],['un roi / une reine','vua / hoàng hậu'],['un prince / une princesse','hoàng tử / công chúa'],['un géant','người khổng lồ'],['un génie','thần (thần núi, thần nước)'],['une fée','bà tiên'],['un dragon','con rồng'],['un royaume','vương quốc'],['un palais','cung điện'],['magique','có phép thuật'],['puissant / puissante','hùng mạnh'],
+  ['§','Thiên nhiên · La nature'],['la montagne','núi'],['la mer','biển'],['une tempête','cơn bão'],['la pluie','mưa'],['les eaux montent','nước dâng lên'],['une inondation','lũ lụt'],
+  ['§','Động từ kể chuyện · Raconter'],['vivre','sống'],['régner','trị vì'],['épouser','cưới'],['se battre','đánh nhau'],['vaincre','đánh bại'],['se transformer en','biến thành'],['se venger','trả thù'],
+  ['§','Thói quen xưa · Autrefois'],['autrefois','ngày xưa'],['à cette époque','vào thời đó'],['chaque année','mỗi năm'],['d’habitude','thường thường']],
+ grammar:[
+  {h:'Imparfait: cách chia', p:'Lấy gốc của ngôi nous ở hiện tại (bỏ -ons) + đuôi -ais, -ais, -ait, -ions, -iez, -aient. nous finissons → je finissais, nous prenons → je prenais. Riêng être: j’étais, tu étais, il était, nous étions, vous étiez, ils étaient.', ex:[['Le roi avait une fille.','Nhà vua có một cô con gái.'],['Nous habitions près de la mer.','Chúng tôi sống gần biển.'],['Ils vivaient dans un palais.','Họ sống trong một cung điện.'],['Vous étiez petits.','Các bạn hồi đó còn nhỏ.']]},
+  {h:'Imparfait để tả bối cảnh', p:'Dùng imparfait để vẽ “phông nền” của câu chuyện: nơi chốn, thời tiết, ngoại hình, cảm xúc, tình huống đang diễn ra. Giống như mô tả một bức tranh, không có điểm bắt đầu hay kết thúc rõ ràng.', ex:[['Il était une fois une princesse qui était très belle.','Ngày xửa ngày xưa có một nàng công chúa rất xinh đẹp.'],['Il pleuvait et la mer était en colère.','Trời mưa và biển nổi giận.'],['Le génie de la montagne était fort et calme.','Thần núi mạnh mẽ và điềm tĩnh.']]},
+  {h:'Imparfait để nói thói quen trong quá khứ', p:'Một việc lặp lại nhiều lần trong quá khứ (hay làm, thường làm) cũng dùng imparfait, thường đi với chaque année, d’habitude, le soir, autrefois…', ex:[['Chaque année, le génie de la mer attaquait la montagne.','Năm nào thần nước cũng tấn công núi.'],['Autrefois, les enfants écoutaient les contes le soir.','Ngày xưa trẻ con nghe kể chuyện vào buổi tối.'],['Ma grand-mère racontait des légendes.','Bà tôi thường kể truyền thuyết.']]}],
+ dialogue:{title:'Linh kể chuyện Sơn Tinh – Thủy Tinh cho bạn Pháp', lines:[
+  ['Léo','Linh, tu connais une légende vietnamienne ?','Linh, bạn biết truyền thuyết Việt Nam nào không?'],
+  ['Linh','Oui ! Il était une fois un roi qui avait une fille très belle, la princesse Mị Nương.','Có chứ! Ngày xửa ngày xưa có một vị vua có cô con gái rất đẹp, công chúa Mị Nương.'],
+  ['Léo','Et elle cherchait un mari ?','Và cô ấy đang tìm chồng à?'],
+  ['Linh','Oui. Deux génies voulaient l’épouser. Le premier vivait dans la montagne, le deuxième vivait dans la mer.','Đúng. Hai vị thần muốn cưới cô. Vị thứ nhất sống trên núi, vị thứ hai sống dưới biển.'],
+  ['Léo','Ils étaient comment ?','Họ trông thế nào?'],
+  ['Linh','Le génie de la montagne était calme et très fort. Le génie de la mer était puissant mais il avait mauvais caractère.','Thần núi điềm tĩnh và rất khỏe. Thần nước hùng mạnh nhưng tính tình xấu.'],
+  ['Léo','Et la princesse, elle préférait qui ?','Còn công chúa thích ai hơn?'],
+  ['Linh','On ne sait pas ! C’est le génie de la montagne qui est arrivé le premier avec les cadeaux.','Không ai biết! Thần núi là người đến trước với sính lễ.'],
+  ['Léo','Et l’autre ?','Còn người kia?'],
+  ['Linh','Il était furieux. Et chaque année, il attaquait la montagne avec la pluie et les tempêtes.','Ông ta giận dữ. Và năm nào ông ta cũng tấn công núi bằng mưa và bão.'],
+  ['Léo','Ah, c’est pour ça qu’il y avait des inondations chaque année !','À, vì thế mà năm nào cũng có lũ lụt!']]},
+ ex:[
+  {t:'mcq', say:'Il était une fois un roi qui avait une fille.', q:'Câu chuyện bắt đầu với:', o:['Một vị vua có con gái','Một vị vua có con trai','Một nàng công chúa đi tìm vua'], a:0},
+  {t:'mcq', say:'Il pleuvait et la mer était en colère.', q:'Thời tiết thế nào?', o:['Trời nắng','Trời mưa, biển động','Trời tuyết'], a:1},
+  {t:'mcq', q:'Nous ___ près de la mer. (habiter)', o:['habitions','habitons','habitaient'], a:0},
+  {t:'mcq', q:'Imparfait của être ở ngôi ils:', o:['ils étaient','ils êtaient','ils sontaient'], a:0},
+  {t:'mcq', q:'Gốc imparfait của finir là:', o:['fin-','finiss-','finir-'], a:1},
+  {t:'mcq', q:'Chaque année, il ___ la montagne. (attaquer)', o:['a attaqué','attaquait','attaquera'], a:1},
+  {t:'mcq', q:'“Une légende” là:', o:['Truyền thuyết','Bài hát','Bản đồ'], a:0},
+  {t:'fill', q:'Le roi ___ une fille très belle. (avoir, imparfait)', a:['avait']},
+  {t:'fill', q:'Tu ___ petit à cette époque. (être, imparfait)', a:['étais','etais']},
+  {t:'fill', q:'Ils ___ dans un palais. (vivre, imparfait)', a:['vivaient']},
+  {t:'fill', q:'Autrefois, je ___ des contes le soir. (lire, imparfait)', a:['lisais']},
+  {t:'order', a:'Il était une fois une princesse très belle.', vi:'Ngày xửa ngày xưa có một nàng công chúa rất đẹp.'},
+  {t:'order', a:'Chaque année, il attaquait la montagne.', vi:'Năm nào ông ta cũng tấn công núi.'},
+  {t:'match', pairs:[['un conte','truyện cổ tích'],['un génie','vị thần'],['une tempête','cơn bão'],['épouser','cưới'],['autrefois','ngày xưa']]}]},
+
+{id:'a2-06', s:35, unit:2, lc:'Leçon 5', title:'Soudain…', vi:'Kể sự cố bất ngờ: passé composé hay imparfait', theme:'indigo',
+ goals:['Phân biệt bối cảnh (imparfait) và sự việc (passé composé)','Kể một sự cố bất ngờ theo trình tự','Dùng soudain, tout à coup, pendant que, au moment où','Hiểu một mẩu tin vặt (fait divers) ngắn'],
+ vocab:[['§','Tin vặt · Les faits divers'],['un fait divers','tin vặt, tin đời sống'],['un incident','sự cố'],['un témoin','nhân chứng'],['un passant / une passante','người qua đường'],['un conducteur / une conductrice','tài xế'],['un voleur / une voleuse','kẻ trộm'],['voler','lấy trộm'],['s’échapper','trốn thoát'],['retrouver','tìm lại được'],['poursuivre','đuổi theo'],['alerter','báo động, báo tin'],['les pompiers','lính cứu hỏa'],['la police','cảnh sát'],['un gardien / une gardienne','người trông giữ'],
+  ['§','Sở thú · Au zoo'],['un zoo','sở thú'],['une cage','cái chuồng'],['un singe','con khỉ'],['un perroquet','con vẹt'],['une banane','quả chuối'],
+  ['§','Từ nối kể chuyện · Raconter'],['soudain','đột nhiên'],['tout à coup','bỗng nhiên'],['pendant que','trong khi'],['au moment où','đúng lúc'],['heureusement','may mắn thay'],['malheureusement','không may'],['finalement','cuối cùng'],
+  ['§','Phản ứng · Réagir'],['Pas possible !','Không thể nào!'],['Quelle histoire !','Chuyện gì thế này!'],['J’ai eu peur.','Mình đã sợ.'],['On a beaucoup ri.','Bọn mình đã cười rất nhiều.']],
+ grammar:[
+  {h:'Imparfait = bối cảnh, passé composé = sự việc', p:'Trong một câu chuyện, imparfait tả tình huống đang diễn ra (phông nền), passé composé kể sự việc xảy ra một lần, có điểm bắt đầu hoặc kết thúc (hành động chính). Mẹo: hỏi “lúc đó đang thế nào?” → imparfait; “rồi chuyện gì xảy ra?” → passé composé.', ex:[['Il faisait beau quand le singe s’est échappé.','Trời đang đẹp thì con khỉ trốn ra.'],['Je lisais quand le téléphone a sonné.','Mình đang đọc sách thì điện thoại reo.'],['Les gens attendaient le bus. Tout à coup, un singe est monté.','Mọi người đang chờ xe buýt. Bỗng một con khỉ leo lên.']]},
+  {h:'Pendant que và au moment où', p:'Pendant que (trong khi) thường đi với imparfait vì nói về một khoảng thời gian. Au moment où (đúng lúc) đánh dấu thời điểm sự việc xảy ra, thường đi với passé composé.', ex:[['Pendant que le gardien dormait, le singe a ouvert la cage.','Trong khi người trông chuồng ngủ, con khỉ đã mở chuồng.'],['Au moment où le bus est parti, la police est arrivée.','Đúng lúc xe buýt chạy thì cảnh sát đến.']]},
+  {h:'Soudain, tout à coup: báo hiệu sự việc', p:'Soudain, tout à coup, à ce moment-là thường đứng đầu câu và báo cho người nghe: sự việc chính bắt đầu! Động từ sau đó dùng passé composé.', ex:[['Soudain, j’ai entendu un bruit.','Đột nhiên mình nghe một tiếng động.'],['Tout à coup, le conducteur a freiné.','Bỗng nhiên tài xế phanh gấp.'],['Heureusement, personne n’a été blessé.','May mắn thay, không ai bị thương.']]}],
+ dialogue:{title:'Con khỉ đi xe buýt', lines:[
+  ['Julie','Tu as lu le fait divers de ce matin ? C’est incroyable !','Bạn đọc tin vặt sáng nay chưa? Không thể tin được!'],
+  ['Minh','Non, qu’est-ce qui s’est passé ?','Chưa, chuyện gì xảy ra thế?'],
+  ['Julie','Hier matin, il faisait beau et le zoo était plein de visiteurs. Pendant que le gardien donnait à manger aux perroquets, un singe a ouvert sa cage !','Sáng qua trời đẹp, sở thú đông khách. Trong khi người trông chuồng cho vẹt ăn, một con khỉ đã mở chuồng!'],
+  ['Minh','Pas possible ! Et après ?','Không thể nào! Rồi sao?'],
+  ['Julie','Il est sorti du zoo. Devant l’entrée, des gens attendaient le bus. Tout à coup, le singe est monté dans le bus !','Nó ra khỏi sở thú. Trước cổng, mọi người đang chờ xe buýt. Bỗng nhiên con khỉ leo lên xe!'],
+  ['Minh','Et les passagers, ils avaient peur ?','Thế hành khách có sợ không?'],
+  ['Julie','Au début, oui. Mais le singe était très calme. Il s’est assis à côté d’une dame qui mangeait une banane.','Lúc đầu thì có. Nhưng con khỉ rất bình tĩnh. Nó ngồi cạnh một bà đang ăn chuối.'],
+  ['Minh','Ha ha ! Et le conducteur ?','Ha ha! Còn tài xế?'],
+  ['Julie','Il a arrêté le bus et il a alerté le zoo. Au moment où le gardien est arrivé, le singe dormait !','Ông dừng xe và báo cho sở thú. Đúng lúc người trông chuồng đến thì con khỉ đang ngủ!'],
+  ['Minh','Quelle histoire ! Heureusement, personne n’a été blessé.','Chuyện gì thế này! May là không ai bị thương.']]},
+ ex:[
+  {t:'mcq', say:'Je lisais quand le téléphone a sonné.', q:'Hành động nào là bối cảnh?', o:['Đọc sách','Điện thoại reo','Cả hai'], a:0},
+  {t:'mcq', say:'Soudain, j’ai entendu un bruit.', q:'Người nói kể gì?', o:['Một thói quen','Một sự việc bất ngờ','Một dự định'], a:1},
+  {t:'mcq', q:'Il ___ beau quand le singe s’est échappé.', o:['a fait','faisait','fera'], a:1},
+  {t:'mcq', q:'Les gens attendaient le bus. Tout à coup, un singe ___ dans le bus.', o:['montait','est monté','a monté'], a:1},
+  {t:'mcq', q:'Pendant que le gardien ___, le singe a ouvert la cage.', o:['a dormi','dormait','dort'], a:1},
+  {t:'mcq', q:'“Un témoin” là:', o:['Nhân chứng','Kẻ trộm','Cảnh sát'], a:0},
+  {t:'mcq', q:'Từ nào báo hiệu sự việc chính bắt đầu?', o:['d’habitude','tout à coup','autrefois'], a:1},
+  {t:'fill', q:'Je ___ (dormir) quand tu as appelé.', a:['dormais']},
+  {t:'fill', q:'Il pleuvait. Soudain, la lumière s’___ éteinte. (être)', a:['est']},
+  {t:'fill', q:'Quand je suis arrivée, il ___ beaucoup de monde. (y avoir: il ___)', a:['y avait']},
+  {t:'fill', q:'___ que je cuisinais, le chat a volé le poisson. (trong khi)', a:['Pendant']},
+  {t:'order', a:'Il faisait beau quand le singe s’est échappé.', vi:'Trời đang đẹp thì con khỉ trốn ra.'},
+  {t:'order', a:'Tout à coup, le conducteur a arrêté le bus.', vi:'Bỗng nhiên tài xế dừng xe buýt.'},
+  {t:'match', pairs:[['soudain','đột nhiên'],['heureusement','may mắn thay'],['s’échapper','trốn thoát'],['alerter','báo động'],['un passant','người qua đường']]}]},
+
+{id:'a2-07', s:36, unit:2, lc:'Leçon 6', title:'Personne ne m’avait prévenu !', vi:'Việc xảy ra trước một việc khác: plus-que-parfait', theme:'indigo',
+ goals:['Chia thì plus-que-parfait (quá khứ hoàn thành)','Kể việc đã xảy ra TRƯỚC một việc khác trong quá khứ','Giải thích nguyên nhân của một hiểu lầm','Nói cảm xúc khi bị bất ngờ'],
+ vocab:[['§','Bất ngờ · Les surprises'],['une fête surprise','tiệc bất ngờ'],['un secret','bí mật'],['garder un secret','giữ bí mật'],['prévenir','báo trước'],['découvrir','phát hiện'],['se douter de','nghi ngờ, đoán ra'],['faire semblant de','giả vờ'],['par erreur','do nhầm lẫn'],['un malentendu','sự hiểu lầm'],['un message vocal','tin nhắn thoại'],['envoyer à la mauvaise personne','gửi nhầm người'],['oublier','quên'],['se tromper','nhầm'],
+  ['§','Cảm xúc · Les sentiments'],['surpris / surprise','ngạc nhiên'],['gêné / gênée','ngượng'],['déçu / déçue','thất vọng'],['soulagé / soulagée','nhẹ nhõm'],['ému / émue','xúc động'],['vexé / vexée','phật ý'],['mort de rire','cười muốn xỉu'],
+  ['§','Mốc thời gian · Avant / déjà'],['déjà','đã… rồi'],['ne… pas encore','chưa'],['juste avant','ngay trước đó'],['la veille','hôm trước'],['quelques jours plus tôt','vài ngày trước đó']],
+ grammar:[
+  {h:'Plus-que-parfait: cách chia', p:'Trợ động từ avoir hoặc être ở IMPARFAIT + quá khứ phân từ. Chọn avoir hay être giống hệt passé composé (aller, venir, partir… và động từ phản thân dùng être, phân từ hòa hợp với chủ ngữ).', ex:[['J’avais oublié.','Mình đã quên (từ trước).'],['Elle était déjà partie.','Cô ấy đã đi rồi.'],['Nous avions préparé un gâteau.','Bọn mình đã chuẩn bị một cái bánh.'],['Ils s’étaient trompés.','Họ đã nhầm.']]},
+  {h:'Khi nào dùng plus-que-parfait', p:'Dùng cho một việc xảy ra TRƯỚC một việc khác cũng trong quá khứ. Trên trục thời gian: plus-que-parfait → passé composé → bây giờ. Thường dùng để giải thích nguyên nhân.', ex:[['Quand je suis arrivé, la fête avait déjà commencé.','Khi mình đến thì tiệc đã bắt đầu rồi.'],['Elle était déçue parce que personne ne l’avait prévenue.','Cô ấy thất vọng vì không ai báo trước cho cô.'],['J’ai retrouvé le livre que j’avais perdu.','Mình đã tìm lại cuốn sách mà mình đánh mất trước đó.']]},
+  {h:'Déjà và ne… pas encore với plus-que-parfait', p:'Déjà và pas encore đứng giữa trợ động từ và phân từ: il était déjà parti, je n’avais pas encore fini.', ex:[['Il était déjà parti.','Anh ấy đã đi mất rồi.'],['Je n’avais pas encore vu le message.','Mình vẫn chưa xem tin nhắn.'],['Tu avais déjà compris ?','Bạn đã đoán ra từ trước à?']]}],
+ dialogue:{title:'Bữa tiệc bất ngờ bị lộ', lines:[
+  ['An','Alors, la fête surprise pour Camille, c’était comment ?','Thế bữa tiệc bất ngờ cho Camille thế nào?'],
+  ['Bảo','Une catastrophe ! Quand Camille est arrivée, elle savait déjà tout.','Thảm họa! Khi Camille đến, cô ấy đã biết hết rồi.'],
+  ['An','Comment ça ? On avait tout organisé en secret !','Sao thế được? Bọn mình đã tổ chức hoàn toàn bí mật mà!'],
+  ['Bảo','Oui, mais la veille, Thomas avait envoyé un message vocal… à Camille, par erreur !','Ừ, nhưng hôm trước Thomas đã gửi một tin nhắn thoại… cho Camille, do nhầm!'],
+  ['An','Non ! Il s’était trompé de personne ?','Không! Cậu ấy gửi nhầm người à?'],
+  ['Bảo','Exactement. Il voulait écrire à Clément, mais il avait choisi Camille dans la liste.','Chính xác. Cậu ấy muốn nhắn cho Clément nhưng đã chọn nhầm Camille trong danh bạ.'],
+  ['An','Et Camille, elle était vexée ?','Thế Camille có phật ý không?'],
+  ['Bảo','Pas du tout ! Elle a fait semblant d’être surprise. Mais quand elle a vu le gâteau que nous avions préparé, elle était vraiment émue.','Không hề! Cô ấy giả vờ ngạc nhiên. Nhưng khi thấy cái bánh bọn mình đã chuẩn bị, cô ấy thật sự xúc động.'],
+  ['An','Et Thomas ?','Còn Thomas?'],
+  ['Bảo','Il était très gêné. Il a dit : « Personne ne m’avait prévenu que Camille était en haut de la liste ! »','Cậu ấy ngượng lắm. Cậu ấy nói: “Không ai báo trước cho mình là Camille nằm đầu danh bạ!”'],
+  ['An','Ha ha ! On était tous morts de rire, je suppose.','Ha ha! Chắc ai cũng cười muốn xỉu.']]},
+ ex:[
+  {t:'mcq', say:'Quand je suis arrivé, la fête avait déjà commencé.', q:'Việc gì xảy ra trước?', o:['Người nói đến','Bữa tiệc bắt đầu','Hai việc cùng lúc'], a:1},
+  {t:'mcq', say:'Il s’était trompé de personne.', q:'Anh ấy đã làm gì?', o:['Nhầm người','Quên tên','Gặp một người lạ'], a:0},
+  {t:'mcq', q:'Plus-que-parfait = trợ động từ ở thì…', o:['hiện tại','imparfait','futur'], a:1},
+  {t:'mcq', q:'Elle ___ déjà partie.', o:['avait','était','a'], a:1},
+  {t:'mcq', q:'Nous ___ préparé un gâteau.', o:['avions','étions','avons été'], a:0},
+  {t:'mcq', q:'Chọn câu đúng:', o:['Je n’avais pas encore fini.','Je n’avais fini pas encore.','Je n’pas avais encore fini.'], a:0},
+  {t:'mcq', q:'“Gêné” nghĩa là:', o:['Ngượng','Vui','Giận'], a:0},
+  {t:'fill', q:'J’___ oublié mon téléphone. (avoir, plus-que-parfait)', a:['avais']},
+  {t:'fill', q:'Ils ___ arrivés avant nous. (être, plus-que-parfait)', a:['étaient','etaient']},
+  {t:'fill', q:'Tu avais ___ compris ? (đã… rồi)', a:['déjà','deja']},
+  {t:'fill', q:'Personne ne m’avait ___. (prévenir, phân từ)', a:['prévenu','prevenu']},
+  {t:'order', a:'Quand elle est arrivée, nous avions déjà mangé.', vi:'Khi cô ấy đến, bọn mình đã ăn xong rồi.'},
+  {t:'order', a:'Il était gêné parce qu’il s’était trompé.', vi:'Anh ấy ngượng vì đã nhầm.'},
+  {t:'match', pairs:[['prévenir','báo trước'],['faire semblant','giả vờ'],['par erreur','do nhầm'],['soulagé','nhẹ nhõm'],['la veille','hôm trước']]}]},
+
+{id:'a2-08', s:36, unit:2, lc:'Atelier', atelier:true, title:'Écrire un fait divers', vi:'Viết một mẩu tin vặt và kể chuyện có giọng kể', theme:'indigo',
+ goals:['Viết một mẩu tin vặt ngắn (80 từ) trả lời: ai, ở đâu, khi nào, chuyện gì, kết quả','Kết hợp imparfait, passé composé, plus-que-parfait','Dùng từ nối để câu chuyện mạch lạc','Kể lại câu chuyện bằng lời, có cảm xúc'],
+ vocab:[['§','Cấu trúc tin · La structure'],['le titre','tiêu đề'],['le chapeau','đoạn tóm tắt đầu bài'],['Qui ? Quoi ? Où ? Quand ?','Ai? Cái gì? Ở đâu? Khi nào?'],['les circonstances','hoàn cảnh'],['la conclusion','kết luận'],
+  ['§','Từ nối · Les connecteurs'],['au début','lúc đầu'],['d’abord','trước tiên'],['ensuite','sau đó'],['à ce moment-là','vào lúc đó'],['finalement','cuối cùng'],['heureusement','may mắn thay'],['par chance','may thay'],['selon un témoin','theo một nhân chứng'],
+  ['§','Kể chuyện có cảm xúc · Raconter avec émotion'],['Vous ne devinerez jamais…','Bạn sẽ không đoán được đâu…'],['Imagine la scène !','Tưởng tượng cảnh đó xem!'],['Le pire, c’est que…','Tệ nhất là…'],['Et là, …','Và rồi thì…'],['Bref, …','Tóm lại là…']],
+ dialogue:{title:'Tin mẫu: “Le chat de la boulangerie”', lines:[
+  ['Titre','Un chat bloqué dans un four… éteint !','Tiêu đề: Một con mèo kẹt trong lò nướng… đã tắt!'],
+  ['Texte','Mardi matin, à Lyon, les clients faisaient la queue devant une boulangerie du quartier Croix-Rousse.','Sáng thứ Ba, ở Lyon, khách đang xếp hàng trước một tiệm bánh ở khu Croix-Rousse.'],
+  ['Texte','Tout à coup, ils ont entendu des miaulements qui venaient du grand four.','Bỗng nhiên họ nghe tiếng mèo kêu phát ra từ cái lò lớn.'],
+  ['Texte','La veille, le boulanger avait laissé la porte du four ouverte et son chat s’était caché à l’intérieur.','Hôm trước, người thợ bánh đã để mở cửa lò và con mèo đã trốn vào trong.'],
+  ['Texte','Heureusement, le four était éteint. Le boulanger a ouvert la porte et le chat est sorti, très calme.','May mắn thay, lò đã tắt. Người thợ mở cửa và con mèo bước ra, rất bình thản.'],
+  ['Texte','Selon un témoin, tout le monde était mort de rire. Le chat, lui, a reçu un croissant !','Theo một nhân chứng, mọi người cười nghiêng ngả. Còn con mèo thì được thưởng một cái bánh sừng bò!']]},
+ write:{task:'Viết một tin vặt (70–90 từ) về một sự việc vui ở trường hoặc khu phố của bạn. Có tiêu đề, trả lời Qui ? Quoi ? Où ? Quand ?, dùng imparfait cho bối cảnh, passé composé cho sự việc và ít nhất một câu plus-que-parfait.',
+  model:'Un perroquet en cours de français !\n\nJeudi dernier, à Hanoï, les étudiants de la classe A2 écoutaient le professeur. Il faisait chaud et la fenêtre était ouverte.\nSoudain, un perroquet est entré dans la salle et il a dit : « Bonjour ! » Tout le monde a ri.\nLe matin, l’oiseau s’était échappé de la maison d’un voisin.\nFinalement, le voisin est venu le chercher. Selon les étudiants, c’était le cours le plus amusant de l’année !'},
+ oral:[{task:'Kể lại cho bạn bè một chuyện bất ngờ đã xảy ra với bạn (1 phút), dùng giọng kể có cảm xúc.', model:'Vous ne devinerez jamais ce qui m’est arrivé hier !\nJ’étais dans le bus, il y avait beaucoup de monde. Et là, mon téléphone a sonné très fort… avec une chanson ridicule !\nLe pire, c’est que mon petit frère avait changé la sonnerie le matin.\nTout le monde me regardait. J’étais tellement gênée !\nBref, maintenant, je vérifie toujours mon téléphone.'}],
+ ex:[
+  {t:'mcq', q:'Phần “chapeau” trong một bài báo là:', o:['Tiêu đề','Đoạn tóm tắt đầu bài','Kết luận'], a:1},
+  {t:'mcq', q:'Để tả bối cảnh trong tin vặt, dùng thì:', o:['Imparfait','Futur simple','Présent continu'], a:0},
+  {t:'mcq', q:'“Selon un témoin” nghĩa là:', o:['Theo một nhân chứng','Với một cảnh sát','Gửi một người bạn'], a:0},
+  {t:'mcq', q:'Câu nào mở đầu câu chuyện kể miệng đầy hứng thú?', o:['Vous ne devinerez jamais ce qui m’est arrivé !','Finalement, c’est fini.','Selon un témoin…'], a:0},
+  {t:'mcq', q:'La veille, le boulanger ___ la porte ouverte.', o:['laissait','avait laissé','laissera'], a:1},
+  {t:'mcq', q:'Từ nối nào dùng để kết thúc?', o:['d’abord','finalement','au début'], a:1},
+  {t:'fill', q:'Les clients ___ la queue quand ils ont entendu un bruit. (faire, imparfait)', a:['faisaient']},
+  {t:'fill', q:'Tout à coup, ils ___ entendu des miaulements. (avoir)', a:['ont']},
+  {t:'fill', q:'___ , le four était éteint. (may mắn thay)', a:['Heureusement']},
+  {t:'order', a:'Selon un témoin, tout le monde était mort de rire.', vi:'Theo một nhân chứng, mọi người cười nghiêng ngả.'},
+  {t:'order', a:'Le chat s’était caché dans le four.', vi:'Con mèo đã trốn vào trong lò.'},
+  {t:'match', pairs:[['le titre','tiêu đề'],['ensuite','sau đó'],['par chance','may thay'],['les circonstances','hoàn cảnh'],['Bref','Tóm lại']]}]}
+];
+
+Object.assign(CAHIER, {
+ 'a2-01': { secs: [
+  { h:'1 · Écouter', vi:'Nghe hiểu', ex:[
+    { t:'listen', n:1, q:'Écoutez. Qu’est-ce qu’ils sont en train de faire ?', vi:'Nghe rồi chọn việc người đó đang làm.',
+      items:[['Je suis en train de réviser pour le partiel de lundi.',['Đang ôn thi','Đang đi chơi','Đang nộp bài'],0],
+             ['Karim est en train d’écrire son exposé.',['Đang đọc sách','Đang viết bài thuyết trình','Đang thuyết trình'],1],
+             ['Nous sommes en train de manger au resto U.',['Đang nấu ăn','Đang ăn ở căng tin','Đang đi chợ'],1],
+             ['Elles sont en train de photocopier les notes.',['Đang photo bài ghi','Đang chép bài','Đang in ảnh'],0],
+             ['Tu es en train de dormir ? Il est midi !',['Bạn đang ăn à?','Bạn đang ngủ à?','Bạn đang học à?'],1]] },
+    { t:'sort', n:2, q:'Écoutez. Action en cours ou habitude ?', vi:'Câu nói về việc ĐANG diễn ra ngay lúc này, hay về thói quen?',
+      cols:['Đang diễn ra','Thói quen'],
+      items:[['Je suis en train de travailler.',0],['Je révise tous les soirs.',1],['Il est en train de se doucher.',0],['Le lundi, on a TD.',1],['Elles sont en train de rendre le devoir.',0],['D’habitude, je prends des notes.',1],['Nous sommes en train de chercher la salle.',0],['Il dort toujours en amphi.',1]] },
+    { t:'dictee', n:3, q:'Écoutez et écrivez le mot qui manque.', vi:'Nghe câu rồi gõ từ còn thiếu.', ph:'từ còn thiếu…',
+      items:[['Je suis en train de réviser.',['réviser','reviser'],'Je suis en train de …'],['Elle est débordée.',['débordée','debordee'],'Elle est …'],['La date limite, c’est demain.',['limite'],'La date …, c’est demain.'],['On a un partiel lundi.',['partiel'],'On a un … lundi.'],['Il prend des notes.',['notes'],'Il prend des …']] }
+  ]},
+  { h:'2 · Parler', vi:'Nói – Tương tác', ex:[
+    { t:'dlgorder', n:4, q:'Remettez le dialogue dans l’ordre.', vi:'Chọn lần lượt từng câu để sắp xếp hội thoại.',
+      lines:[['Léa','Allô, Minh ? Tu viens au cinéma ?'],['Minh','Désolé, je ne peux pas. Je suis en train de réviser.'],['Léa','Encore ? Tu révises quoi ?'],['Minh','L’économie. Le partiel est demain matin.'],['Léa','D’accord. Une autre fois, alors !'],['Minh','Promis ! Bonne soirée.']] },
+    { t:'pairs', n:5, q:'Associez la question et la réponse.', vi:'Ghép câu hỏi với câu trả lời phù hợp.',
+      pairs:[['Qu’est-ce que tu es en train de faire ?','Je suis en train d’écrire mon mémoire.'],['Tu viens ce soir ?','Désolée, je suis prise.'],['Pourquoi tu es stressé ?','Parce que j’ai un partiel demain.'],['Elle est où, Sophie ?','À la BU. Elle photocopie des notes.'],['Ça va, les révisions ?','Pas mal, mais je suis épuisé.']] },
+    { t:'speak', n:6, q:'Lisez à voix haute.', vi:'Nghe mẫu rồi đọc to từng câu, máy chấm phát âm.',
+      items:['Je suis en train de réviser.','Désolée, je suis prise ce soir.','Qu’est-ce que tu es en train de faire ?','Nous sommes débordés.'] }
+  ]},
+  { h:'3 · Lire et écrire', vi:'Đọc – Viết', ex:[
+    { t:'bank', n:7, q:'Complétez avec le verbe être.', vi:'Chọn dạng đúng của être (mỗi dạng dùng một lần).',
+      bank:['suis','es','est','sommes','êtes','sont'], ex:['– Tu es en train de lire ?','– Oui, je suis en train de lire.'],
+      lines:[['🙋 Tôi','Je ','suis',' en train de réviser.',''],['👉 Bạn','Tu ','es',' en train de dormir ?',''],['👩 Cô ấy','Elle ','est',' en train de rendre son devoir.',''],['👫 Chúng tôi','Nous ','sommes',' en train de manger.',''],['🤝 Các bạn','Vous ','êtes',' en train de travailler ?',''],['👥 Họ','Ils ','sont',' en train de s’organiser.','']] },
+    { t:'bubbles', n:8, q:'Cochez les phrases correctes.', vi:'Đánh dấu những câu viết đúng (có 3 câu đúng).',
+      items:[['Je suis en train de réviser.',1],['Il est en train d’écrire.',1],['Nous sommes en train manger.',0],['Tu es en train de te reposer ?',1],['Elle a en train de lire.',0],['Je suis en train de me travailler.',0]] },
+    { t:'dictee', n:9, q:'Transformez avec être en train de.', vi:'Viết lại câu với être en train de (chỉ gõ phần còn thiếu).', ph:'… en train de …',
+      items:[['Je travaille.',['je suis en train de travailler'],'Je travaille. → …'],['Elle écrit un mail.',['elle est en train d’écrire un mail','elle est en train d\'écrire un mail','elle est en train decrire un mail'],'Elle écrit un mail. → …'],['Nous préparons l’exposé.',['nous sommes en train de préparer l’exposé','nous sommes en train de préparer l\'exposé','nous sommes en train de preparer l\'exposé'],'Nous préparons l’exposé. → …']] },
+    { t:'free', n:10, q:'Refusez une invitation.', vi:'Một bạn rủ bạn đi chơi tối nay. Viết tin nhắn từ chối khéo: xin lỗi, nói bạn đang làm gì, đề nghị dịp khác.', start:'Salut ! ',
+      need:[['Xin lỗi','désolé|désolée|desole|pardon'],['Nói việc đang làm','en train de'],['Đề nghị dịp khác','une autre fois|demain|ce week-end|plus tard|la semaine prochaine']],
+      model:'Salut ! Désolée, je ne peux pas venir ce soir. Je suis en train de réviser pour le partiel de lundi. On se voit une autre fois ? Bisous !' }
+  ]},
+  { h:'4 · Mission', vi:'Thử thách cuối bài', ex:[
+    { t:'final', n:11, q:'Le groupe de travail', vi:'Bạn là Nam. Trưởng nhóm hỏi mọi người đang làm gì. Gõ phần còn thiếu.',
+      lines:[['Chloé','Salut l’équipe ! Où en êtes-vous ?','Chào cả nhóm! Mọi người đến đâu rồi?'],
+             ['Nam','Moi, je {} en train de lire les documents.','Mình đang đọc tài liệu.',['suis']],
+             ['Chloé','Et Karim ?','Còn Karim?'],
+             ['Nam','Il est en train {} écrire l’introduction.','Cậu ấy đang viết phần mở đầu.',['d’','d\'']],
+             ['Chloé','Et vous deux, avec Mai ?','Còn hai bạn với Mai?'],
+             ['Nam','Nous sommes en train de {} les diapos.','Bọn mình đang chuẩn bị slide.',['préparer','preparer']],
+             ['Chloé','Super. La date {}, c’est jeudi.','Tốt. Hạn chót là thứ Năm.',['limite']],
+             ['Nam','Pas de problème. Mais je suis un peu {}… j’ai trois partiels !','Không sao. Nhưng mình hơi ngập việc… mình có ba bài thi!',['débordé','deborde']]] },
+    { t:'pairs', n:12, q:'Associez.', vi:'Ghép từ với nghĩa.',
+      pairs:[['un amphi','giảng đường'],['rattraper un cours','học bù'],['une fiche de révision','phiếu ôn tập'],['rater un examen','thi trượt'],['concentré','tập trung']] }
+  ]}
+ ]},
+ 'a2-02': { secs: [
+  { h:'1 · Écouter', vi:'Nghe hiểu', ex:[
+    { t:'listen', n:1, q:'Écoutez. De quoi parle-t-on ?', vi:'Nghe định nghĩa rồi chọn địa điểm hoặc người đúng.',
+      items:[['C’est l’endroit où on emprunte des livres.',['La BU','La laverie','Le gymnase'],0],
+             ['C’est la personne qui partage ton appartement.',['Le prof','Le colocataire','Le tuteur'],1],
+             ['C’est l’endroit où on mange à midi pour pas cher.',['Le secrétariat','Le resto U','La salle d’étude'],1],
+             ['C’est la salle où on lave son linge.',['La cuisine commune','La salle informatique','La laverie'],2],
+             ['C’est la fête qu’on organise pour les nouveaux étudiants.',['La soirée d’intégration','La remise des diplômes','Le partiel'],0]] },
+    { t:'sort', n:2, q:'Qui, que ou où ?', vi:'Nghe câu và xếp theo đại từ quan hệ được dùng.',
+      cols:['qui','que / qu’','où'],
+      items:[['C’est un club qui organise des soirées.',0],['C’est la prof que j’adore.',1],['C’est la salle où on fait les TD.',2],['J’ai une coloc qui parle japonais.',0],['Le livre qu’on cherche est ici.',1],['La ville où j’habite est petite.',2],['Le prof qui parle est sympa.',0],['Le pote que j’ai invité arrive.',1]] },
+    { t:'dictee', n:3, q:'Écoutez et écrivez le pronom relatif.', vi:'Nghe và gõ đại từ quan hệ (qui, que, qu’, où).', ph:'qui / que / où…',
+      items:[['C’est le gymnase où je fais du sport.',['où','ou'],'C’est le gymnase … je fais du sport.'],['J’ai une amie qui vient de Corée.',['qui'],'J’ai une amie … vient de Corée.'],['C’est le resto que je préfère.',['que'],'C’est le resto … je préfère.'],['La salle où on travaille est calme.',['où','ou'],'La salle … on travaille est calme.']] }
+  ]},
+  { h:'2 · Parler', vi:'Nói – Tương tác', ex:[
+    { t:'dlgorder', n:4, q:'Remettez le dialogue dans l’ordre.', vi:'Sắp xếp hội thoại giữa hai bạn ở ký túc xá.',
+      lines:[['Lucas','Excuse-moi, tu sais où est la laverie ?'],['Aiko','Oui, c’est la porte qui est au fond du couloir.'],['Lucas','Merci ! Et la machine qui est à gauche, elle marche ?'],['Aiko','Non, c’est la machine que personne n’utilise.'],['Lucas','D’accord, je prends l’autre. Tu habites ici depuis longtemps ?'],['Aiko','Depuis septembre. C’est la résidence que je préfère !']] },
+    { t:'pairs', n:5, q:'Associez les deux parties de la phrase.', vi:'Ghép đầu câu với cuối câu cho đúng nghĩa và ngữ pháp.',
+      pairs:[['C’est la BU','où je travaille le soir.'],['J’ai un coloc','qui cuisine très bien.'],['C’est le prof','que tout le monde adore.'],['C’est la soirée','où j’ai rencontré Lucas.'],['Voici le livre','que tu cherchais.']] },
+    { t:'speak', n:6, q:'Lisez à voix haute.', vi:'Đọc to từng câu.',
+      items:['C’est la salle où on fait les TD.','J’ai une colocataire qui vient du Japon.','C’est la prof que je préfère.','Je fais partie d’une association étudiante.'] }
+  ]},
+  { h:'3 · Lire et écrire', vi:'Đọc – Viết', ex:[
+    { t:'bank', n:7, q:'Complétez avec qui, que, qu’ ou où.', vi:'Chọn đại từ quan hệ đúng cho mỗi câu.',
+      bank:['qui','que','qu’','où','qui','où'], ex:['C’est un ami qui habite à Lyon.','(qui = chủ ngữ của habite)'],
+      lines:[['🏫','C’est la fac ','où',' j’étudie.',''],['🧑‍🤝‍🧑','J’ai un pote ','qui',' joue de la guitare.',''],['📚','C’est le livre ','que',' je lis.',''],['🍜','C’est un plat ','qu’',' on adore.',''],['🏀','C’est le club ','qui',' organise le tournoi.',''],['🛏️','C’est la chambre ','où',' je dors.','']] },
+    { t:'bubbles', n:8, q:'Cochez les phrases correctes.', vi:'Đánh dấu những câu đúng (có 3 câu đúng).',
+      items:[['C’est le prof qui enseigne l’histoire.',1],['C’est la salle que on travaille.',0],['La BU est l’endroit où je révise.',1],['J’ai une amie qu’habite à Nice.',0],['C’est le film que j’ai vu hier.',1],['C’est la coloc où parle chinois.',0]] },
+    { t:'dictee', n:9, q:'Reliez les deux phrases.', vi:'Nối hai câu thành một câu với qui, que hoặc où. Gõ cả câu.', ph:'câu nối…',
+      items:[['J’ai une coloc qui vient de Séoul.',['j’ai une coloc qui vient de séoul','j\'ai une coloc qui vient de seoul','j’ai une coloc qui vient de seoul','j\'ai une coloc qui vient de séoul'],'J’ai une coloc. Elle vient de Séoul.'],['C’est la salle où on fait les TD.',['c’est la salle où on fait les td','c\'est la salle où on fait les td','c\'est la salle ou on fait les td','c’est la salle ou on fait les td'],'C’est la salle. On fait les TD dans cette salle.'],['C’est le prof que j’adore.',['c’est le prof que j’adore','c\'est le prof que j\'adore'],'C’est le prof. J’adore ce prof.']] },
+    { t:'free', n:10, q:'Présentez votre campus.', vi:'Giới thiệu trường hoặc nơi bạn học cho một bạn mới: dùng ít nhất một qui, một que và một où.', start:'Bienvenue ! ',
+      need:[['Dùng qui',' qui '],['Dùng que / qu’',' que |qu’|qu\''],['Dùng où',' où | ou ']],
+      model:'Bienvenue ! Voici la BU, c’est l’endroit où je travaille le soir. La dame qui est à l’accueil s’appelle Nadia, elle est très gentille. Et voilà le resto U que tout le monde adore !' }
+  ]},
+  { h:'4 · Mission', vi:'Thử thách cuối bài', ex:[
+    { t:'final', n:11, q:'Visite de la résidence', vi:'Bạn là Thảo, đang dẫn bạn mới đi một vòng ký túc xá. Gõ phần còn thiếu.',
+      lines:[['Lucas','C’est quoi, cette grande salle ?','Phòng lớn này là gì vậy?'],
+             ['Thảo','C’est la cuisine commune, l’endroit {} on mange ensemble.','Đó là bếp chung, nơi mọi người ăn cùng nhau.',['où','ou']],
+             ['Lucas','Et le garçon {} chante là-bas ?','Còn cậu con trai đang hát đằng kia?',['qui']],
+             ['Thảo','C’est Hugo, mon {}. On partage l’appartement.','Đó là Hugo, bạn ở ghép của mình. Bọn mình ở chung căn hộ.',['colocataire','coloc']],
+             ['Lucas','Il y a une salle pour travailler ?','Có phòng để học không?'],
+             ['Thảo','Oui, la salle d’étude {} je préfère est au premier étage.','Có, phòng tự học mà mình thích nhất ở tầng một.',['que']],
+             ['Lucas','Et pour manger à midi ?','Còn ăn trưa thì sao?'],
+             ['Thảo','Il y a le resto {}. Ce n’est pas cher !','Có căng tin trường. Không đắt đâu!',['U','u']]] },
+    { t:'pairs', n:12, q:'Associez.', vi:'Ghép từ với nghĩa.',
+      pairs:[['la laverie','phòng giặt'],['le secrétariat','văn phòng khoa'],['faire partie de','là thành viên của'],['se faire des amis','kết bạn'],['une résidence universitaire','ký túc xá']] }
+  ]}
+ ]},
+ 'a2-03': { secs: [
+  { h:'1 · Écouter', vi:'Nghe hiểu', ex:[
+    { t:'listen', n:1, q:'Écoutez. Quel est leur projet ?', vi:'Nghe từng người nói dự định rồi chọn đáp án đúng.',
+      items:[['L’année prochaine, je ferai un master à Montréal.',['Học thạc sĩ ở Montréal','Làm việc ở Montréal','Du lịch Montréal'],0],
+             ['Après mon diplôme, je prendrai une année de césure.',['Đi làm ngay','Nghỉ một năm','Học tiếp'],1],
+             ['Dans six mois, nous partirons au Japon.',['Sáu tháng trước','Trong sáu tháng','Sáu tháng nữa'],2],
+             ['Elle postulera pour un stage à Hanoï.',['Nộp đơn thực tập','Mở công ty','Đi học'],0],
+             ['Quand ils auront leur diplôme, ils viendront au Viêt Nam.',['Họ đã đến Việt Nam','Họ sẽ đến Việt Nam','Họ đang ở Việt Nam'],1]] },
+    { t:'sort', n:2, q:'Présent ou futur simple ?', vi:'Nghe và xếp câu theo thì: hiện tại hay tương lai đơn.',
+      cols:['Hiện tại','Tương lai đơn'],
+      items:[['Je travaille.',0],['Je travaillerai.',1],['Nous partons.',0],['Nous partirons.',1],['Il fait un stage.',0],['Il fera un stage.',1],['Tu es prof.',0],['Tu seras prof.',1]] },
+    { t:'dictee', n:3, q:'Écoutez et écrivez le verbe au futur.', vi:'Nghe và gõ động từ chia ở tương lai đơn.', ph:'động từ…',
+      items:[['Je serai professeure.',['serai'],'Je … professeure.'],['Nous aurons notre diplôme.',['aurons'],'Nous … notre diplôme.'],['Elle ira au Canada.',['ira'],'Elle … au Canada.'],['Vous ferez un master ?',['ferez'],'Vous … un master ?'],['Ils viendront en août.',['viendront'],'Ils … en août.']] }
+  ]},
+  { h:'2 · Parler', vi:'Nói – Tương tác', ex:[
+    { t:'dlgorder', n:4, q:'Remettez le dialogue dans l’ordre.', vi:'Sắp xếp hội thoại về dự định sau khi tốt nghiệp.',
+      lines:[['Mai','Tu feras quoi après ta licence ?'],['Tom','Je chercherai un stage à Lyon.'],['Mai','Et tu partiras quand ?'],['Tom','Dès que j’aurai mon diplôme, en juillet.'],['Mai','Tu reviendras au Viêt Nam ?'],['Tom','Oui, sûrement l’année prochaine !']] },
+    { t:'pairs', n:5, q:'Associez l’infinitif et le futur.', vi:'Ghép động từ nguyên mẫu với dạng tương lai đơn (ngôi je).',
+      pairs:[['pouvoir','je pourrai'],['vouloir','je voudrai'],['voir','je verrai'],['savoir','je saurai'],['devoir','je devrai']] },
+    { t:'speak', n:6, q:'Lisez à voix haute.', vi:'Đọc to từng câu.',
+      items:['Quand j’aurai mon diplôme, je chercherai un stage.','Je ferai un master à l’étranger.','Nous partirons dans deux ans.','Tu viendras à la remise des diplômes ?'] }
+  ]},
+  { h:'3 · Lire et écrire', vi:'Đọc – Viết', ex:[
+    { t:'bank', n:7, q:'Complétez au futur simple.', vi:'Chọn dạng tương lai đơn đúng cho mỗi câu.',
+      bank:['serai','auras','ira','ferons','pourrez','viendront'], ex:['– Tu travailleras où ?','– Je travaillerai à Paris.'],
+      lines:[['🎓 être','Je ','serai',' ingénieure.',''],['📜 avoir','Tu ','auras',' ton diplôme en juin.',''],['✈️ aller','Elle ','ira',' en France.',''],['🌏 faire','Nous ','ferons',' du volontariat.',''],['📞 pouvoir','Vous ','pourrez',' m’appeler.',''],['🏠 venir','Ils ','viendront',' à Hanoï.','']] },
+    { t:'bubbles', n:8, q:'Cochez les phrases correctes.', vi:'Đánh dấu những câu đúng (có 3 câu đúng).',
+      items:[['Quand je serai à Paris, je t’appellerai.',1],['Quand je suis à Paris demain, je t’appellerai.',0],['Je partirai dans trois mois.',1],['Nous allerons au Canada.',0],['Dès qu’elle aura la réponse, elle partira.',1],['Tu faisras un stage ?',0]] },
+    { t:'dictee', n:9, q:'Mettez la phrase au futur simple.', vi:'Chuyển câu sang tương lai đơn. Gõ cả câu.', ph:'câu ở tương lai…',
+      items:[['Je finirai mes études.',['je finirai mes études','je finirai mes etudes'],'Je finis mes études. → …'],['Nous aurons un stage.',['nous aurons un stage'],'Nous avons un stage. → …'],['Elle sera contente.',['elle sera contente'],'Elle est contente. → …']] },
+    { t:'free', n:10, q:'Vos projets après le diplôme.', vi:'Viết 3–5 câu về dự định của bạn sau khi học xong: dùng futur simple, một câu với quand hoặc dès que, và một mốc dans + thời gian.', start:'Après mes études, ',
+      need:[['Dùng futur simple','(rai|ras|ra|rons|rez|ront)\\b'],['Câu với quand / dès que','quand|dès que|des que'],['Mốc dans + thời gian','dans (un|une|deux|trois|quatre|cinq|six|dix|\\d+)']],
+      model:'Après mes études, je chercherai un premier emploi à Hô Chi Minh-Ville. Quand j’aurai un peu d’argent, je ferai un master en France. Dans cinq ans, je serai sûrement professeure de français !' }
+  ]},
+  { h:'4 · Mission', vi:'Thử thách cuối bài', ex:[
+    { t:'final', n:11, q:'Le dernier jour de cours', vi:'Bạn là Nam. Các bạn trong lớp hỏi về dự định của bạn. Gõ phần còn thiếu.',
+      lines:[['Claire','Nam, tu {} quoi l’année prochaine ? (faire)','Nam, năm sau bạn sẽ làm gì?',['feras']],
+             ['Nam','Je {} un stage dans une entreprise française. (faire)','Mình sẽ thực tập ở một công ty Pháp.',['ferai']],
+             ['Claire','Super ! Et après ?','Tuyệt! Còn sau đó?'],
+             ['Nam','Quand j’{} assez d’expérience, je postulerai pour un CDI. (avoir)','Khi có đủ kinh nghiệm, mình sẽ nộp đơn xin hợp đồng dài hạn.',['aurai']],
+             ['Mehdi','Tu {} au Viêt Nam ? (rester)','Bạn sẽ ở lại Việt Nam à?',['resteras']],
+             ['Nam','Oui, mais {} deux ans, j’irai en France pour un master.','Ừ, nhưng hai năm nữa, mình sẽ sang Pháp học thạc sĩ.',['dans']],
+             ['Claire','Alors on {} à Paris ! (se voir → on se ___)','Vậy bọn mình sẽ gặp nhau ở Paris!',['se verra']]] },
+    { t:'pairs', n:12, q:'Associez.', vi:'Ghép từ với nghĩa.',
+      pairs:[['un stage','kỳ thực tập'],['une bourse','học bổng'],['postuler','nộp đơn'],['un entretien','buổi phỏng vấn'],['une licence','bằng cử nhân']] }
+  ]}
+ ]},
+ 'a2-05': { secs: [
+  { h:'1 · Écouter', vi:'Nghe hiểu', ex:[
+    { t:'listen', n:1, q:'Écoutez le début du conte.', vi:'Nghe từng câu mở đầu truyện rồi chọn ý đúng.',
+      items:[['Il était une fois un roi qui vivait dans un grand palais.',['Vua sống trong cung điện','Vua sống trên núi','Vua sống dưới biển'],0],
+             ['La princesse était très belle et très gentille.',['Công chúa xấu tính','Công chúa xinh và hiền','Công chúa buồn'],1],
+             ['Le génie de la mer avait mauvais caractère.',['Thần nước tốt bụng','Thần nước tính xấu','Thần nước nhút nhát'],1],
+             ['Chaque année, il pleuvait beaucoup en automne.',['Mỗi năm trời mưa nhiều vào mùa thu','Năm đó trời không mưa','Mùa thu này trời mưa'],0],
+             ['Les habitants avaient peur des inondations.',['Dân sợ hạn hán','Dân sợ lũ lụt','Dân sợ rồng'],1]] },
+    { t:'sort', n:2, q:'Présent ou imparfait ?', vi:'Nghe và xếp câu theo thì.',
+      cols:['Hiện tại','Imparfait'],
+      items:[['Il habite à Hué.',0],['Il habitait à Hué.',1],['Nous sommes petits.',0],['Nous étions petits.',1],['Elle a un chat.',0],['Elle avait un chat.',1],['Je lis un conte.',0],['Je lisais un conte.',1]] },
+    { t:'dictee', n:3, q:'Écoutez et écrivez le verbe à l’imparfait.', vi:'Nghe và gõ động từ ở thì imparfait.', ph:'động từ…',
+      items:[['Le roi avait une fille.',['avait'],'Le roi … une fille.'],['Ils vivaient dans la montagne.',['vivaient'],'Ils … dans la montagne.'],['Il faisait froid.',['faisait'],'Il … froid.'],['Nous étions contents.',['étions','etions'],'Nous … contents.'],['Tu racontais des histoires.',['racontais'],'Tu … des histoires.']] }
+  ]},
+  { h:'2 · Parler', vi:'Nói – Tương tác', ex:[
+    { t:'dlgorder', n:4, q:'Remettez le dialogue dans l’ordre.', vi:'Sắp xếp hội thoại về tuổi thơ.',
+      lines:[['Léo','Quand tu étais petite, qui te racontait des histoires ?'],['Mai','Ma grand-mère. Elle habitait avec nous.'],['Léo','Elle racontait quelles histoires ?'],['Mai','Des légendes vietnamiennes. J’adorais Sơn Tinh et Thủy Tinh.'],['Léo','Et tu avais peur ?'],['Mai','Un peu ! Il y avait toujours une tempête dans ses histoires.']] },
+    { t:'pairs', n:5, q:'Associez le sujet et le verbe.', vi:'Ghép chủ ngữ với động từ imparfait phù hợp.',
+      pairs:[['Je','racontais'],['Le génie','était'],['Nous','vivions'],['Vous','aviez'],['Les rois','régnaient']] },
+    { t:'speak', n:6, q:'Lisez à voix haute.', vi:'Đọc to từng câu.',
+      items:['Il était une fois une princesse très belle.','Chaque année, il pleuvait beaucoup.','Ma grand-mère racontait des légendes.','Nous habitions près de la mer.'] }
+  ]},
+  { h:'3 · Lire et écrire', vi:'Đọc – Viết', ex:[
+    { t:'bank', n:7, q:'Complétez à l’imparfait.', vi:'Chọn dạng imparfait đúng cho mỗi câu.',
+      bank:['étais','avait','vivions','faisait','racontiez','étaient'], ex:['Autrefois, je jouais dans le jardin.','(jouer → je jouais)'],
+      lines:[['👶 être','Quand j’','étais',' petit, j’aimais les contes.',''],['👑 avoir','Le roi ','avait',' trois fils.',''],['🏡 vivre','Nous ','vivions',' à la campagne.',''],['🌧️ faire','Il ','faisait',' très froid.',''],['📖 raconter','Vous ','racontiez',' des histoires le soir.',''],['🐉 être','Les dragons ','étaient',' gentils.','']] },
+    { t:'bubbles', n:8, q:'Cochez les phrases correctes.', vi:'Đánh dấu những câu đúng (có 4 câu đúng).',
+      items:[['Il était une fois un géant.',1],['Nous finions tard.',1],['Ils avaient un palais.',1],['Je étais petit.',0],['Vous faisez du bruit.',0],['Elle vivait à Hué.',1]] },
+    { t:'dictee', n:9, q:'Mettez à l’imparfait.', vi:'Chuyển câu sang imparfait. Gõ cả câu.', ph:'câu ở imparfait…',
+      items:[['Il pleuvait beaucoup.',['il pleuvait beaucoup'],'Il pleut beaucoup. → …'],['Nous prenions le bus.',['nous prenions le bus'],'Nous prenons le bus. → …'],['La reine était triste.',['la reine était triste','la reine etait triste'],'La reine est triste. → …']] },
+    { t:'free', n:10, q:'Commencez un conte.', vi:'Viết phần mở đầu một truyện (3–5 câu): bắt đầu bằng Il était une fois, tả nhân vật, nơi chốn và một thói quen, dùng imparfait.', start:'Il était une fois ',
+      need:[['Tả nhân vật','(était|étaient|avait|avaient)'],['Nơi chốn','(vivait|vivaient|habitait|habitaient|dans un|dans une)'],['Thói quen','(chaque|tous les|toutes les|d’habitude|souvent|le soir|le matin)']],
+      model:'Il était une fois un pêcheur qui vivait dans un petit village près de la mer. Il était pauvre mais très gentil. Chaque matin, il partait en bateau et il chantait. Un jour…' }
+  ]},
+  { h:'4 · Mission', vi:'Thử thách cuối bài', ex:[
+    { t:'final', n:11, q:'La légende du lac Hoàn Kiếm', vi:'Bạn kể cho bạn Pháp phần đầu truyền thuyết Hồ Gươm. Gõ động từ ở imparfait.',
+      lines:[['Camille','Tu connais l’histoire du lac de l’Épée ?','Bạn biết chuyện Hồ Gươm không?'],
+             ['Bạn','Oui ! Autrefois, le pays {} en guerre. (être)','Có! Ngày xưa đất nước đang có chiến tranh.',['était','etait']],
+             ['Bạn','Un homme qui s’appelait Lê Lợi {} sauver le pays. (vouloir)','Một người tên Lê Lợi muốn cứu nước.',['voulait']],
+             ['Camille','Et il était seul ?','Ông ấy một mình à?'],
+             ['Bạn','Non, beaucoup de soldats l’{}. (aider)','Không, nhiều binh lính giúp ông.',['aidaient']],
+             ['Bạn','Il {} une épée magique. (avoir)','Ông có một thanh gươm thần.',['avait']],
+             ['Camille','Et la tortue ?','Còn con rùa?'],
+             ['Bạn','Elle {} dans le lac, au centre de la ville. (vivre)','Nó sống ở hồ, giữa lòng thành phố.',['vivait']]] },
+    { t:'pairs', n:12, q:'Associez.', vi:'Ghép từ với nghĩa.',
+      pairs:[['un royaume','vương quốc'],['régner','trị vì'],['se transformer','biến thành'],['une fée','bà tiên'],['vaincre','đánh bại']] }
+  ]}
+ ]},
+ 'a2-06': { secs: [
+  { h:'1 · Écouter', vi:'Nghe hiểu', ex:[
+    { t:'listen', n:1, q:'Écoutez le fait divers.', vi:'Nghe từng câu rồi chọn ý đúng.',
+      items:[['Il faisait beau quand le singe s’est échappé.',['Trời mưa','Trời đẹp','Trời tối'],1],
+             ['Pendant que le gardien dormait, un perroquet a volé les clés.',['Con vẹt lấy chìa khóa','Người trông chuồng lấy chìa khóa','Con khỉ lấy chìa khóa'],0],
+             ['Tout à coup, le conducteur a freiné.',['Tài xế tăng tốc','Tài xế phanh','Tài xế xuống xe'],1],
+             ['Au moment où la police est arrivée, le voleur était parti.',['Kẻ trộm bị bắt','Kẻ trộm đã đi mất','Kẻ trộm đang chờ'],1],
+             ['Heureusement, personne n’a été blessé.',['Không ai bị thương','Nhiều người bị thương','Một người bị thương'],0]] },
+    { t:'sort', n:2, q:'Décor (imparfait) ou événement (passé composé) ?', vi:'Câu này là bối cảnh hay sự việc?',
+      cols:['Bối cảnh','Sự việc'],
+      items:[['Il pleuvait.',0],['Le téléphone a sonné.',1],['Les gens attendaient le bus.',0],['Un singe est monté.',1],['Le gardien était fatigué.',0],['La police est arrivée.',1],['Il y avait beaucoup de monde.',0],['J’ai crié.',1]] },
+    { t:'dictee', n:3, q:'Écoutez et écrivez le verbe.', vi:'Nghe và gõ động từ (chú ý thì).', ph:'động từ…',
+      items:[['Je lisais quand tu as appelé.',['lisais'],'Je … quand tu as appelé.'],['Soudain, la lumière s’est éteinte.',['éteinte','eteinte'],'Soudain, la lumière s’est …'],['Il y avait du monde.',['avait'],'Il y … du monde.'],['Ils sont partis tout de suite.',['partis'],'Ils sont … tout de suite.']] }
+  ]},
+  { h:'2 · Parler', vi:'Nói – Tương tác', ex:[
+    { t:'dlgorder', n:4, q:'Remettez l’histoire dans l’ordre.', vi:'Sắp xếp câu chuyện theo đúng trình tự.',
+      lines:[['Lan','Hier soir, je rentrais chez moi à vélo.'],['Lan','Il pleuvait et la rue était sombre.'],['Lan','Tout à coup, un chien a traversé devant moi.'],['Lan','J’ai freiné et je suis tombée.'],['Lan','Un passant m’a aidée à me relever.'],['Lan','Finalement, j’ai eu plus de peur que de mal.']] },
+    { t:'pairs', n:5, q:'Associez le début et la fin.', vi:'Ghép bối cảnh với sự việc phù hợp.',
+      pairs:[['Je dormais','quand le réveil a sonné.'],['Nous mangions','quand l’électricité a coupé.'],['Il traversait la rue','quand il a vu son ami.'],['Pendant que je cuisinais,','le chat a volé le poisson.'],['Il faisait nuit','quand ils sont arrivés.']] },
+    { t:'speak', n:6, q:'Lisez à voix haute.', vi:'Đọc to từng câu.',
+      items:['Il faisait beau quand le singe s’est échappé.','Soudain, j’ai entendu un bruit.','Pendant que le gardien dormait, le singe a ouvert la cage.','Heureusement, personne n’a été blessé.'] }
+  ]},
+  { h:'3 · Lire et écrire', vi:'Đọc – Viết', ex:[
+    { t:'bank', n:7, q:'Imparfait ou passé composé ?', vi:'Chọn dạng động từ đúng cho mỗi chỗ trống.',
+      bank:['faisait','attendaient','est arrivé','était','a crié','sont partis'], ex:['Il pleuvait quand je suis sorti.','(bối cảnh → imparfait; sự việc → passé composé)'],
+      lines:[['☀️','Il ','faisait',' beau.',''],['🚏','Les gens ','attendaient',' le bus.',''],['🐒','Tout à coup, un singe ','est arrivé','.',''],['😮','Le conducteur ','était',' très surpris.',''],['👵','Une dame ','a crié',' !',''],['🚌','Finalement, tous les passagers ','sont partis',' à pied.','']] },
+    { t:'bubbles', n:8, q:'Cochez les phrases correctes.', vi:'Đánh dấu những câu đúng (có 3 câu đúng).',
+      items:[['Je lisais quand le téléphone a sonné.',1],['Il a fait beau quand je sortais.',0],['Pendant que nous dînions, la lumière s’est éteinte.',1],['Soudain, il pleuvait.',0],['Quand je suis arrivée, il y avait beaucoup de monde.',1],['Tout à coup, je marchais.',0]] },
+    { t:'dictee', n:9, q:'Mettez les verbes au bon temps.', vi:'Viết lại câu, chia động từ trong ngoặc. Gõ cả câu.', ph:'câu hoàn chỉnh…',
+      items:[['Je dormais quand tu as appelé.',['je dormais quand tu as appelé','je dormais quand tu as appele'],'Je (dormir) quand tu (appeler).'],['Il pleuvait quand nous sommes sortis.',['il pleuvait quand nous sommes sortis'],'Il (pleuvoir) quand nous (sortir).'],['Elle était fatiguée, alors elle est rentrée.',['elle était fatiguée, alors elle est rentrée','elle etait fatiguee, alors elle est rentree','elle était fatiguée alors elle est rentrée'],'Elle (être) fatiguée, alors elle (rentrer).']] },
+    { t:'free', n:10, q:'Racontez un petit incident.', vi:'Kể một sự cố nhỏ đã xảy ra với bạn (4–6 câu): có bối cảnh (imparfait), sự việc (passé composé) và một từ nối như soudain, tout à coup, heureusement.', start:'La semaine dernière, ',
+      need:[['Bối cảnh bằng imparfait','(ais|ait|ions|iez|aient)\\b'],['Sự việc bằng passé composé','(ai|as|a|avons|avez|ont|suis|es|est|sommes|êtes|sont) [a-zéèêîû]+(é|ée|és|i|ie|is|u|ue|us|t)\\b'],['Từ nối','soudain|tout à coup|tout a coup|heureusement|finalement|au moment où|pendant que']],
+      model:'La semaine dernière, je faisais les courses au supermarché. Il y avait beaucoup de monde. Soudain, un enfant a fait tomber une pyramide de boîtes de conserve ! Tout le monde a ri. Heureusement, personne n’a été blessé.' }
+  ]},
+  { h:'4 · Mission', vi:'Thử thách cuối bài', ex:[
+    { t:'final', n:11, q:'Racontez à la police', vi:'Bạn là nhân chứng một vụ trộm xe đạp. Cảnh sát hỏi, bạn trả lời. Gõ động từ đúng thì.',
+      lines:[['Policier','Qu’est-ce que vous faisiez à 18 heures ?','Lúc 18 giờ anh/chị đang làm gì?'],
+             ['Témoin','J’{} le bus devant la poste. (attendre)','Tôi đang chờ xe buýt trước bưu điện.',['attendais']],
+             ['Policier','Il faisait jour ?','Lúc đó trời còn sáng chứ?'],
+             ['Témoin','Oui, mais il {} beaucoup. (pleuvoir)','Có, nhưng trời mưa to.',['pleuvait']],
+             ['Policier','Et qu’est-ce qui s’est passé ?','Rồi chuyện gì xảy ra?'],
+             ['Témoin','Tout à coup, un homme {} pris un vélo rouge. (avoir)','Bỗng nhiên một người đàn ông lấy một chiếc xe đạp màu đỏ.',['a']],
+             ['Policier','Il était comment ?','Hắn trông thế nào?'],
+             ['Témoin','Il {} grand et il portait une casquette. (être)','Hắn cao và đội mũ lưỡi trai.',['était','etait']],
+             ['Témoin','Ensuite, il est {} vers la gare. (partir)','Sau đó hắn chạy về phía nhà ga.',['parti']]] },
+    { t:'pairs', n:12, q:'Associez.', vi:'Ghép từ với nghĩa.',
+      pairs:[['un témoin','nhân chứng'],['poursuivre','đuổi theo'],['les pompiers','lính cứu hỏa'],['malheureusement','không may'],['retrouver','tìm lại được']] }
+  ]}
+ ]},
+ 'a2-07': { secs: [
+  { h:'1 · Écouter', vi:'Nghe hiểu', ex:[
+    { t:'listen', n:1, q:'Écoutez. Qu’est-ce qui s’est passé avant ?', vi:'Nghe rồi chọn việc đã xảy ra TRƯỚC.',
+      items:[['Quand je suis arrivé, le film avait commencé.',['Phim bắt đầu trước','Người nói đến trước','Cùng lúc'],0],
+             ['Elle était triste parce qu’elle avait perdu son chat.',['Cô ấy buồn trước','Cô ấy mất mèo trước','Cùng lúc'],1],
+             ['Nous avons mangé le gâteau que Lan avait préparé.',['Lan làm bánh trước','Bọn mình ăn trước','Cùng lúc'],0],
+             ['Il n’est pas venu parce qu’il n’avait pas reçu l’invitation.',['Không nhận được thư mời trước','Không đến trước','Cùng lúc'],0],
+             ['Quand la police est arrivée, le voleur s’était déjà enfui.',['Cảnh sát đến trước','Kẻ trộm chạy trước','Cùng lúc'],1]] },
+    { t:'sort', n:2, q:'Passé composé ou plus-que-parfait ?', vi:'Nghe và xếp câu theo thì.',
+      cols:['Passé composé','Plus-que-parfait'],
+      items:[['J’ai oublié.',0],['J’avais oublié.',1],['Elle est partie.',0],['Elle était partie.',1],['Nous avons fini.',0],['Nous avions fini.',1],['Ils se sont trompés.',0],['Ils s’étaient trompés.',1]] },
+    { t:'dictee', n:3, q:'Écoutez et écrivez l’auxiliaire.', vi:'Nghe và gõ trợ động từ (avais, était…).', ph:'trợ động từ…',
+      items:[['J’avais oublié mon téléphone.',['avais'],'J’… oublié mon téléphone.'],['Elle était déjà partie.',['était','etait'],'Elle … déjà partie.'],['Nous avions préparé un gâteau.',['avions'],'Nous … préparé un gâteau.'],['Ils étaient arrivés avant nous.',['étaient','etaient'],'Ils … arrivés avant nous.']] }
+  ]},
+  { h:'2 · Parler', vi:'Nói – Tương tác', ex:[
+    { t:'dlgorder', n:4, q:'Remettez le dialogue dans l’ordre.', vi:'Sắp xếp hội thoại về một buổi hẹn bị lỡ.',
+      lines:[['Hà','Tu n’es pas venu au rendez-vous hier !'],['Paul','Je suis désolé. J’avais noté le mauvais jour.'],['Hà','Je t’ai attendu une heure !'],['Paul','Je sais… Quand j’ai vu ton message, tu étais déjà partie.'],['Hà','Bon, ce n’est pas grave.'],['Paul','Je t’invite au café demain pour me faire pardonner ?']] },
+    { t:'pairs', n:5, q:'Associez la situation et l’explication.', vi:'Ghép tình huống với lời giải thích (plus-que-parfait).',
+      pairs:[['Il était gêné','parce qu’il s’était trompé de personne.'],['Elle était déçue','parce que personne ne l’avait prévenue.'],['J’étais soulagé','parce que j’avais retrouvé mon passeport.'],['Nous étions en retard','parce que nous avions raté le bus.'],['Il avait faim','parce qu’il n’avait pas déjeuné.']] },
+    { t:'speak', n:6, q:'Lisez à voix haute.', vi:'Đọc to từng câu.',
+      items:['Quand je suis arrivé, la fête avait déjà commencé.','Personne ne m’avait prévenu !','Il s’était trompé de personne.','Nous avions préparé un gâteau.'] }
+  ]},
+  { h:'3 · Lire et écrire', vi:'Đọc – Viết', ex:[
+    { t:'bank', n:7, q:'Complétez au plus-que-parfait.', vi:'Chọn trợ động từ đúng (avais, avait, étions…).',
+      bank:['avais','avait','étions','aviez','étaient','s’était'], ex:['Il avait déjà mangé.','(avoir ở imparfait + phân từ)'],
+      lines:[['📱','J’','avais',' oublié mon téléphone.',''],['🎂','Elle ','avait',' préparé un gâteau.',''],['🚉','Nous ','étions',' partis avant la pluie.',''],['📩','Vous ','aviez',' reçu le message ?',''],['🏃','Ils ','étaient',' arrivés en avance.',''],['🙈','Thomas ','s’était',' trompé de personne.','']] },
+    { t:'bubbles', n:8, q:'Cochez les phrases correctes.', vi:'Đánh dấu những câu đúng (có 3 câu đúng).',
+      items:[['Elle était déjà partie.',1],['J’avais déjà mangé.',1],['Nous avions arrivés tôt.',0],['Il n’avait pas encore fini.',1],['Tu étais oublié ton sac.',0],['Ils avaient déjà partis.',0]] },
+    { t:'dictee', n:9, q:'Reliez avec parce que + plus-que-parfait.', vi:'Nối hai câu: câu sau xảy ra trước. Gõ cả câu.', ph:'câu nối…',
+      items:[['Il était fatigué parce qu’il avait mal dormi.',['il était fatigué parce qu’il avait mal dormi','il était fatigué parce qu\'il avait mal dormi','il etait fatigue parce qu\'il avait mal dormi'],'Il était fatigué. Il a mal dormi.'],['Elle était contente parce qu’elle avait réussi l’examen.',['elle était contente parce qu’elle avait réussi l’examen','elle était contente parce qu\'elle avait réussi l\'examen','elle etait contente parce qu\'elle avait reussi l\'examen'],'Elle était contente. Elle a réussi l’examen.']] },
+    { t:'free', n:10, q:'Racontez un malentendu.', vi:'Kể một lần hiểu lầm hoặc bất ngờ (4–6 câu). Dùng ít nhất 2 câu plus-que-parfait và một tính từ cảm xúc.', start:'Un jour, ',
+      need:[['Plus-que-parfait','(avais|avait|avions|aviez|avaient|étais|était|étions|étiez|étaient|etais|etait) (déjà |deja |pas |encore )?[a-zéèêîû]+(é|ée|és|i|ie|is|u|ue|us|t)\\b'],['Cảm xúc','surpris|gêné|gene|gêne|déçu|decu|soulagé|soulage|ému|emu|vexé|vexe|content|triste|furieux']],
+      model:'Un jour, je suis allée chez mon amie pour son anniversaire. Quand je suis arrivée, il n’y avait personne. J’étais très surprise ! En fait, elle avait changé la date et elle m’avait envoyé un message, mais je ne l’avais pas lu. J’étais tellement gênée !' }
+  ]},
+  { h:'4 · Mission', vi:'Thử thách cuối bài', ex:[
+    { t:'final', n:11, q:'L’examen oublié', vi:'Bạn là Hugo, kể cho bạn bè vì sao bạn lỡ bài thi. Gõ phần còn thiếu.',
+      lines:[['Linh','Hugo, tu n’étais pas au partiel ce matin !','Hugo, sáng nay bạn không đi thi!'],
+             ['Hugo','Je sais… Je me suis réveillé à 10 h. J’{} oublié de mettre mon réveil. (avoir)','Mình biết… Mình dậy lúc 10 giờ. Mình đã quên đặt báo thức.',['avais']],
+             ['Linh','Mais on t’avait envoyé un message hier soir !','Nhưng tối qua bọn mình đã nhắn cho bạn mà!'],
+             ['Hugo','Oui, mais j’avais éteint mon téléphone. Quand je l’ai rallumé, l’examen {} déjà commencé. (avoir)','Ừ, nhưng mình đã tắt điện thoại. Khi mình bật lại, bài thi đã bắt đầu rồi.',['avait']],
+             ['Linh','Et le prof ?','Còn thầy?'],
+             ['Hugo','Il était déjà {}. (partir)','Thầy đã về rồi.',['parti']],
+             ['Linh','Tu étais déçu ?','Bạn có thất vọng không?'],
+             ['Hugo','Très ! Mais je suis {} : il y a un rattrapage en juin.','Rất! Nhưng mình nhẹ nhõm: tháng Sáu có thi lại.',['soulagé','soulage']]] },
+    { t:'pairs', n:12, q:'Associez.', vi:'Ghép từ với nghĩa.',
+      pairs:[['un malentendu','sự hiểu lầm'],['découvrir','phát hiện'],['se douter de','đoán ra'],['ému','xúc động'],['vexé','phật ý']] }
+  ]}
+ ]}
+});
+
+Object.assign(IPA, {"un examen": "œ̃n ɛɡzamɛ̃", "un partiel": "œ̃ paʁsjɛl", "réviser": "ʁevize", "les révisions": "le ʁevizjɔ̃", "une fiche de révision": "yn fiʃ də ʁevizjɔ̃", "un exposé": "œ̃n ɛkspoze", "un mémoire": "œ̃ memwaʁ", "rendre un devoir": "ʁɑ̃dʁ œ̃ dəvwaʁ", "la date limite": "la dat limit", "rattraper un cours": "ʁatʁape œ̃ kuʁ", "une note": "yn nɔt", "réussir un examen": "ʁeysiʁ œ̃n ɛɡzamɛ̃", "rater un examen": "ʁate œ̃n ɛɡzamɛ̃", "la fac": "la fak", "un amphi": "œ̃n ɑ̃fi", "un TD (travaux dirigés)": "œ̃ tede tʁavo diʁiʒe", "un camarade de classe": "œ̃ kamaʁad də klas", "un groupe de travail": "œ̃ ɡʁup də tʁavaj", "prendre des notes": "pʁɑ̃dʁ de not", "photocopier": "fotokopje", "stressé / stressée": "stʁɛse / stʁɛse", "débordé / débordée": "debɔʁde / debɔʁde", "épuisé / épuisée": "epɥize / epɥize", "motivé / motivée": "motive / motive", "concentré / concentrée": "kɔ̃sɑ̃tʁe / kɔ̃sɑ̃tʁe", "avoir la tête ailleurs": "avwaʁ la tɛt ajœʁ", "Désolé, je ne peux pas.": "dezole ʒə nə pø pa", "Une autre fois ?": "yn otʁ fwa", "Je suis pris / prise ce soir.": "ʒə sɥi pʁi / pʁiz sə swaʁ", "Ce n'est pas le bon moment.": "sə nɛ pa lə bɔ̃ momɑ̃", "Je suis en train de réviser.": "ʒə sɥiz ɑ̃ tʁɛ̃ də ʁevize", "Elle est en train d'écrire son mémoire.": "ɛl ɛt ɑ̃ tʁɛ̃ dekʁiʁ sɔ̃ memwaʁ", "Nous sommes en train de préparer un exposé.": "nu sɔmz ɑ̃ tʁɛ̃ də pʁepaʁe œ̃n ɛkspoze", "Qu'est-ce que tu es en train de faire ?": "kɛskə ty ɛz ɑ̃ tʁɛ̃ də fɛʁ", "Je suis en train de me préparer.": "ʒə sɥiz ɑ̃ tʁɛ̃ də mə pʁepaʁe", "Ils sont en train de s'organiser.": "il sɔ̃t ɑ̃ tʁɛ̃ də sɔʁɡanize", "Tu es en train de te reposer ?": "ty ɛz ɑ̃ tʁɛ̃ də tə ʁəpoze", "Je ne suis pas en train de dormir, je réfléchis !": "ʒə nə sɥi paz ɑ̃ tʁɛ̃ də dɔʁmiʁ ʒə ʁefleʃi", "Désolée, je suis en train de rendre mon devoir.": "dezole ʒə sɥiz ɑ̃ tʁɛ̃ də ʁɑ̃dʁ mɔ̃ dəvwaʁ", "Il travaille. = Il est en train de travailler.": "il tʁavaj il ɛt ɑ̃ tʁɛ̃ də tʁavaje", "une résidence universitaire": "yn ʁezidɑ̃s ynivɛʁsitɛʁ", "une chambre individuelle": "yn ʃɑ̃bʁ ɛ̃dividyɛl", "un / une colocataire": "œ̃ / yn kolokatɛʁ", "une coloc": "yn kolɔk", "une cuisine commune": "yn kɥizin kɔmyn", "une laverie": "yn lavʁi", "le règlement": "lə ʁɛɡləmɑ̃", "la BU (bibliothèque universitaire)": "la bey bibliotɛk ynivɛʁsitɛʁ", "le resto U": "lə ʁɛsto y", "une salle informatique": "yn sal ɛ̃fɔʁmatik", "le secrétariat": "lə səkʁetaʁja", "le bureau des relations internationales": "lə byʁo de ʁəlasjɔ̃z ɛ̃tɛʁnasjonal", "un gymnase": "œ̃ ʒimnaz", "une salle d'étude": "yn sal detyd", "un pote": "œ̃ pɔt", "un / une camarade": "œ̃ / yn kamaʁad", "un étudiant étranger": "œ̃n etydjɑ̃ etʁɑ̃ʒe", "un / une prof": "œ̃ / yn pʁɔf", "un directeur / une directrice d'études": "œ̃ diʁɛktœʁ / yn diʁɛktʁis detyd", "un tuteur / une tutrice": "œ̃ tytœʁ / yn tytʁis", "un / une nouvel(le) arrivant": "œ̃ / yn nuvɛl lə aʁivɑ̃", "un club": "œ̃ klœb", "une association étudiante": "yn asosjasjɔ̃ etydjɑ̃t", "s'inscrire à": "sɛ̃skʁiʁ a", "faire partie de": "fɛʁ paʁti də", "une soirée d'intégration": "yn swaʁe dɛ̃teɡʁasjɔ̃", "se faire des amis": "sə fɛʁ dez ami", "J'ai une colocataire. Elle vient du Japon. → J'ai une colocataire qui vient du Japon.": "ʒe yn kolokatɛʁ ɛl vjɛ̃ dy ʒapɔ̃ → ʒe yn kolokatɛʁ ki vjɛ̃ dy ʒapɔ̃", "C'est un club qui organise des soirées.": "sɛt œ̃ klœb ki ɔʁɡaniz de swaʁe", "Le prof qui parle là-bas, c'est M. Leroy.": "lə pʁɔf ki paʁl laba sɛ ɛm ləʁwa", "C'est la prof que j'adore.": "sɛ la pʁɔf kə ʒadɔʁ", "Le livre qu'on cherche est à la BU.": "lə livʁ kɔ̃ ʃɛʁʃ ɛt a la bey", "Voici le pote que j'ai rencontré au club.": "vwasi lə pɔt kə ʒe ʁɑ̃kɔ̃tʁe o klœb", "C'est la salle où on fait les TD.": "sɛ la sal u ɔ̃ fɛ le tede", "La laverie où je lave mon linge est au sous-sol.": "la lavʁi u ʒə lav mɔ̃ lɛ̃ʒ ɛt o susɔl", "Je me souviens du jour où je suis arrivée.": "ʒə mə suvjɛ̃ dy ʒuʁ u ʒə sɥiz aʁive", "obtenir son diplôme": "ɔbtniʁ sɔ̃ diplom", "la remise des diplômes": "la ʁəmiz de diplom", "une licence": "yn lisɑ̃s", "un master": "œ̃ mastœʁ", "un doctorat": "œ̃ dɔktoʁa", "une bourse": "yn buʁs", "un dossier de candidature": "œ̃ dɔsje də kɑ̃didatyʁ", "un stage": "œ̃ staʒ", "un stagiaire / une stagiaire": "œ̃ staʒjɛʁ / yn staʒjɛʁ", "une année de césure": "yn ane də sezyʁ", "postuler à": "pɔstyle a", "un entretien": "œ̃n ɑ̃tʁətjɛ̃", "un premier emploi": "œ̃ pʁəmjeʁ ɑ̃plwa", "un CDD / un CDI": "œ̃ sedede / œ̃ sedi", "un volontariat": "œ̃ volɔ̃taʁja", "partir à l'étranger": "paʁtiʁ a letʁɑ̃ʒe", "dans deux ans": "dɑ̃ døz ɑ̃", "l'année prochaine": "lane pʁoʃɛn", "plus tard": "ply taʁ", "un jour": "œ̃ ʒuʁ", "dès que": "dɛ kə", "à partir de septembre": "a paʁtiʁ də sɛptɑ̃bʁ", "sûrement": "syʁmɑ̃", "peut-être": "pøtɛtʁ", "j'espère": "ʒɛspɛʁ", "ça dépend de": "sa depɑ̃ də", "avoir le projet de": "avwaʁ lə pʁoʒɛ də", "Je travaillerai à Paris.": "ʒə tʁavajʁe a paʁi", "Tu finiras ton master en juin.": "ty finiʁa tɔ̃ mastœʁ ɑ̃ ʒyɛ̃", "Nous partirons à l'étranger.": "nu paʁtiʁɔ̃z a letʁɑ̃ʒe", "Ils prendront une année de césure.": "il pʁɑ̃dʁɔ̃t yn ane də sezyʁ", "Je serai professeure.": "ʒə səʁe pʁofɛsœʁ", "Nous aurons notre diplôme en juillet.": "nuz oʁɔ̃ notʁ diplom ɑ̃ ʒɥijɛ", "Elle ira au Canada.": "ɛl iʁa o kanada", "Tu pourras venir à la remise des diplômes ?": "ty puʁa vəniʁ a la ʁəmiz de diplom", "Quand j'aurai mon diplôme, je chercherai un stage.": "kɑ̃ ʒoʁe mɔ̃ diplom ʒə ʃɛʁʃʁe œ̃ staʒ", "Dès qu'elle sera à Lyon, elle m'appellera.": "dɛ kɛl səʁa a ljɔ̃ ɛl mapɛlʁa", "Je partirai dans trois mois.": "ʒə paʁtiʁe dɑ̃ tʁwa mwa", "Madame, Monsieur,": "madam məsjø", "Chère Madame Martin,": "ʃɛʁ madam maʁtɛ̃", "Je me permets de vous écrire": "ʒə mə pɛʁmɛ də vuz ekʁiʁ", "Je vous écris au sujet de": "ʒə vuz ekʁi o syʒɛ də", "l'objet": "lɔbʒɛ", "Serait-il possible de ?": "səʁɛtil pɔsibl də", "un délai supplémentaire": "œ̃ dele syplemɑ̃tɛʁ", "reporter": "ʁəpɔʁte", "un rendez-vous": "œ̃ ʁɑ̃devu", "vos disponibilités": "vo disponibilite", "un justificatif": "œ̃ ʒystifikatif", "un certificat médical": "œ̃ sɛʁtifika medikal", "Je vous remercie par avance.": "ʒə vu ʁəmɛʁsi paʁ avɑ̃s", "Dans l'attente de votre réponse,": "dɑ̃ latɑ̃t də votʁ ʁepɔ̃s", "Je vous prie d'agréer mes salutations distinguées.": "ʒə vu pʁi daɡʁee me salytasjɔ̃ distɛ̃ɡe", "Cordialement,": "kɔʁdjalmɑ̃", "Bien cordialement,": "bjɛ̃ kɔʁdjalmɑ̃", "un conte": "œ̃ kɔ̃t", "une légende": "yn leʒɑ̃d", "il était une fois": "il etɛt yn fwa", "un roi / une reine": "œ̃ ʁwa / yn ʁɛn", "un prince / une princesse": "œ̃ pʁɛ̃s / yn pʁɛ̃sɛs", "un géant": "œ̃ ʒeɑ̃", "un génie": "œ̃ ʒeni", "une fée": "yn fe", "un dragon": "œ̃ dʁaɡɔ̃", "un royaume": "œ̃ ʁwajom", "un palais": "œ̃ palɛ", "magique": "maʒik", "puissant / puissante": "pɥisɑ̃ / pɥisɑ̃t", "la montagne": "la mɔ̃taɲ", "la mer": "la mɛʁ", "une tempête": "yn tɑ̃pɛt", "la pluie": "la plɥi", "les eaux montent": "lez o mɔ̃t", "une inondation": "yn inɔ̃dasjɔ̃", "vivre": "vivʁ", "régner": "ʁenje", "épouser": "epuze", "se battre": "sə batʁ", "vaincre": "vɛ̃kʁ", "se transformer en": "sə tʁɑ̃sfɔʁme ɑ̃", "se venger": "sə vɑ̃ʒe", "autrefois": "otʁəfwa", "à cette époque": "a sɛt epok", "chaque année": "ʃak ane", "d'habitude": "dabityd", "Le roi avait une fille.": "lə ʁwa avɛt yn fij", "Nous habitions près de la mer.": "nuz abitjɔ̃ pʁɛ də la mɛʁ", "Ils vivaient dans un palais.": "il vivɛ dɑ̃z œ̃ palɛ", "Vous étiez petits.": "vuz etje pəti", "Il était une fois une princesse qui était très belle.": "il etɛt yn fwa yn pʁɛ̃sɛs ki etɛ tʁɛ bɛl", "Il pleuvait et la mer était en colère.": "il pløvɛt e la mɛʁ etɛt ɑ̃ kolɛʁ", "Le génie de la montagne était fort et calme.": "lə ʒeni də la mɔ̃taɲ etɛ fɔʁ e kalm", "Chaque année, le génie de la mer attaquait la montagne.": "ʃak ane lə ʒeni də la mɛʁ atakɛ la mɔ̃taɲ", "Autrefois, les enfants écoutaient les contes le soir.": "otʁəfwa lez ɑ̃fɑ̃z ekutɛ le kɔ̃t lə swaʁ", "Ma grand-mère racontait des légendes.": "ma ɡʁɑ̃mɛʁ ʁakɔ̃tɛ de leʒɑ̃d", "un fait divers": "œ̃ fɛ divɛʁ", "un incident": "œ̃n ɛ̃sidɑ̃", "un témoin": "œ̃ temwɛ̃", "un passant / une passante": "œ̃ pasɑ̃ / yn pasɑ̃t", "un conducteur / une conductrice": "œ̃ kɔ̃dyktœʁ / yn kɔ̃dyktʁis", "un voleur / une voleuse": "œ̃ volœʁ / yn voløz", "voler": "vole", "s'échapper": "seʃape", "retrouver": "ʁətʁuve", "poursuivre": "puʁsɥivʁ", "alerter": "alɛʁte", "les pompiers": "le pɔ̃pje", "la police": "la polis", "un gardien / une gardienne": "œ̃ ɡaʁdjɛ̃ / yn ɡaʁdjɛn", "un zoo": "œ̃ zo", "une cage": "yn kaʒ", "un singe": "œ̃ sɛ̃ʒ", "un perroquet": "œ̃ pɛʁokɛ", "une banane": "yn banan", "soudain": "sudɛ̃", "tout à coup": "tut a ku", "pendant que": "pɑ̃dɑ̃ kə", "au moment où": "o momɑ̃ u", "heureusement": "øʁøzmɑ̃", "malheureusement": "maløʁøzmɑ̃", "finalement": "finalmɑ̃", "Pas possible !": "pa pɔsibl", "Quelle histoire !": "kɛl istwaʁ", "J'ai eu peur.": "ʒe y pœʁ", "On a beaucoup ri.": "ɔ̃n a boku ʁi", "Il faisait beau quand le singe s'est échappé.": "il fəzɛ bo kɑ̃ lə sɛ̃ʒ sɛt eʃape", "Je lisais quand le téléphone a sonné.": "ʒə lizɛ kɑ̃ lə telefɔn a sɔne", "Les gens attendaient le bus. Tout à coup, un singe est monté.": "le ʒɑ̃ atɑ̃dɛ lə bys tut a ku œ̃ sɛ̃ʒ ɛ mɔ̃te", "Pendant que le gardien dormait, le singe a ouvert la cage.": "pɑ̃dɑ̃ kə lə ɡaʁdjɛ̃ dɔʁmɛ lə sɛ̃ʒ a uvɛʁ la kaʒ", "Au moment où le bus est parti, la police est arrivée.": "o momɑ̃ u lə bys ɛ paʁti la polis ɛt aʁive", "Soudain, j'ai entendu un bruit.": "sudɛ̃ ʒe ɑ̃tɑ̃dy œ̃ bʁɥi", "Tout à coup, le conducteur a freiné.": "tut a ku lə kɔ̃dyktœʁ a fʁɛne", "Heureusement, personne n'a été blessé.": "øʁøzmɑ̃ pɛʁsɔn na ete blɛse", "une fête surprise": "yn fɛt syʁpʁiz", "un secret": "œ̃ səkʁɛ", "garder un secret": "ɡaʁde œ̃ səkʁɛ", "prévenir": "pʁevniʁ", "découvrir": "dekuvʁiʁ", "se douter de": "sə dute də", "faire semblant de": "fɛʁ sɑ̃blɑ̃ də", "par erreur": "paʁ ɛʁœʁ", "un malentendu": "œ̃ malɑ̃tɑ̃dy", "un message vocal": "œ̃ mɛsaʒ vokal", "envoyer à la mauvaise personne": "ɑ̃vwaje a la movɛz pɛʁsɔn", "oublier": "ublie", "se tromper": "sə tʁɔ̃pe", "surpris / surprise": "syʁpʁi / syʁpʁiz", "gêné / gênée": "ʒɛne / ʒɛne", "déçu / déçue": "desy / desy", "soulagé / soulagée": "sulaʒe / sulaʒe", "ému / émue": "emy / emy", "vexé / vexée": "vɛkse / vɛkse", "mort de rire": "mɔʁ də ʁiʁ", "déjà": "deʒa", "ne pas encore": "nə paz ɑ̃kɔʁ", "juste avant": "ʒyst avɑ̃", "la veille": "la vɛj", "quelques jours plus tôt": "kɛlkə ʒuʁ ply to", "J'avais oublié.": "ʒavɛz ublie", "Elle était déjà partie.": "ɛl etɛ deʒa paʁti", "Nous avions préparé un gâteau.": "nuz avjɔ̃ pʁepaʁe œ̃ ɡato", "Ils s'étaient trompés.": "il setɛ tʁɔ̃pe", "Quand je suis arrivé, la fête avait déjà commencé.": "kɑ̃ ʒə sɥiz aʁive la fɛt avɛ deʒa kɔmɑ̃se", "Elle était déçue parce que personne ne l'avait prévenue.": "ɛl etɛ desy paʁskə pɛʁsɔn nə lavɛ pʁevny", "J'ai retrouvé le livre que j'avais perdu.": "ʒe ʁətʁuve lə livʁ kə ʒavɛ pɛʁdy", "Il était déjà parti.": "il etɛ deʒa paʁti", "Je n'avais pas encore vu le message.": "ʒə navɛ paz ɑ̃kɔʁ vy lə mɛsaʒ", "Tu avais déjà compris ?": "ty avɛ deʒa kɔ̃pʁi", "le titre": "lə titʁ", "le chapeau": "lə ʃapo", "Qui ? Quoi ? Où ? Quand ?": "ki kwa u kɑ̃", "les circonstances": "le siʁkɔ̃stɑ̃s", "la conclusion": "la kɔ̃klyzjɔ̃", "au début": "o deby", "d'abord": "dabɔʁ", "ensuite": "ɑ̃sɥit", "à ce moment-là": "a sə momɑ̃la", "par chance": "paʁ ʃɑ̃s", "selon un témoin": "səlɔ̃ œ̃ temwɛ̃", "Vous ne devinerez jamais": "vu nə dəvinʁe ʒamɛ", "Imagine la scène !": "imaʒin la sɛn", "Le pire, c'est que": "lə piʁ sɛ kə", "Et là,": "e la", "Bref,": "bʁɛf"});
+
 
 const VIDEO = {"a1-01": {"yt": "akKplmnr01M", "ch": "Français avec Pierre", "title": "L’alphabet français", "items": [["Dans la vidéo, quel mot illustre la lettre J ?", ["jupe", "journaliste", "jardin"], 1], ["Et la lettre Z ?", ["zèbre", "zéro", "zoo"], 0], ["Pour la lettre H, on entend le mot…", ["hôtel", "hiver", "homme"], 1], ["Quel mot commence par la lettre X dans la vidéo ?", ["taxi", "xylophone", "examen"], 1]]}, "a1-02": {"yt": "B1umgaPRUn4", "ch": "J’aime le français", "title": "Une journée à l’université avec Emma", "items": [["Emma dit « Salut ! » à…", ["la directrice", "son amie Camille", "son professeur"], 1], ["Pour saluer Madame Morin, Emma dit…", ["Bonjour, madame.", "Salut !", "Coucou !"], 0], ["Quand elle part, Madame Morin dit…", ["Enchantée !", "Bon appétit !", "À demain !"], 2], ["À la fin de la journée, on entend…", ["Bon week-end !", "Bonne soirée !", "Bonne nuit !"], 1]]}, "a1-03": {"yt": "wGyPB1Fgvbs", "ch": "Groupe IGISEM", "title": "Épeler et les nombres 0–20", "items": [["Quelle question pose-t-on pour faire épeler un nom ?", ["Comment ça s’écrit ?", "C’est combien ?", "Comment ça va ?"], 0], ["Le code est le…", ["18", "28", "8"], 0], ["La facture porte le numéro…", ["30", "3", "13"], 2], ["Quand on ne comprend pas, on dit…", ["Au revoir.", "Répétez, s’il vous plaît.", "Merci beaucoup."], 1]]}, "a1-04": {"yt": "hnlcSgMmXfA", "ch": "Learn French for Beginners", "title": "Rencontre entre voisins", "items": [["Les deux personnes sont…", ["des collègues", "des étudiants", "des voisins"], 2], ["Une des voisines habite ici depuis…", ["deux ans", "dix ans", "deux mois"], 0], ["Ils habitent tous les deux au…", ["deuxième étage", "troisième étage", "premier étage"], 1], ["Un des deux voisins vient…", ["d’Italie", "d’Espagne", "du Canada"], 1]]}, "a1-05": {"yt": "HPyHf7Dk6W4", "ch": "Minute French with Dainati", "title": "Pays, nationalités et langues", "items": [["Léa vient…", ["du Canada", "du Maroc", "de France"], 1], ["Léa est…", ["marocain", "marocaine", "canadienne"], 1], ["Karim est…", ["marocain", "français", "canadien"], 2], ["Karim parle…", ["français et anglais", "anglais et espagnol", "arabe et français"], 0]]}, "a1-06": {"yt": "LAcS-kDfopU", "ch": "Minute French with Dainati", "title": "Demander et dire son âge", "items": [["Alex parle avec…", ["son professeur", "la grand-mère de Léa", "sa sœur"], 1], ["Alex dit « vous » parce que…", ["il parle à deux personnes", "il parle à une personne âgée qu’il ne connaît pas bien", "il est en colère"], 1], ["Alex a…", ["42 ans", "23 ans", "32 ans"], 2], ["Madame Garnier a…", ["81 ans", "91 ans", "61 ans"], 0]]}, "a1-07": {"yt": "njpq5Dooz3E", "ch": "La prof Elisabeth", "title": "Parler de sa famille", "items": [["Le fils de ma sœur, c’est mon…", ["neveu", "oncle", "cousin"], 0], ["« Je suis fille unique » veut dire…", ["j’ai une seule sœur", "je n’ai pas de frère ni de sœur", "je suis la plus jeune"], 1], ["La femme mariée dit : « Mon mari s’appelle Gabriel. Nous avons une fille : elle s’appelle… »", ["Myriam", "Liam", "Julie"], 2], ["On dit « ma mère », « mon père » et « … parents ».", ["mes", "mon", "ma"], 0]]}, "a1-08": {"yt": "CIO1F1PNgpU", "ch": "La prof Elisabeth", "title": "Décrire le physique d’une personne", "items": [["Un homme qui n’a pas de cheveux est…", ["roux", "blond", "chauve"], 2], ["Pour la taille, on dit : « Il est de taille… »", ["moyenne", "haute", "longue"], 0], ["Pour les yeux, on utilise le verbe…", ["avoir : il a les yeux bleus", "être : il est les yeux bleus", "faire : il fait les yeux bleus"], 0], ["« Il a une barbe, il porte des… »", ["yeux", "lunettes", "cheveux"], 1]]}, "a1-09": {"yt": "MvsijqS9tSY", "ch": "La prof Elisabeth", "title": "Parler de ses goûts", "items": [["Quelle expression est la plus forte (positive) ?", ["j’adore", "j’aime bien", "j’aime"], 0], ["« Je n’aime pas du tout » est proche de…", ["je préfère", "je déteste", "j’adore"], 1], ["Dans la vidéo : « J’aime les chiens mais je préfère… »", ["les oiseaux", "les chats", "les chevaux"], 1], ["Après aimer, adorer, détester, on met un nom avec l’article…", ["du / de la", "le / la / les", "un / une"], 1]]}, "a1-10": {"yt": "Mo8fcB-GgK8", "ch": "Rajaa NAJMI", "title": "Se présenter et faire connaissance", "items": [["Lina a…", ["22 ans", "17 ans", "27 ans"], 1], ["Philippe est…", ["français", "marocain", "canadien"], 0], ["Que fait Philippe dans la vie ?", ["Il est professeur.", "Il est étudiant.", "Il est architecte."], 2], ["Lina habite à…", ["Casablanca", "Rabat", "Paris"], 1]]}, "a1-11": {"yt": "1AuJcIR6M40", "ch": "La prof Elisabeth", "title": "Parler de la ville et du quartier", "items": [["Dans le premier quartier, il y a un centre commercial, un cinéma et…", ["des restaurants", "un stade", "une plage"], 0], ["Ce quartier est…", ["calme et ancien", "petit et triste", "sympa et moderne"], 2], ["Dans le quartier calme, près d’un parc, il n’y a pas de…", ["bus", "magasins", "métro"], 2], ["Ce quartier est à … du centre-ville.", ["5 minutes", "30 minutes", "10 minutes"], 2]]}, "a1-12": {"yt": "4s60l2_eQXw", "ch": "La prof Elisabeth", "title": "Indiquer le chemin", "items": [["« Vous continuez tout droit » veut dire…", ["rẽ phải", "đi thẳng", "quay lại"], 1], ["Pour aller à la boulangerie, on prend la 2e rue à droite, puis on passe devant…", ["le cinéma", "l’hôpital", "l’église"], 1], ["Pour la gare : « La gare est au … de la rue. »", ["bout", "coin", "milieu"], 0], ["La pharmacie est…", ["tout près", "loin", "en face"], 1]]}, "a1-13": {"yt": "kMv-ch_AV-w", "ch": "Read French Dialogues", "title": "Accepter une invitation à une fête", "items": [["C’est la fête de…", ["Noël", "l’anniversaire de Pierre", "la fin des examens"], 1], ["La fête a lieu…", ["chez Pierre", "au restaurant", "au parc"], 0], ["La fête commence à…", ["18 h", "22 h", "20 h"], 2], ["Faut-il apporter quelque chose ?", ["Non, rien.", "Oui, un gâteau.", "Oui, des boissons."], 0]]}, "a1-14": {"yt": "lcE7FU5RA_A", "ch": "Oh My French Class", "title": "La routine du matin", "items": [["Elle se réveille à…", ["6 h 50", "7 h 50", "8 h 50"], 1], ["D’abord, elle…", ["fait son lit", "prend une douche", "se maquille"], 0], ["Au petit-déjeuner, elle boit…", ["un thé", "un jus d’orange", "un café"], 0], ["Pourquoi elle ne prend pas de douche ce matin ?", ["Elle a pris sa douche hier soir.", "Il n’y a pas d’eau chaude.", "Elle est en retard."], 0]]}, "a1-15": {"yt": "Mb_T3Ewz1Ng", "ch": "La prof Elisabeth", "title": "Acheter des fruits et légumes au marché", "items": [["La cliente achète d’abord…", ["deux kilos de pommes", "un kilo de tomates", "un kilo de carottes"], 2], ["Une salade coûte…", ["2,59 €", "1 €", "2 €"], 1], ["Pourquoi elle n’achète pas de fraises ?", ["C’est trop cher.", "Il n’y en a plus.", "Elle n’aime pas ça."], 0], ["Elle paie comment ?", ["Par carte", "Par chèque", "En espèces"], 2]]}, "a1-16": {"yt": "IKSzhRBsLa4", "ch": "La prof Elisabeth", "title": "Dans un magasin de vêtements", "items": [["La cliente cherche…", ["une jupe", "un pantalon", "une robe"], 2], ["Elle veut quelle couleur ?", ["noire", "bleue", "rouge"], 0], ["Elle fait du…", ["42", "40", "38"], 0], ["La robe coûte…", ["50 €", "15 €", "150 €"], 0]]}, "a1-17": {"yt": "dF4SOAcT8Oo", "ch": "FLE Bxl", "title": "Au téléphone", "items": [["Aujourd’hui, l’homme a passé la journée…", ["au lit", "à la plage", "en réunion"], 2], ["Le soir, il a mangé…", ["du jambon, du fromage et une banane", "au restaurant", "une pizza"], 0], ["Il a écouté les nouvelles…", ["à la télé", "à la radio", "sur Internet"], 1], ["Soline a décidé de partir…", ["au Canada", "au Japon", "en Chine"], 2]]}, "a1-18": {"yt": "drK8xRsxrVI", "ch": "Français avec Pierre", "title": "Recette : le croque-monsieur", "items": [["Le croque-monsieur ressemble à…", ["un sandwich", "une soupe", "un gâteau"], 0], ["On trempe le pain de mie dans…", ["de l’huile", "du lait", "des œufs battus"], 2], ["Entre les deux tranches de pain, on met…", ["du beurre et du sucre", "du poulet et des tomates", "du jambon et du fromage"], 2], ["Le croque-monsieur reste au four environ…", ["2 minutes", "une heure", "10 à 15 minutes"], 2]]}, "a1-19": {"yt": "Rux7jBCGGEE", "ch": "La prof Elisabeth", "title": "Commander au restaurant", "items": [["La cliente a réservé une table pour…", ["une personne", "quatre personnes", "deux personnes"], 0], ["Comme plat, elle prend…", ["du saumon grillé avec des frites", "du saumon avec des haricots verts", "un hamburger-frites"], 0], ["Elle ne prend pas de vin parce que…", ["il y a un supplément de 3,50 €", "elle ne boit pas d’alcool", "il n’y a plus de vin"], 0], ["Finalement, elle paie…", ["en espèces", "par chèque", "par carte"], 2]]}, "a1-20": {"yt": "E4OyF8vVHtU", "ch": "MindScope English & French", "title": "Raconter son week-end", "items": [["Le week-end, elle est partie à…", ["Paris", "Nice", "Lyon"], 0], ["Samedi soir, Paul a…", ["regardé un film à l’hôtel", "fait du vélo", "dansé"], 0], ["Elle est végétarienne, alors elle a mangé…", ["des frites avec de la viande", "du poisson", "des pâtes aux champignons"], 2], ["Quel problème ont-ils eu ?", ["Ils sont arrivés à la gare après le départ du train.", "Ils ont perdu leurs valises.", "L’hôtel était fermé."], 0]]}, "a1-21": {"yt": "J8mW_tkChzM", "ch": "Learn French for Beginners", "title": "Chez le médecin", "items": [["Le patient a mal…", ["à la tête", "au ventre", "au dos"], 0], ["Depuis combien de temps ?", ["Depuis une semaine", "Depuis hier", "Depuis deux jours"], 2], ["Il doit prendre le médicament…", ["deux fois par jour, après les repas", "une fois par jour", "le soir seulement"], 0], ["Pendant combien de jours ?", ["Trois jours", "Dix jours", "Cinq jours"], 2]]}, "a1-22": {"yt": "VidF6hKAiZo", "ch": "Easy French", "title": "Parler de ses projets", "items": [["Vendredi prochain, elle ne peut pas enregistrer parce qu’elle va…", ["chez le médecin", "à un mariage en Normandie", "au cinéma"], 1], ["Pour son anniversaire, elle va avoir…", ["25 ans", "30 ans", "40 ans"], 1], ["Au lieu d’une fête, elle va peut-être…", ["rester à la maison", "partir en week-end dans le Sud", "aller au restaurant"], 1], ["Dans l’exemple : « L’année prochaine, j’irai au Canada, je vais visiter… »", ["Québec", "Toronto", "Montréal"], 2]]}, "a1-23": {"yt": "bSLa53whIjE", "ch": "La prof Elisabeth", "title": "Parler des vacances d’été", "items": [["À Nice, la personne se promène, bronze à la plage et…", ["visite des musées", "fait la fête avec ses amis", "fait du ski"], 1], ["La personne qui fait du camping va dans…", ["les Alpes", "les Pyrénées", "le Sud"], 0], ["La famille qui part au Maroc voyage en…", ["train", "avion", "bateau"], 1], ["Pour aller en Bretagne, les cousins préfèrent…", ["la voiture", "le vélo", "le bus"], 2]]}, "a1-24": {"yt": "G_mKCPb6eGo", "ch": "Campus Langues", "title": "Parler de ses études", "items": [["Les jeunes Français passent le bac vers…", ["16 ans", "20 ans", "18 ans"], 2], ["On appelle l’université aussi…", ["la boîte", "la fac", "le lycée"], 1], ["La licence dure…", ["deux ans", "trois ans", "cinq ans"], 1], ["Avec un master 2, on a un…", ["bac +8", "bac +3", "bac +5"], 2]]}, "a1-25": {"yt": "pINoOWGkouY", "ch": "Apprendre le français facile", "title": "Parler de son métier", "items": [["Emma est…", ["professeur de français", "médecin", "vendeuse"], 0], ["Victor travaille dans…", ["un hôpital", "un restaurant", "une école"], 1], ["Marc, le mari d’Emma, est…", ["cuisinier", "médecin", "vendeur"], 1], ["Sophie, la femme de Victor, travaille dans…", ["un magasin de vêtements", "une boulangerie", "un hôpital"], 0]]}, "a1-26": {"yt": "_AiwqEJsLBM", "ch": "La prof Elisabeth", "title": "Le logement et les meubles", "items": [["Dans la cuisine, il y a…", ["un canapé et un tapis", "un lit et une armoire", "un frigo et un four"], 2], ["L’appartement a trois pièces : un salon et…", ["deux chambres", "une cuisine et une chambre", "trois chambres"], 0], ["Dans la chambre, l’armoire sert à…", ["regarder la télé", "faire la cuisine", "ranger les vêtements"], 2], ["La personne qui habite avec ses parents a…", ["un balcon", "un garage", "un jardin et une piscine"], 2]]}, "a1-27": {"yt": "tCd_4uCD5eo", "ch": "Easy French", "title": "Se présenter (révision, vrais Français)", "items": [["Hélène a…", ["28 ans", "25 ans", "30 ans"], 2], ["Hélène habite…", ["à La Haye, aux Pays-Bas", "à Paris", "à Bruxelles"], 0], ["En français, pour dire son nom, on ne dit pas…", ["Je m’appelle…", "Moi, c’est…", "Mon nom est…"], 2], ["Pour demander l’âge, on peut dire…", ["Tu fais quel âge ?", "Tu es quel âge ?", "Tu as quel âge ?"], 2]]}, "a1-28": {"yt": "guJ7mokr4mE", "ch": "French School TV", "title": "Exemple de production orale DELF A1", "items": [["La production orale du DELF A1 a combien de parties ?", ["quatre", "deux", "trois"], 2], ["Dans la 1re partie, l’examinateur…", ["lit un texte", "montre une vidéo", "pose des questions personnelles"], 2], ["Dans la 2e partie, c’est le candidat qui…", ["chante", "écrit une lettre", "pose des questions à l’examinateur"], 2], ["La 3e partie est…", ["un exposé de 10 minutes", "une dictée", "un dialogue simulé"], 2]]}, "a1-29": {"yt": "XYLb78kYaA8", "ch": "L’Agence French", "title": "Compréhension orale A1 – vie quotidienne", "items": [["Le cours de danse d’Emma finit à…", ["4 h", "4 h 30", "5 h 30"], 1], ["Demain, Emma doit apporter…", ["ses chaussures de sport", "son livre", "son goûter"], 0], ["Le club de théâtre a lieu…", ["le lundi à 10 h", "le mercredi à 15 h 30", "le samedi matin"], 1], ["Sarah ne peut pas faire du vélo le matin parce qu’elle a…", ["un cours de piano", "un match de foot", "un rendez-vous chez le médecin"], 0]]}};
 
@@ -4189,7 +4777,7 @@ Object.entries(VIDEO).forEach(([id,v])=>{ const C = CAHIER[id] || (CAHIER[id] = 
 });
 function cahierSt(id){ return ((S.cahier || (S.cahier = {}))[id]) || {}; }
 function pCahier(m, id){
-  const C = CAHIER[id], l = (LESSONS.A1||[]).find(x=>x.id===id);
+  const C = CAHIER[id], l = lvListOf(id).find(x=>x.id===id);
   if(!C || !l){ location.hash = '#ontap'; return; }
   m.dataset.lt = document.body.dataset.lt = lessonTheme(l);
   const all = C.secs.flatMap(s=>s.ex), res = {};   // res[n] = [đúng, tổng]
@@ -4393,7 +4981,7 @@ function pCahier(m, id){
     }
   };
   /* ---------- Biến thể dạng bài: cùng nội dung, đổi cách làm theo từng bài để đỡ nhàm ---------- */
-  const LI = Math.max(0, (LESSONS.A1||[]).findIndex(x=>x.id===id));
+  const LI = Math.max(0, lvListOf(id).findIndex(x=>x.id===id));
   const VARS = {listen:['', 'cards', 'vf'], sort:['', 'cards'], dictee:['', 'choice'], bubbles:['', 'swipe'], objects:['', 'pick'], pairs:['', 'memory'], bank:['', 'chips'], dlgorder:['', 'arrows']};
   const TOFF = {listen:0, sort:1, dictee:1, bubbles:0, objects:1, pairs:0, bank:1, dlgorder:0};
   const variantOf = e => { const v = VARS[e.t]; if(!v) return ''; return v[(LI + TOFF[e.t] + (e.n % 2)) % v.length]; };
@@ -5613,7 +6201,8 @@ applyTheme();
 /* ===================== BÀI HỌC THEO TRÌNH ĐỘ ===================== */
 const ipaOf = t => { try{ return (typeof IPA !== 'undefined' && IPA[akey(t)]) || ''; }catch(e){ return ''; } };
 const ipaHTML = t => { const p = ipaOf(t); return p ? `<span class="ipa">/${esc(p)}/</span>` : ''; };
-const LESSONS = {A1: typeof LESSONS_A1 !== 'undefined' ? LESSONS_A1 : []};
+const LESSONS = {A1: typeof LESSONS_A1 !== 'undefined' ? LESSONS_A1 : [], A2: typeof LESSONS_A2 !== 'undefined' ? LESSONS_A2 : []};
+const lvListOf = id => Object.values(LESSONS).find(a=>a.some(x=>x.id===id)) || [];
 const lessonSt = id => (S.lessons || (S.lessons = {}))[id] || {};
 const lessonDone = l => (lessonSt(l.id).best || 0) >= .7;
 const EXAM_PAGE = {'a1-28':'de-thi-delf-a1.html'};
@@ -5631,13 +6220,14 @@ function pLessons(m, arg){
     + (lv.soon ? `<div class="card" style="text-align:center;padding:40px 22px"><div class="bigic">${ic('tools')}</div><h3 style="margin:10px 0 6px">${esc(lv.name)} đang được biên soạn</h3><p class="muted" style="max-width:520px;margin:0 auto">${esc(lv.desc)}</p><a class="btn pri" style="margin-top:18px" href="#lessons-a1">Học A1 trước</a></div>`
       : (next ? `<a class="card nextc" href="${lessonHref(next)}"><div><span class="pk">${done ? 'Học tiếp' : 'Bắt đầu'} · ${esc(next.lc)}</span><b class="fr">${esc(next.title)}</b><span class="muted">${esc(next.vi)}</span></div><span class="btn pri">${done?'Tiếp tục':'Bắt đầu'} ${ic('right')}</span></a>` : `<div class="card nextc"><div><b>Bạn đã hoàn thành ${esc(lv.name)}</b><span class="muted">Ôn lại trong mục Ôn tập hoặc đăng ký lớp để học tiếp cùng giáo viên.</span></div></div>`)
         + `<div class="lvbar wide"><div style="width:${list.length?Math.round(done/list.length*100):0}%"></div></div>`
-      + UNITS_A1.map(u=>{ const ls = list.filter(l=>l.unit===u.n); if(!ls.length) return '';
+      + (lv.id==='A2' ? UNITS_A2 : UNITS_A1).map(u=>{ const ls = list.filter(l=>l.unit===u.n); if(!ls.length) return '';
           const ud = ls.filter(lessonDone).length;
-          return `<section class="punit" data-lt="${UNIT_THEME[u.n]||''}"><div class="puh" style="--cov:url('images/unit-${u.n}.jpg')"><div class="puc"><span class="pk">Unité ${u.n}</span><h2>${esc(u.fr)}</h2><span class="pv">${esc(u.vi)}</span></div><span class="pring${ud===ls.length?' full':''}" style="--p:${Math.round(ud/ls.length*100)}" title="${ud}/${ls.length} bài đã xong"><b>${ud}<small>/${ls.length}</small></b></span></div>
+          return `<section class="punit" data-lt="${UNIT_THEME[u.n]||''}"><div class="puh" style="--cov:url('images/${lv.id==='A1'?'':lv.id.toLowerCase()+'-'}unit-${u.n}.jpg')"><div class="puc"><span class="pk">Unité ${u.n}</span><h2>${esc(u.fr)}</h2><span class="pv">${esc(u.vi)}</span></div><span class="pring${ud===ls.length?' full':''}" style="--p:${Math.round(ud/ls.length*100)}" title="${ud}/${ls.length} bài đã xong"><b>${ud}<small>/${ls.length}</small></b></span></div>
             <div class="path">${ls.map((l,i)=>{ const d = lessonDone(l), cur = next && next.id===l.id, st = lessonSt(l.id);
               return `<a class="pnode ${d?'done':cur?'cur':st.seen?'seen':''}" style="--x:${[0,1,2,1][i%4]}" href="${lessonHref(l)}">
                 <span class="pb">${d?ic('check'):cur?ic('play'):l.oral?ic('mic'):l.unit===9?ic('trophy'):ic('book')}</span>
-                <span class="pl"><small>${esc(l.lc)} · Buổi ${l.s}</small><b>${esc(l.title)}</b><i>${EXAM_PAGE[l.id]?'Thi thử như thật: nghe tự phát 2 lần, tính giờ từng phần':esc(l.vi)}</i>${cur?'<em>Bắt đầu</em>':EXAM_PAGE[l.id]?'<em>Vào phòng thi</em>':''}</span></a>`; }).join('')}</div></section>`; }).join(''));
+                <span class="pl"><small>${esc(l.lc)} · Buổi ${l.s}</small><b>${esc(l.title)}</b><i>${EXAM_PAGE[l.id]?'Thi thử như thật: nghe tự phát 2 lần, tính giờ từng phần':esc(l.vi)}</i>${cur?'<em>Bắt đầu</em>':EXAM_PAGE[l.id]?'<em>Vào phòng thi</em>':''}</span></a>`; }).join('')}</div></section>`; }).join('')
+    + (lv.id==='A2' ? `<div class="card" style="text-align:center;padding:26px 20px;margin-top:18px"><b>Unité 3–9 đang được biên soạn</b><p class="muted sm" style="margin:6px 0 0">Động vật & thiên nhiên, công nghệ, thể thao, đồ vật, điện ảnh, khoa học… sẽ lần lượt ra mắt.</p></div>` : ''));
 }
 /* Chọn trình độ: bước đầu tiên khi học qua app */
 const LV_HINT = {'Chưa học bao giờ':'A1','Mới học chữ cái, chào hỏi':'A1','A1':'A2','A2':'B1','B1':'B1','B2 trở lên':'B1'};
@@ -5656,7 +6246,7 @@ function pLevel(m){
 }
 function pLesson(m, id){
   if(EXAM_PAGE[id]){ location.href = EXAM_PAGE[id]; return; }
-  const list = LESSONS.A1, idx = list.findIndex(l=>l.id===id), l = list[idx];
+  const list = lvListOf(id), idx = list.findIndex(l=>l.id===id), l = list[idx];
   if(!l){ location.hash = '#lessons'; return; }
   const st = S.lessons[l.id] = Object.assign({seen:true}, S.lessons[l.id] || {}); save();
   m.dataset.lt = document.body.dataset.lt = lessonTheme(l);
@@ -5850,7 +6440,7 @@ function pOntap(m){
         <a class="btn pri" href="#review">${ic('play')} Bắt đầu ôn tập</a></div>
       <h3 class="sech">Bài tập theo leçon · Cahier d’exercices</h3>
       <div class="tools">${(LESSONS[S.level||'A1']||[]).filter(l=>CAHIER[l.id]).map(l=>{ const c = cahierSt(l.id); return `<a class="card tool" href="#cahier-${l.id}"><span class="sico t-red">${ic('pen')}</span><div><b>${esc(l.lc)} · <span class="fr">${esc(l.title)}</span></b><span class="muted sm">${c.done?`✓ Đã hoàn thành · ${Math.round(c.best*100)}%`:`${CAHIER[l.id].secs.reduce((n,s)=>n+s.ex.length,0)} bài · nghe, nói, đọc, viết`}</span></div>${ic('right')}</a>`; }).join('')}
-        ${(LESSONS[S.level||'A1']||[]).some(l=>!CAHIER[l.id] && l.unit>0) ? `<div class="card tool soon"><span class="sico">${ic('layers')}</span><div><b>Các leçon tiếp theo</b><span class="muted sm">Sắp có</span></div></div>` : ''}</div>
+        ${(LESSONS[S.level||'A1']||[]).some(l=>!CAHIER[l.id] && l.unit>0 && !l.atelier) ? `<div class="card tool soon"><span class="sico">${ic('layers')}</span><div><b>Các leçon tiếp theo</b><span class="muted sm">Sắp có</span></div></div>` : ''}</div>
       <h3 class="sech">Bài tập truyền thống</h3>
       <div class="tools">${tools.map(([h,i,t,d,c])=>`<a class="card tool" href="${h}"><span class="sico ${c}">${ic(i)}</span><div><b>${t}</b><span class="muted sm">${d}</span></div>${ic('right')}</a>`).join('')}</div>
       <h3 class="sech">Mini game</h3>
