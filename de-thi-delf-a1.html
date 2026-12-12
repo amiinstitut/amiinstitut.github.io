@@ -381,10 +381,11 @@ async function finish(){
   try{const KEY='ami_app_v1',S=JSON.parse(localStorage.getItem(KEY)||'null');if(S&&S.v===1){S.lessons=S.lessons||{};const o=S.lessons['a1-28']||{};S.lessons['a1-28']=Object.assign(o,{seen:true,best:Math.max(o.best||0,(sCO+sCE)/50)});localStorage.setItem(KEY,JSON.stringify(S));}}catch(e){}
   const ans=pre=>KEYS.filter(([k])=>k.startsWith(pre)).map(([k])=>k.slice(2)+':'+pick(k)).join(' ');
   const fiche=fields.map(f=>f.dataset.f+' = '+(f.value.trim()||'—')).join(' | ');
-  $('#sendst').textContent=REC.blob?'Đang gửi bài và file ghi âm về ami…':'Đang gửi bài về ami…';
-  const up=await uploadRec(nm,$('#ph').value.trim());
-  const note=`ĐỀ THI CUỐI KHÓA DELF A1 (Sujet 1, chế độ thi thật) · Lớp: ${$('#lp').value.trim()||'-'} · Email: ${$('#em').value.trim()||'-'}\nCO (tự chấm): ${sCO}/25 · CE (tự chấm): ${sCE}/25\nCO: ${ans('co')}\nCE: ${ans('ce')}\nPE ex.1 – cần chấm /10: ${fiche}\nPE ex.2 – cần chấm /15 (${words()} mots): ${$('#wr').value.trim()}\nPO phần 1 (ghi âm): ${up.ok?up.msg:'— ('+up.msg+')'}\nPO phần 2–3 với giáo viên (có phí): ${$('#paid').checked?'CÓ ĐĂNG KÝ · rảnh: '+($('#paidt').value.trim()||'-'):'không đăng ký'}`;
-  try{await fetch(FORM_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({name:nm,phone:$('#ph').value.trim(),course:'Thi cuối khóa DELF A1 (Sujet 1)',time:new Date().toLocaleString('vi-VN'),note})});$('#sendst').innerHTML='✓ Bài thi đã được gửi về ami Institut.'+(REC.blob&&!up.ok?` <br>⚠️ File ghi âm chưa gửi được (${up.msg}). <a href="${$('#rplay').src}" download="ghi-am-delf-a1.${REC.ext}">Tải file ghi âm về máy</a> rồi gửi qua <a href="https://zalo.me/0904580503" target="_blank" rel="noopener">Zalo 0904 580 503</a>.`:'');}
+  $('#sendst').textContent=REC.blob?'Đang lưu bài và file ghi âm lên Drive của ami…':'Đang gửi bài về ami…';
+  const note=`ĐỀ THI CUỐI KHÓA DELF A1 (Sujet 1, chế độ thi thật) · Lớp: ${$('#lp').value.trim()||'-'} · Email: ${$('#em').value.trim()||'-'}\nCO (tự chấm): ${sCO}/25 · CE (tự chấm): ${sCE}/25\nCO: ${ans('co')}\nCE: ${ans('ce')}\nPE ex.1 – cần chấm /10: ${fiche}\nPE ex.2 – cần chấm /15 (${words()} mots): ${$('#wr').value.trim()}\nPO phần 1 (ghi âm): ${REC.blob?'có file':'không có'}\nPO phần 2–3 với giáo viên (có phí): ${$('#paid').checked?'CÓ ĐĂNG KÝ · rảnh: '+($('#paidt').value.trim()||'-'):'không đăng ký'}`;
+  const up=await saveDrive(nm,$('#ph').value.trim(),note);
+  const note2=note+`\nDrive: ${up.ok?up.folder+(up.audio?' · ghi âm: '+up.audio:''):'— ('+up.msg+')'}`;
+  try{await fetch(FORM_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({name:nm,phone:$('#ph').value.trim(),course:'Thi cuối khóa DELF A1 (Sujet 1)',time:new Date().toLocaleString('vi-VN'),note:note2})});$('#sendst').innerHTML='✓ Bài thi đã được gửi về ami Institut.'+(REC.blob&&!up.ok?` <br>⚠️ File ghi âm chưa gửi được (${up.msg}). <a href="${$('#rplay').src}" download="ghi-am-delf-a1.${REC.ext}">Tải file ghi âm về máy</a> rồi gửi qua <a href="https://zalo.me/0904580503" target="_blank" rel="noopener">Zalo 0904 580 503</a>.`:'');}
   catch(e){$('#sendst').textContent='⚠️ Chưa gửi được bài (mất mạng). Hãy chụp màn hình kết quả và gửi cho giáo viên.';}
 }
 function grade(){KEYS.forEach(([k,a])=>{$$(`input[name="${k}"]`).forEach(inp=>{const l=inp.closest('label');if(inp.value===a)l.classList.add('right');else if(inp.checked)l.classList.add('wrong');});
@@ -399,7 +400,6 @@ $('#go2').onclick=()=>modal('Passer aux écrits ?','Sau khi chuyển, bạn khô
 $('#go3').onclick=()=>modal('Terminer la compréhension des écrits ?','Bạn sẽ không quay lại phần Đọc được nữa.','Terminer',true).then(ok=>ok&&toPE());
 $('#go4').onclick=()=>{const w=words();modal('Terminer la production écrite ?',(w<40?`Bài viết mới có ${w} từ (yêu cầu tối thiểu 40). `:'')+'Bạn sẽ không sửa được phần Viết nữa. Tiếp theo là phần Nói.','Passer à l’oral',true).then(ok=>ok&&toPO());};
 $('#go5').onclick=()=>modal('Remettre votre copie ?',(REC.blob?'':'Bạn chưa ghi âm hoặc tải file cho phần 1. ')+'Bài thi sẽ được gửi về ami.','Remettre',true).then(ok=>ok&&finish());
-const SB_URL='https://mjbduqqzlmythcnfrscc.supabase.co', SB_KEY='sb_publishable_bzno3NIIyWWx4zrvnh8nAw_Krs9QFHr';
 const REC={blob:null,ext:'webm',mr:null,iv:null};
 function setRec(blob,ext,label){REC.blob=blob;REC.ext=ext;const a=$('#rplay');a.src=URL.createObjectURL(blob);a.hidden=false;const s=$('#rstat');s.className='rstat ok';s.textContent='✓ '+label+' ('+Math.round(blob.size/1024)+' KB). Bạn có thể nghe lại, ghi lại hoặc chọn file khác.';}
 function toPO(){clearInterval(tick);lockPart('#s3');step(4);$('#clock').hidden=true;}
@@ -417,12 +417,15 @@ $('#rstop').onclick=()=>REC.mr&&REC.mr.state!=='inactive'&&REC.mr.stop();
 $('#rfile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>20*1024*1024){$('#rstat').className='rstat';$('#rstat').textContent='File quá lớn (tối đa 20 MB).';return;}
   setRec(f,(f.name.split('.').pop()||'mp3').toLowerCase(),'Đã chọn file '+f.name);};
 $('#paid').onchange=e=>{$('#paidw').hidden=!e.target.checked;};
-async function uploadRec(nm,ph){
-  if(!REC.blob)return {ok:false,msg:'không có ghi âm'};
-  const slug=(nm+'-'+ph).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').replace(/[^a-z0-9]+/gi,'-').toLowerCase().slice(0,60);
-  const path=`delf-a1-sujet1/${new Date().toISOString().slice(0,10)}/${slug}-${Date.now().toString(36)}.${REC.ext}`;
-  try{const r=await fetch(`${SB_URL}/storage/v1/object/speaking/${path}`,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':REC.blob.type||'application/octet-stream','x-upsert':'false'},body:REC.blob});
-    if(r.ok)return {ok:true,msg:'speaking/'+path};return {ok:false,msg:'lỗi tải lên '+r.status};}catch(e){return {ok:false,msg:'mất mạng'};}
+const DRIVE_URL='https://script.google.com/macros/s/AKfycbwxhvgqZZWpvbPSgljZl7aK_j8d_7nDMxLRE0tPPuCQ1SSDktxmIUoB-4Q1bxrx2fID/exec'; // Apps Script "ami – Lưu bài thi lên Drive"
+const b64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob);});
+async function saveDrive(nm,ph,note){
+  if(!DRIVE_URL.startsWith('https://'))return {ok:false,msg:'chưa cấu hình Drive'};
+  try{const body={exam:'DELF A1 – Sujet 1',name:nm,phone:ph,note};
+    if(REC.blob){body.audio=await b64(REC.blob);body.mime=REC.blob.type||'audio/webm';body.filename='ghi-am-phan-1.'+REC.ext;}
+    const r=await fetch(DRIVE_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+    const j=await r.json();return j.ok?{ok:true,folder:j.folder,audio:j.audio}:{ok:false,msg:j.error||'lỗi Drive'};
+  }catch(e){return {ok:false,msg:'mất mạng'};}
 }
 addEventListener('beforeunload',e=>{if(inExam){e.preventDefault();e.returnValue='';}});
 step(0);
