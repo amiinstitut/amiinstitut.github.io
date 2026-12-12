@@ -4522,6 +4522,7 @@ const ACCENTS = ['é','è','ê','à','â','ç','ô','î','ù','û','ë','œ','�
 
 /* ---------- Icon set ---------- */
 const IC = {
+  city:'<path d="M2 21h20"/><path d="M4 21v-7h4v7"/><path d="M8 21V6l5-3v18"/><path d="M13 21V10h7v11"/><path d="M10.5 8h.01M10.5 11h.01M10.5 14h.01M10.5 17h.01M15.5 13h2M15.5 16.5h2"/>',
   slow:'<path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="M12 17 7.6 12.6"/><circle cx="12" cy="17" r="1.4"/><path d="M6.2 10.3l.9.9M12 8.5v1.3M17.8 10.3l-.9.9"/>',
   bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
   phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
@@ -4586,7 +4587,7 @@ function allWords(){
   const mine = S.custom.map((w,i)=>({id:`so-tay-${w.id||i}`, topic:'so-tay', tname:'Sổ tay của tôi', fr:w.fr, vi:w.vi, ex:w.ex||'', exvi:'', g:'', custom:true}));
   return base.concat(mine);
 }
-const TOPIC_IC = {"chao-hoi": "chat", "so-dem": "hash", "gia-dinh": "users", "nghe-nghiep": "brief", "do-an": "cup", "thoi-gian": "cal", "mau-sac": "palette", "thanh-pho": "bus", "so-thich": "ball", "nha-cua": "home", "so-tay": "note"};
+const TOPIC_IC = {"chao-hoi": "chat", "so-dem": "hash", "gia-dinh": "users", "nghe-nghiep": "brief", "do-an": "cup", "thoi-gian": "cal", "mau-sac": "palette", "thanh-pho": "city", "so-thich": "ball", "nha-cua": "home", "so-tay": "note"};
 const tIc = t => `<span class="tic">${ic(TOPIC_IC[t.id]||'book')}</span>`;
 function topicList(){ const t = TOPICS.map(x=>({id:x.id, name:x.name, emoji:x.emoji})); if(S.custom.length) t.push({id:'so-tay', name:'Sổ tay của tôi', emoji:'📒'}); return t; }
 const wordsOf = topic => allWords().filter(w => topic==='all' || !topic || w.topic===topic);
