@@ -694,6 +694,8 @@ header.shrink{box-shadow:0 8px 24px -18px rgba(30,42,68,.5)}
 @media(max-width:1300px) and (min-width:1121px){.nav .btn-red.top{display:none}}
 @media(max-width:1260px){.menu a{padding:8px 9px;font-size:14px}.menu{gap:0}}
 @media(max-width:1120px) and (min-width:761px){.burger{display:inline-flex;align-items:center;justify-content:center}.menu{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:12px 16px 20px;border-bottom:1px solid var(--line)}.menu.open{display:flex}}
+.clink{color:inherit;text-decoration:none;border-bottom:1.5px solid rgba(200,16,46,.35)}.clink:hover{color:var(--red)}
+.soc{display:flex;flex-wrap:wrap;gap:8px}.sochip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid rgba(31,41,55,.12);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;transition:transform .2s,box-shadow .2s}.sochip:hover{transform:translateY(-1px);box-shadow:0 8px 18px -10px rgba(31,41,55,.4)}.sochip i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font-style:normal;font-weight:800;font-size:13px}
 </style>
 </head>
 <body>
@@ -1056,9 +1058,9 @@ header.shrink{box-shadow:0 8px 24px -18px rgba(30,42,68,.5)}
           <p>Để lại thông tin, <span class="ami">ami</span> sẽ liên hệ lại trong vòng 24 giờ để xếp lịch học thử cho bạn.</p>
         </div>
         <div class="cinfo">
-          <div><small>Zalo / Điện thoại</small><strong>[Số điện thoại]</strong></div>
+          <div><small>Zalo / Điện thoại</small><strong><a class="clink" href="https://zalo.me/0904580503" target="_blank" rel="noopener">0904 580 503</a> · <a class="clink" href="tel:0904580503">Gọi</a></strong></div>
           <div><small>Email</small><strong>[Email của <span class="ami">ami</span>]</strong></div>
-          <div><small>Facebook</small><strong>[Fanpage <span class="ami">ami</span> Institut]</strong></div>
+          <div><small>Mạng xã hội</small><strong class="soc" data-soc></strong></div>
           <div><small>Hình thức học</small><strong>Online qua Zoom</strong></div>
         </div>
       </div>
@@ -1117,7 +1119,7 @@ header.shrink{box-shadow:0 8px 24px -18px rgba(30,42,68,.5)}
       </div>
       <div><h4>Khóa học</h4><a href="#khoa-hoc">A0–A2 trọn khóa</a><a href="#khoa-hoc">A1</a><a href="#khoa-hoc">A2</a><a href="#khoa-hoc">B1</a><a href="#khoa-hoc">Mục tiêu DELF &amp; TCF</a></div>
       <div><h4>Học tập</h4><a href="hoc.html" target="_blank" rel="noopener">App học miễn phí</a><a href="#tai-lieu">Bài học theo giáo trình</a><a href="#khoa-hoc">Lịch khai giảng</a><a href="du-hoc-phap.html">Du học Pháp 2027</a></div>
-      <div><h4>Liên hệ</h4><a href="#lien-he">Đăng ký học thử</a><a href="#lien-he">Zalo · Facebook</a></div>
+      <div><h4>Liên hệ</h4><a href="#lien-he">Đăng ký học thử</a><a href="https://zalo.me/0904580503" target="_blank" rel="noopener">Zalo · 0904 580 503</a><span data-soc-f></span></div>
     </div>
     <div class="f-bot"><span>© 2026 <span class="ami">ami</span> Institut</span><span>Học tiếng Pháp online qua Zoom · lớp nhỏ · DELF &amp; TCF</span></div>
   </div>
@@ -2255,7 +2257,12 @@ route();
 initAuth();
 
 /* ============ TRANG CHỦ: lịch khai giảng, cảm nhận, nút nổi, hiệu ứng ============ */
-const ZALO_URL = '';      // ví dụ: https://zalo.me/09xxxxxxxx  (để trống thì ẩn nút)
+const ZALO_URL = 'https://zalo.me/0904580503';
+const SOCIAL = {           // dán link trang của ami vào đây (để trống thì ẩn)
+  Facebook:  '',
+  Instagram: '',
+  Threads:   '',
+};
 const MESSENGER_URL = ''; // ví dụ: https://m.me/tenfanpage      (để trống thì ẩn nút)
 const OPENINGS = [        // sửa trực tiếp ở đây khi có lớp mới
   {lv:'A1 · Sơ cấp', who:'Người mới bắt đầu', when:'Tháng 12/2026 · 2–3 buổi/tuần', seats:'Đang nhận đăng ký'},
@@ -2273,6 +2280,11 @@ const TESTIMONIALS = [    // chỉ thêm học viên thật, đã đồng ý: {q
     document.getElementById('tst').innerHTML = TESTIMONIALS.map(x=>`<div class="tst"><q>${x.q}</q><div class="who">${x.who}</div><div class="res">${x.res||''}</div></div>`).join(''); }
   const z = document.getElementById('fab-zalo'), f = document.getElementById('fab-fb');
   if(ZALO_URL){ z.href = ZALO_URL; z.hidden = false; } if(MESSENGER_URL){ f.href = MESSENGER_URL; f.hidden = false; }
+  const SOC_IC = {Facebook:'f', Instagram:'◎', Threads:'@', Zalo:'Z'};
+  const socs = Object.entries(SOCIAL).filter(([,u])=>u);
+  const chip = (n,u) => `<a class="sochip" href="${u}" target="_blank" rel="noopener"><i>${SOC_IC[n]}</i>${n}</a>`;
+  document.querySelectorAll('[data-soc]').forEach(e=>e.innerHTML = socs.length ? socs.map(([n,u])=>chip(n,u)).join('') : chip('Zalo', ZALO_URL));
+  document.querySelectorAll('[data-soc-f]').forEach(e=>e.outerHTML = socs.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(''));
   const top = document.getElementById('fab-top'), hd = document.querySelector('header');
   top.onclick = () => window.scrollTo({top:0, behavior:'smooth'});
   const onScroll = () => { const y = window.scrollY; top.classList.toggle('on', y > 600); if(hd) hd.classList.toggle('shrink', y > 10); };
