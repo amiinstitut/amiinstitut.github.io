@@ -5602,10 +5602,10 @@ function pLesson(m, id){
           fbk(ok, ok ? 'Chính xác! 🎉' : `Câu đúng: <span class="fr">${esc(q.a)}</span>`); say(q.a); done(ok); };
         dr();
       } else if(q.t === 'match'){
-        const tiles = shuffle(q.pairs.flatMap((p,j)=>[{j, s:'fr', t:p[0]}, {j, s:'vi', t:p[1]}]));
+        const kind = matchKind(q), tiles = shuffle(q.pairs.flatMap((p,j)=>[{j, s:'a', t:p[0], fr:true}, {j, s:'b', t:p[1], fr:!kind.vi && !/^[\/:\d]/.test(p[1])}]));
         let sel = null, left = q.pairs.length, miss = 0;
-        B.innerHTML = top + `<p class="eq">Ghép từ tiếng Pháp với nghĩa tiếng Việt</p><div class="mgrid">${tiles.map((x,k)=>`<button class="mtile" data-k="${k}"><span class="w ${x.s==='vi'?'v':''}">${esc(x.t)}</span></button>`).join('')}</div>` + foot;
-        $$('.mtile').forEach(b=>b.onclick=()=>{ const x = tiles[+b.dataset.k]; if(x.s==='fr') say(x.t);
+        B.innerHTML = top + `<p class="eq">${esc(kind.h)}</p><div class="mgrid">${tiles.map((x,k)=>`<button class="mtile" data-k="${k}"><span class="w ${x.s==='b'&&kind.vi?'v':''}">${esc(x.t)}</span></button>`).join('')}</div>` + foot;
+        $$('.mtile').forEach(b=>b.onclick=()=>{ const x = tiles[+b.dataset.k]; if(x.fr && !/^[\d\/]/.test(x.t)) say(x.t);
           if(!sel || sel.x.s===x.s){ if(sel) sel.b.classList.remove('sel'); sel = {b, x}; b.classList.add('sel'); return; }
           const a = sel; sel = null; a.b.classList.remove('sel');
           if(a.x.j === x.j){ left--; [a.b,b].forEach(z=>{ z.classList.add('done'); z.disabled = true; }); sfx('ok');
@@ -5616,6 +5616,24 @@ function pLesson(m, id){
     one();
   };
   draw();
+}
+
+const VI_RE = /[ăđơưáảãạằắẳẵặầấẩẫậẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợúủũụừứửữựỳýỷỹỵ]|\b(giờ|vali|kém|trưa|đêm)\b/i;
+const MATCH_H = {'la Belgique|belge':'Ghép tên nước với quốc tịch','un acteur|une actrice':'Ghép giống đực với giống cái','le père|la mère':'Ghép giống đực với giống cái',
+ 'à|Hanoï':'Ghép giới từ với địa danh','grand|petit':'Ghép các cặp từ trái nghĩa','patient|impatient':'Ghép các cặp từ trái nghĩa','près de|loin de':'Ghép các cặp từ trái nghĩa',
+ 'faire du|vélo':'Ghép động từ với hoạt động phù hợp','Tu viens d’où ?|Je viens de Huế.':'Ghép câu hỏi với câu trả lời','en|bus':'Ghép giới từ với từ đi kèm',
+ 'une bouteille|d’eau':'Ghép đơn vị với sản phẩm','la boulangerie|le pain':'Ghép cửa hàng với thứ bán ở đó','ce|manteau':'Ghép tính từ chỉ định với danh từ',
+ '0,50 €|cinquante centimes':'Ghép giá tiền với cách đọc','faire|fait':'Ghép động từ với phân từ quá khứ','aller|allé':'Ghép động từ với phân từ quá khứ',
+ 'au|dos':'Ghép giới từ với bộ phận cơ thể','passer|un examen':'Ghép động từ với cụm từ đi kèm','savoir|nager':'Ghép savoir / connaître với từ đi kèm',
+ 'présent|je travaille':'Ghép thì với câu ví dụ', 'Avec plaisir !|Nhận lời':'Ghép câu nói với ý nghĩa (mời, nhận lời, từ chối…)','et quart|:15':'Ghép cách nói giờ với nghĩa'};
+function matchKind(q){
+  const k = q.pairs[0][0]+'|'+q.pairs[0][1];
+  if(q.h) return {h:q.h, vi:q.pairs.every(p=>VI_RE.test(p[1]))};
+  if(MATCH_H[k]) return {h:MATCH_H[k], vi:q.pairs.filter(p=>VI_RE.test(p[1])).length*2 >= q.pairs.length};
+  if(q.pairs.every(p=>/^\//.test(p[1]))) return {h:'Ghép chữ với âm tương ứng', vi:false};
+  if(q.pairs.every(p=>/^[\d\s]+$/.test(p[1]))) return {h:'Ghép số viết bằng chữ với chữ số', vi:false};
+  if(q.pairs.filter(p=>VI_RE.test(p[1])||/[àâêôèéùì]|nh|ng|ph|th|tr|kh/i.test(p[1])&&!/[çœ]/.test(p[1])).length >= q.pairs.length-1) return {h:'Ghép từ tiếng Pháp với nghĩa tiếng Việt', vi:true};
+  return {h:'Ghép các cặp phù hợp với nhau', vi:false};
 }
 const fill_ = (q, input) => esc(q).replace('___', `<span class="blank">${input?'…':'___'}</span>`);
 
