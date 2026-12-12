@@ -5427,6 +5427,8 @@ const ipaHTML = t => { const p = ipaOf(t); return p ? `<span class="ipa">/${esc(
 const LESSONS = {A1: typeof LESSONS_A1 !== 'undefined' ? LESSONS_A1 : []};
 const lessonSt = id => (S.lessons || (S.lessons = {}))[id] || {};
 const lessonDone = l => (lessonSt(l.id).best || 0) >= .7;
+const EXAM_PAGE = {'a1-28':'de-thi-delf-a1.html'};
+const lessonHref = l => EXAM_PAGE[l.id] || ('#lesson-' + l.id);
 let LV = 'A1';
 function pLessons(m, arg){
   if(!arg && !S.level) return pLevel(m);
@@ -5438,15 +5440,15 @@ function pLessons(m, arg){
       '')
     + `<div class="lvcur"><span><b>${esc(lv.name)}</b> · ${done}/${list.length} bài</span><a class="btn sm" href="#level">${ic('reset')} Đổi trình độ</a></div>`
     + (lv.soon ? `<div class="card" style="text-align:center;padding:40px 22px"><div style="font-size:40px">🚧</div><h3 style="margin:10px 0 6px">${esc(lv.name)} đang được biên soạn</h3><p class="muted" style="max-width:520px;margin:0 auto">${esc(lv.desc)}</p><a class="btn pri" style="margin-top:18px" href="#lessons-a1">Học A1 trước</a></div>`
-      : (next ? `<a class="card nextc" href="#lesson-${next.id}"><div><span class="pk">${done ? 'Học tiếp' : 'Bắt đầu'} · ${esc(next.lc)}</span><b class="fr">${esc(next.title)}</b><span class="muted">${esc(next.vi)}</span></div><span class="btn pri">${done?'Tiếp tục':'Bắt đầu'} ${ic('right')}</span></a>` : `<div class="card nextc"><div><b>Bạn đã hoàn thành ${esc(lv.name)} 🎉</b><span class="muted">Ôn lại trong mục Ôn tập hoặc đăng ký lớp để học tiếp cùng giáo viên.</span></div></div>`)
+      : (next ? `<a class="card nextc" href="${lessonHref(next)}"><div><span class="pk">${done ? 'Học tiếp' : 'Bắt đầu'} · ${esc(next.lc)}</span><b class="fr">${esc(next.title)}</b><span class="muted">${esc(next.vi)}</span></div><span class="btn pri">${done?'Tiếp tục':'Bắt đầu'} ${ic('right')}</span></a>` : `<div class="card nextc"><div><b>Bạn đã hoàn thành ${esc(lv.name)} 🎉</b><span class="muted">Ôn lại trong mục Ôn tập hoặc đăng ký lớp để học tiếp cùng giáo viên.</span></div></div>`)
         + `<div class="lvbar wide"><div style="width:${list.length?Math.round(done/list.length*100):0}%"></div></div>`
       + UNITS_A1.map(u=>{ const ls = list.filter(l=>l.unit===u.n); if(!ls.length) return '';
           const ud = ls.filter(lessonDone).length;
           return `<section class="punit" data-lt="${UNIT_THEME[u.n]||''}"><div class="puh" style="--cov:url('images/unit-${u.n}.jpg')"><div class="puc"><span class="pk">Unité ${u.n}</span><h2>${esc(u.fr)}</h2><span class="pv">${esc(u.vi)}</span></div><span class="pring${ud===ls.length?' full':''}" style="--p:${Math.round(ud/ls.length*100)}" title="${ud}/${ls.length} bài đã xong"><b>${ud}<small>/${ls.length}</small></b></span></div>
             <div class="path">${ls.map((l,i)=>{ const d = lessonDone(l), cur = next && next.id===l.id, st = lessonSt(l.id);
-              return `<a class="pnode ${d?'done':cur?'cur':st.seen?'seen':''}" style="--x:${[0,1,2,1][i%4]}" href="#lesson-${l.id}">
+              return `<a class="pnode ${d?'done':cur?'cur':st.seen?'seen':''}" style="--x:${[0,1,2,1][i%4]}" href="${lessonHref(l)}">
                 <span class="pb">${d?ic('check'):cur?ic('play'):l.oral?ic('mic'):l.unit===9?ic('trophy'):ic('book')}</span>
-                <span class="pl"><small>${esc(l.lc)} · Buổi ${l.s}</small><b>${esc(l.title)}</b><i>${esc(l.vi)}</i>${cur?'<em>Bắt đầu</em>':''}</span></a>`; }).join('')}</div></section>`; }).join(''));
+                <span class="pl"><small>${esc(l.lc)} · Buổi ${l.s}</small><b>${esc(l.title)}</b><i>${EXAM_PAGE[l.id]?'Thi thử như thật: nghe tự phát 2 lần, tính giờ từng phần':esc(l.vi)}</i>${cur?'<em>Bắt đầu</em>':EXAM_PAGE[l.id]?'<em>Vào phòng thi</em>':''}</span></a>`; }).join('')}</div></section>`; }).join(''));
 }
 /* Chọn trình độ: bước đầu tiên khi học qua app */
 const LV_HINT = {'Chưa học bao giờ':'A1','Mới học chữ cái, chào hỏi':'A1','A1':'A2','A2':'B1','B1':'B1','B2 trở lên':'B1'};
@@ -5464,6 +5466,7 @@ function pLevel(m){
   $('#lvclass').onclick = e => { e.preventDefault(); classInfoScreen(true); };
 }
 function pLesson(m, id){
+  if(EXAM_PAGE[id]){ location.href = EXAM_PAGE[id]; return; }
   const list = LESSONS.A1, idx = list.findIndex(l=>l.id===id), l = list[idx];
   if(!l){ location.hash = '#lessons'; return; }
   const st = S.lessons[l.id] = Object.assign({seen:true}, S.lessons[l.id] || {}); save();
