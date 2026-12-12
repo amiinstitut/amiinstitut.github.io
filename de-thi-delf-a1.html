@@ -34,6 +34,18 @@ button{font:inherit;cursor:pointer}
 .lf .bar{height:9px;border-radius:6px;background:#C8102E}
 .lf .inst{display:flex;justify-content:space-between;padding:0 4px 0 2px;font:600 25px/1 var(--sans);margin-top:4px}
 .lf .slo{text-align:center;font:italic 500 30px/1 'Fraunces',Georgia,serif;margin-top:14px;letter-spacing:.02em}
+.oq{font-family:var(--serif);font-size:16px;line-height:1.7;margin:8px 0 14px;padding-left:24px}
+.rec{border:1.5px solid var(--ink);padding:16px 18px;background:rgba(255,253,246,.7)}
+.rbtns{display:flex;gap:10px;flex-wrap:wrap}.rbtns .btn{font-size:14.5px;padding:11px 18px;cursor:pointer}
+.rstat{font-size:13.5px;color:var(--ink2);margin-top:10px}.rstat.on{color:var(--red);font-weight:700}.rstat.ok{color:var(--ok);font-weight:600}
+#rplay{width:100%;margin-top:10px}
+.paybox{border:2px dashed var(--red);padding:16px 18px;margin:10px 0 16px;background:rgba(200,16,46,.03)}
+.paybox b{font-size:15.5px}.paybox p{font-size:14.5px;line-height:1.6;margin:6px 0 10px;color:var(--ink2)}
+.chk{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:15px;font-weight:600;margin:6px 0}.chk input{position:absolute;opacity:0}
+.chk i{flex:none;width:18px;height:18px;border:1.8px solid var(--ink);margin-top:2px;position:relative;background:#fff}
+.chk input:checked+i{background:var(--red);border-color:var(--red)}.chk input:checked+i::after{content:"✓";color:#fff;position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-style:normal}
+#paidw{margin:8px 0 12px}#paidw .sm{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.zl{font-size:14px;padding:9px 16px;margin-top:6px}
 .sh{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:26px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .sh b{font-size:15px;letter-spacing:.02em}
 .sf{position:absolute;bottom:14px;left:56px;right:56px;display:flex;justify-content:space-between;font-size:11px;color:var(--ink3)}
@@ -78,7 +90,7 @@ input:focus,textarea:focus{border-color:var(--blue);background:#f7f9ff}
 .rules{text-align:left;background:#f7f5f0;border-left:4px solid var(--ink);padding:14px 18px;margin:22px 0;font-size:14.5px;line-height:1.6}
 .rules b{display:block;margin-bottom:4px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
 .rules ol{margin:0;padding-left:20px}
-.btn{display:inline-flex;align-items:center;gap:10px;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:16px;padding:14px 26px;border-radius:6px;transition:transform .15s,background .2s}
+.btn{text-decoration:none;display:inline-flex;align-items:center;gap:10px;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:16px;padding:14px 26px;border-radius:6px;transition:transform .15s,background .2s}
 .btn:hover{background:#000;transform:translateY(-1px)}.btn.red{background:var(--red)}.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
 .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
 .err{color:var(--bad);font-weight:600;font-size:14px;margin-top:10px}
@@ -99,7 +111,7 @@ textarea{border:1.5px solid var(--ink);padding:14px 16px;line-height:2;backgroun
 .next p{margin:0;font-size:13.5px;color:var(--ink2);max-width:520px}
 [hidden]{display:none!important}
 /* kết quả */
-.score{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink);margin:22px 0}
+.score{display:grid;grid-template-columns:repeat(5,1fr);border:2px solid var(--ink);margin:22px 0}
 .score div{padding:16px 10px;text-align:center;border-right:1.5px solid var(--ink)}.score div:last-child{border-right:0;background:#16181d;color:#fff}
 .score b{display:block;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}.score span{font-size:12px;font-weight:600;letter-spacing:.04em}
 .oral h3{font-family:var(--serif);font-size:20px;margin:22px 0 6px}
@@ -110,13 +122,13 @@ table.px th,table.px td{border:1.5px solid var(--ink);padding:7px;text-align:cen
 .modal{position:fixed;inset:0;background:rgba(10,12,16,.55);display:grid;place-items:center;z-index:50;padding:20px}
 .modal>div{background:#fff;max-width:440px;width:100%;padding:28px;border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
 .modal h3{margin:0 0 8px;font-size:20px}.modal p{margin:0 0 18px;color:var(--ink2);line-height:1.55}.modal .a{display:flex;gap:10px;justify-content:flex-end}
-@media(max-width:700px){.sheet{padding:30px 20px 40px}.sf{left:20px;right:20px}.cover{padding:40px 20px}.cover h1{font-size:30px}.cand{grid-template-columns:1fr}.form{grid-template-columns:1fr}.cards{grid-template-columns:repeat(3,1fr)}.score{grid-template-columns:1fr 1fr}.score div:nth-child(2){border-right:0}.steps{display:none}.ptitle{margin:0 -8px 18px}.lect{top:56px}}
+.score div:nth-child(4){}@media(max-width:700px){.sheet{padding:30px 20px 40px}.sf{left:20px;right:20px}.cover{padding:40px 20px}.cover h1{font-size:30px}.cand{grid-template-columns:1fr}.form{grid-template-columns:1fr}.cards{grid-template-columns:repeat(3,1fr)}.score{grid-template-columns:1fr 1fr}.score div:nth-child(2){border-right:0}.steps{display:none}.ptitle{margin:0 -8px 18px}.lect{top:56px}}
 @media print{.proc,.lect,.next,.btn{display:none!important}body{background:#fff}.sheet{box-shadow:none}}
 </style>
 </head>
 <body>
 <div class="proc"><div class="in"><span class="lg"><i>a</i>ami · DELF A1</span>
-<div class="steps" id="steps"><span data-s="0">Accueil</span><span data-s="1">1 · Oral</span><span data-s="2">2 · Écrits</span><span data-s="3">3 · Production écrite</span><span data-s="4">Résultats</span></div>
+<div class="steps" id="steps"><span data-s="0">Accueil</span><span data-s="1">1 · Oral</span><span data-s="2">2 · Écrits</span><span data-s="3">3 · Production écrite</span><span data-s="4">4 · Production orale</span><span data-s="5">Résultats</span></div>
 <div class="clock" id="clock" hidden><small id="clockl">Temps restant</small><span id="clockv">--:--</span></div></div></div>
 
 <div class="wrap">
@@ -131,7 +143,7 @@ table.px th,table.px td{border:1.5px solid var(--ink);padding:7px;text-align:cen
     <tr><td><b>Compréhension de l’oral</b><br><span style="color:var(--ink2);font-size:13px">Réponse à des questionnaires portant sur 4 courts documents enregistrés (2 écoutes).</span></td><td>≈ 20 min</td><td>/25</td></tr>
     <tr><td><b>Compréhension des écrits</b><br><span style="color:var(--ink2);font-size:13px">Réponse à des questionnaires portant sur 4 documents écrits de la vie quotidienne.</span></td><td>30 min</td><td>/25</td></tr>
     <tr><td><b>Production écrite</b><br><span style="color:var(--ink2);font-size:13px">Compléter une fiche, un formulaire · Rédiger un message simple.</span></td><td>30 min</td><td>/25</td></tr>
-    <tr><td><b>Production orale</b><br><span style="color:var(--ink2);font-size:13px">Entretien dirigé · Échange d’informations · Dialogue simulé (avec un enseignant ami).</span></td><td>5 à 7 min</td><td>/25</td></tr>
+    <tr><td><b>Production orale</b><br><span style="color:var(--ink2);font-size:13px">Partie 1 enregistrée en ligne · Parties 2 et 3 avec un enseignant ami (sur rendez-vous, payant).</span></td><td>5 à 7 min</td><td>/25</td></tr>
     <tr><td style="text-align:right"><b>Note totale</b></td><td>1 h 20 + oral</td><td><b>/100</b></td></tr></table>
   <p class="sub" style="font-size:13px">Seuil de réussite : 50/100 · Note minimale requise par épreuve : 5/25</p>
   <div class="cand">
@@ -145,7 +157,7 @@ table.px th,table.px td{border:1.5px solid var(--ink);padding:7px;text-align:cen
     <li>Phần Nghe: <b>máy tự phát</b> từng bài, mỗi bài <b>2 lần</b>, có thời gian đọc câu hỏi và trả lời. Bạn không tua, không dừng được. Hãy đeo tai nghe và chỉnh âm lượng trước.</li>
     <li>Đọc và Viết: mỗi phần <b>30 phút</b>, hết giờ máy tự thu bài.</li>
     <li>Không dùng từ điển, điện thoại hay tài liệu. Không tải lại trang khi đang thi.</li>
-    <li>Phần Nói làm trực tiếp với giáo viên <span>ami</span> sau buổi thi.</li></ol></div>
+    <li>Phần Nói: phần 1 ghi âm ngay trên trang (cần micro) hoặc tải file ghi âm lên. Phần 2–3 thi với giáo viên <span>ami</span> qua Zoom, <b>có phí</b>, đăng ký ở cuối bài.</li></ol></div>
   <button class="btn" type="button" id="testsnd">🔊 Thử âm thanh</button>
   <button class="btn red" type="button" id="go">Commencer l’épreuve →</button>
   <div class="err" id="er0" hidden></div>
@@ -261,21 +273,37 @@ Réservez vos sorties à l’accueil de la résidence, du mardi au samedi (9 h �
   <section class="ex"><div class="exh"><span class="exn">EXERCICE 2</span><span class="exp">15 points</span></div>
     <p class="cons">Vous venez d’arriver dans une nouvelle ville. Vous écrivez un message à un(e) ami(e) français(e). Vous présentez votre ville et votre logement, vous parlez de vos activités et vous l’invitez à venir vous voir. <i>(40 mots minimum)</i></p>
     <textarea id="wr" spellcheck="false" placeholder="Écrivez votre message ici…"></textarea><div class="wc" id="wc">0 mot</div></section>
-  <div class="next"><p>Kiểm tra lại bài viết. Bấm nộp là kết thúc phần thi viết tập thể.</p><button class="btn red" id="go4">Remettre ma copie</button></div>
+  <div class="next"><p>Kiểm tra lại bài viết. Sau phần này là phần thi Nói.</p><button class="btn red" id="go4">Passer à la production orale →</button></div>
   <div class="sf"><span>DELF A1 · Sujet 1</span><span>Production écrite</span></div>
 </div>
 
-<!-- 4 · KẾT QUẢ + THI NÓI -->
+<!-- 4 · THI NÓI -->
 <div class="sheet" id="s4" hidden>
-  <div class="sh"><span>DELF A1 · Sujet 1</span><b>Relevé de notes provisoire</b><span id="cname"></span></div>
-  <p class="cons" id="sendst">Đang gửi bài về ami…</p>
-  <div class="score" id="sc"></div>
-  <p id="msg" style="line-height:1.6"></p>
-  <div class="oral">
-    <div class="ptitle"><h2>Convocation · Production orale</h2><span>25 points · 5 à 7 min</span></div>
-    <p class="cons">Giáo viên <b>ami</b> sẽ liên hệ để hẹn lịch thi Nói. Bạn có 10 phút chuẩn bị cho phần 3. Hãy luyện trước theo nội dung dưới đây.</p>
-    <h3>Partie 1 – Entretien dirigé (≈ 1 min)</h3>
-    <p class="cons">Vous vous appelez comment ? Vous avez quel âge ? Vous habitez où ? Parlez de votre famille, de votre travail ou de vos études, de vos loisirs.</p>
+  <div class="sh"><span>DELF A1 · Épreuve individuelle</span><b>Production orale</b><span>25 points</span></div>
+  <p class="cons">L’épreuve se déroule en trois parties. Elle dure de 5 à 7 minutes. <i>Préparation : 10 minutes pour la partie 3.</i></p>
+
+  <section class="ex"><div class="exh"><span class="exn">PARTIE 1 · ENTRETIEN DIRIGÉ</span><span class="exp">≈ 1 min</span></div>
+    <p class="cons">Vous répondez aux questions de l’examinateur sur vous, votre famille, vos goûts, vos activités. Écoutez / lisez les questions, puis <b>enregistrez vos réponses</b>.</p>
+    <ol class="oq"><li>Comment vous appelez-vous ? Comment ça s’écrit ?</li><li>Quel âge avez-vous ? Où habitez-vous ?</li><li>Parlez-moi de votre famille.</li><li>Qu’est-ce que vous faites dans la vie ? Vous aimez votre travail ou vos études ?</li><li>Qu’est-ce que vous aimez faire le week-end ?</li></ol>
+    <div class="rec" id="rec">
+      <div class="rbtns">
+        <button class="btn red" type="button" id="rstart">● Ghi âm câu trả lời</button>
+        <button class="btn" type="button" id="rstop" hidden>■ Dừng</button>
+        <label class="btn ghost" for="rfile">⤒ Tải file ghi âm lên</label><input type="file" id="rfile" accept="audio/*,.m4a,.mp3,.wav,.ogg,.webm,.aac" hidden>
+      </div>
+      <div class="rstat" id="rstat">Ghi âm trực tiếp (tối đa 3 phút) hoặc tải lên file ghi âm có sẵn trên máy (mp3, m4a, wav…, tối đa 20 MB).</div>
+      <audio id="rplay" controls hidden></audio>
+    </div>
+  </section>
+
+  <section class="ex paid"><div class="exh"><span class="exn">PARTIES 2 ET 3 · AVEC UN EXAMINATEUR</span><span class="exp">≈ 4 min</span></div>
+    <div class="paybox"><b>💬 Thi với giáo viên ami · có phí</b>
+      <p>Phần 2 (Échange d’informations) và phần 3 (Dialogue simulé) phải giao tiếp trực tiếp với giám khảo. ami sẽ xếp một giáo viên thi cùng bạn qua Zoom (5–7 phút) và chấm theo thang DELF. Đây là dịch vụ <b>có phí</b>, ami báo phí và hẹn lịch qua Zalo.</p>
+      <label class="chk"><input type="checkbox" id="paid"><i></i><span>Tôi muốn đăng ký thi phần 2 và 3 với giáo viên (có phí)</span></label>
+      <div id="paidw" hidden><label for="paidt" class="sm">Thời gian bạn rảnh</label><input type="text" id="paidt" placeholder="VD: tối thứ 3 hoặc thứ 5, sau 19 h"></div>
+      <a class="btn ghost zl" href="https://zalo.me/0904580503" target="_blank" rel="noopener">Nhắn Zalo 0904 580 503</a>
+    </div>
+    <p class="cons i">Chuẩn bị trước với nội dung thi dưới đây :</p>
     <h3>Partie 2 – Échange d’informations (≈ 2 min)</h3>
     <p class="cons">Vous tirez des cartes et posez des questions à l’examinateur avec le mot (ex. : « Sport ? » → « Vous faites du sport ? »).</p>
     <div class="cards"><span>Âge ?</span><span>Ville ?</span><span>Enfants ?</span><span>Cuisine ?</span><span>Vacances ?</span><span>Animal ?</span><span>Musique ?</span><span>Métro ?</span><span>Matin ?</span><span>Week-end ?</span><span>Film ?</span><span>Couleur ?</span></div>
@@ -286,7 +314,18 @@ Réservez vos sorties à l’accueil de la résidence, du mardi au samedi (9 h �
     <table class="px"><tr><th>Vélo adulte</th><th>Vélo enfant</th><th>Vélo électrique</th><th>Casque</th><th>Panier</th></tr><tr><td>12 €/jour</td><td>8 €/jour</td><td>25 €/jour</td><td>2 €</td><td>1,50 €</td></tr></table>
     <p class="cons"><b>Sujet 3 – À la gare.</b> Vous allez à Marseille avec un(e) ami(e). Vous demandez les horaires et les prix, vous choisissez et vous payez.</p>
     <table class="px"><tr><th>Aller simple</th><th>Aller-retour</th><th>Tarif jeune (–27 ans)</th><th>Départs</th></tr><tr><td>45 €</td><td>80 €</td><td>–30 %</td><td>8 h 15 · 12 h 40 · 17 h 05</td></tr></table>
-  </div>
+  
+  </section>
+  <div class="next"><p>Bấm nộp là gửi toàn bộ bài thi (kèm file ghi âm) về ami.</p><button class="btn red" id="go5">Remettre ma copie</button></div>
+  <div class="sf"><span>DELF A1 · Sujet 1</span><span>Production orale</span></div>
+</div>
+
+<!-- 5 · KẾT QUẢ -->
+<div class="sheet" id="s5" hidden>
+  <div class="sh"><span>DELF A1 · Sujet 1</span><b>Relevé de notes provisoire</b><span id="cname"></span></div>
+  <p class="cons" id="sendst">Đang gửi bài về ami…</p>
+  <div class="score" id="sc"></div>
+  <p id="msg" style="line-height:1.6"></p>
   <div class="next"><button class="btn ghost" id="rv">Voir ma copie corrigée</button><a class="btn" href="hoc.html#lessons-a1">Retour à l’app ami →</a></div>
   <div class="sf"><span>Audio : France Éducation international (sujet de démonstration)</span><span>ami Institut</span></div>
 </div>
@@ -328,27 +367,29 @@ async function runCO(){
   $$('.ex.cur').forEach(x=>x.classList.remove('cur'));ico.textContent='■';lt.textContent='Fin de l’épreuve de compréhension de l’oral';ls.textContent='Bạn có 1 phút kiểm tra lại đáp án.';
   clock(T(60),'Vérification',toCE);$('#go2').hidden=false;$('#conext').textContent='Hết 1 phút máy tự chuyển sang phần Đọc.';}
 function toCE(){clearInterval(tick);lockPart('#s1');step(2);clock(30*60,'Compréhension des écrits',()=>{modal('Temps écoulé','Hết 30 phút phần Đọc. Bài đã được thu, chuyển sang phần Viết.','Continuer').then(toPE);});}
-function toPE(){clearInterval(tick);lockPart('#s2');step(3);clock(30*60,'Production écrite',()=>{modal('Temps écoulé','Hết 30 phút. Bài thi của bạn đã được thu.','Voir les résultats').then(finish);});}
+function toPE(){clearInterval(tick);lockPart('#s2');step(3);clock(30*60,'Production écrite',()=>{modal('Temps écoulé','Hết 30 phút phần Viết. Bài đã được thu, chuyển sang phần Nói.','Continuer').then(toPO);});}
 const words=()=>$('#wr').value.trim().split(/\s+/).filter(Boolean).length;
 $('#wr').addEventListener('input',()=>{const w=words(),c=$('#wc');c.textContent=w+' mot'+(w>1?'s':'');c.className='wc '+(w===0?'':w>=40?'ok':'bad');});
 const score=pre=>KEYS.filter(([k])=>k.startsWith(pre)).reduce((s,[k,a,p])=>s+(pick(k)===a?p:0),0);
 async function finish(){
-  if(stage===4)return;clearInterval(tick);inExam=false;$('#clock').hidden=true;
-  const fields=$$('#pform input');lockPart('#s3');step(4);
+  if(stage===5)return;clearInterval(tick);inExam=false;$('#clock').hidden=true;
+  const fields=$$('#pform input');lockPart('#s3');lockPart('#s4');$$('#s4 .btn').forEach(b=>b.disabled=true);step(5);
   const sCO=score('co'),sCE=score('ce'),nm=$('#nm').value.trim();$('#cname').textContent=nm;
-  $('#sc').innerHTML=`<div><b>${sCO}/25</b><span>Compréhension de l’oral</span></div><div><b>${sCE}/25</b><span>Compréhension des écrits</span></div><div><b>…/25</b><span>Production écrite · giáo viên chấm</span></div><div><b>${sCO+sCE}/50</b><span>Total provisoire</span></div>`;
+  $('#sc').innerHTML=`<div><b>${sCO}/25</b><span>Compréhension de l’oral</span></div><div><b>${sCE}/25</b><span>Compréhension des écrits</span></div><div><b>…/25</b><span>Production écrite · giáo viên chấm</span></div><div><b>…/25</b><span>Production orale · giáo viên chấm</span></div><div><b>${sCO+sCE}/50</b><span>Total provisoire</span></div>`;
   const low=sCO<5||sCE<5;
-  $('#msg').innerHTML=(low?'⚠️ Có phần dưới <b>5/25</b> – theo quy định DELF, phần này cần đạt tối thiểu 5 điểm. ':'')+'Phần <b>Viết</b> sẽ được giáo viên <b>ami</b> chấm. Sau khi thi Nói, bạn nhận kết quả đầy đủ /100.';
+  $('#msg').innerHTML=(low?'⚠️ Có phần dưới <b>5/25</b> – theo quy định DELF, phần này cần đạt tối thiểu 5 điểm. ':'')+'Phần <b>Viết</b> và <b>Nói</b> sẽ được giáo viên <b>ami</b> chấm, rồi bạn nhận kết quả đầy đủ /100.'+($('#paid').checked?' ami sẽ nhắn Zalo để báo phí và hẹn lịch thi phần 2–3 với giáo viên.':'');
   try{const KEY='ami_app_v1',S=JSON.parse(localStorage.getItem(KEY)||'null');if(S&&S.v===1){S.lessons=S.lessons||{};const o=S.lessons['a1-28']||{};S.lessons['a1-28']=Object.assign(o,{seen:true,best:Math.max(o.best||0,(sCO+sCE)/50)});localStorage.setItem(KEY,JSON.stringify(S));}}catch(e){}
   const ans=pre=>KEYS.filter(([k])=>k.startsWith(pre)).map(([k])=>k.slice(2)+':'+pick(k)).join(' ');
   const fiche=fields.map(f=>f.dataset.f+' = '+(f.value.trim()||'—')).join(' | ');
-  const note=`ĐỀ THI CUỐI KHÓA DELF A1 (Sujet 1, chế độ thi thật) · Lớp: ${$('#lp').value.trim()||'-'} · Email: ${$('#em').value.trim()||'-'}\nCO (tự chấm): ${sCO}/25 · CE (tự chấm): ${sCE}/25\nCO: ${ans('co')}\nCE: ${ans('ce')}\nPE ex.1 – cần chấm /10: ${fiche}\nPE ex.2 – cần chấm /15 (${words()} mots): ${$('#wr').value.trim()}\nPO – cần hẹn lịch thi nói /25`;
-  try{await fetch(FORM_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({name:nm,phone:$('#ph').value.trim(),course:'Thi cuối khóa DELF A1 (Sujet 1)',time:new Date().toLocaleString('vi-VN'),note})});$('#sendst').textContent='✓ Bài thi đã được gửi về ami Institut.';}
+  $('#sendst').textContent=REC.blob?'Đang gửi bài và file ghi âm về ami…':'Đang gửi bài về ami…';
+  const up=await uploadRec(nm,$('#ph').value.trim());
+  const note=`ĐỀ THI CUỐI KHÓA DELF A1 (Sujet 1, chế độ thi thật) · Lớp: ${$('#lp').value.trim()||'-'} · Email: ${$('#em').value.trim()||'-'}\nCO (tự chấm): ${sCO}/25 · CE (tự chấm): ${sCE}/25\nCO: ${ans('co')}\nCE: ${ans('ce')}\nPE ex.1 – cần chấm /10: ${fiche}\nPE ex.2 – cần chấm /15 (${words()} mots): ${$('#wr').value.trim()}\nPO phần 1 (ghi âm): ${up.ok?up.msg:'— ('+up.msg+')'}\nPO phần 2–3 với giáo viên (có phí): ${$('#paid').checked?'CÓ ĐĂNG KÝ · rảnh: '+($('#paidt').value.trim()||'-'):'không đăng ký'}`;
+  try{await fetch(FORM_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({name:nm,phone:$('#ph').value.trim(),course:'Thi cuối khóa DELF A1 (Sujet 1)',time:new Date().toLocaleString('vi-VN'),note})});$('#sendst').innerHTML='✓ Bài thi đã được gửi về ami Institut.'+(REC.blob&&!up.ok?` <br>⚠️ File ghi âm chưa gửi được (${up.msg}). <a href="${$('#rplay').src}" download="ghi-am-delf-a1.${REC.ext}">Tải file ghi âm về máy</a> rồi gửi qua <a href="https://zalo.me/0904580503" target="_blank" rel="noopener">Zalo 0904 580 503</a>.`:'');}
   catch(e){$('#sendst').textContent='⚠️ Chưa gửi được bài (mất mạng). Hãy chụp màn hình kết quả và gửi cho giáo viên.';}
 }
 function grade(){KEYS.forEach(([k,a])=>{$$(`input[name="${k}"]`).forEach(inp=>{const l=inp.closest('label');if(inp.value===a)l.classList.add('right');else if(inp.checked)l.classList.add('wrong');});
   const q=document.querySelector(`input[name="${k}"]`).closest('.q');if(!q.querySelector('.res'))q.insertAdjacentHTML('beforeend',`<div class="res ${pick(k)===a?'ok':'no'}">${pick(k)===a?'✓ Juste':'✗ Réponse : '+a}</div>`);});}
-$('#rv').onclick=()=>{grade();['#s1','#s2','#s3'].forEach(s=>{$(s).hidden=false;});$('#lect').hidden=true;$$('.next').forEach(n=>{if(!n.closest('#s4'))n.hidden=true;});$('#s1').scrollIntoView({behavior:'smooth'});};
+$('#rv').onclick=()=>{grade();['#s1','#s2','#s3'].forEach(s=>{$(s).hidden=false;});$('#lect').hidden=true;$$('.next').forEach(n=>{if(!n.closest('#s5'))n.hidden=true;});$('#s1').scrollIntoView({behavior:'smooth'});};
 $('#testsnd').onclick=()=>{const a=audios[0];if(!a.paused){a.pause();a.currentTime=0;return;}a.currentTime=0;a.play();setTimeout(()=>{a.pause();a.currentTime=0;},4000);};
 $('#go').onclick=async()=>{const er=$('#er0');if(!$('#nm').value.trim()||!$('#ph').value.trim()){er.hidden=false;er.textContent='Vui lòng điền họ tên và số điện thoại.';return;}
   er.hidden=true;if(!await modal('Bắt đầu thi?','Phần Nghe sẽ phát tự động ngay sau khi bấm. Hãy đeo tai nghe. Trong khi thi không tải lại trang.','Commencer',true))return;
@@ -356,7 +397,33 @@ $('#go').onclick=async()=>{const er=$('#er0');if(!$('#nm').value.trim()||!$('#ph
   inExam=true;step(1);runCO();};
 $('#go2').onclick=()=>modal('Passer aux écrits ?','Sau khi chuyển, bạn không sửa được phần Nghe nữa.','Passer',true).then(ok=>ok&&toCE());
 $('#go3').onclick=()=>modal('Terminer la compréhension des écrits ?','Bạn sẽ không quay lại phần Đọc được nữa.','Terminer',true).then(ok=>ok&&toPE());
-$('#go4').onclick=()=>{const w=words();modal('Remettre votre copie ?',(w<40?`Bài viết mới có ${w} từ (yêu cầu tối thiểu 40). `:'')+'Sau khi nộp, phần thi viết tập thể kết thúc.','Remettre',true).then(ok=>ok&&finish());};
+$('#go4').onclick=()=>{const w=words();modal('Terminer la production écrite ?',(w<40?`Bài viết mới có ${w} từ (yêu cầu tối thiểu 40). `:'')+'Bạn sẽ không sửa được phần Viết nữa. Tiếp theo là phần Nói.','Passer à l’oral',true).then(ok=>ok&&toPO());};
+$('#go5').onclick=()=>modal('Remettre votre copie ?',(REC.blob?'':'Bạn chưa ghi âm hoặc tải file cho phần 1. ')+'Bài thi sẽ được gửi về ami.','Remettre',true).then(ok=>ok&&finish());
+const SB_URL='https://mjbduqqzlmythcnfrscc.supabase.co', SB_KEY='sb_publishable_bzno3NIIyWWx4zrvnh8nAw_Krs9QFHr';
+const REC={blob:null,ext:'webm',mr:null,iv:null};
+function setRec(blob,ext,label){REC.blob=blob;REC.ext=ext;const a=$('#rplay');a.src=URL.createObjectURL(blob);a.hidden=false;const s=$('#rstat');s.className='rstat ok';s.textContent='✓ '+label+' ('+Math.round(blob.size/1024)+' KB). Bạn có thể nghe lại, ghi lại hoặc chọn file khác.';}
+function toPO(){clearInterval(tick);lockPart('#s3');step(4);$('#clock').hidden=true;}
+$('#rstart').onclick=async()=>{
+  if(!navigator.mediaDevices||!window.MediaRecorder){$('#rstat').textContent='Trình duyệt không hỗ trợ ghi âm – hãy dùng nút “Tải file ghi âm lên”.';return;}
+  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true});}catch(e){$('#rstat').textContent='Chưa được phép dùng micro. Hãy cho phép micro hoặc tải file ghi âm lên.';return;}
+  const mt=['audio/webm','audio/mp4','audio/ogg'].find(m=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||'';
+  const mr=new MediaRecorder(st,mt?{mimeType:mt}:undefined),ch=[];REC.mr=mr;
+  mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
+  mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());clearInterval(REC.iv);const type=mr.mimeType||mt||'audio/webm';setRec(new Blob(ch,{type}),type.includes('mp4')?'m4a':type.includes('ogg')?'ogg':'webm','Đã ghi âm');$('#rstart').hidden=false;$('#rstop').hidden=true;$('#rstart').textContent='● Ghi âm lại';};
+  mr.start();let s=0;const S=$('#rstat');S.className='rstat on';$('#rstart').hidden=true;$('#rstop').hidden=false;
+  const draw=()=>S.textContent='● Đang ghi âm… '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' / 3:00';draw();
+  REC.iv=setInterval(()=>{s++;draw();if(s>=180)mr.stop();},1000);};
+$('#rstop').onclick=()=>REC.mr&&REC.mr.state!=='inactive'&&REC.mr.stop();
+$('#rfile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>20*1024*1024){$('#rstat').className='rstat';$('#rstat').textContent='File quá lớn (tối đa 20 MB).';return;}
+  setRec(f,(f.name.split('.').pop()||'mp3').toLowerCase(),'Đã chọn file '+f.name);};
+$('#paid').onchange=e=>{$('#paidw').hidden=!e.target.checked;};
+async function uploadRec(nm,ph){
+  if(!REC.blob)return {ok:false,msg:'không có ghi âm'};
+  const slug=(nm+'-'+ph).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').replace(/[^a-z0-9]+/gi,'-').toLowerCase().slice(0,60);
+  const path=`delf-a1-sujet1/${new Date().toISOString().slice(0,10)}/${slug}-${Date.now().toString(36)}.${REC.ext}`;
+  try{const r=await fetch(`${SB_URL}/storage/v1/object/speaking/${path}`,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':REC.blob.type||'application/octet-stream','x-upsert':'false'},body:REC.blob});
+    if(r.ok)return {ok:true,msg:'speaking/'+path};return {ok:false,msg:'lỗi tải lên '+r.status};}catch(e){return {ok:false,msg:'mất mạng'};}
+}
 addEventListener('beforeunload',e=>{if(inExam){e.preventDefault();e.returnValue='';}});
 step(0);
 </script>
