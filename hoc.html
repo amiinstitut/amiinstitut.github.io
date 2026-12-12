@@ -925,6 +925,16 @@ html{scroll-behavior:smooth}
 .art{flex:1;font-size:15px;line-height:1.4}.arb{display:flex;flex-direction:column;gap:4px}
 .arb button{width:34px;height:26px;border-radius:8px;border:1px solid rgba(31,41,55,.15);background:#fff;cursor:pointer;font-size:12px}.arb button:disabled{opacity:.3;cursor:default}
 @media(max-width:600px){.cq.grid4 .cqopts,.cqopts.grid{grid-template-columns:1fr 1fr}.cqo img{height:90px}.mem{grid-template-columns:repeat(2,1fr)}}
+/* ---------- Biểu tượng thiết kế lại ---------- */
+.i{vertical-align:-.16em}
+.btn .i{flex:none}
+.lgoals summary{display:flex;align-items:center;gap:8px}.lgoals summary .i{width:1.25em;height:1.25em}
+.tic{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:.6em;background:linear-gradient(145deg,var(--red2),var(--red));color:#fff;vertical-align:middle;box-shadow:0 6px 14px -8px var(--red)}
+.tic .i{width:1.05em;height:1.05em;stroke:#fff}
+.tcard .em .tic{width:52px;height:52px;border-radius:16px;font-size:22px}.tcard .em{font-size:inherit}
+.bigic{display:inline-grid;place-items:center;width:76px;height:76px;border-radius:22px;background:linear-gradient(145deg,var(--red2),var(--red));color:#fff;box-shadow:0 14px 28px -14px var(--red)}.bigic .i{width:36px;height:36px;stroke:#fff}
+.gnum .i{width:1em;height:1em}
+.omodel .i,.tipbox .i{width:1.15em;height:1.15em;margin-right:2px}
 </style>
 </head>
 <body>
@@ -2425,7 +2435,7 @@ const vimgOf = fr => VIMG[nounKey(fr)] || '';
 const CAHIER = {
  'a1-02': { secs: [
   { h:'1 · Écouter', vi:'Nghe hiểu', img:'images/cahier-salut.jpg', ex:[
-    { t:'listen', n:1, q:'Écoutez et choisissez la bonne situation.', vi:'Nghe câu nói rồi chọn tình huống phù hợp. Bấm 🔊 để nghe lại, 🐢 để nghe chậm.',
+    { t:'listen', n:1, q:'Écoutez et choisissez la bonne situation.', vi:'Nghe câu nói rồi chọn tình huống phù hợp. Bấm nút loa để nghe lại, nút đồng hồ để nghe chậm.',
       items:[['Bonsoir, madame Leroy.',['Buổi sáng, chào một người bạn','Buổi tối, chào một bà lớn tuổi','Chia tay đồng nghiệp'],1],
              ['Salut, Léo ! Ça va ?',['Chào hỏi một người bạn','Chào giám đốc','Chào khách hàng lần đầu gặp'],0],
              ['Au revoir, à demain !',['Gặp nhau lần đầu','Tạm biệt, hẹn mai gặp lại','Hỏi tên người khác'],1],
@@ -2480,7 +2490,7 @@ const CAHIER = {
  ]},
  'a1-03': { secs: [
   { h:'1 · Écouter', vi:'Nghe hiểu', ex:[
-    { t:'dictee', n:1, q:'Écoutez et écrivez la lettre.', vi:'Nghe tên một chữ cái rồi gõ đúng chữ đó. Bấm 🔊 để nghe lại, 🐢 để nghe chậm.', ph:'?', short:true,
+    { t:'dictee', n:1, q:'Écoutez et écrivez la lettre.', vi:'Nghe tên một chữ cái rồi gõ đúng chữ đó. Bấm nút loa để nghe lại, nút đồng hồ để nghe chậm.', ph:'?', short:true,
       items:[['G',['g']],['J',['j']],['E',['e']],['I',['i']],['R',['r']],['H',['h']],['U',['u']],['W',['w']]] },
     { t:'dictee', n:2, q:'Écoutez. On épelle des villes et des prénoms. Écrivez.', vi:'Nghe đánh vần từng chữ cái rồi gõ cả từ. Không cần gõ dấu.', ph:'Gõ từ…',
       items:[['P, A, R, I, S.',['paris'],'🏙️ Ville'],['N, I, C, E.',['nice'],'🏙️ Ville'],['L, I, deux L, E.',['lille'],'🏙️ Ville'],['B, O, R, D, E, A, U, X.',['bordeaux'],'🏙️ Ville'],['L, E accent aigu, A.',['léa','lea'],'🙋 Prénom'],['H, U, G, O.',['hugo'],'🙋 Prénom']] },
@@ -2540,7 +2550,7 @@ const CAHIER = {
 
  'a1-04': { secs: [
   { h:'1 · Écouter', vi:'Nghe hiểu', ex:[
-    { t:'listen', n:1, q:'Écoutez. Qui est-ce ?', vi:'Nghe từng người tự giới thiệu rồi chọn thông tin đúng. Bấm 🔊 để nghe lại, 🐢 để nghe chậm.',
+    { t:'listen', n:1, q:'Écoutez. Qui est-ce ?', vi:'Nghe từng người tự giới thiệu rồi chọn thông tin đúng. Bấm nút loa để nghe lại, nút đồng hồ để nghe chậm.',
       items:[['Bonjour, je m’appelle Hiroshi. Je suis japonais. Je suis photographe.',['Người Nhật, nhiếp ảnh gia','Người Hàn, nhiếp ảnh gia','Người Nhật, nhà báo'],0],
              ['Salut ! Moi, c’est Sofia. Je suis espagnole et je suis étudiante.',['Người Ý, sinh viên','Người Tây Ban Nha, sinh viên','Người Tây Ban Nha, giáo viên'],1],
              ['Bonsoir. Je m’appelle Karl, je suis allemand. Je suis architecte.',['Người Đức, kiến trúc sư','Người Anh, kỹ sư','Người Đức, luật sư'],0],
@@ -2717,7 +2727,7 @@ const CAHIER = {
 
  'a1-07': { secs: [
   { h:'1 · Écouter', vi:'Nghe hiểu', ex:[
-    { t:'listen', n:1, q:'Écoutez. Qui est-ce ?', vi:'Nghe rồi chọn người được nói đến. Bấm 🔊 để nghe lại, 🐢 để nghe chậm.',
+    { t:'listen', n:1, q:'Écoutez. Qui est-ce ?', vi:'Nghe rồi chọn người được nói đến. Bấm nút loa để nghe lại, nút đồng hồ để nghe chậm.',
       items:[['C’est la mère de ma mère.',['Mẹ tôi','Bà ngoại tôi','Dì tôi'],1],
              ['C’est le frère de mon père.',['Chú / bác tôi','Anh trai tôi','Ông tôi'],0],
              ['C’est la fille de ma tante.',['Em gái tôi','Cháu gái tôi','Chị / em họ tôi'],2],
@@ -4213,7 +4223,7 @@ function pCahier(m, id){
         finish(e, box, ok, e.items.length); };
     },
     listen(e, box){
-      box.innerHTML = frame(e, `<div class="lsn">${e.items.map(([t,o],i)=>`<div class="ls" data-i="${i}"><div class="lsh"><span class="lsn-n">${'abcde'[i]}.</span><button class="btn sm" data-say="${esc(t)}">${ic('vol','ic-red')} Nghe</button><button class="btn sm" data-say="${esc(t)}" data-rate=".6">🐢</button><span class="fr lst" hidden>${esc(t)}</span></div><div class="lso">${o.map((x,k)=>`<button data-k="${k}">${esc(x)}</button>`).join('')}</div></div>`).join('')}</div>`);
+      box.innerHTML = frame(e, `<div class="lsn">${e.items.map(([t,o],i)=>`<div class="ls" data-i="${i}"><div class="lsh"><span class="lsn-n">${'abcde'[i]}.</span><button class="btn sm" data-say="${esc(t)}">${ic('vol','ic-red')} Nghe</button><button class="btn sm" data-say="${esc(t)}" data-rate=".6" aria-label="Nghe chậm" title="Nghe chậm">${ic('slow')}</button><span class="fr lst" hidden>${esc(t)}</span></div><div class="lso">${o.map((x,k)=>`<button data-k="${k}">${esc(x)}</button>`).join('')}</div></div>`).join('')}</div>`);
       box.querySelectorAll('.ls').forEach(row=>row.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ if(box.dataset.locked) return; row.querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('on', x===b)); row.dataset.pick = b.dataset.k; }));
       box.querySelector('[data-chk]').onclick = () => { box.dataset.locked = 1; let ok = 0;
         box.querySelectorAll('.ls').forEach(row=>{ const a = e.items[+row.dataset.i][2], good = +row.dataset.pick === a; if(good) ok++;
@@ -4240,7 +4250,7 @@ function pCahier(m, id){
     },
     speak(e, box){
       const sc = e.items.map(()=>null);
-      box.innerHTML = frame(e, `${SR?'':'<p class="note sm">Trình duyệt này chưa chấm được giọng nói. Bạn hãy đọc to rồi tự đánh giá bằng nút “Tôi đã đọc đúng”.</p>'}<div class="spk">${e.items.map((t,i)=>`<div class="sp" data-i="${i}"><div class="fr spt">${esc(t)}</div>${ipaHTML(t)}<div class="spa"><button class="btn sm" data-say="${esc(t)}">${ic('vol','ic-red')} Nghe mẫu</button><button class="btn sm" data-say="${esc(t)}" data-rate=".6">🐢</button>${SR?`<button class="btn pri sm" data-rec>${ic('mic')} Đọc</button><button class="btn sm" data-self title="Dùng khi micro không hoạt động">Tự chấm ✓</button>`:`<button class="btn pri sm" data-self>✓ Tôi đã đọc đúng</button>`}<span class="sps"></span></div></div>`).join('')}</div>`);
+      box.innerHTML = frame(e, `${SR?'':'<p class="note sm">Trình duyệt này chưa chấm được giọng nói. Bạn hãy đọc to rồi tự đánh giá bằng nút “Tôi đã đọc đúng”.</p>'}<div class="spk">${e.items.map((t,i)=>`<div class="sp" data-i="${i}"><div class="fr spt">${esc(t)}</div>${ipaHTML(t)}<div class="spa"><button class="btn sm" data-say="${esc(t)}">${ic('vol','ic-red')} Nghe mẫu</button><button class="btn sm" data-say="${esc(t)}" data-rate=".6" aria-label="Nghe chậm" title="Nghe chậm">${ic('slow')}</button>${SR?`<button class="btn pri sm" data-rec>${ic('mic')} Đọc</button><button class="btn sm" data-self title="Dùng khi micro không hoạt động">Tự chấm ✓</button>`:`<button class="btn pri sm" data-self>✓ Tôi đã đọc đúng</button>`}<span class="sps"></span></div></div>`).join('')}</div>`);
       box.querySelectorAll('.sp').forEach(row=>{ const i = +row.dataset.i, t = e.items[i], out = row.querySelector('.sps');
         const self = row.querySelector('[data-self]'); if(self) self.onclick = () => { sc[i] = 100; out.innerHTML = '<b class="okc">✓</b>'; };
         const rb = row.querySelector('[data-rec]'); if(!rb) return;
@@ -4339,11 +4349,11 @@ function pCahier(m, id){
       ta.oninput = () => test().forEach((g,i)=>lis[i].classList.toggle('ok', g));
       box.querySelector('[data-chk]').onclick = () => { const t = test(), ok = t.filter(Boolean).length; ta.readOnly = true;
         t.forEach((g,i)=>lis[i].classList.add(g?'ok':'bad'));
-        box.querySelector('.need').insertAdjacentHTML('afterend', `<div class="omodel fr">💡 Bài mẫu: ${esc(e.model)} <button class="btn sm" data-say="${esc(e.model)}">${ic('vol')} Nghe</button></div>`);
+        box.querySelector('.need').insertAdjacentHTML('afterend', `<div class="omodel fr">${ic('bulb','ic-red')} Bài mẫu: ${esc(e.model)} <button class="btn sm" data-say="${esc(e.model)}">${ic('vol')} Nghe</button></div>`);
         finish(e, box, ok, e.need.length); };
     },
     dictee(e, box){
-      box.innerHTML = frame(e, `<div class="dct ${e.short?'sh':''}">${e.items.map(([t,a,lab],i)=>`<div class="dc" data-i="${i}"><span class="dcn">${e.short?i+1:'abcdefgh'[i]}.</span>${lab?`<b class="dcl">${esc(lab)}</b>`:''}<span class="dcb"><button class="btn sm" data-say="${esc(t)}" aria-label="Nghe">${ic('vol','ic-red')}</button><button class="btn sm" data-say="${esc(t)}" data-rate=".6" aria-label="Nghe chậm">🐢</button></span><input data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="${e.digits?'numeric':'text'}" placeholder="${esc(e.ph||'')}"></div>`).join('')}</div>`);
+      box.innerHTML = frame(e, `<div class="dct ${e.short?'sh':''}">${e.items.map(([t,a,lab],i)=>`<div class="dc" data-i="${i}"><span class="dcn">${e.short?i+1:'abcdefgh'[i]}.</span>${lab?`<b class="dcl">${esc(lab)}</b>`:''}<span class="dcb"><button class="btn sm" data-say="${esc(t)}" aria-label="Nghe">${ic('vol','ic-red')}</button><button class="btn sm" data-say="${esc(t)}" data-rate=".6" aria-label="Nghe chậm" title="Nghe chậm">${ic('slow')}</button></span><input data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="${e.digits?'numeric':'text'}" placeholder="${esc(e.ph||'')}"></div>`).join('')}</div>`);
       const clean = v => e.digits ? String(v).replace(/\D/g,'') : noAcc(norm(v));
       box.querySelector('[data-chk]').onclick = () => { let ok = 0;
         box.querySelectorAll('.dc input').forEach(inp=>{ const it = e.items[+inp.dataset.i], v = clean(inp.value), good = !!v && it[1].some(x=>clean(x)===v); if(good) ok++;
@@ -4356,7 +4366,7 @@ function pCahier(m, id){
       const G = e.grid, P = e.path, steps = P.length; let k = 0, err = 0;
       const isStart = (r,c) => r===P[0][0] && c===P[0][1], isEnd = (r,c) => r===P[steps-1][0] && c===P[steps-1][1];
       box.innerHTML = frame(e, `<div class="pth"><div class="pgrid" style="--c:${G[0].length}">${G.map((row,r)=>row.map((v,c)=>`<button class="pc ${isStart(r,c)?'st':''} ${isEnd(r,c)?'en':''}" data-r="${r}" data-c="${c}">${isStart(r,c)?'<i>🏃</i>':''}${isEnd(r,c)?'<i>🏁</i>':''}${v}</button>`).join('')).join('')}</div>
-        <div class="pside"><button class="btn pri sm" data-pnext>${ic('vol')} Nghe số</button><button class="btn sm" data-prep disabled>🐢 Nghe chậm</button><p class="muted sm" data-pinfo>Bước 1/${steps}</p></div></div>`);
+        <div class="pside"><button class="btn pri sm" data-pnext>${ic('vol')} Nghe số</button><button class="btn sm" data-prep disabled>${ic('slow')} Nghe chậm</button><p class="muted sm" data-pinfo>Bước 1/${steps}</p></div></div>`);
       const say1 = r => { const [a,b] = P[k]; say(String(G[a][b]), r || null); };
       const info = () => { box.querySelector('[data-pinfo]').innerHTML = k < steps ? `Bước ${k+1}/${steps} · sai ${err} lần` : `<b class="okc">Đã tới đích!</b> · sai ${err} lần`; };
       box.querySelector('[data-pnext]').onclick = () => { if(k < steps){ say1(); box.querySelector('[data-prep]').disabled = false; } };
@@ -4396,7 +4406,7 @@ function pCahier(m, id){
       }
       const q = qs[i];
       st.innerHTML = `<div class="cqcard" style="--k:${i}">
-        ${q.say?`<div class="cqaud"><button class="cqplay" data-sayq>${ic('vol')}</button><button class="btn sm" data-slow>🐢 Nghe chậm</button></div>`:''}
+        ${q.say?`<div class="cqaud"><button class="cqplay" data-sayq>${ic('vol')}</button><button class="btn sm" data-slow>${ic('slow')} Nghe chậm</button></div>`:''}
         ${q.img?`<div class="cqimg">${isImg(q.img)?`<img src="${esc(q.img)}" alt="">`:q.img.startsWith('<svg')?q.img:`<span>${esc(q.img)}</span>`}</div>`:''}
         ${q.prompt?`<div class="cqp fr">${q.prompt}</div>`:''}
         <div class="cqopts ${q.grid?'grid':''}">${q.opts.map((o,k)=>`<button class="cqo" data-k="${k}">${o}</button>`).join('')}</div></div>`;
@@ -4512,6 +4522,20 @@ const ACCENTS = ['é','è','ê','à','â','ç','ô','î','ù','û','ë','œ','�
 
 /* ---------- Icon set ---------- */
 const IC = {
+  slow:'<path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="M12 17 7.6 12.6"/><circle cx="12" cy="17" r="1.4"/><path d="M6.2 10.3l.9.9M12 8.5v1.3M17.8 10.3l-.9.9"/>',
+  bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
+  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  tools:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+  note:'<path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M4 7h4M4 12h4M4 17h4M11 8h5M11 12h5"/>',
+  chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/>',
+  hash:'<path d="M5 9h14M5 15h14M10 3 8 21M16 3l-2 18"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/>',
+  palette:'<path d="M12 3a9 9 0 0 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.5-4-8.2-9-8.2z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>',
+  bus:'<rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21v-4M16 21v-4"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/>',
+  ball:'<circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 4.5h-5L8 10z"/><path d="M12 3v4M21 10.5l-5-.5M17.5 19.5 14.5 14.5M6.5 19.5l3-5M3 10.5l5-.5"/>',
+  brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+  cup:'<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/>',
+  spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/>',
   grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
   abc:'<path d="M4 7h7M7.5 4v3M5 13c2-1 4-3.5 4.5-6M6 10c1 2 3 3.5 5 4"/><path d="M13 20l4-9 4 9M14.5 17h5"/>',
   book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/>',
@@ -4562,6 +4586,8 @@ function allWords(){
   const mine = S.custom.map((w,i)=>({id:`so-tay-${w.id||i}`, topic:'so-tay', tname:'Sổ tay của tôi', fr:w.fr, vi:w.vi, ex:w.ex||'', exvi:'', g:'', custom:true}));
   return base.concat(mine);
 }
+const TOPIC_IC = {"chao-hoi": "chat", "so-dem": "hash", "gia-dinh": "users", "nghe-nghiep": "brief", "do-an": "cup", "thoi-gian": "cal", "mau-sac": "palette", "thanh-pho": "bus", "so-thich": "ball", "nha-cua": "home", "so-tay": "note"};
+const tIc = t => `<span class="tic">${ic(TOPIC_IC[t.id]||'book')}</span>`;
 function topicList(){ const t = TOPICS.map(x=>({id:x.id, name:x.name, emoji:x.emoji})); if(S.custom.length) t.push({id:'so-tay', name:'Sổ tay của tôi', emoji:'📒'}); return t; }
 const wordsOf = topic => allWords().filter(w => topic==='all' || !topic || w.topic===topic);
 const ART = /^(le|la|les|l’|l')\s*/i;
@@ -4805,7 +4831,7 @@ function calendar(){
   for(let i=1;i<=dim;i++){ const k = `${y}-${pad(mo+1)}-${pad(i)}`, x = S.days[k], on = x && (x.xp>0 || x.min>=1); if(on) studied++;
     cells += `<span class="d ${on?'on':''} ${i===today?'today':''}" title="${i}/${mo+1}${x?` · ${x.xp} XP · ${Math.round(x.min)} phút`:''}">${i}</span>`; }
   return `<div class="ch"><div><h3>Chuỗi ngày học</h3><div class="sub">Lịch chuyên cần tháng ${mo+1}/${y}</div></div><span class="pill">${studied}/${dim} ngày</span></div>
-    <div class="cal-h"><div class="big">${streak()}<small>ngày liên tiếp</small></div>${streak()?'<span class="pill a">🔥 Giữ lửa nhé!</span>':'<span class="pill">Học hôm nay để bắt đầu chuỗi</span>'}</div>
+    <div class="cal-h"><div class="big">${streak()}<small>ngày liên tiếp</small></div>${streak()?'<span class="pill a">'+ic('fire')+' Giữ lửa nhé!</span>':'<span class="pill">Học hôm nay để bắt đầu chuỗi</span>'}</div>
     <div class="cal">${['T2','T3','T4','T5','T6','T7','CN'].map(x=>`<span class="dw">${x}</span>`).join('')}${cells}</div>`;
 }
 function missions(){
@@ -4835,7 +4861,7 @@ function progressCard(){
   const tl = topicList().slice(0,6);
   const known = knownCount(), total = allWords().length;
   return `<div class="card"><div class="ch"><div><h3>Tiến độ kho từ vựng</h3><div class="sub">Theo từng chủ đề</div></div><span class="pill g">Đã thuộc ${known}/${total}</span></div>
-    ${tl.map(t=>{ const ws = wordsOf(t.id), k = ws.filter(w=>S.known[w.id]).length; return `<div class="tp"><div class="kv"><span>${t.emoji} ${esc(t.name)}</span><b>${k}/${ws.length}</b></div><div class="bar ${k===ws.length?'g':''}"><i style="width:${ws.length?k/ws.length*100:0}%"></i></div></div>`; }).join('')}
+    ${tl.map(t=>{ const ws = wordsOf(t.id), k = ws.filter(w=>S.known[w.id]).length; return `<div class="tp"><div class="kv"><span>${tIc(t)} ${esc(t.name)}</span><b>${k}/${ws.length}</b></div><div class="bar ${k===ws.length?'g':''}"><i style="width:${ws.length?k/ws.length*100:0}%"></i></div></div>`; }).join('')}
     <a class="btn sm" href="#vocab" style="margin-top:6px">Xem tất cả chủ đề →</a></div>`;
 }
 function weekChart(field){
@@ -4892,7 +4918,7 @@ function phonSession(m, n){
   };
   const drawPart = () => {
     const x = p.parts[step];
-    $('#pbody').innerHTML = `<div class="know"><span class="pill">Kiến thức ${step+1}/3</span><h2 style="margin:10px 0 8px;font-size:26px">${esc(x.t)}</h2><p>${esc(x.p)}</p>${x.tip?`<div class="tipbox">💡 ${esc(x.tip)}</div>`:''}
+    $('#pbody').innerHTML = `<div class="know"><span class="pill">Kiến thức ${step+1}/3</span><h2 style="margin:10px 0 8px;font-size:26px">${esc(x.t)}</h2><p>${esc(x.p)}</p>${x.tip?`<div class="tipbox">${ic('bulb','ic-red')} ${esc(x.tip)}</div>`:''}
       <div class="exs">${x.ex.map(e=>`<button class="ex" data-say="${esc(e[0])}"><div><div class="fw">${esc(e[0])}</div>${/^\//.test(e[1]||"") ? "" : ipaHTML(e[0])}<div class="vw">${esc(e[1])}</div></div><span class="say">${ic('vol')}</span></button>`).join('')}</div>
       <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:22px"><button class="btn" id="pall">${ic('play','ic-red')} Nghe tất cả ví dụ</button><button class="btn pri" id="pnext">${st.k[step]?'Tiếp tục':'Tôi đã hiểu, tiếp tục'} ${ic('right')}</button></div></div>`;
     $('#pall').onclick = () => sayQ(x.ex.map(e=>e[0]));
@@ -4909,7 +4935,7 @@ function phonSession(m, n){
       const q = qs[i];
       $('#pbody').innerHTML = `<div class="ginfo"><span class="pill">Luyện nghe phản xạ</span><span class="muted">Câu ${i+1}/${qs.length} · đúng ${right}</span></div>
         <button class="bigspk" id="qsay" aria-label="Nghe">${ic('vol')}</button><p class="muted" style="text-align:center">${esc(q.q || 'Bấm loa để nghe lại, rồi chọn đáp án bạn nghe được.')}</p>
-        <div style="text-align:center"><button class="btn sm" data-say="${esc(q.say)}" data-rate=".6">🐢 Nghe chậm</button></div>
+        <div style="text-align:center"><button class="btn sm" data-say="${esc(q.say)}" data-rate=".6">${ic('slow')} Nghe chậm</button></div>
         <div class="opts">${q.options.map(o=>`<button class="opt" data-o="${esc(o)}"><span class="${q.q?'':'w'}">${esc(o)}</span></button>`).join('')}</div><div class="fb" id="qfb" style="text-align:center"></div>`;
       $('#qsay').onclick = () => say(q.say); say(q.say);
       $$('#pbody .opt').forEach(b=>b.onclick=()=>{
@@ -4932,7 +4958,7 @@ function pVocab(m, arg){
   m.innerHTML = head('Kho Từ Vựng Theo Chủ Đề', `Tiếng Pháp A1 · ${tl.length} chủ đề · ${all.length} từ · đã thuộc ${knownCount()}`,
       `<div class="seg">${[['all','Tất cả'],['known','Đã thuộc'],['new','Chưa thuộc']].map(([k,v])=>`<button class="${VQ.status===k?'on':''}" data-vs="${k}">${v}</button>`).join('')}</div>`)
     + `<div class="toolbar"><input id="vq" placeholder="Tìm từ tiếng Pháp hoặc nghĩa tiếng Việt…" value="${esc(VQ.q)}">
-        <select id="vt"><option value="">Tất cả chủ đề</option>${tl.map(t=>`<option value="${t.id}" ${VQ.topic===t.id?'selected':''}>${t.emoji} ${esc(t.name)} (${wordsOf(t.id).length})</option>`).join('')}</select>
+        <select id="vt"><option value="">Tất cả chủ đề</option>${tl.map(t=>`<option value="${t.id}" ${VQ.topic===t.id?'selected':''}>${esc(t.name)} (${wordsOf(t.id).length})</option>`).join('')}</select>
         <button class="btn" id="vclear">Xóa bộ lọc</button></div>
       <div class="card addrow" style="padding:12px"><input id="af" placeholder="Từ tiếng Pháp (VD: la plage)"><input id="av" placeholder="Nghĩa tiếng Việt (VD: bãi biển)"><input id="ae" placeholder="Câu ví dụ (không bắt buộc)"><button class="btn pri" id="aadd">${ic('plus')} Thêm vào sổ tay</button></div>
       <div id="vbody"></div>`;
@@ -4949,7 +4975,7 @@ function vbody(){
   const el = $('#vbody'); stopSpeech();
   if(!VQ.topic && !VQ.q){
     el.innerHTML = `<div class="topics">${topicList().map(t=>{ const ws = wordsOf(t.id), k = ws.filter(w=>S.known[w.id]).length;
-      return `<button class="card tcard" data-tp="${t.id}"><span class="em">${t.emoji}</span><b>${esc(t.name)}</b><span class="muted sm">${ws.length} từ · đã thuộc ${k}</span><div class="bar ${k===ws.length?'g':''}"><i style="width:${k/ws.length*100}%"></i></div><span class="sm" style="color:var(--red);font-weight:700">Học chủ đề →</span></button>`; }).join('')}</div>`;
+      return `<button class="card tcard" data-tp="${t.id}"><span class="em">${tIc(t)}</span><b>${esc(t.name)}</b><span class="muted sm">${ws.length} từ · đã thuộc ${k}</span><div class="bar ${k===ws.length?'g':''}"><i style="width:${k/ws.length*100}%"></i></div><span class="sm" style="color:var(--red);font-weight:700">Học chủ đề →</span></button>`; }).join('')}</div>`;
     $$('[data-tp]').forEach(b=>b.onclick=()=>{ VQ.topic = b.dataset.tp; $('#vt').value = VQ.topic; vbody(); });
     return;
   }
@@ -4957,7 +4983,7 @@ function vbody(){
   let ws = wordsOf(VQ.topic || 'all').filter(w => !q || noAcc(w.fr.toLowerCase()).includes(q) || noAcc(w.vi.toLowerCase()).includes(q));
   if(VQ.status==='known') ws = ws.filter(w=>S.known[w.id]); if(VQ.status==='new') ws = ws.filter(w=>!S.known[w.id]);
   const t = topicList().find(x=>x.id===VQ.topic);
-  el.innerHTML = `<div class="card thead" style="padding:14px 18px">${t?`<button class="btn sm" id="vback">${ic('left')} Quay lại chủ đề</button><b style="font-size:17px">${t.emoji} ${esc(t.name)}</b>`:`<b>Kết quả tìm kiếm</b>`}<span class="pill">${ws.length} từ</span>
+  el.innerHTML = `<div class="card thead" style="padding:14px 18px">${t?`<button class="btn sm" id="vback">${ic('left')} Quay lại chủ đề</button><b style="font-size:17px">${tIc(t)} ${esc(t.name)}</b>`:`<b>Kết quả tìm kiếm</b>`}<span class="pill">${ws.length} từ</span>
       <div class="acts"><button class="btn sm" id="vauto" style="color:var(--sky)">${ic('head')} Nghe tự động</button>${t?`<a class="btn sm" href="#flash-${t.id}" style="color:var(--amber)">${ic('layers')} Học flashcard</a><a class="btn sm pri" href="#write-${t.id}">${ic('pen')} Luyện viết</a><a class="btn sm" href="#speak-${t.id}" style="color:var(--violet)">${ic('mic')} Luyện phát âm</a>`:''}</div></div>
     ${ws.length ? `<div class="words">${ws.map(w=>wordCard(w)).join('')}</div>` : '<div class="card empty">Không tìm thấy từ nào.</div>'}`;
   const vb = $('#vback'); if(vb) vb.onclick = () => { VQ.topic = ''; $('#vt').value = ''; vbody(); };
@@ -4988,7 +5014,7 @@ function pFlash(m, arg){
   build();
   m.innerHTML = head('Flashcard 3D Ghi Nhớ Sâu', 'Bấm vào thẻ (hoặc phím cách) để lật xem nghĩa và câu ví dụ · phím ← → để chuyển thẻ',
       `<button class="chip ${S.auto?'fire':''}" id="fauto">${ic('vol')} Tự động đọc: ${S.auto?'Bật':'Tắt'}</button><button class="chip" id="fshuf">${ic('shuffle')} Trộn thẻ</button><span class="chip" id="fcount"></span>`)
-    + `<div class="card fbar" style="padding:12px"><select id="ft"><option value="">Tất cả chủ đề (${allWords().length} từ)</option>${topicList().map(t=>`<option value="${t.id}" ${FC.topic===t.id?'selected':''}>${t.emoji} ${esc(t.name)} (${wordsOf(t.id).length} từ)</option>`).join('')}</select>
+    + `<div class="card fbar" style="padding:12px"><select id="ft"><option value="">Tất cả chủ đề (${allWords().length} từ)</option>${topicList().map(t=>`<option value="${t.id}" ${FC.topic===t.id?'selected':''}>${esc(t.name)} (${wordsOf(t.id).length} từ)</option>`).join('')}</select>
       <select id="fs"><option value="all">Trạng thái: Tất cả từ</option><option value="new" ${FC.status==='new'?'selected':''}>Chưa thuộc</option><option value="known" ${FC.status==='known'?'selected':''}>Đã thuộc</option></select>
       <a class="btn" href="#games">${ic('game','ic-red')} Chơi mini game với bộ thẻ này</a></div><div id="fbody"></div>`;
   const draw = () => {
@@ -5022,7 +5048,7 @@ function pWrite(m, arg){
   if(arg) WR.topic = arg;
   m.innerHTML = head('Luyện Viết', `Viết đúng chính tả và chia động từ · mỗi buổi 10 câu · đã hoàn thành ${S.write}/100 buổi`, `<span class="pill b">${S.write}/100 buổi</span>`)
    + `<div class="grid g2"><div class="card"><div class="ch"><div style="display:flex;gap:12px;align-items:center"><span class="sico t-sky">${ic('ear')}</span><div><h3>Chính tả từ vựng</h3><div class="sub">Nghe từ tiếng Pháp rồi gõ lại, nhớ đủ dấu</div></div></div><span class="pill s">+5 XP / câu</span></div>
-       <select id="wt"><option value="">Tất cả chủ đề</option>${topicList().map(t=>`<option value="${t.id}" ${WR.topic===t.id?'selected':''}>${t.emoji} ${esc(t.name)}</option>`).join('')}</select>
+       <select id="wt"><option value="">Tất cả chủ đề</option>${topicList().map(t=>`<option value="${t.id}" ${WR.topic===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select>
        <button class="btn pri" id="wd" style="margin-top:12px;width:100%">${ic('play')} Bắt đầu chính tả</button></div>
      <div class="card"><div class="ch"><div style="display:flex;gap:12px;align-items:center"><span class="sico t-red">${ic('pen')}</span><div><h3>Chia động từ thì hiện tại</h3><div class="sub">Chọn động từ muốn luyện</div></div></div><span class="pill">+5 XP / câu</span></div>
        <div class="chipsel" id="wv">${VERBS.map(v=>`<button class="${WR.verbs.includes(v[0])?'on':''}" data-v="${v[0]}">${v[0]} <span class="muted">· ${v[1]}</span></button>`).join('')}</div>
@@ -5045,7 +5071,7 @@ function runWrite(m, qs){
       $('#wagain').onclick = () => pWrite(m); return; }
     const q = qs[i]; tries = 0; done = false;
     const prompt = q.kind==='d'
-      ? `<div class="qprompt">Nghe và viết lại từ</div><div class="qhint">Gợi ý nghĩa: <b>${esc(q.w.vi)}</b></div><div style="display:flex;gap:10px;margin-bottom:16px"><button class="btn" data-say="${esc(q.w.fr)}">${ic('vol','ic-red')} Nghe</button><button class="btn" data-say="${esc(q.w.fr)}" data-rate=".6">🐢 Nghe chậm</button></div>`
+      ? `<div class="qprompt">Nghe và viết lại từ</div><div class="qhint">Gợi ý nghĩa: <b>${esc(q.w.vi)}</b></div><div style="display:flex;gap:10px;margin-bottom:16px"><button class="btn" data-say="${esc(q.w.fr)}">${ic('vol','ic-red')} Nghe</button><button class="btn" data-say="${esc(q.w.fr)}" data-rate=".6">${ic('slow')} Nghe chậm</button></div>`
       : `<div class="qprompt"><span class="fr">${esc(PRONOUNS[q.p])}</span> + <span class="fr" style="color:var(--red)">${esc(q.v[0])}</span></div><div class="qhint">Chia động từ <b>${esc(q.v[0])}</b> (${esc(q.v[1])}) ở thì hiện tại. Chỉ cần gõ dạng chia của động từ.</div>`;
     m.innerHTML = head('Luyện Viết', q.kind==='d'?'Chính tả từ vựng':'Chia động từ thì hiện tại', `<a class="btn" href="#write">${ic('left')} Thoát</a>`)
       + `<div class="card qcard"><div class="qtop"><span>Câu ${i+1}/${qs.length}</span><span>Đúng: ${right}</span></div><div class="bar" style="margin-bottom:18px"><i style="width:${i/qs.length*100}%"></i></div>${prompt}
@@ -5105,11 +5131,11 @@ function pSpeak(m, arg){
   const ws = wordsOf(SPK.topic); if(SPK.i >= ws.length) SPK.i = 0;
   const w = ws[SPK.i], good = ws.filter(x=>(S.speak[x.id]||0)>=80).length, t = topicList().find(x=>x.id===SPK.topic);
   m.innerHTML = head('Luyện Phát Âm', `Nghe mẫu → ghi âm → máy chấm điểm · từ nào đạt ≥ 80% mới tính là đạt`,
-      `<select id="st" style="width:auto">${topicList().map(x=>`<option value="${x.id}" ${x.id===SPK.topic?'selected':''}>${x.emoji} ${esc(x.name)}</option>`).join('')}</select><span class="pill g">Đã đạt ${good}/${ws.length} từ</span>`)
+      `<select id="st" style="width:auto">${topicList().map(x=>`<option value="${x.id}" ${x.id===SPK.topic?'selected':''}>${esc(x.name)}</option>`).join('')}</select><span class="pill g">Đã đạt ${good}/${ws.length} từ</span>`)
     + `<div class="wchips">${ws.map((x,i)=>{ const s = S.speak[x.id]; return `<button class="wchip ${i===SPK.i?'on':''} ${s>=80?'ok':s!=null?'mid':''}" data-wi="${i}">${esc(x.fr)} ${s!=null?`<small>${s}%</small>`:''}</button>`; }).join('')}</div>
     <div class="grid g-5-7" style="grid-template-columns:7fr 5fr">
       <div class="card spk-main"><span class="cnt">Từ ${SPK.i+1} / ${ws.length} · ${esc(t?t.name:'')}</span><div class="fw">${frHTML(w)}</div>${ipaHTML(w.fr)}<div class="vw">${esc(w.vi)}</div>${w.ex?`<div class="exl">${esc(w.ex)}</div>${ipaHTML(w.ex)}<div class="muted sm">${esc(w.exvi)}</div>`:''}
-        <div class="acts" style="justify-content:center;margin-top:12px"><button class="btn sm" data-say="${esc(w.fr)}">${ic('vol','ic-red')} Nghe mẫu</button><button class="btn sm" data-say="${esc(w.fr)}" data-rate=".6">🐢 Nghe chậm</button>${w.ex?`<button class="btn sm" data-say="${esc(w.ex)}">${ic('play','ic-red')} Nghe câu ví dụ</button>`:''}</div>
+        <div class="acts" style="justify-content:center;margin-top:12px"><button class="btn sm" data-say="${esc(w.fr)}">${ic('vol','ic-red')} Nghe mẫu</button><button class="btn sm" data-say="${esc(w.fr)}" data-rate=".6">${ic('slow')} Nghe chậm</button>${w.ex?`<button class="btn sm" data-say="${esc(w.ex)}">${ic('play','ic-red')} Nghe câu ví dụ</button>`:''}</div>
         <button class="btn recb" id="rec" style="margin-top:14px">${ic('mic')} Bắt đầu ghi âm</button><div id="playback" style="margin-top:8px"></div>
         <div class="acts" style="justify-content:center;margin-top:10px"><button class="btn sm" id="sprev">${ic('left')} Từ trước</button><button class="btn sm" id="snext">Từ tiếp theo ${ic('right')}</button></div></div>
       <div class="card"><div class="ch"><div style="display:flex;gap:10px;align-items:center"><span class="sico t-violet">${ic('target')}</span><div><h3>Nhận xét phát âm</h3><div class="sub">${SR?'Máy nghe giọng bạn và so với từ mẫu':'Trình duyệt này chưa hỗ trợ chấm tự động: hãy tự nghe lại và tự đánh giá'}</div></div></div></div>
@@ -5187,7 +5213,7 @@ function pGames(m){
   const acc = accuracy(), rt = S.q.rtn ? (S.q.rt/S.q.rtn/1000).toFixed(1) : '–';
   const rank = !S.q.n ? 'Chưa xếp hạng' : acc>=.9 ? 'Xuất sắc (A)' : acc>=.8 ? 'Khá tốt (B+)' : acc>=.65 ? 'Khá (B)' : 'Cần cố gắng (C)';
   m.innerHTML = head('Luyện Tập & Mini Game Phản Xạ', 'Theo dõi thông số trung bình phía trên và chọn chế độ luyện tập bên dưới',
-      `<select id="gt" style="width:auto"><option value="all">Chủ đề: Tất cả (${allWords().length} từ)</option>${topicList().map(t=>`<option value="${t.id}" ${S.gtopic===t.id?'selected':''}>${t.emoji} ${esc(t.name)}</option>`).join('')}</select>`)
+      `<select id="gt" style="width:auto"><option value="all">Chủ đề: Tất cả (${allWords().length} từ)</option>${topicList().map(t=>`<option value="${t.id}" ${S.gtopic===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select>`)
     + `<div class="card"><div class="ch"><div style="display:flex;gap:12px;align-items:center"><span class="sico t-red">${ic('chart')}</span><div><h3>Bảng đánh giá thông số trung bình</h3><div class="sub">Tổng hợp hiệu suất từ các lượt luyện tập của bạn</div></div></div><span class="pill g">Xếp hạng: ${rank}</span></div>
       <div class="gstats"><div class="gst"><div class="lb">Độ chính xác TB</div><div class="v" style="color:var(--red)">${S.q.n?Math.round(acc*100)+'%':'–'}</div><div class="h">Mục tiêu chuẩn ≥ 85%</div></div>
         <div class="gst"><div class="lb">Tốc độ phản xạ TB</div><div class="v" style="color:var(--sky)">${rt}${S.q.rtn?'s':''}</div><div class="h">Thời gian trả lời / câu</div></div>
@@ -5229,7 +5255,7 @@ function optsRound(k, list, render, onDone){
   const one = () => {
     if(i >= list.length) return onDone(right, list.length);
     const {html, answer, after} = render(list[i], i);
-    $('#gs').innerHTML = `<div class="ginfo"><span class="pill a">Câu ${i+1}/${list.length}</span><span class="muted">Đúng: ${right} ${S.q.cur>=3?`· 🔥 chuỗi ${S.q.cur}`:''}</span></div>${html}<div class="fb" id="gfb" style="text-align:center"></div>`;
+    $('#gs').innerHTML = `<div class="ginfo"><span class="pill a">Câu ${i+1}/${list.length}</span><span class="muted">Đúng: ${right} ${S.q.cur>=3?`· ${ic('fire')} chuỗi ${S.q.cur}`:''}</span></div>${html}<div class="fb" id="gfb" style="text-align:center"></div>`;
     const t0 = Date.now();
     $$('#gs .opt').forEach(b=>b.onclick=()=>{
       const ok = b.dataset.o === answer; if(ok) right++;
@@ -5252,7 +5278,7 @@ function gListen(pool, k){
   const list = pickN(pool, Math.min(10, pool.length));
   optsRound(k, list, w => { const opts = shuffle([w, ...pickN(pool.filter(x=>x.fr!==w.fr), 3)]);
     setTimeout(()=>say(w.fr), 200);
-    return {answer:w.id, html:`<button class="bigspk" data-say="${esc(w.fr)}" aria-label="Nghe lại">${ic('vol')}</button><p class="muted" style="text-align:center">Bấm vào loa để nghe lại và chọn từ bạn nghe được · <button class="btn sm" data-say="${esc(w.fr)}" data-rate=".6">🐢 Nghe chậm</button></p>
+    return {answer:w.id, html:`<button class="bigspk" data-say="${esc(w.fr)}" aria-label="Nghe lại">${ic('vol')}</button><p class="muted" style="text-align:center">Bấm vào loa để nghe lại và chọn từ bạn nghe được · <button class="btn sm" data-say="${esc(w.fr)}" data-rate=".6">${ic('slow')} Nghe chậm</button></p>
       <div class="opts">${opts.map(o=>`<button class="opt" data-o="${o.id}"><span class="w">${esc(o.fr)}</span><small>${esc(o.vi)}</small></button>`).join('')}</div>`}; },
     (r,t)=>gEnd(k, r, t));
 }
@@ -5483,7 +5509,7 @@ async function pAdmin(m){
   const draw = () => {
     const list = rows.filter(r => !q || [r.name,r.email,r.phone,r.job,r.city,r.goal].join(' ').toLowerCase().includes(q)).sort((a,b) => { const x = a[sort], y = b[sort]; return (x > y ? 1 : x < y ? -1 : 0) * dir; });
     $('#atb').innerHTML = list.map(r => `<tr>
-      <td><div class="au">${r.avatar ? `<img src="${esc(r.avatar)}" alt="" referrerpolicy="no-referrer">` : '<span></span>'}<div><b>${esc(r.full_name||r.name||'')}</b><div class="muted sm">${esc(r.email||'')}</div>${r.phone?`<div class="muted sm">📞 ${esc(r.phone)}${r.job?' · '+esc(r.job):''}${r.birth_date?' · '+new Date(r.birth_date).getFullYear():''}</div>`:'<div class="muted sm" style="color:var(--amber)">Chưa khai hồ sơ</div>'}${r.goal?`<div class="muted sm">🎯 ${esc(r.goal)}${r.level?' · Trình độ: '+esc(r.level):''}</div>`:''}</div></div></td>
+      <td><div class="au">${r.avatar ? `<img src="${esc(r.avatar)}" alt="" referrerpolicy="no-referrer">` : '<span></span>'}<div><b>${esc(r.full_name||r.name||'')}</b><div class="muted sm">${esc(r.email||'')}</div>${r.phone?`<div class="muted sm">${ic('phone')} ${esc(r.phone)}${r.job?' · '+esc(r.job):''}${r.birth_date?' · '+new Date(r.birth_date).getFullYear():''}</div>`:'<div class="muted sm" style="color:var(--amber)">Chưa khai hồ sơ</div>'}${r.goal?`<div class="muted sm">${ic('target')} ${esc(r.goal)}${r.level?' · Trình độ: '+esc(r.level):''}</div>`:''}</div></div></td>
       <td title="${new Date(r.last_seen).toLocaleString('vi-VN')}">${ago(r.last_seen)}</td><td>${r.visits}</td><td>${Math.round(r.minutes)}</td><td>${r.xp}</td><td>${r.known}</td><td>${fdate(r.first_seen)}</td>
       <td><button class="pill ${r.blocked?'':'g'}" data-blk="${r.user_id}">${r.blocked?'Đã khóa':'Đang học'}</button></td></tr>`).join('') || '<tr><td colspan="8" class="muted">Chưa có ai.</td></tr>';
   };
@@ -5595,7 +5621,7 @@ function pLessons(m, arg){
   m.innerHTML = head('Học', '',
       '')
     + `<div class="lvcur"><span><b>${esc(lv.name)}</b> · ${done}/${list.length} bài</span><a class="btn sm" href="#level">${ic('reset')} Đổi trình độ</a></div>`
-    + (lv.soon ? `<div class="card" style="text-align:center;padding:40px 22px"><div style="font-size:40px">🚧</div><h3 style="margin:10px 0 6px">${esc(lv.name)} đang được biên soạn</h3><p class="muted" style="max-width:520px;margin:0 auto">${esc(lv.desc)}</p><a class="btn pri" style="margin-top:18px" href="#lessons-a1">Học A1 trước</a></div>`
+    + (lv.soon ? `<div class="card" style="text-align:center;padding:40px 22px"><div class="bigic">${ic('tools')}</div><h3 style="margin:10px 0 6px">${esc(lv.name)} đang được biên soạn</h3><p class="muted" style="max-width:520px;margin:0 auto">${esc(lv.desc)}</p><a class="btn pri" style="margin-top:18px" href="#lessons-a1">Học A1 trước</a></div>`
       : (next ? `<a class="card nextc" href="${lessonHref(next)}"><div><span class="pk">${done ? 'Học tiếp' : 'Bắt đầu'} · ${esc(next.lc)}</span><b class="fr">${esc(next.title)}</b><span class="muted">${esc(next.vi)}</span></div><span class="btn pri">${done?'Tiếp tục':'Bắt đầu'} ${ic('right')}</span></a>` : `<div class="card nextc"><div><b>Bạn đã hoàn thành ${esc(lv.name)} 🎉</b><span class="muted">Ôn lại trong mục Ôn tập hoặc đăng ký lớp để học tiếp cùng giáo viên.</span></div></div>`)
         + `<div class="lvbar wide"><div style="width:${list.length?Math.round(done/list.length*100):0}%"></div></div>`
       + UNITS_A1.map(u=>{ const ls = list.filter(l=>l.unit===u.n); if(!ls.length) return '';
@@ -5640,7 +5666,7 @@ function pLesson(m, id){
   const draw = () => {
     const ti = tabs.findIndex(t=>t[0]===tab);
     m.innerHTML = `<div class="lhead"><a class="btn sm" href="#hoc">${ic('left')} Học</a><div><span class="pk">${esc(l.lc||'')} · Buổi ${l.s}</span><h1><span class="fr">${esc(l.title)}</span></h1><p>${esc(l.vi)}</p></div>${CAHIER[l.id]?`<a class="btn sm chlink" href="#cahier-${l.id}">${ic('pen','ic-red')} Cahier</a>`:''}</div>`
-      + `<details class="lgoals"><summary>🎯 Mục tiêu bài học</summary><ul>${(l.goals||[]).map(g=>`<li>${esc(g)}</li>`).join('')}</ul>${l.link?`<a class="btn pri sm" href="${esc(l.link.href)}">${esc(l.link.label)} ${ic('right')}</a>`:''}</details>`
+      + `<details class="lgoals"><summary>${ic('target','ic-red')} Mục tiêu bài học</summary><ul>${(l.goals||[]).map(g=>`<li>${esc(g)}</li>`).join('')}</ul>${l.link?`<a class="btn pri sm" href="${esc(l.link.href)}">${esc(l.link.label)} ${ic('right')}</a>`:''}</details>`
       + `<div class="lsteps">${tabs.map(([k,t],i)=>`<button class="${k===tab?'on':''} ${i<ti||(k==='ex'&&lessonDone(l))?'dn':''}" data-tab="${k}"><span>${i<ti||(k==='ex'&&lessonDone(l))?'✓':i+1}</span>${t}</button>`).join('')}</div><div class="card" id="lbody"></div>`;
     $$('[data-tab]').forEach(b=>b.onclick=()=>{ tab = b.dataset.tab; draw(); });
     ({abc:drawAbc, snd:drawSnd, learn:drawVocab, gram:drawGram, dlg:drawDlg, oral:drawOral, ex:drawEx})[tab]();
@@ -5695,9 +5721,9 @@ function pLesson(m, id){
     $('#lbody').innerHTML = (l.info ? `<div class="linfo">${l.info.map(([h,p])=>`<div><b>${esc(h)}</b><p class="muted sm">${esc(p)}</p></div>`).join('')}</div>` : '')
       + (l.oral||[]).map((o,i)=>`<div class="otask"><div class="ot"><span class="gnum">${i+1}</span><b>${esc(o.task)}</b></div>
           <details><summary>Xem bài mẫu</summary><div class="omodel fr">${esc(o.model).replace(/\n/g,'<br>')}</div><button class="btn sm" data-say="${esc(o.model.replace(/\n/g,' '))}">${ic('vol')} Nghe bài mẫu</button></details></div>`).join('')
-      + (l.write ? `<div class="otask"><div class="ot"><span class="gnum">✎</span><b>${esc(l.write.task)}</b></div><textarea class="wta" rows="5" placeholder="Viết bài của bạn ở đây…"></textarea><p class="muted sm wcount">0 từ</p>
+      + (l.write ? `<div class="otask"><div class="ot"><span class="gnum">${ic('pen')}</span><b>${esc(l.write.task)}</b></div><textarea class="wta" rows="5" placeholder="Viết bài của bạn ở đây…"></textarea><p class="muted sm wcount">0 từ</p>
           <details><summary>Xem bài mẫu</summary><div class="omodel fr">${esc(l.write.model).replace(/\n/g,'<br>')}</div></details></div>` : '')
-      + `<p class="muted sm" style="margin-top:14px">💡 Luyện nói to theo bài mẫu, sau đó tự nói lại bằng thông tin của bạn. Trong lớp <span class="ami">ami</span>, giáo viên sẽ chữa trực tiếp cho bạn.</p>` + nextTab();
+      + `<p class="muted sm" style="margin-top:14px">${ic('bulb')} Luyện nói to theo bài mẫu, sau đó tự nói lại bằng thông tin của bạn. Trong lớp <span class="ami">ami</span>, giáo viên sẽ chữa trực tiếp cho bạn.</p>` + nextTab();
     const ta = $('.wta'); if(ta) ta.oninput = () => { $('.wcount').textContent = ta.value.trim().split(/\s+/).filter(Boolean).length + ' từ'; };
     bindNext();
   };
@@ -5725,14 +5751,14 @@ function pLesson(m, id){
       const B = $('#lbody');
       if(q.t === 'mcq'){
         const ord = shuffle(q.o.map((_,j)=>j));
-        B.innerHTML = top + (q.say ? `<button class="bigspk" data-say="${esc(q.say)}" aria-label="Nghe">${ic('vol')}</button><div style="text-align:center"><button class="btn sm" data-say="${esc(q.say)}" data-rate=".6">🐢 Nghe chậm</button></div>` : '')
-          + `<p class="eq">${q.say ? '🎧 ' : ''}${fill_(q.q)}</p><div class="opts">${ord.map(j=>`<button class="opt" data-o="${j}"><span>${esc(q.o[j])}</span></button>`).join('')}</div>` + foot;
+        B.innerHTML = top + (q.say ? `<button class="bigspk" data-say="${esc(q.say)}" aria-label="Nghe">${ic('vol')}</button><div style="text-align:center"><button class="btn sm" data-say="${esc(q.say)}" data-rate=".6">${ic('slow')} Nghe chậm</button></div>` : '')
+          + `<p class="eq">${q.say ? ic('head','ic-red')+' ' : ''}${fill_(q.q)}</p><div class="opts">${ord.map(j=>`<button class="opt" data-o="${j}"><span>${esc(q.o[j])}</span></button>`).join('')}</div>` + foot;
         if(q.say) setTimeout(()=>say(q.say), 200);
         $$('#lbody .opt').forEach(b=>b.onclick=()=>{ const ok = +b.dataset.o === q.a;
           $$('#lbody .opt').forEach(x=>{ x.disabled = true; if(+x.dataset.o===q.a) x.classList.add('ok'); }); if(!ok) b.classList.add('bad');
           fbk(ok, ok ? 'Chính xác!' : `Đáp án đúng: <span class="fr">${esc(q.o[q.a])}</span>`); if(q.say && !ok) fbk(false, `Đáp án đúng: ${esc(q.o[q.a])} · Câu nghe: <span class="fr">${esc(q.say)}</span>`); done(ok); });
       } else if(q.t === 'fill'){
-        B.innerHTML = top + `<p class="eq">${fill_(q.q, true)}</p>${q.hint?`<p class="muted sm" style="text-align:center">💡 ${esc(q.hint)}</p>`:''}
+        B.innerHTML = top + `<p class="eq">${fill_(q.q, true)}</p>${q.hint?`<p class="muted sm" style="text-align:center">${ic('bulb')} ${esc(q.hint)}</p>`:''}
           <div class="fillrow"><input id="ein" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ đáp án…"><button class="btn pri" id="echk">Kiểm tra</button></div>
           <div class="acc">${ACCENTS.map(a=>`<button data-acc="${a}">${a}</button>`).join('')}</div>` + foot;
         const inp = $('#ein'); inp.focus();
@@ -5866,7 +5892,7 @@ function pNoi(m){
   ];
   m.innerHTML = head('Luyện nói', '')
     + `<div class="tools big">${cards.map(([h,i,t,d,c])=>`<a class="card tool" href="${h}"><span class="sico ${c}">${ic(i)}</span><div><b>${t}</b><span class="muted sm">${d}</span></div>${ic('right')}</a>`).join('')}</div>
-    ${SR ? '' : '<p class="muted sm" style="margin-top:14px">💡 Trình duyệt này chưa chấm điểm giọng nói tự động. Hãy dùng Chrome hoặc Edge để được chấm điểm.</p>'}`;
+    ${SR ? '' : '<p class="muted sm" style="margin-top:14px">'+ic('bulb')+' Trình duyệt này chưa chấm điểm giọng nói tự động. Hãy dùng Chrome hoặc Edge để được chấm điểm.</p>'}`;
 }
 let SHI = 0;
 function pShadow(m){
@@ -5875,7 +5901,7 @@ function pShadow(m){
   const x = L[SHI], best = (S.sh||{})[x.fr];
   m.innerHTML = head('Nói theo hội thoại', `Câu ${SHI+1}/${L.length} · ${esc(x.l)}`, `<a class="btn" href="#noi">${ic('left')} Luyện nói</a>`)
     + `<div class="card shc"><span class="pill">${esc(x.p)}</span><div class="shfr fr" id="shfr">${esc(x.fr)}</div>${ipaHTML(x.fr)}<div class="muted">${esc(x.vi)}</div>
-      <div class="acts" style="justify-content:center;margin-top:14px"><button class="btn" data-say="${esc(x.fr)}">${ic('vol','ic-red')} Nghe mẫu</button><button class="btn" data-say="${esc(x.fr)}" data-rate=".6">🐢 Nghe chậm</button></div>
+      <div class="acts" style="justify-content:center;margin-top:14px"><button class="btn" data-say="${esc(x.fr)}">${ic('vol','ic-red')} Nghe mẫu</button><button class="btn" data-say="${esc(x.fr)}" data-rate=".6">${ic('slow')} Nghe chậm</button></div>
       <button class="btn recb" id="shrec" style="margin-top:14px">${ic('mic')} Nói theo</button><div id="shres" style="margin-top:12px">${best!=null?`<p class="muted sm">Điểm cao nhất: ${best}%</p>`:''}</div>
       <div class="acts" style="justify-content:center;margin-top:12px"><button class="btn sm" id="shp">${ic('left')} Câu trước</button><button class="btn sm" id="shn">Câu tiếp ${ic('right')}</button></div></div>`;
   setTimeout(()=>say(x.fr), 200);
@@ -5909,7 +5935,7 @@ function pMe(m){
   m.innerHTML = head('Tôi', '') + `<div class="card mecard">
     <div class="meid">${md.avatar_url ? `<img src="${esc(md.avatar_url)}" alt="" referrerpolicy="no-referrer">` : `<span class="lg">a<b>.</b></span>`}
       <div><b>${esc((PROFILE&&PROFILE.full_name) || md.full_name || S.name)}</b><span class="muted sm">${u ? esc(u.email) : ''}</span></div></div>
-    <div class="mest"><div><small>Trình độ</small><b>${lv ? esc(lv.id) : '–'}</b></div><div><small>Bài đã xong</small><b>${doneN}</b></div><div><small>Chuỗi ngày</small><b>🔥 ${streak()}</b></div><div><small>XP</small><b>⚡ ${S.xp}</b></div></div></div>
+    <div class="mest"><div><small>Trình độ</small><b>${lv ? esc(lv.id) : '–'}</b></div><div><small>Bài đã xong</small><b>${doneN}</b></div><div><small>Chuỗi ngày</small><b>${ic('fire','ic-red')} ${streak()}</b></div><div><small>XP</small><b>${ic('bolt','ic-red')} ${S.xp}</b></div></div></div>
     <div class="card mt">${calendar()}</div>
     <div class="card mt meset">
       <a href="#level">${ic('cap','ic-red')}<span>Đổi trình độ</span>${ic('right')}</a>
