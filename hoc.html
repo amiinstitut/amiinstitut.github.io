@@ -2853,7 +2853,7 @@ const CAHIER = {
  'a1-09': { secs: [
   { h:'1 · Écouter', vi:'Nghe hiểu', ex:[
     { t:'sort', n:1, q:'Écoutez. Il aime ou il n’aime pas ?', vi:'Nghe từng câu: người nói thích hay không thích?',
-      cols:['Thích 👍','Không thích 👎'],
+      cols:['Thích','Không thích'],
       items:[['J’adore le football.',0],['Je déteste le shopping.',1],['J’aime bien la lecture.',0],['Je n’aime pas la natation.',1],['Le cinéma ? C’est ma passion !',0],['Les jeux vidéo ? C’est nul !',1],['Je préfère la randonnée.',0],['Je n’aime pas du tout danser.',1]] },
     { t:'sort', n:2, q:'Écoutez. Vous êtes d’accord : « Moi aussi » ou « Moi non plus » ?', vi:'Bạn đồng ý với người nói. Nghe câu: bạn đáp « Moi aussi » (câu khẳng định) hay « Moi non plus » (câu phủ định)?',
       cols:['Moi aussi','Moi non plus'],
@@ -2981,7 +2981,7 @@ const CAHIER = {
              ['Le supermarché est entre la poste et le cinéma.',['Giữa bưu điện và rạp phim','Cạnh bưu điện','Đối diện rạp phim'],0],
              ['L’hôtel est loin du centre-ville.',['Gần trung tâm','Xa trung tâm','Ở trung tâm'],1]] },
     { t:'sort', n:2, q:'Écoutez. Il y a ou il n’y a pas ?', vi:'Nghe từng câu: trong khu phố CÓ hay KHÔNG CÓ địa điểm đó?',
-      cols:['Có ✔','Không có ✘'],
+      cols:['Có','Không có'],
       items:[['Il y a un parc.',0],['Il n’y a pas de piscine.',1],['Il y a deux boulangeries.',0],['Il n’y a pas d’hôpital.',1],['Il y a un grand marché.',0],['Il n’y a pas de cinéma.',1],['Il y a une église ancienne.',0],['Il n’y a pas de musée.',1]] },
     { t:'dictee', n:3, q:'Écoutez et écrivez le lieu.', vi:'Nghe rồi gõ tên địa điểm (không cần mạo từ). Không cần gõ dấu.', ph:'địa điểm…',
       items:[['Je vais à la boulangerie.',['boulangerie'],'🥖'],['La pharmacie est fermée.',['pharmacie'],'💊'],['Le musée est à droite.',['musée','musee'],'🖼️'],['On se retrouve à la gare.',['gare'],'🚉'],['La bibliothèque est calme.',['bibliothèque','bibliotheque'],'📚'],['Il travaille à la mairie.',['mairie'],'🏛️']] }
@@ -3105,7 +3105,7 @@ const CAHIER = {
     { t:'dictee', n:1, q:'Écoutez l’heure et écrivez-la en chiffres.', vi:'Nghe giờ rồi gõ bằng chữ số theo dạng 24 giờ, ví dụ 8:15 hoặc 20:30. Chỉ cần đúng các chữ số.', ph:'hh:mm', digits:true,
       items:[['Il est huit heures et quart.',['815','0815'],'⏰'],['Il est midi.',['1200'],'⏰'],['Le film commence à vingt heures trente.',['2030'],'🎬'],['Il est neuf heures moins le quart.',['845','0845'],'⏰'],['Le train part à quatorze heures dix.',['1410'],'🚆'],['Il est six heures et demie.',['630','0630','1830'],'⏰']] },
     { t:'sort', n:2, q:'Écoutez. Accepter ou refuser ?', vi:'Nghe câu trả lời cho lời mời: nhận lời hay từ chối?',
-      cols:['Nhận lời ✔','Từ chối ✘'],
+      cols:['Nhận lời','Từ chối'],
       items:[['Avec plaisir !',0],['Désolé, je ne peux pas.',1],['Bonne idée !',0],['Je suis occupée ce soir.',1],['D’accord, à quelle heure ?',0],['Une autre fois, peut-être.',1],['Pourquoi pas ?',0],['Non merci, je suis fatigué.',1]] },
     { t:'listen', n:3, q:'Écoutez les invitations. Choisissez la bonne information.', vi:'Nghe lời mời rồi chọn thông tin đúng.',
       items:[['Tu veux aller au concert samedi soir ?',['Hòa nhạc tối thứ Bảy','Xem phim tối thứ Bảy','Hòa nhạc tối Chủ nhật'],0],
@@ -3616,7 +3616,7 @@ const CAHIER = {
              ['Je ne me sens pas bien, j’ai mal au ventre.',['Đau lưng','Đau bụng','Đau vai'],1],
              ['Elle a mal à l’épaule après le tennis.',['Đau vai','Đau tay','Đau cổ'],0]] },
     { t:'sort', n:2, q:'Écoutez le conseil. Il faut ou il ne faut pas ?', vi:'Nghe lời khuyên khi bị cảm cúm: nên làm hay không nên làm?',
-      cols:['Nên làm 👍','Không nên làm 👎'],
+      cols:['Nên làm','Không nên làm'],
       items:[['Reposez-vous.',0],['Ne sortez pas sous la pluie.',1],['Buvez beaucoup d’eau.',0],['Ne travaillez pas trop.',1],['Prenez vos médicaments.',0],['Ne buvez pas d’alcool.',1],['Dormez bien.',0],['Ne vous couchez pas tard.',1]] },
     { t:'dictee', n:3, q:'Écoutez et écrivez la partie du corps.', vi:'Nghe câu rồi gõ bộ phận cơ thể (không cần mạo từ).', ph:'bộ phận…',
       items:[['J’ai mal à la tête.',['tête','tete'],'🤕'],['Il a mal au dos.',['dos'],'🧍'],['J’ai mal au bras.',['bras'],'💪'],['Elle a mal aux pieds.',['pieds','pied'],'🦶'],['J’ai mal à la jambe.',['jambe'],'🦵'],['Tu as mal à l’oreille ?',['oreille'],'👂']] }
@@ -3747,7 +3747,7 @@ const CAHIER = {
              ['À Chamonix, il neige et il fait très froid.',['Mưa và lạnh','Có tuyết và rất lạnh','Có gió và mát'],1],
              ['À Hanoï, il y a un orage cet après-midi.',['Có giông chiều nay','Có tuyết sáng nay','Trời đẹp cả ngày'],0]] },
     { t:'sort', n:2, q:'Écoutez. À la plage ou à la montagne ?', vi:'Nghe hoạt động hoặc đồ dùng: phù hợp với đi biển hay lên núi?',
-      cols:['Đi biển 🏖️','Lên núi 🏔️'],
+      cols:['Đi biển','Lên núi'],
       items:[['se baigner',0],['faire du ski',1],['la crème solaire',0],['un maillot de bain',0],['faire de la randonnée',1],['des bottes chaudes',1],['bronzer sur le sable',0],['il neige',1]] },
     { t:'dictee', n:3, q:'Écoutez et écrivez la date et le nombre de nuits.', vi:'Nghe khách đặt phòng rồi gõ số đêm bằng chữ số.', ph:'số đêm…', digits:true,
       items:[['Je voudrais une chambre pour trois nuits.',['3'],'🛏️'],['Pour deux nuits, s’il vous plaît.',['2'],'🛏️'],['Une semaine : sept nuits.',['7'],'🛏️'],['Du dix au quinze, donc cinq nuits.',['5'],'🛏️'],['Juste une nuit.',['1'],'🛏️'],['Pour dix nuits en août.',['10'],'🛏️']] }
@@ -4199,7 +4199,7 @@ function pCahier(m, id){
       S.cahier[id] = {best: Math.max(st.best||0, sc), done: st.done || sc >= .7, at: Date.now()}; save();
       if(first){ addXP(20, `Cahier ${l.lc}`); sfx('win'); }
       const E = $('#chend'); E.hidden = false;
-      E.innerHTML = `<div class="gend">${sc>=.7?confetti():''}<div class="sc">${Math.round(sc*100)}%</div><p class="muted">${sc>=.7?`Bạn đã hoàn thành Cahier ${esc(l.lc)} 🎉`:'Cần đạt 70%. Làm lại các bài còn sai nhé.'}</p>
+      E.innerHTML = `<div class="gend">${sc>=.7?confetti():''}<div class="sc">${Math.round(sc*100)}%</div><p class="muted">${sc>=.7?`Bạn đã hoàn thành Cahier ${esc(l.lc)}`:'Cần đạt 70%. Làm lại các bài còn sai nhé.'}</p>
         <div class="acts" style="justify-content:center"><button class="btn" id="chagain">Làm lại từ đầu</button><a class="btn pri" href="#ontap">Về Ôn tập ${ic('right')}</a></div></div>`;
       $('#chagain').onclick = () => pCahier(m, id);
     }
@@ -4208,7 +4208,7 @@ function pCahier(m, id){
     <div class="chact"><button class="btn pri sm" data-chk>Kiểm tra</button><button class="btn sm" data-redo hidden>${ic('reset')} Làm lại</button><span class="chres" data-res></span></div>`;
   const finish = (e, box, ok, tot) => { res[e.n] = [ok, tot]; sfx(ok===tot?'ok':'bad');
     box.querySelector('[data-chk]').hidden = true; box.querySelector('[data-redo]').hidden = false;
-    box.querySelector('[data-res]').innerHTML = `<b class="${ok===tot?'okc':'badc'}">${ok}/${tot}</b> ${ok===tot?'Chính xác! 🎉':'Xem đáp án đã tô màu bên trên.'}`;
+    box.querySelector('[data-res]').innerHTML = `<b class="${ok===tot?'okc':'badc'}">${ok}/${tot}</b> ${ok===tot?'Chính xác!':'Xem đáp án đã tô màu bên trên.'}`;
     box.querySelector('[data-redo]').onclick = () => { delete res[e.n]; build(e); summary(); };
     summary(); };
   const R = {
@@ -4401,7 +4401,7 @@ function pCahier(m, id){
     let i = 0, ok = 0; const log = [];
     const show = () => {
       if(i >= qs.length){
-        st.innerHTML = `<div class="cqend"><div class="cqbig">${ok}/${qs.length}</div>${log.filter(x=>!x.good).length?`<p class="muted sm">Cần xem lại:</p><ul class="cqrev">${log.filter(x=>!x.good).map(x=>`<li>${x.q} → <b>${x.a}</b></li>`).join('')}</ul>`:'<p class="okc"><b>Không sai câu nào! 🎉</b></p>'}</div>`;
+        st.innerHTML = `<div class="cqend"><div class="cqbig">${ok}/${qs.length}</div>${log.filter(x=>!x.good).length?`<p class="muted sm">Cần xem lại:</p><ul class="cqrev">${log.filter(x=>!x.good).map(x=>`<li>${x.q} → <b>${x.a}</b></li>`).join('')}</ul>`:'<p class="okc"><b>Không sai câu nào!</b></p>'}</div>`;
         finish(e, box, ok, qs.length); return;
       }
       const q = qs[i];
@@ -4794,7 +4794,7 @@ function pDash(m){
       ${statCard('Từ vựng đã thuộc', known, '/'+total, `${Math.round(known/total*100)}% hoàn thành`, 'var(--green)', 'layers', 't-red')}
       ${statCard('Buổi luyện viết', S.write, '/100', `${sumDays(Object.keys(S.days),'write')} câu đã viết đúng`, 'var(--sky)', 'pen', 't-sky')}
       ${statCard('Điểm luyện phát âm', speakAvg(), '/100', `${spk} từ đã chấm · ${spkGood} đạt ≥ 80%`, 'var(--amber)', 'mic', 't-amber')}
-      ${statCard('Cấp độ hiện tại', lv.name, '', lv.next ? `Còn ${lv.next[0]-S.xp} XP lên ${lv.next[1]}` : 'Cấp cao nhất 🎉', 'var(--violet)', 'trophy', 't-violet')}
+      ${statCard('Cấp độ hiện tại', lv.name, '', lv.next ? `Còn ${lv.next[0]-S.xp} XP lên ${lv.next[1]}` : 'Cấp cao nhất', 'var(--violet)', 'trophy', 't-violet')}
     </div>
     <div class="grid g-5-7 mt">
       <div class="card"><div class="ch"><div><h3>Hiệu suất tuần này</h3><div class="sub">7 ngày qua: chuyên cần, XP và độ chính xác</div></div><span class="pill">Tuần này</span></div>
@@ -4848,7 +4848,7 @@ function missions(){
 function missionCard(){
   const ms = missions(), done = ms.filter(x=>x.done).length, n = Object.keys(S.days).length || 1;
   return `<div class="card mission"><div class="ch" style="margin:0"><span class="pill">Nhiệm vụ hôm nay</span><span class="sm" style="color:#9AA3B5">Buổi ${Math.min(100,n)} / 100</span></div>
-    <h3>${done===ms.length?'Hoàn thành tất cả! 🎉':`Còn ${ms.length-done} nhiệm vụ`}</h3><div class="sub">Làm đủ 5 nhiệm vụ để giữ chuỗi ngày học</div>
+    <h3>${done===ms.length?'Hoàn thành tất cả!':`Còn ${ms.length-done} nhiệm vụ`}</h3><div class="sub">Làm đủ 5 nhiệm vụ để giữ chuỗi ngày học</div>
     <div style="margin-top:10px">${ms.map(x=>`<div class="ms ${x.done?'done':''}"><span class="ck">${x.done?ic('check'):''}</span><span>${x.t}</span><a href="${x.href}">${x.done?x.n:'Làm ngay →'}</a></div>`).join('')}</div></div>`;
 }
 function reviewCard(){
@@ -4856,7 +4856,7 @@ function reviewCard(){
   const seed = todayKey().split('-').join('') * 1; const list = pool.length ? Array.from({length:Math.min(5,pool.length)},(_,i)=>pool[(seed*7 + i*31) % pool.length]) : [];
   const uniq = [...new Map(list.map(w=>[w.id,w])).values()];
   return `<div class="card"><div class="ch"><div><h3>Từ vựng ôn tập hôm nay</h3><div class="sub">Những từ bạn chưa thuộc</div></div><a class="pill" href="#flash">Mở flashcard</a></div>
-    ${uniq.length ? uniq.map(w=>`<div class="rv"><div><div class="w">${frHTML(w)}</div><div class="m">${esc(w.vi)}</div></div>${sayBtn(w.fr)}</div>`).join('') : '<div class="empty">Bạn đã thuộc hết từ vựng! 🎉</div>'}</div>`;
+    ${uniq.length ? uniq.map(w=>`<div class="rv"><div><div class="w">${frHTML(w)}</div><div class="m">${esc(w.vi)}</div></div>${sayBtn(w.fr)}</div>`).join('') : '<div class="empty">Bạn đã thuộc hết từ vựng!</div>'}</div>`;
 }
 function progressCard(){
   const tl = topicList().slice(0,6);
@@ -5091,7 +5091,7 @@ function runWrite(m, qs){
         if(ok && tries===1){ right++; bump('write'); S.xp += 5; day().xp += 5; save(); }
         sfx(ok?'ok':'bad'); fb.className = 'fb ' + (ok?'ok':'bad');
         const full = q.kind==='d' ? q.w.fr : withPron(q.p, q.v[q.p+2]);
-        fb.innerHTML = (ok ? 'Chính xác! 🎉 ' : 'Đáp án: ') + `<span class="fr" style="font-size:18px">${esc(full)}</span>`; say(full);
+        fb.innerHTML = (ok ? 'Chính xác! ' : 'Đáp án: ') + `<span class="fr" style="font-size:18px">${esc(full)}</span>`; say(full);
         done = true; $('#wcheck').textContent = i+1 < qs.length ? 'Câu tiếp →' : 'Xem kết quả';
       } else { sfx('bad'); fb.className = 'fb bad'; fb.textContent = near ? 'Gần đúng rồi, kiểm tra lại dấu nhé! (còn 1 lần thử)' : 'Chưa đúng, thử lại 1 lần nữa.'; }
     };
@@ -5150,7 +5150,7 @@ function pSpeak(m, arg){
 function aiPanel(w, res){
   const best = S.speak[w.id];
   let top = '<p class="muted sm" style="margin:0 0 10px">Làm theo 3 bước: <b>nghe mẫu → ghi âm → xem điểm</b>. Đạt ≥ 80% là qua.</p>';
-  if(res) top = `<div style="display:flex;align-items:baseline;gap:10px"><span class="score-big" style="color:${res.score>=80?'#16A34A':res.score>=50?'#D97706':'var(--red)'}">${res.score}%</span><span class="muted">${res.score>=80?'Très bien ! 🎉':res.score>=50?'Gần đúng, thử lại nhé':'Đọc chậm và rõ hơn nhé'}</span></div>${res.heard!=null?`<p class="sm">Máy nghe được: <b class="fr" style="font-size:16px">«${esc(res.heard)}»</b></p>`:''}`;
+  if(res) top = `<div style="display:flex;align-items:baseline;gap:10px"><span class="score-big" style="color:${res.score>=80?'#16A34A':res.score>=50?'#D97706':'var(--red)'}">${res.score}%</span><span class="muted">${res.score>=80?'Très bien !':res.score>=50?'Gần đúng, thử lại nhé':'Đọc chậm và rõ hơn nhé'}</span></div>${res.heard!=null?`<p class="sm">Máy nghe được: <b class="fr" style="font-size:16px">«${esc(res.heard)}»</b></p>`:''}`;
   return `${top}<div class="ai"><b>Chú ý khi đọc «${esc(w.fr)}»:</b><ul>${tipsFor(w.fr).map(x=>`<li>${x}</li>`).join('')}</ul></div>
     <p class="sm" style="margin:12px 0 0;color:var(--violet);font-weight:700">Điểm cao nhất trước đây của từ này: ${best!=null?best+'%':'chưa có'}</p>`;
 }
@@ -5333,7 +5333,7 @@ function gOrder(pool, k){
     };
     const check = () => {
       const built = pick.map(j=>s.toks[j]).join(' ');
-      if(norm(built) === norm(s.w.ex)){ if(!fail) right++; recAns(k, !fail, Date.now()-t0); updAcc(k); sfx('ok'); $('#oslot').classList.add('ok'); $('#gfb').className = 'fb ok'; $('#gfb').textContent = 'Chính xác! 🎉'; say(s.w.ex); setTimeout(()=>{ i++; one(); }, 1500); }
+      if(norm(built) === norm(s.w.ex)){ if(!fail) right++; recAns(k, !fail, Date.now()-t0); updAcc(k); sfx('ok'); $('#oslot').classList.add('ok'); $('#gfb').className = 'fb ok'; $('#gfb').textContent = 'Chính xác!'; say(s.w.ex); setTimeout(()=>{ i++; one(); }, 1500); }
       else { fail = true; sfx('bad'); $('#oslot').classList.add('bad'); $('#gfb').className = 'fb bad'; $('#gfb').textContent = 'Chưa đúng thứ tự, bấm vào từ ở khung trên để gỡ ra.'; }
     };
     draw();
@@ -5464,7 +5464,7 @@ function classInfoScreen(fromApp){
     const note = [f.get('note'), pf.goal && 'Mục tiêu: ' + pf.goal, pf.level && 'Đã học: ' + pf.level, pf.job && 'Nghề: ' + pf.job, pf.city, SESSION && SESSION.user.email, 'Đăng ký từ app học'].filter(Boolean).join(' · ');
     try{ await fetch(FORM_URL, {method:'POST', mode:'no-cors', body:JSON.stringify({name:pf.full_name||S.name, phone:pf.zalo||pf.phone||'', course:f.get('course'), time:f.get('time'), note})}); }catch(err){}
     S.classReq = Date.now(); save();
-    gate(`<div class="gate card"><span class="lg big">a<b>.</b></span><h1>Đã gửi yêu cầu 🎉</h1><p class="muted"><span class="ami">ami</span> sẽ liên hệ bạn trong vòng 24 giờ. Trong lúc chờ, bạn có thể học thử miễn phí qua app.</p>
+    gate(`<div class="gate card"><span class="lg big">a<b>.</b></span><h1>Đã gửi yêu cầu</h1><p class="muted"><span class="ami">ami</span> sẽ liên hệ bạn trong vòng 24 giờ. Trong lúc chờ, bạn có thể học thử miễn phí qua app.</p>
       <button class="btn pri gbtn" id="cgo">${S.level ? 'Tiếp tục học' : 'Chọn trình độ và học thử'} ${ic('right')}</button></div>`);
     $('#cgo').onclick = () => enterApp(S.level ? '' : '#level');
   };
@@ -5623,7 +5623,7 @@ function pLessons(m, arg){
       '')
     + `<div class="lvcur"><span><b>${esc(lv.name)}</b> · ${done}/${list.length} bài</span><a class="btn sm" href="#level">${ic('reset')} Đổi trình độ</a></div>`
     + (lv.soon ? `<div class="card" style="text-align:center;padding:40px 22px"><div class="bigic">${ic('tools')}</div><h3 style="margin:10px 0 6px">${esc(lv.name)} đang được biên soạn</h3><p class="muted" style="max-width:520px;margin:0 auto">${esc(lv.desc)}</p><a class="btn pri" style="margin-top:18px" href="#lessons-a1">Học A1 trước</a></div>`
-      : (next ? `<a class="card nextc" href="${lessonHref(next)}"><div><span class="pk">${done ? 'Học tiếp' : 'Bắt đầu'} · ${esc(next.lc)}</span><b class="fr">${esc(next.title)}</b><span class="muted">${esc(next.vi)}</span></div><span class="btn pri">${done?'Tiếp tục':'Bắt đầu'} ${ic('right')}</span></a>` : `<div class="card nextc"><div><b>Bạn đã hoàn thành ${esc(lv.name)} 🎉</b><span class="muted">Ôn lại trong mục Ôn tập hoặc đăng ký lớp để học tiếp cùng giáo viên.</span></div></div>`)
+      : (next ? `<a class="card nextc" href="${lessonHref(next)}"><div><span class="pk">${done ? 'Học tiếp' : 'Bắt đầu'} · ${esc(next.lc)}</span><b class="fr">${esc(next.title)}</b><span class="muted">${esc(next.vi)}</span></div><span class="btn pri">${done?'Tiếp tục':'Bắt đầu'} ${ic('right')}</span></a>` : `<div class="card nextc"><div><b>Bạn đã hoàn thành ${esc(lv.name)}</b><span class="muted">Ôn lại trong mục Ôn tập hoặc đăng ký lớp để học tiếp cùng giáo viên.</span></div></div>`)
         + `<div class="lvbar wide"><div style="width:${list.length?Math.round(done/list.length*100):0}%"></div></div>`
       + UNITS_A1.map(u=>{ const ls = list.filter(l=>l.unit===u.n); if(!ls.length) return '';
           const ud = ls.filter(lessonDone).length;
@@ -5736,7 +5736,7 @@ function pLesson(m, id){
       if(first){ addXP(30, `Hoàn thành ${l.title}`); sfx('win'); } else sfx(sc>=.7?'ok':'bad');
       const stars = sc>=.95?3:sc>=.8?2:sc>=.5?1:0;
       $('#lbody').innerHTML = `<div class="gend">${sc>=.7?confetti():''}<div class="stars">${'★'.repeat(stars)}<span>${'★'.repeat(3-stars)}</span></div><div class="sc">${right}/${qs.length} câu đúng</div>
-        <p class="muted">${sc>=.7?`Bạn đã hoàn thành ${esc(l.lc)} · ${esc(l.title)} 🎉`:'Cần đạt 70% để hoàn thành bài. Xem lại từ vựng, ngữ pháp rồi thử lại nhé.'}</p>
+        <p class="muted">${sc>=.7?`Bạn đã hoàn thành ${esc(l.lc)} · ${esc(l.title)}`:'Cần đạt 70% để hoàn thành bài. Xem lại từ vựng, ngữ pháp rồi thử lại nhé.'}</p>
         <div class="acts" style="justify-content:center"><button class="btn" id="eagain">Làm lại</button>${next?`<a class="btn pri" href="#lesson-${next.id}">${esc(next.lc)}: ${esc(next.title)} ${ic('right')}</a>`:'<a class="btn pri" href="#hoc">Về lộ trình</a>'}</div></div>`;
       $('#eagain').onclick = drawEx;
       draw0();
@@ -5782,7 +5782,7 @@ function pLesson(m, id){
           $('#oclr').onclick = () => { pick = []; dr(); };
         };
         const chk = () => { locked = true; const ok = norm(pick.map(j=>toks[j]).join(' ')) === norm(q.a); dr(); $('#oslot').classList.add(ok?'ok':'bad');
-          fbk(ok, ok ? 'Chính xác! 🎉' : `Câu đúng: <span class="fr">${esc(q.a)}</span>`); say(q.a); done(ok); };
+          fbk(ok, ok ? 'Chính xác!' : `Câu đúng: <span class="fr">${esc(q.a)}</span>`); say(q.a); done(ok); };
         dr();
       } else if(q.t === 'match'){
         const kind = matchKind(q), tiles = shuffle(q.pairs.flatMap((p,j)=>[{j, s:'a', t:p[0], fr:true}, {j, s:'b', t:p[1], fr:!kind.vi && !/^[\/:\d]/.test(p[1])}]));
@@ -5792,7 +5792,7 @@ function pLesson(m, id){
           if(!sel || sel.x.s===x.s){ if(sel) sel.b.classList.remove('sel'); sel = {b, x}; b.classList.add('sel'); return; }
           const a = sel; sel = null; a.b.classList.remove('sel');
           if(a.x.j === x.j){ left--; [a.b,b].forEach(z=>{ z.classList.add('done'); z.disabled = true; }); sfx('ok');
-            if(!left){ const ok = miss <= 1; fbk(ok, ok ? 'Ghép đúng hết! 🎉' : `Hoàn thành với ${miss} lần ghép sai.`); done(ok); } }
+            if(!left){ const ok = miss <= 1; fbk(ok, ok ? 'Ghép đúng hết!' : `Hoàn thành với ${miss} lần ghép sai.`); done(ok); } }
           else { miss++; sfx('bad'); [a.b,b].forEach(z=>{ z.classList.add('wrong'); setTimeout(()=>z.classList.remove('wrong'), 450); }); } });
       } else { i++; one(); }
     };
@@ -5839,7 +5839,7 @@ function pOntap(m){
     ['#write','pen','Chia động từ','Gõ đúng dạng chia','t-amber'],
   ];
   m.innerHTML = head('Ôn tập', '')
-    + `<div class="card revhero"><div><span class="pk">Ôn tập hôm nay</span><h2>${due ? `${Math.min(10, due)} từ cần ôn` : 'Bạn đã ôn đủ hôm nay 🎉'}</h2>
+    + `<div class="card revhero"><div><span class="pk">Ôn tập hôm nay</span><h2>${due ? `${Math.min(10, due)} từ cần ôn` : 'Bạn đã ôn đủ hôm nay'}</h2>
         <p class="muted">${studied ? `Từ vựng trong ${studied} bài đã học · từ hay sai được hỏi lại nhiều hơn` : 'Dùng từ vựng của bài đầu tiên'}</p></div>
         <a class="btn pri" href="#review">${ic('play')} Bắt đầu ôn tập</a></div>
       <h3 class="sech">Bài tập theo leçon · Cahier d’exercices</h3>
