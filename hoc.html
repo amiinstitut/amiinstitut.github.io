@@ -935,6 +935,12 @@ html{scroll-behavior:smooth}
 .bigic{display:inline-grid;place-items:center;width:76px;height:76px;border-radius:22px;background:linear-gradient(145deg,var(--red2),var(--red));color:#fff;box-shadow:0 14px 28px -14px var(--red)}.bigic .i{width:36px;height:36px;stroke:#fff}
 .gnum .i{width:1em;height:1em}
 .omodel .i,.tipbox .i{width:1.15em;height:1.15em;margin-right:2px}
+.tcard{overflow:hidden;padding-top:0!important}
+.tcard .tcov{display:block;margin:0 -22px 0;height:150px;background:linear-gradient(135deg,var(--red2),var(--red)) center/cover no-repeat;position:relative;transition:transform .8s cubic-bezier(.22,.8,.24,1)}
+.tcard .tcov::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.28))}
+.tcard:hover .tcov{transform:scale(1.04)}
+.tcard .em{margin-top:-34px;position:relative;z-index:1}
+.tcard .em .tic{border:3px solid rgba(255,255,255,.9);box-shadow:0 10px 22px -10px rgba(0,0,0,.45)}
 </style>
 </head>
 <body>
@@ -4976,7 +4982,7 @@ function vbody(){
   const el = $('#vbody'); stopSpeech();
   if(!VQ.topic && !VQ.q){
     el.innerHTML = `<div class="topics">${topicList().map(t=>{ const ws = wordsOf(t.id), k = ws.filter(w=>S.known[w.id]).length;
-      return `<button class="card tcard" data-tp="${t.id}"><span class="em">${tIc(t)}</span><b>${esc(t.name)}</b><span class="muted sm">${ws.length} từ · đã thuộc ${k}</span><div class="bar ${k===ws.length?'g':''}"><i style="width:${k/ws.length*100}%"></i></div><span class="sm" style="color:var(--red);font-weight:700">Học chủ đề →</span></button>`; }).join('')}</div>`;
+      return `<button class="card tcard" data-tp="${t.id}"><span class="tcov"${t.id!=='so-tay'?` style="background-image:url(images/topic-${t.id}.jpg)"`:''}></span><span class="em">${tIc(t)}</span><b>${esc(t.name)}</b><span class="muted sm">${ws.length} từ · đã thuộc ${k}</span><div class="bar ${k===ws.length?'g':''}"><i style="width:${k/ws.length*100}%"></i></div><span class="sm" style="color:var(--red);font-weight:700">Học chủ đề →</span></button>`; }).join('')}</div>`;
     $$('[data-tp]').forEach(b=>b.onclick=()=>{ VQ.topic = b.dataset.tp; $('#vt').value = VQ.topic; vbody(); });
     return;
   }
