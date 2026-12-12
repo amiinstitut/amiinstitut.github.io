@@ -844,6 +844,41 @@ a.card:hover,.card.tool:hover{transform:translateY(-3px);box-shadow:0 2px 4px rg
 @keyframes amiFade{from{opacity:0}}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* ---------- Bản đồ khóa học 3.0: ảnh bìa Unité + liquid glass ---------- */
+.punit{margin-bottom:34px}
+.punit .puh{position:relative;isolation:isolate;overflow:hidden;min-height:176px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:22px 24px!important;margin-bottom:18px;border-radius:28px!important;color:#fff;
+  background:var(--red)!important;border:1px solid rgba(255,255,255,.35)!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 0 0 1px rgba(255,255,255,.08),0 26px 50px -26px var(--red)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.punit .puh::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--cov) center/cover no-repeat;transform:scale(1.04);transition:transform 1.2s var(--ease,ease)}
+.punit:hover .puh::before{transform:scale(1.09)}
+.punit .puh::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(120deg,transparent 35%,rgba(255,255,255,.20) 50%,transparent 65%),
+             linear-gradient(100deg,var(--red) 0%,var(--red2) 18%,color-mix(in srgb,var(--red) 82%,transparent) 34%,color-mix(in srgb,var(--red2) 40%,transparent) 52%,color-mix(in srgb,var(--red) 6%,transparent) 76%,transparent 100%);
+  background-size:250% 100%,100% 100%;background-position:120% 0,0 0;animation:puSheen 9s var(--ease,ease) infinite,puFlow 14s ease-in-out infinite alternate}
+@keyframes puFlow{to{filter:hue-rotate(-14deg) saturate(1.12)}}
+@keyframes puSheen{0%,55%{background-position:120% 0,0 0}100%{background-position:-120% 0,0 0}}
+.punit .puh .puc{position:relative;display:flex;flex-direction:column;gap:2px;max-width:62%}
+.punit .puh .pk{font:700 11.5px/1 var(--sans)!important;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.88)!important;display:inline-flex;align-items:center;gap:8px;margin-bottom:8px}
+.punit .puh .pk::before{content:"";width:18px;height:2px;border-radius:2px;background:currentColor;opacity:.8}
+.punit .puh h2{font:800 30px/1.08 var(--sans)!important;letter-spacing:-.025em;margin:0!important;text-shadow:0 2px 18px rgba(0,0,0,.18)}
+.punit .puh .pv{font:500 14.5px/1.4 var(--sans);opacity:.92;margin-top:6px}
+/* vòng tiến độ kiểu kính lỏng */
+.pring{--p:0;position:relative;flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.22) 0);transition:--p .8s}
+.pring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(20,20,30,.28));
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.5);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 24px -12px rgba(0,0,0,.35)}
+.pring b{position:relative;text-shadow:0 1px 8px rgba(0,0,0,.35);font:800 19px/1 var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#fff}
+.pring b small{font-size:12px;font-weight:700;opacity:.8;margin-left:1px}
+.pring.full b::after{content:"✓";display:block;font-size:11px;text-align:center;margin-top:2px}
+/* chữ trong lộ trình đồng bộ một kiểu (Be Vietnam Pro) */
+.pnode .pl small{font:700 11px/1.3 var(--sans)!important;letter-spacing:.1em!important;color:var(--ink3)}
+.pnode .pl b{font:700 17.5px/1.3 var(--sans)!important;letter-spacing:-.015em;color:var(--ink)}
+.pnode .pl i{font:400 13.5px/1.4 var(--sans)!important}
+.pnode .pl em{font:700 12px/1 var(--sans)!important;padding:6px 12px!important;background:linear-gradient(120deg,var(--red2),var(--red))!important;box-shadow:0 8px 18px -10px var(--red);margin-top:8px!important}
+.nextc b{font:800 22px/1.2 var(--sans)!important;letter-spacing:-.02em}
+.pnode .pb{transition:transform .35s var(--ease-b,ease),box-shadow .35s!important}
+.pnode:hover .pb{transform:translateY(-3px) scale(1.04)}
+@media(max-width:640px){.punit .puh{min-height:150px;padding:18px!important;border-radius:22px!important}.punit .puh h2{font-size:23px!important}.punit .puh .puc{max-width:72%}.pring{width:60px;height:60px}.pring b{font-size:16px}}
 </style>
 </head>
 <body>
@@ -5407,7 +5442,7 @@ function pLessons(m, arg){
         + `<div class="lvbar wide"><div style="width:${list.length?Math.round(done/list.length*100):0}%"></div></div>`
       + UNITS_A1.map(u=>{ const ls = list.filter(l=>l.unit===u.n); if(!ls.length) return '';
           const ud = ls.filter(lessonDone).length;
-          return `<section class="punit" data-lt="${UNIT_THEME[u.n]||''}"><div class="puh"><div><span class="pk">Unité ${u.n}</span><h2>${esc(u.fr)}</h2><span>${esc(u.vi)}</span></div><span class="pc">${ud}/${ls.length}</span></div>
+          return `<section class="punit" data-lt="${UNIT_THEME[u.n]||''}"><div class="puh" style="--cov:url('images/unit-${u.n}.jpg')"><div class="puc"><span class="pk">Unité ${u.n}</span><h2>${esc(u.fr)}</h2><span class="pv">${esc(u.vi)}</span></div><span class="pring${ud===ls.length?' full':''}" style="--p:${Math.round(ud/ls.length*100)}" title="${ud}/${ls.length} bài đã xong"><b>${ud}<small>/${ls.length}</small></b></span></div>
             <div class="path">${ls.map((l,i)=>{ const d = lessonDone(l), cur = next && next.id===l.id, st = lessonSt(l.id);
               return `<a class="pnode ${d?'done':cur?'cur':st.seen?'seen':''}" style="--x:${[0,1,2,1][i%4]}" href="#lesson-${l.id}">
                 <span class="pb">${d?ic('check'):cur?ic('play'):l.oral?ic('mic'):l.unit===9?ic('trophy'):ic('book')}</span>
