@@ -8066,7 +8066,7 @@ const LESSONS = {A1: typeof LESSONS_A1 !== 'undefined' ? LESSONS_A1 : [], A2: ty
 const lvListOf = id => Object.values(LESSONS).find(a=>a.some(x=>x.id===id)) || [];
 const lessonSt = id => (S.lessons || (S.lessons = {}))[id] || {};
 const lessonDone = l => (lessonSt(l.id).best || 0) >= .7;
-const EXAM_PAGE = {'a1-28':'de-thi-delf-a1.html'};
+const EXAM_PAGE = {'a1-28':'de-thi-delf-a1.html','a2-34':'de-thi-delf-a2.html'};
 const lessonHref = l => EXAM_PAGE[l.id] || ('#lesson-' + l.id);
 let LV = 'A1';
 function pLessons(m, arg){

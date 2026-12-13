@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DELF A2 · Épreuves collectives · Sujet 1 · ami Institut</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C8102E'/%3E%3Ctext x='29' y='46' font-family='Georgia' font-size='40' font-weight='700' fill='white' text-anchor='middle'%3Ea%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:ital,wght@0,600;1,500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16181d;--ink2:#4a4f5a;--ink3:#8a8f99;--line:#d9d6cf;--paper:#fff;--desk:#e8e5de;--blue:#1d3c8f;--red:#C8102E;--ok:#15803D;--bad:#B91C1C;--sans:'Be Vietnam Pro',system-ui,sans-serif;--serif:'Source Serif 4',Georgia,serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--desk);background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:18px 18px;min-height:100vh}
+button{font:inherit;cursor:pointer}
+/* thanh giám thị */
+.proc{position:sticky;top:0;z-index:20;background:#14161c;color:#fff;box-shadow:0 6px 20px -10px rgba(0,0,0,.6)}
+.proc .in{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px 18px}
+.proc .lg{font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}.proc .lg i{width:26px;height:26px;border-radius:7px;background:var(--red);display:grid;place-items:center;font:700 16px Georgia;font-style:normal}
+.steps{display:flex;gap:6px;margin-left:8px;flex-wrap:wrap}
+.steps span{font-size:12px;font-weight:700;letter-spacing:.04em;padding:5px 10px;border-radius:999px;background:#262a33;color:#8d94a3}
+.steps span.on{background:#fff;color:#14161c}.steps span.done{background:#1f3d2b;color:#7ee2a0}
+.clock{margin-left:auto;font:800 20px/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.02em;padding:7px 12px;border-radius:10px;background:#262a33}
+.clock.warn{background:#7f1d1d;animation:blink 1s steps(2) infinite}@keyframes blink{50%{background:#b91c1c}}
+.clock small{display:block;font-size:10px;font-weight:600;color:#9aa1ae;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+/* tờ giấy */
+.wrap{max-width:860px;margin:28px auto 80px;padding:0 14px}
+.sheet{background:var(--paper);box-shadow:0 1px 2px rgba(0,0,0,.08),0 24px 50px -30px rgba(0,0,0,.45);border-radius:4px;padding:46px 56px 40px;margin-bottom:26px;position:relative}
+.wm{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;display:flex;flex-direction:column;align-items:center;gap:420px;padding-top:260px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet>*:not(.wm):not(.sf):not(.lect){position:relative;z-index:1}.sheet>.lect{z-index:11}
+.lf{display:inline-flex;flex-direction:column;align-items:stretch;gap:5px;color:#1F2937;transform:rotate(-24deg);opacity:.07;flex:none}
+.lf .word{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:120px;line-height:1;letter-spacing:-4px;text-align:center;padding-right:.14em}
+.lf .dot{position:relative}.lf .dot>i{position:absolute;left:-.1em;top:-.02em;width:.15em;height:.15em;border-radius:50%;background:#C8102E}
+.lf .bar{height:9px;border-radius:6px;background:#C8102E}
+.lf .inst{display:flex;justify-content:space-between;padding:0 4px 0 2px;font:600 25px/1 var(--sans);margin-top:4px}
+.lf .slo{text-align:center;font:italic 500 30px/1 'Fraunces',Georgia,serif;margin-top:14px;letter-spacing:.02em}
+.oq{font-family:var(--serif);font-size:16px;line-height:1.7;margin:8px 0 14px;padding-left:24px}
+.rec{border:1.5px solid var(--ink);padding:16px 18px;background:rgba(255,253,246,.7)}
+.rbtns{display:flex;gap:10px;flex-wrap:wrap}.rbtns .btn{font-size:14.5px;padding:11px 18px;cursor:pointer}
+.rstat{font-size:13.5px;color:var(--ink2);margin-top:10px}.rstat.on{color:var(--red);font-weight:700}.rstat.ok{color:var(--ok);font-weight:600}
+#rplay{width:100%;margin-top:10px}
+.paybox{border:2px dashed var(--red);padding:16px 18px;margin:10px 0 16px;background:rgba(200,16,46,.03)}
+.paybox b{font-size:15.5px}.paybox p{font-size:14.5px;line-height:1.6;margin:6px 0 10px;color:var(--ink2)}
+.chk{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:15px;font-weight:600;margin:6px 0}.chk input{position:absolute;opacity:0}
+.chk i{flex:none;width:18px;height:18px;border:1.8px solid var(--ink);margin-top:2px;position:relative;background:#fff}
+.chk input:checked+i{background:var(--red);border-color:var(--red)}.chk input:checked+i::after{content:"✓";color:#fff;position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-style:normal}
+#paidw{margin:8px 0 12px}#paidw .sm{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.zl{font-size:14px;padding:9px 16px;margin-top:6px}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:26px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.sh b{font-size:15px;letter-spacing:.02em}
+.sf{position:absolute;bottom:14px;left:56px;right:56px;display:flex;justify-content:space-between;font-size:11px;color:var(--ink3)}
+.ptitle{display:flex;justify-content:space-between;align-items:baseline;background:#16181d;color:#fff;padding:12px 18px;margin:0 -18px 20px;border-radius:2px}
+.ptitle h2{margin:0;font-size:19px;letter-spacing:.01em}.ptitle span{font-weight:700;font-size:14px}
+.ex{scroll-margin-top:200px;padding:4px 0 18px;border-bottom:1px dashed var(--line);margin-bottom:20px}.ex:last-child{border-bottom:0}
+.exh{display:flex;justify-content:space-between;align-items:center;margin:6px 0 8px}
+.exn{font-weight:800;font-size:15px;letter-spacing:.06em;border:2px solid var(--ink);padding:4px 10px}
+.exp{font-weight:800;font-size:14px;border:2px solid var(--ink);padding:4px 10px;border-radius:999px}
+.cons{font-family:var(--serif);font-size:16.5px;line-height:1.5;margin:6px 0}.cons.i{font-style:italic;color:var(--ink2);font-size:15px}
+.doc{font-family:var(--serif);font-size:16px;line-height:1.6;white-space:pre-line;border:1.5px solid var(--ink);padding:18px 22px;margin:12px 0 16px;background:transparent}
+.doc b{font-family:var(--sans);display:block;text-align:center;font-size:17px;margin-bottom:6px}
+.q{margin:14px 0}
+.qt{display:flex;gap:10px;align-items:baseline;font-family:var(--serif);font-size:16.5px}
+.qn{font-family:var(--sans);font-weight:800;min-width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:inline-grid;place-items:center;font-size:12px;flex:none}
+.qp{margin-left:auto;font-family:var(--sans);font-size:11px;font-weight:700;color:var(--ink3);white-space:nowrap}
+.ch{display:grid;gap:6px;margin:8px 0 0 34px}
+.ch label{display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:4px 6px;border-radius:4px;font-family:var(--serif);font-size:16px}
+.ch label:hover{background:#f5f3ee}
+.ch input{position:absolute;opacity:0;pointer-events:none}
+.ch i{flex:none;width:18px;height:18px;border:1.8px solid var(--ink);margin-top:3px;position:relative;background:#fff}
+.ch input:checked+i::before,.ch input:checked+i::after{content:"";position:absolute;left:-2px;top:7px;width:20px;height:2.2px;background:var(--blue);border-radius:2px;transform:rotate(45deg)}
+.ch input:checked+i::after{transform:rotate(-45deg)}
+.ch input:focus-visible+i{outline:2px solid var(--blue);outline-offset:2px}
+.ch b{font-family:var(--sans);font-size:13px;margin-right:4px}
+.locked .ch label{cursor:default}.locked .ch label:hover{background:none}
+.ch label.right span{color:var(--ok);font-weight:600}.ch label.wrong span{color:var(--bad);text-decoration:line-through}
+.res{font-size:12.5px;font-weight:700;margin:4px 0 0 34px}.res.ok{color:var(--ok)}.res.no{color:var(--bad)}
+/* bìa */
+.cover{text-align:center;padding:60px 56px 50px}
+.cover .rep{font-size:12px;letter-spacing:.2em;font-weight:700;color:var(--ink2)}
+.cover h1{font-family:var(--serif);font-weight:600;font-size:42px;margin:18px 0 4px;letter-spacing:-.01em}
+.cover .lvl{display:inline-block;border:3px solid var(--ink);padding:8px 26px;font-size:38px;font-weight:800;margin:14px 0;letter-spacing:.04em}
+.cover .sub{font-size:15px;color:var(--ink2);margin:0}
+table.nat{width:100%;border-collapse:collapse;margin:30px 0 8px;font-size:14px;text-align:left}
+table.nat th,table.nat td{border:1.5px solid var(--ink);padding:9px 12px}table.nat th{background:#f1efe9;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+table.nat td:nth-child(2),table.nat td:nth-child(3){text-align:center;white-space:nowrap}
+.cand{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;text-align:left;margin:26px 0 10px}
+.cand label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);display:block;margin-bottom:5px}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:0;border-bottom:1.5px solid var(--ink);padding:8px 2px;border-radius:0;outline:0}
+input:focus,textarea:focus{border-color:var(--blue);background:#f7f9ff}
+.rules{text-align:left;background:#f7f5f0;border-left:4px solid var(--ink);padding:14px 18px;margin:22px 0;font-size:14.5px;line-height:1.6}
+.rules b{display:block;margin-bottom:4px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.rules ol{margin:0;padding-left:20px}
+.btn{text-decoration:none;display:inline-flex;align-items:center;gap:10px;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:16px;padding:14px 26px;border-radius:6px;transition:transform .15s,background .2s}
+.btn:hover{background:#000;transform:translateY(-1px)}.btn.red{background:var(--red)}.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.err{color:var(--bad);font-weight:600;font-size:14px;margin-top:10px}
+/* lecteur audio của giám thị */
+.lect{position:sticky;top:64px;z-index:10;background:#fffdf6;border:1.5px solid var(--ink);padding:14px 18px;margin:0 0 22px;display:flex;align-items:center;gap:16px;box-shadow:0 10px 24px -18px rgba(0,0,0,.6)}
+.lect .ico{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none;font-size:18px}
+.lect.play .ico{background:var(--red);animation:pulse 1.4s infinite}@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(200,16,46,.15)}}
+.lect .tx{flex:1;min-width:0}.lect .tx b{display:block;font-size:15px}.lect .tx span{font-size:13px;color:var(--ink2)}
+.lect .pb{height:5px;background:#e9e6de;margin-top:8px;border-radius:9px;overflow:hidden}.lect .pb i{display:block;height:100%;width:0;background:var(--ink);transition:width .25s linear}
+.lect .cd{font:800 22px var(--sans);font-variant-numeric:tabular-nums;min-width:58px;text-align:right}
+.ex.cur{background:linear-gradient(90deg,rgba(29,60,143,.06),transparent 70%);margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px}
+/* viết */
+.form{display:grid;grid-template-columns:200px 1fr;gap:6px 18px;align-items:end;border:1.5px solid var(--ink);padding:18px 22px;margin:12px 0}
+.form label{font-family:var(--serif);font-size:16px;padding-bottom:8px}
+textarea{border:1.5px solid var(--ink);padding:14px 16px;line-height:2;background:repeating-linear-gradient(#fff 0 31px,#e7e4dc 31px 32px);background-attachment:local;resize:vertical;min-height:260px;font-family:var(--serif);font-size:17px}
+.ann{display:block;margin:6px 0;padding-left:30px;position:relative;white-space:normal}.ann i{position:absolute;left:0;top:2px;font:800 12px/20px var(--sans);font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;text-align:center}
+.wc{text-align:right;font-size:13px;font-weight:700;color:var(--ink3);margin-top:6px}.wc.ok{color:var(--ok)}.wc.bad{color:var(--bad)}
+.next{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:18px;margin-top:10px}
+.next p{margin:0;font-size:13.5px;color:var(--ink2);max-width:520px}
+[hidden]{display:none!important}
+/* kết quả */
+.score{display:grid;grid-template-columns:repeat(5,1fr);border:2px solid var(--ink);margin:22px 0}
+.score div{padding:16px 10px;text-align:center;border-right:1.5px solid var(--ink)}.score div:last-child{border-right:0;background:#16181d;color:#fff}
+.score b{display:block;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}.score span{font-size:12px;font-weight:600;letter-spacing:.04em}
+.oral h3{font-family:var(--serif);font-size:20px;margin:22px 0 6px}
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:10px 0}
+.cards span{border:1.5px solid var(--ink);padding:12px 4px;text-align:center;font-weight:700;font-size:14px}
+table.px{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+table.px th,table.px td{border:1.5px solid var(--ink);padding:7px;text-align:center}table.px th{background:#f1efe9}
+.modal{position:fixed;inset:0;background:rgba(10,12,16,.55);display:grid;place-items:center;z-index:50;padding:20px}
+.modal>div{background:#fff;max-width:440px;width:100%;padding:28px;border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.modal h3{margin:0 0 8px;font-size:20px}.modal p{margin:0 0 18px;color:var(--ink2);line-height:1.55}.modal .a{display:flex;gap:10px;justify-content:flex-end}
+.score div:nth-child(4){}@media(max-width:700px){.sheet{padding:30px 20px 40px}.sf{left:20px;right:20px}.cover{padding:40px 20px}.cover h1{font-size:30px}.cand{grid-template-columns:1fr}.form{grid-template-columns:1fr}.cards{grid-template-columns:repeat(3,1fr)}.score{grid-template-columns:1fr 1fr}.score div:nth-child(2){border-right:0}.steps{display:none}.ptitle{margin:0 -8px 18px}.lect{top:56px}}
+@media print{.proc,.lect,.next,.btn{display:none!important}body{background:#fff}.sheet{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="proc"><div class="in"><span class="lg"><i>a</i>ami · DELF A2</span>
+<div class="steps" id="steps"><span data-s="0">Accueil</span><span data-s="1">1 · Oral</span><span data-s="2">2 · Écrits</span><span data-s="3">3 · Production écrite</span><span data-s="4">4 · Production orale</span><span data-s="5">Résultats</span></div>
+<div class="clock" id="clock" hidden><small id="clockl">Temps restant</small><span id="clockv">--:--</span></div></div></div>
+
+<div class="wrap">
+
+<!-- 0 · BÌA -->
+<div class="sheet cover" id="s0">
+  <div class="rep">ami INSTITUT · EXAMEN BLANC DE FIN DE COURS</div>
+  <h1>Diplôme d’études en langue française</h1>
+  <div class="lvl">DELF A2</div>
+  <p class="sub">Niveau A2 du Cadre européen commun de référence pour les langues · Version tout public · <b>Sujet 1</b></p>
+  <table class="nat"><tr><th>Nature des épreuves</th><th>Durée</th><th>Note sur</th></tr>
+    <tr><td><b>Compréhension de l’oral</b><br><span style="color:var(--ink2);font-size:13px">Réponse à des questionnaires portant sur 4 courts documents enregistrés portant sur des situations de la vie quotidienne (2 écoutes).</span></td><td>≈ 25 min</td><td>/25</td></tr>
+    <tr><td><b>Compréhension des écrits</b><br><span style="color:var(--ink2);font-size:13px">Réponse à des questionnaires portant sur 4 documents écrits de la vie quotidienne.</span></td><td>30 min</td><td>/25</td></tr>
+    <tr><td><b>Production écrite</b><br><span style="color:var(--ink2);font-size:13px">Rédaction de deux brèves productions écrites (lettre amicale ou message) : décrire un événement, une expérience · inviter, remercier, s’excuser, demander, informer, féliciter.</span></td><td>45 min</td><td>/25</td></tr>
+    <tr><td><b>Production orale</b><br><span style="color:var(--ink2);font-size:13px">Parties 1 et 2 enregistrées en ligne · Partie 3 avec un enseignant ami (sur rendez-vous, payant).</span></td><td>6 à 8 min</td><td>/25</td></tr>
+    <tr><td style="text-align:right"><b>Note totale</b></td><td>1 h 40 + oral</td><td><b>/100</b></td></tr></table>
+  <p class="sub" style="font-size:13px">Seuil de réussite : 50/100 · Note minimale requise par épreuve : 5/25</p>
+  <div class="cand">
+    <div><label for="nm">Nom et prénom du candidat *</label><input type="text" id="nm" autocomplete="name"></div>
+    <div><label for="ph">Téléphone / Zalo *</label><input type="tel" id="ph" autocomplete="tel"></div>
+    <div><label for="em">Courriel</label><input type="email" id="em" autocomplete="email"></div>
+    <div><label for="lp">Classe</label><input type="text" id="lp" placeholder="VD : A2 – lớp tối 3-5"></div>
+  </div>
+  <div class="rules"><b>Consignes · Quy chế thi</b><ol>
+    <li>Thi như phòng thi thật: làm lần lượt <b>Nghe → Đọc → Viết</b>. Đã sang phần sau thì <b>không quay lại</b> phần trước.</li>
+    <li>Phần Nghe: <b>máy tự phát</b> từng bài, mỗi bài <b>2 lần</b>, có thời gian đọc câu hỏi và trả lời. Bạn không tua, không dừng được. Hãy đeo tai nghe và chỉnh âm lượng trước.</li>
+    <li>Đọc <b>30 phút</b>, Viết <b>45 phút</b>, hết giờ máy tự thu bài.</li>
+    <li>Không dùng từ điển, điện thoại hay tài liệu. Không tải lại trang khi đang thi.</li>
+    <li>Phần Nói: phần 1 và 2 ghi âm ngay trên trang (cần micro) hoặc tải file ghi âm lên. Phần 3 thi với giáo viên <span>ami</span> qua Zoom, <b>có phí</b>, đăng ký ở cuối bài.</li></ol></div>
+  <button class="btn" type="button" id="testsnd">🔊 Thử âm thanh</button>
+  <button class="btn red" type="button" id="go">Commencer l’épreuve →</button>
+  <div class="err" id="er0" hidden></div>
+  <div class="sf"><span>DELF A2 · Sujet 1</span><span>Page de garde</span></div>
+</div>
+
+<!-- 1 · NGHE -->
+<div class="sheet" id="s1" hidden>
+  <div class="sh"><span>DELF A2 · Épreuves collectives</span><b>Compréhension de l’oral</b><span>25 points</span></div>
+  <div class="lect" id="lect"><span class="ico" id="lico">▶</span><div class="tx"><b id="lt">Préparez-vous</b><span id="ls">L’enregistrement va commencer.</span><div class="pb"><i id="lp2"></i></div></div><span class="cd" id="lcd"></span></div>
+  <div id="pco"><section class="ex" id="coex1"><div class="exh"><span class="exn">EXERCICE 1</span><span class="exp">5 points</span></div><p class="cons">Vous êtes à l’aéroport. Vous entendez cette annonce.</p>
+<p class="cons i">Lisez les questions. Écoutez le document, puis répondez. Cochez (☒) la bonne réponse.</p>
+<div class="q"><div class="qt"><span class="qn">1</span><span>Cette annonce concerne…</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="co1_1" value="A"><i></i><span><b>A</b> un train pour Madrid.</span></label><label><input type="radio" name="co1_1" value="B"><i></i><span><b>B</b> un vol à destination de Paris.</span></label><label><input type="radio" name="co1_1" value="C"><i></i><span><b>C</b> un bus pour l’aéroport.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">2</span><span>Quel est le numéro du vol ?</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="co1_2" value="A"><i></i><span><b>A</b> AF 348.</span></label><label><input type="radio" name="co1_2" value="B"><i></i><span><b>B</b> AF 843.</span></label><label><input type="radio" name="co1_2" value="C"><i></i><span><b>C</b> AF 438.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">3</span><span>Les passagers vont attendre environ…</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="co1_3" value="A"><i></i><span><b>A</b> 40 minutes.</span></label><label><input type="radio" name="co1_3" value="B"><i></i><span><b>B</b> 14 minutes.</span></label><label><input type="radio" name="co1_3" value="C"><i></i><span><b>C</b> 4 heures.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">4</span><span>Pourquoi y a-t-il un problème ?</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="co1_4" value="A"><i></i><span><b>A</b> L’avion est en panne.</span></label><label><input type="radio" name="co1_4" value="B"><i></i><span><b>B</b> Il pleut beaucoup à Madrid.</span></label><label><input type="radio" name="co1_4" value="C"><i></i><span><b>C</b> Il y a une grève du personnel.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">5</span><span>Pour en savoir plus, les passagers peuvent…</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="co1_5" value="A"><i></i><span><b>A</b> aller au bureau d’information de la compagnie.</span></label><label><input type="radio" name="co1_5" value="B"><i></i><span><b>B</b> téléphoner à leur agence de voyages.</span></label><label><input type="radio" name="co1_5" value="C"><i></i><span><b>C</b> consulter les écrans de la porte d’embarquement.</span></label></div></div>
+</section>
+<section class="ex" id="coex2"><div class="exh"><span class="exn">EXERCICE 2</span><span class="exp">6 points</span></div><p class="cons">Vous écoutez ce message sur votre répondeur.</p>
+<p class="cons i">Lisez les questions. Écoutez le document, puis répondez. Cochez (☒) la bonne réponse.</p>
+<div class="q"><div class="qt"><span class="qn">1</span><span>La personne qui appelle est…</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="co2_1" value="A"><i></i><span><b>A</b> un ami.</span></label><label><input type="radio" name="co2_1" value="B"><i></i><span><b>B</b> un employé de banque.</span></label><label><input type="radio" name="co2_1" value="C"><i></i><span><b>C</b> le vendeur d’un magasin.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">2</span><span>Comment s’appelle le magasin ?</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="co2_2" value="A"><i></i><span><b>A</b> « Bureau déco ».</span></label><label><input type="radio" name="co2_2" value="B"><i></i><span><b>B</b> « Maison déco ».</span></label><label><input type="radio" name="co2_2" value="C"><i></i><span><b>C</b> « Déco bureau ».</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">3</span><span>Les promotions concernent surtout…</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="co2_3" value="A"><i></i><span><b>A</b> les vêtements.</span></label><label><input type="radio" name="co2_3" value="B"><i></i><span><b>B</b> les meubles.</span></label><label><input type="radio" name="co2_3" value="C"><i></i><span><b>C</b> les jouets.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">4</span><span>La réduction la plus importante est de…</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="co2_4" value="A"><i></i><span><b>A</b> 20 %.</span></label><label><input type="radio" name="co2_4" value="B"><i></i><span><b>B</b> 30 %.</span></label><label><input type="radio" name="co2_4" value="C"><i></i><span><b>C</b> 50 %.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">5</span><span>Le matin, le magasin ouvre à…</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="co2_5" value="A"><i></i><span><b>A</b> 9 h.</span></label><label><input type="radio" name="co2_5" value="B"><i></i><span><b>B</b> 8 h.</span></label><label><input type="radio" name="co2_5" value="C"><i></i><span><b>C</b> 10 h.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">6</span><span>Quel jour le magasin est-il fermé ?</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="co2_6" value="A"><i></i><span><b>A</b> Le lundi.</span></label><label><input type="radio" name="co2_6" value="B"><i></i><span><b>B</b> Le dimanche.</span></label><label><input type="radio" name="co2_6" value="C"><i></i><span><b>C</b> Le samedi.</span></label></div></div>
+</section>
+<section class="ex" id="coex3"><div class="exh"><span class="exn">EXERCICE 3</span><span class="exp">6 points</span></div><p class="cons">Vous écoutez cette émission à la radio.</p>
+<p class="cons i">Lisez les questions. Écoutez le document, puis répondez. Cochez (☒) la bonne réponse.</p>
+<div class="q"><div class="qt"><span class="qn">1</span><span>Quand le Salon de la pâtisserie s’est-il terminé ?</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="co3_1" value="A"><i></i><span><b>A</b> La semaine dernière.</span></label><label><input type="radio" name="co3_1" value="B"><i></i><span><b>B</b> Hier.</span></label><label><input type="radio" name="co3_1" value="C"><i></i><span><b>C</b> Ce matin.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">2</span><span>Avant, les amateurs de gâteaux allaient…</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="co3_2" value="A"><i></i><span><b>A</b> au Salon Cuisinez, aujourd’hui fermé.</span></label><label><input type="radio" name="co3_2" value="B"><i></i><span><b>B</b> au marché de Noël.</span></label><label><input type="radio" name="co3_2" value="C"><i></i><span><b>C</b> dans les grands restaurants.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">3</span><span>Combien de chefs pâtissiers sont présents au salon ?</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="co3_3" value="A"><i></i><span><b>A</b> Environ 80.</span></label><label><input type="radio" name="co3_3" value="B"><i></i><span><b>B</b> Plus de 800.</span></label><label><input type="radio" name="co3_3" value="C"><i></i><span><b>C</b> Près de 8 000.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">4</span><span>Chaque année, au salon, on peut aussi…</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="co3_4" value="A"><i></i><span><b>A</b> acheter du matériel professionnel pas cher.</span></label><label><input type="radio" name="co3_4" value="B"><i></i><span><b>B</b> gagner un voyage à Paris.</span></label><label><input type="radio" name="co3_4" value="C"><i></i><span><b>C</b> visiter les cuisines des hôtels.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">5</span><span>La nouveauté de cette année, c’est…</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="co3_5" value="A"><i></i><span><b>A</b> un concours pour les enfants.</span></label><label><input type="radio" name="co3_5" value="B"><i></i><span><b>B</b> une soirée dansante.</span></label><label><input type="radio" name="co3_5" value="C"><i></i><span><b>C</b> un cours avec un chef.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">6</span><span>Pour payer 8 € au lieu de 10 €, il faut…</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="co3_6" value="A"><i></i><span><b>A</b> venir le matin.</span></label><label><input type="radio" name="co3_6" value="B"><i></i><span><b>B</b> acheter son billet avant, sur Internet.</span></label><label><input type="radio" name="co3_6" value="C"><i></i><span><b>C</b> présenter sa carte d’étudiant.</span></label></div></div>
+</section>
+<section class="ex" id="coex4"><div class="exh"><span class="exn">EXERCICE 4</span><span class="exp">8 points</span></div><p class="cons">Vous êtes chez des amis français. Vous allez entendre deux fois quatre petits dialogues. Pour chaque dialogue, choisissez la bonne réponse.</p>
+<p class="cons i">Lisez les questions. Écoutez le document, puis répondez. Cochez (☒) la bonne réponse.</p>
+<div class="q"><div class="qt"><span class="qn">1</span><span>Dialogue 1 – La personne veut…</span><span class="qp">2 pts</span></div><div class="ch"><label><input type="radio" name="co4_1" value="A"><i></i><span><b>A</b> prendre rendez-vous chez un médecin pour son dos.</span></label><label><input type="radio" name="co4_1" value="B"><i></i><span><b>B</b> acheter un livre de cuisine.</span></label><label><input type="radio" name="co4_1" value="C"><i></i><span><b>C</b> réserver une table au restaurant.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">2</span><span>Dialogue 2 – Qu’est-ce que la personne ne trouve pas ?</span><span class="qp">2 pts</span></div><div class="ch"><label><input type="radio" name="co4_2" value="A"><i></i><span><b>A</b> Ses clés.</span></label><label><input type="radio" name="co4_2" value="B"><i></i><span><b>B</b> Des livres de la bibliothèque.</span></label><label><input type="radio" name="co4_2" value="C"><i></i><span><b>C</b> Son téléphone portable.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">3</span><span>Dialogue 3 – Le problème concerne…</span><span class="qp">2 pts</span></div><div class="ch"><label><input type="radio" name="co4_3" value="A"><i></i><span><b>A</b> une machine à laver.</span></label><label><input type="radio" name="co4_3" value="B"><i></i><span><b>B</b> un billet de train.</span></label><label><input type="radio" name="co4_3" value="C"><i></i><span><b>C</b> un site d’achat en ligne.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">4</span><span>Dialogue 4 – Qu’est-ce que la personne a oublié d’acheter ?</span><span class="qp">2 pts</span></div><div class="ch"><label><input type="radio" name="co4_4" value="A"><i></i><span><b>A</b> Du pain.</span></label><label><input type="radio" name="co4_4" value="B"><i></i><span><b>B</b> Des légumes.</span></label><label><input type="radio" name="co4_4" value="C"><i></i><span><b>C</b> De la viande.</span></label></div></div>
+</section></div>
+  <div class="next"><p id="conext">Phần Nghe sẽ tự chuyển sang phần Đọc khi phát xong bài cuối.</p><button class="btn" id="go2" hidden>Passer aux écrits →</button></div>
+  <div class="sf"><span>DELF A2 · Sujet 1</span><span>Compréhension de l’oral</span></div>
+</div>
+
+<!-- 2 · ĐỌC -->
+<div class="sheet" id="s2" hidden>
+  <div class="sh"><span>DELF A2 · Épreuves collectives</span><b>Compréhension des écrits</b><span>25 points</span></div>
+  <div id="pce"><section class="ex" id="ceex1"><div class="exh"><span class="exn">EXERCICE 1</span><span class="exp">5 points</span></div><p class="cons">Vous habitez à Lyon. Vos amis cherchent une activité pour le week-end. Vous lisez ces annonces sur le site de la mairie.</p>
+<div class="doc"><b>Activités du week-end – Ville de Lyon</b><span class="ann"><i>1</i> Atelier cuisine du monde. Samedi 10 h – 13 h. Pour adultes débutants. On cuisine et on mange ensemble ! 25 €.</span><span class="ann"><i>2</i> Randonnée en famille dans les Monts d’Or. Dimanche, départ 9 h. Enfants à partir de 6 ans. Gratuit.</span><span class="ann"><i>3</i> Club de lecture en français facile. Samedi 15 h, à la médiathèque. Idéal pour les étrangers qui apprennent le français.</span><span class="ann"><i>4</i> Cours de danse salsa. Samedi soir 20 h. Venez seul ou à deux, pas besoin d’expérience. 10 € la soirée.</span><span class="ann"><i>5</i> Visite guidée du vieux Lyon à vélo. Dimanche 14 h. Vélo et casque fournis. 15 €.</span></div><p class="cons i">Répondez aux questions. Cochez (☒) la bonne réponse.</p>
+<div class="q"><div class="qt"><span class="qn">1</span><span>Paul et Anne veulent faire une activité gratuite avec leurs deux enfants de 8 et 10 ans.</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="ce1_1" value="A"><i></i><span><b>A</b> Annonce 2.</span></label><label><input type="radio" name="ce1_1" value="B"><i></i><span><b>B</b> Annonce 4.</span></label><label><input type="radio" name="ce1_1" value="C"><i></i><span><b>C</b> Annonce 5.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">2</span><span>Yuki est japonaise. Elle veut améliorer son français et rencontrer des gens.</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="ce1_2" value="A"><i></i><span><b>A</b> Annonce 1.</span></label><label><input type="radio" name="ce1_2" value="B"><i></i><span><b>B</b> Annonce 3.</span></label><label><input type="radio" name="ce1_2" value="C"><i></i><span><b>C</b> Annonce 5.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">3</span><span>Marc veut découvrir l’histoire de la ville, mais il n’a pas de vélo.</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="ce1_3" value="A"><i></i><span><b>A</b> Annonce 2.</span></label><label><input type="radio" name="ce1_3" value="B"><i></i><span><b>B</b> Annonce 4.</span></label><label><input type="radio" name="ce1_3" value="C"><i></i><span><b>C</b> Annonce 5.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">4</span><span>Lina adore la musique et veut sortir le samedi soir.</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="ce1_4" value="A"><i></i><span><b>A</b> Annonce 1.</span></label><label><input type="radio" name="ce1_4" value="B"><i></i><span><b>B</b> Annonce 3.</span></label><label><input type="radio" name="ce1_4" value="C"><i></i><span><b>C</b> Annonce 4.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">5</span><span>Hugo ne sait pas cuisiner mais il veut apprendre des recettes étrangères.</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="ce1_5" value="A"><i></i><span><b>A</b> Annonce 1.</span></label><label><input type="radio" name="ce1_5" value="B"><i></i><span><b>B</b> Annonce 3.</span></label><label><input type="radio" name="ce1_5" value="C"><i></i><span><b>C</b> Annonce 4.</span></label></div></div>
+</section>
+<section class="ex" id="ceex2"><div class="exh"><span class="exn">EXERCICE 2</span><span class="exp">6 points</span></div><p class="cons">Vous allez faire un stage dans une entreprise française. Vous recevez ce courriel.</p>
+<div class="doc"><b>De : claire.martin@verdi-design.fr · Objet : Votre premier jour</b>
+Bonjour,
+Nous sommes très contents de vous accueillir dans notre équipe pour votre stage de trois mois !
+Votre premier jour est le lundi 4 mars. Merci d’arriver à 9 h 30 (et non à 9 h, car il y a une réunion d’équipe le lundi matin).
+Notre bureau se trouve au 12, rue des Lilas, au 2e étage. Le plus simple est de prendre le métro, ligne B, arrêt « Saxe-Gambetta ».
+N’oubliez pas d’apporter une pièce d’identité et votre convention de stage signée. Pour votre ordinateur, ce n’est pas nécessaire : nous vous en prêtons un.
+À midi, toute l’équipe déjeune ensemble au restaurant d’entreprise. Le repas coûte 4,50 €.
+Si vous avez une question, appelez-moi au 04 72 15 36 80.
+À lundi !
+Claire Martin, responsable des stagiaires</div><p class="cons i">Répondez aux questions. Cochez (☒) la bonne réponse.</p>
+<div class="q"><div class="qt"><span class="qn">1</span><span>Le premier jour, vous devez arriver à…</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="ce2_1" value="A"><i></i><span><b>A</b> 9 h.</span></label><label><input type="radio" name="ce2_1" value="B"><i></i><span><b>B</b> 9 h 30.</span></label><label><input type="radio" name="ce2_1" value="C"><i></i><span><b>C</b> 10 h.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">2</span><span>Pourquoi pas plus tôt ?</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="ce2_2" value="A"><i></i><span><b>A</b> Le bureau est fermé avant.</span></label><label><input type="radio" name="ce2_2" value="B"><i></i><span><b>B</b> Il y a une réunion d’équipe.</span></label><label><input type="radio" name="ce2_2" value="C"><i></i><span><b>C</b> Claire Martin n’est pas là.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">3</span><span>Pour venir, Claire conseille de prendre…</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="ce2_3" value="A"><i></i><span><b>A</b> le bus.</span></label><label><input type="radio" name="ce2_3" value="B"><i></i><span><b>B</b> le vélo.</span></label><label><input type="radio" name="ce2_3" value="C"><i></i><span><b>C</b> le métro.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">4</span><span>Qu’est-ce que vous devez apporter ?</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="ce2_4" value="A"><i></i><span><b>A</b> Une pièce d’identité et la convention de stage.</span></label><label><input type="radio" name="ce2_4" value="B"><i></i><span><b>B</b> Votre ordinateur portable.</span></label><label><input type="radio" name="ce2_4" value="C"><i></i><span><b>C</b> Un repas pour le midi.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">5</span><span>À midi, l’équipe…</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="ce2_5" value="A"><i></i><span><b>A</b> mange dans un parc.</span></label><label><input type="radio" name="ce2_5" value="B"><i></i><span><b>B</b> déjeune ensemble au restaurant d’entreprise.</span></label><label><input type="radio" name="ce2_5" value="C"><i></i><span><b>C</b> rentre à la maison.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">6</span><span>Le stage dure…</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="ce2_6" value="A"><i></i><span><b>A</b> un mois.</span></label><label><input type="radio" name="ce2_6" value="B"><i></i><span><b>B</b> trois mois.</span></label><label><input type="radio" name="ce2_6" value="C"><i></i><span><b>C</b> six mois.</span></label></div></div>
+</section>
+<section class="ex" id="ceex3"><div class="exh"><span class="exn">EXERCICE 3</span><span class="exp">6 points</span></div><p class="cons">Vous lisez cet article dans un magazine francophone.</p>
+<div class="doc"><b>Vélo électrique : comment bien le choisir ?</b>
+En ville, de plus en plus de Français laissent leur voiture au garage et prennent un vélo électrique. Il est rapide, ne pollue pas et permet d’arriver au travail sans transpirer !
+Avant d’acheter, posez-vous la bonne question : quels trajets allez-vous faire ? Pour quelques kilomètres en ville, un modèle simple et léger suffit. Si vous habitez à la campagne ou si votre trajet a beaucoup de côtes, choisissez une batterie plus puissante.
+Pensez aussi au poids : un vélo électrique pèse entre 20 et 30 kilos. Si vous devez le monter dans un escalier, prenez un modèle pliant.
+Enfin, essayez toujours le vélo en magasin avant de payer. Comptez entre 1 000 et 2 500 euros pour un bon modèle. Bonne nouvelle : beaucoup de villes offrent une aide financière aux habitants.</div><p class="cons i">Répondez aux questions. Cochez (☒) la bonne réponse.</p>
+<div class="q"><div class="qt"><span class="qn">1</span><span>Selon l’article, le vélo électrique permet de…</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="ce3_1" value="A"><i></i><span><b>A</b> arriver au travail sans transpirer.</span></label><label><input type="radio" name="ce3_1" value="B"><i></i><span><b>B</b> voyager très loin sans batterie.</span></label><label><input type="radio" name="ce3_1" value="C"><i></i><span><b>C</b> transporter toute la famille.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">2</span><span>Avant d’acheter, il faut d’abord penser…</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="ce3_2" value="A"><i></i><span><b>A</b> au prix le plus bas.</span></label><label><input type="radio" name="ce3_2" value="B"><i></i><span><b>B</b> aux trajets qu’on va faire.</span></label><label><input type="radio" name="ce3_2" value="C"><i></i><span><b>C</b> à la couleur du vélo.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">3</span><span>Pour une personne qui habite à la campagne avec beaucoup de côtes, l’article conseille…</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="ce3_3" value="A"><i></i><span><b>A</b> un modèle très léger.</span></label><label><input type="radio" name="ce3_3" value="B"><i></i><span><b>B</b> un vélo sans moteur.</span></label><label><input type="radio" name="ce3_3" value="C"><i></i><span><b>C</b> une batterie plus puissante.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">4</span><span>Un modèle pliant est pratique pour les personnes qui…</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="ce3_4" value="A"><i></i><span><b>A</b> doivent monter le vélo dans un escalier.</span></label><label><input type="radio" name="ce3_4" value="B"><i></i><span><b>B</b> font du sport.</span></label><label><input type="radio" name="ce3_4" value="C"><i></i><span><b>C</b> n’ont pas de garage à la campagne.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">5</span><span>Avant de payer, il faut…</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="ce3_5" value="A"><i></i><span><b>A</b> regarder des vidéos.</span></label><label><input type="radio" name="ce3_5" value="B"><i></i><span><b>B</b> essayer le vélo en magasin.</span></label><label><input type="radio" name="ce3_5" value="C"><i></i><span><b>C</b> demander l’avis d’un ami.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">6</span><span>Selon l’article, beaucoup de villes…</span><span class="qp">1 pt</span></div><div class="ch"><label><input type="radio" name="ce3_6" value="A"><i></i><span><b>A</b> interdisent les vélos électriques.</span></label><label><input type="radio" name="ce3_6" value="B"><i></i><span><b>B</b> vendent des vélos moins chers.</span></label><label><input type="radio" name="ce3_6" value="C"><i></i><span><b>C</b> aident financièrement les habitants.</span></label></div></div>
+</section>
+<section class="ex" id="ceex4"><div class="exh"><span class="exn">EXERCICE 4</span><span class="exp">8 points</span></div><p class="cons">Vous lisez cet article sur un site internet francophone.</p>
+<div class="doc"><b>La Fête des Lumières de Lyon : une tradition qui brille depuis 1852</b>
+Chaque année, début décembre, Lyon devient la ville de la lumière. Pendant quatre jours, des artistes du monde entier transforment les monuments, les places et les parcs en spectacles de lumière et de musique.
+Tout a commencé le 8 décembre 1852. Ce jour-là, la ville voulait installer une statue de la Vierge Marie sur la colline de Fourvière. À cause d’un orage, la fête a été annulée… mais le soir, le ciel est devenu clair et les Lyonnais ont spontanément mis des bougies à leurs fenêtres. La tradition était née.
+Aujourd’hui, la fête attire près de deux millions de visiteurs. Les hôtels sont complets plusieurs mois à l’avance et les transports en commun fonctionnent toute la nuit.
+Les spectacles sont gratuits, mais la foule est très importante : les organisateurs conseillent de venir à pied, d’éviter les voitures et de garder la tradition des bougies le 8 décembre au soir.</div><p class="cons i">Répondez aux questions. Cochez (☒) la bonne réponse.</p>
+<div class="q"><div class="qt"><span class="qn">1</span><span>La Fête des Lumières dure…</span><span class="qp">2 pts</span></div><div class="ch"><label><input type="radio" name="ce4_1" value="A"><i></i><span><b>A</b> une soirée.</span></label><label><input type="radio" name="ce4_1" value="B"><i></i><span><b>B</b> quatre jours.</span></label><label><input type="radio" name="ce4_1" value="C"><i></i><span><b>C</b> tout le mois de décembre.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">2</span><span>En 1852, la fête a d’abord été annulée parce que…</span><span class="qp">2 pts</span></div><div class="ch"><label><input type="radio" name="ce4_2" value="A"><i></i><span><b>A</b> il y avait un orage.</span></label><label><input type="radio" name="ce4_2" value="B"><i></i><span><b>B</b> la statue n’était pas prête.</span></label><label><input type="radio" name="ce4_2" value="C"><i></i><span><b>C</b> les habitants n’étaient pas d’accord.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">3</span><span>Le soir du 8 décembre 1852, les Lyonnais…</span><span class="qp">2 pts</span></div><div class="ch"><label><input type="radio" name="ce4_3" value="A"><i></i><span><b>A</b> sont allés au cinéma.</span></label><label><input type="radio" name="ce4_3" value="B"><i></i><span><b>B</b> ont mis des bougies à leurs fenêtres.</span></label><label><input type="radio" name="ce4_3" value="C"><i></i><span><b>C</b> ont regardé un feu d’artifice.</span></label></div></div>
+<div class="q"><div class="qt"><span class="qn">4</span><span>Pour venir aux spectacles, les organisateurs conseillent de…</span><span class="qp">2 pts</span></div><div class="ch"><label><input type="radio" name="ce4_4" value="A"><i></i><span><b>A</b> réserver une place payante.</span></label><label><input type="radio" name="ce4_4" value="B"><i></i><span><b>B</b> prendre sa voiture.</span></label><label><input type="radio" name="ce4_4" value="C"><i></i><span><b>C</b> venir à pied.</span></label></div></div>
+</section></div>
+  <div class="next"><p>Hết 30 phút máy tự thu bài. Nộp sớm thì không quay lại phần này được.</p><button class="btn" id="go3">Terminer et passer à la production écrite →</button></div>
+  <div class="sf"><span>DELF A2 · Sujet 1</span><span>Compréhension des écrits</span></div>
+</div>
+
+<!-- 3 · VIẾT -->
+<div class="sheet" id="s3" hidden>
+  <div class="sh"><span>DELF A2 · Épreuves collectives</span><b>Production écrite</b><span>25 points</span></div>
+  <section class="ex"><div class="exh"><span class="exn">EXERCICE 1</span><span class="exp">12,5 points</span></div>
+    <p class="cons">Sur un forum francophone de voyageurs, on vous demande de raconter un voyage ou une sortie qui vous a beaucoup marqué(e). Vous racontez où vous êtes allé(e), avec qui, ce que vous avez fait, et vous donnez vos impressions. <i>(60 mots minimum)</i></p>
+    <textarea id="wr1" class="wr" spellcheck="false" placeholder="Écrivez votre texte ici…"></textarea><div class="wc" id="wc1">0 mot</div></section>
+  <section class="ex"><div class="exh"><span class="exn">EXERCICE 2</span><span class="exp">12,5 points</span></div>
+    <p class="cons">Votre ami français Lucas vient d’emménager dans un nouvel appartement. Il vous invite à sa fête de crémaillère samedi soir. Vous lui répondez : vous le remerciez, vous acceptez l’invitation, vous proposez d’apporter quelque chose et vous lui posez des questions (adresse, heure, transport…). <i>(60 mots minimum)</i></p>
+    <textarea id="wr2" class="wr" spellcheck="false" placeholder="Écrivez votre texte ici…"></textarea><div class="wc" id="wc2">0 mot</div></section>
+  <div class="next"><p>Kiểm tra lại bài viết. Sau phần này là phần thi Nói.</p><button class="btn red" id="go4">Passer à la production orale →</button></div>
+  <div class="sf"><span>DELF A2 · Sujet 1</span><span>Production écrite</span></div>
+</div>
+
+<!-- 4 · THI NÓI -->
+<div class="sheet" id="s4" hidden>
+  <div class="sh"><span>DELF A2 · Épreuve individuelle</span><b>Production orale</b><span>25 points</span></div>
+  <p class="cons">L’épreuve se déroule en trois parties. Elle dure de 6 à 8 minutes. <i>Préparation : 10 minutes pour les parties 2 et 3.</i></p>
+
+  <section class="ex"><div class="exh"><span class="exn">PARTIES 1 ET 2 · ENREGISTRÉES</span><span class="exp">≈ 3 min 30</span></div>
+    <h3>Partie 1 – Entretien dirigé (≈ 1 min 30)</h3>
+    <p class="cons">Vous vous présentez : vous parlez de vous, de votre famille, de vos amis, de vos études ou de votre travail, de vos goûts…</p>
+    <ol class="oq"><li>Présentez-vous : nom, âge, ville, ce que vous faites dans la vie.</li><li>Depuis quand apprenez-vous le français ? Pourquoi ?</li><li>Comment se passe une journée normale pour vous ?</li><li>Qu’est-ce que vous avez fait le week-end dernier ?</li></ol>
+    <h3>Partie 2 – Monologue suivi (≈ 2 min)</h3>
+    <p class="cons">Choisissez <b>un</b> des deux sujets et parlez pendant environ 2 minutes.</p>
+    <ol class="oq"><li><b>Sujet A.</b> Racontez le plus beau souvenir de vacances de votre enfance. Où étiez-vous ? Avec qui ? Pourquoi est-ce un bon souvenir ?</li><li><b>Sujet B.</b> Parlez d’un objet que vous utilisez tous les jours (téléphone, vélo, ordinateur…). Pourquoi est-il important pour vous ? Pourriez-vous vivre sans lui ?</li></ol>
+    <div class="rec" id="rec">
+      <div class="rbtns">
+        <button class="btn red" type="button" id="rstart">● Ghi âm câu trả lời</button>
+        <button class="btn" type="button" id="rstop" hidden>■ Dừng</button>
+        <label class="btn ghost" for="rfile">⤒ Tải file ghi âm lên</label><input type="file" id="rfile" accept="audio/*,.m4a,.mp3,.wav,.ogg,.webm,.aac" hidden>
+      </div>
+      <div class="rstat" id="rstat">Ghi âm liền phần 1 và phần 2 (tối đa 5 phút) hoặc tải lên file ghi âm có sẵn trên máy (mp3, m4a, wav…, tối đa 20 MB).</div>
+      <audio id="rplay" controls hidden></audio>
+    </div>
+  </section>
+
+  <section class="ex paid"><div class="exh"><span class="exn">PARTIE 3 · EXERCICE EN INTERACTION</span><span class="exp">≈ 3 à 4 min</span></div>
+    <div class="paybox"><b>💬 Thi với giáo viên ami · có phí</b>
+      <p>Phần 3 (Exercice en interaction) phải đóng vai và giao tiếp trực tiếp với giám khảo. ami sẽ xếp một giáo viên thi cùng bạn qua Zoom (3–4 phút) và chấm theo thang DELF. Đây là dịch vụ <b>có phí</b>, ami báo phí và hẹn lịch qua Zalo.</p>
+      <label class="chk"><input type="checkbox" id="paid"><i></i><span>Tôi muốn đăng ký thi phần 3 với giáo viên (có phí)</span></label>
+      <div id="paidw" hidden><label for="paidt" class="sm">Thời gian bạn rảnh</label><input type="text" id="paidt" placeholder="VD: tối thứ 3 hoặc thứ 5, sau 19 h"></div>
+      <a class="btn ghost zl" href="https://zalo.me/0904580503" target="_blank" rel="noopener">Nhắn Zalo 0904 580 503</a>
+    </div>
+    <p class="cons i">Chuẩn bị trước với các tình huống dưới đây (giám khảo chọn 1) :</p>
+    <p class="cons"><b>Sujet 1 – Un téléphone en panne.</b> Vous avez acheté un téléphone il y a une semaine et il ne fonctionne plus. Vous retournez au magasin. Vous expliquez le problème et vous demandez une solution (réparation, échange, remboursement). <i>L’examinateur joue le rôle du vendeur.</i></p>
+    <p class="cons"><b>Sujet 2 – Un week-end entre amis.</b> Vous organisez un week-end à la mer avec un(e) ami(e) français(e). Vous discutez du lieu, du transport, du logement et du budget, puis vous vous mettez d’accord. <i>L’examinateur joue le rôle de votre ami(e).</i></p>
+    <table class="px"><tr><th>Train aller-retour</th><th>Location de voiture</th><th>Camping</th><th>Hôtel**</th><th>Appartement</th></tr><tr><td>65 €/pers.</td><td>45 €/jour</td><td>18 €/nuit</td><td>75 €/nuit</td><td>110 €/nuit</td></tr></table>
+    <p class="cons"><b>Sujet 3 – À la salle de sport.</b> Vous voulez vous inscrire dans une salle de sport. Vous posez des questions sur les horaires, les cours et les prix, puis vous choisissez une formule. <i>L’examinateur joue le rôle de l’employé(e).</i></p>
+    <table class="px"><tr><th>Mois</th><th>Trimestre</th><th>Année</th><th>Cours collectifs</th><th>Horaires</th></tr><tr><td>35 €</td><td>90 €</td><td>300 €</td><td>inclus (yoga, boxe, zumba)</td><td>6 h – 22 h, 7 j/7</td></tr></table>
+  </section>
+  <div class="next"><p>Bấm nộp là gửi toàn bộ bài thi (kèm file ghi âm) về ami.</p><button class="btn red" id="go5">Remettre ma copie</button></div>
+  <div class="sf"><span>DELF A2 · Sujet 1</span><span>Production orale</span></div>
+</div>
+
+<!-- 5 · KẾT QUẢ -->
+<div class="sheet" id="s5" hidden>
+  <div class="sh"><span>DELF A2 · Sujet 1</span><b>Relevé de notes provisoire</b><span id="cname"></span></div>
+  <p class="cons" id="sendst">Đang gửi bài về ami…</p>
+  <div class="score" id="sc"></div>
+  <p id="msg" style="line-height:1.6"></p>
+  <div class="next"><button class="btn ghost" id="rv">Voir ma copie corrigée</button><a class="btn" href="hoc.html#lessons-a2">Retour à l’app ami →</a></div>
+  <div class="sf"><span>Audio : France Éducation international (sujet de démonstration A2) · Questions et documents : ami Institut</span><span>ami Institut</span></div>
+</div>
+</div>
+
+<script>
+const LOGO='<span class="lf"><span class="word">amı<span class="dot"><i></i></span></span><span class="bar"></span><span class="inst">'+[...'INSTITUT'].map(c=>'<span>'+c+'</span>').join('')+'</span></span>';
+document.querySelectorAll('.sheet').forEach(s=>{const w=document.createElement('div');w.className='wm';w.setAttribute('aria-hidden','true');w.innerHTML=LOGO.repeat(10);s.prepend(w);});
+const FORM_URL='https://script.google.com/macros/s/AKfycbytaJhnHpYIQcmS9GicBFssV1CT4Cr4CUmeZ5ROFb049pKEBViAh-Wz5p3wvUscpagKTA/exec';
+const KEYS=[["co1_1", "B", 1], ["co1_2", "C", 1], ["co1_3", "A", 1], ["co1_4", "B", 1], ["co1_5", "A", 1], ["co2_1", "C", 1], ["co2_2", "A", 1], ["co2_3", "B", 1], ["co2_4", "C", 1], ["co2_5", "A", 1], ["co2_6", "B", 1], ["co3_1", "B", 1], ["co3_2", "A", 1], ["co3_3", "B", 1], ["co3_4", "A", 1], ["co3_5", "C", 1], ["co3_6", "B", 1], ["co4_1", "A", 2], ["co4_2", "B", 2], ["co4_3", "C", 2], ["co4_4", "C", 2], ["ce1_1", "A", 1], ["ce1_2", "B", 1], ["ce1_3", "C", 1], ["ce1_4", "C", 1], ["ce1_5", "A", 1], ["ce2_1", "B", 1], ["ce2_2", "B", 1], ["ce2_3", "C", 1], ["ce2_4", "A", 1], ["ce2_5", "B", 1], ["ce2_6", "B", 1], ["ce3_1", "A", 1], ["ce3_2", "B", 1], ["ce3_3", "C", 1], ["ce3_4", "A", 1], ["ce3_5", "B", 1], ["ce3_6", "C", 1], ["ce4_1", "B", 2], ["ce4_2", "A", 2], ["ce4_3", "B", 2], ["ce4_4", "C", 2]], AUD=[[1, "audio/delf-a2-s1-ex1.mp3"], [2, "audio/delf-a2-s1-ex2.mp3"], [3, "audio/delf-a2-s1-ex3.mp3"], [4, "audio/delf-a2-s1-ex4.mp3"]];
+const FAST=/[?&]fast=1/.test(location.search), T=s=>FAST?Math.min(s,1):s;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const pick=n=>(document.querySelector(`input[name="${n}"]:checked`)||{}).value||'-';
+let stage=0, tick=null, inExam=false;
+const audios=AUD.map(([n,src])=>{const a=new Audio(src);a.preload='auto';return a;});
+function step(s){stage=s;$$('.sheet').forEach(x=>x.hidden=true);$('#s'+s).hidden=false;$$('#steps span').forEach(x=>{const k=+x.dataset.s;x.className=k===s?'on':k<s?'done':'';});window.scrollTo({top:0,behavior:'smooth'});}
+function lockPart(sel){const p=$(sel);p.classList.add('locked');p.querySelectorAll('input,textarea').forEach(i=>i.disabled=true);}
+function clock(sec,label,onEnd){clearInterval(tick);const c=$('#clock');c.hidden=false;$('#clockl').textContent=label;let left=sec;
+  const draw=()=>{$('#clockv').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');c.classList.toggle('warn',left<=60&&left>0);};
+  draw();tick=setInterval(()=>{left--;draw();if(left<=0){clearInterval(tick);onEnd();}},1000);}
+function modal(t,p,ok,cancel){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div><h3>${t}</h3><p>${p}</p><div class="a">${cancel?'<button class="btn ghost" data-x>Quay lại</button>':''}<button class="btn red" data-o>${ok}</button></div></div>`;document.body.appendChild(m);
+  return new Promise(r=>{m.querySelector('[data-o]').onclick=()=>{m.remove();r(true)};const x=m.querySelector('[data-x]');if(x)x.onclick=()=>{m.remove();r(false)};});}
+const wait=s=>new Promise(r=>{let left=T(s);const cd=$('#lcd');cd.textContent=left+'s';const iv=setInterval(()=>{left--;cd.textContent=left>0?left+'s':'';if(left<=0){clearInterval(iv);r();}},1000);});
+function playOnce(a){return new Promise(res=>{a.currentTime=0;const pb=$('#lp2');const up=()=>{pb.style.width=(a.duration?a.currentTime/a.duration*100:0)+'%';};a.ontimeupdate=up;
+  a.onended=()=>{pb.style.width='100%';res();};a.onerror=()=>res();$('#lcd').textContent='';
+  const p=a.play();if(p)p.catch(()=>{ $('#ls').textContent='Trình duyệt chặn âm thanh – bấm vào đây để phát.';$('#lect').onclick=()=>{a.play();$('#lect').onclick=null;}; });
+  if(FAST){setTimeout(()=>{a.pause();res();},800);} });}
+async function runCO(){
+  const L=$('#lect'),lt=$('#lt'),ls=$('#ls'),ico=$('#lico');
+  const total=AUD.reduce((s,_,i)=>s+(audios[i].duration||30)*2+90,0);clock(Math.round(total)+30,'Compréhension de l’oral',()=>{});
+  for(let i=0;i<AUD.length;i++){const n=AUD[i][0],a=audios[i],ex=$('#coex'+n);
+    $$('.ex.cur').forEach(x=>x.classList.remove('cur'));ex.classList.add('cur');ex.scrollIntoView({behavior:'smooth',block:'start'});
+    L.className='lect';ico.textContent='📖';lt.textContent=`Exercice ${n} – Lecture des questions`;ls.textContent='Lisez les questions.';$('#lp2').style.width='0';await wait(n===4?45:30);
+    L.className='lect play';ico.textContent='🔊';lt.textContent=`Exercice ${n} – Première écoute`;ls.textContent='Écoutez le document.';await playOnce(a);
+    L.className='lect';ico.textContent='✎';lt.textContent=`Exercice ${n} – Pause`;ls.textContent='Commencez à répondre.';$('#lp2').style.width='0';await wait(30);
+    L.className='lect play';ico.textContent='🔊';lt.textContent=`Exercice ${n} – Seconde écoute`;ls.textContent='Écoutez à nouveau, puis complétez vos réponses.';await playOnce(a);
+    L.className='lect';ico.textContent='✎';lt.textContent=`Exercice ${n} – Complétez vos réponses`;ls.textContent=i<AUD.length-1?'Bài tiếp theo sẽ bắt đầu sau…':'Phần Nghe sắp kết thúc.';$('#lp2').style.width='0';await wait(30);
+  }
+  $$('.ex.cur').forEach(x=>x.classList.remove('cur'));ico.textContent='■';lt.textContent='Fin de l’épreuve de compréhension de l’oral';ls.textContent='Bạn có 1 phút kiểm tra lại đáp án.';
+  clock(T(60),'Vérification',toCE);$('#go2').hidden=false;$('#conext').textContent='Hết 1 phút máy tự chuyển sang phần Đọc.';}
+function toCE(){clearInterval(tick);lockPart('#s1');step(2);clock(30*60,'Compréhension des écrits',()=>{modal('Temps écoulé','Hết 30 phút phần Đọc. Bài đã được thu, chuyển sang phần Viết.','Continuer').then(toPE);});}
+function toPE(){clearInterval(tick);lockPart('#s2');step(3);clock(45*60,'Production écrite',()=>{modal('Temps écoulé','Hết 45 phút phần Viết. Bài đã được thu, chuyển sang phần Nói.','Continuer').then(toPO);});}
+const words=n=>$('#wr'+n).value.trim().split(/\s+/).filter(Boolean).length;
+[1,2].forEach(n=>$('#wr'+n).addEventListener('input',()=>{const w=words(n),c=$('#wc'+n);c.textContent=w+' mot'+(w>1?'s':'');c.className='wc '+(w===0?'':w>=60?'ok':'bad');}));
+const score=pre=>KEYS.filter(([k])=>k.startsWith(pre)).reduce((s,[k,a,p])=>s+(pick(k)===a?p:0),0);
+async function finish(){
+  if(stage===5)return;clearInterval(tick);inExam=false;$('#clock').hidden=true;
+  lockPart('#s3');lockPart('#s4');$$('#s4 .btn').forEach(b=>b.disabled=true);step(5);
+  const sCO=score('co'),sCE=score('ce'),nm=$('#nm').value.trim();$('#cname').textContent=nm;
+  $('#sc').innerHTML=`<div><b>${sCO}/25</b><span>Compréhension de l’oral</span></div><div><b>${sCE}/25</b><span>Compréhension des écrits</span></div><div><b>…/25</b><span>Production écrite · giáo viên chấm</span></div><div><b>…/25</b><span>Production orale · giáo viên chấm</span></div><div><b>${sCO+sCE}/50</b><span>Total provisoire</span></div>`;
+  const low=sCO<5||sCE<5;
+  $('#msg').innerHTML=(low?'⚠️ Có phần dưới <b>5/25</b> – theo quy định DELF, phần này cần đạt tối thiểu 5 điểm. ':'')+'Phần <b>Viết</b> và <b>Nói</b> sẽ được giáo viên <b>ami</b> chấm, rồi bạn nhận kết quả đầy đủ /100.'+($('#paid').checked?' ami sẽ nhắn Zalo để báo phí và hẹn lịch thi phần 3 với giáo viên.':'');
+  try{const KEY='ami_app_v1',S=JSON.parse(localStorage.getItem(KEY)||'null');if(S&&S.v===1){S.lessons=S.lessons||{};const o=S.lessons['a2-34']||{};S.lessons['a2-34']=Object.assign(o,{seen:true,best:Math.max(o.best||0,(sCO+sCE)/50)});localStorage.setItem(KEY,JSON.stringify(S));}}catch(e){}
+  const ans=pre=>KEYS.filter(([k])=>k.startsWith(pre)).map(([k])=>k.slice(2)+':'+pick(k)).join(' ');
+  
+  $('#sendst').textContent=REC.blob?'Đang lưu bài và file ghi âm lên Drive của ami…':'Đang gửi bài về ami…';
+  const note=`ĐỀ THI CUỐI KHÓA DELF A2 (Sujet 1, chế độ thi thật) · Lớp: ${$('#lp').value.trim()||'-'} · Email: ${$('#em').value.trim()||'-'}\nCO (tự chấm): ${sCO}/25 · CE (tự chấm): ${sCE}/25\nCO: ${ans('co')}\nCE: ${ans('ce')}\nPE ex.1 – cần chấm /12,5 (${words(1)} mots): ${$('#wr1').value.trim()}\nPE ex.2 – cần chấm /12,5 (${words(2)} mots): ${$('#wr2').value.trim()}\nPO phần 1+2 (ghi âm): ${REC.blob?'có file':'không có'}\nPO phần 3 với giáo viên (có phí): ${$('#paid').checked?'CÓ ĐĂNG KÝ · rảnh: '+($('#paidt').value.trim()||'-'):'không đăng ký'}`;
+  const up=await saveDrive(nm,$('#ph').value.trim(),note);
+  const note2=note+`\nDrive: ${up.ok?up.folder+(up.audio?' · ghi âm: '+up.audio:''):'— ('+up.msg+')'}`;
+  try{await fetch(FORM_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({name:nm,phone:$('#ph').value.trim(),course:'Thi cuối khóa DELF A2 (Sujet 1)',time:new Date().toLocaleString('vi-VN'),note:note2})});$('#sendst').innerHTML='✓ Bài thi đã được gửi về ami Institut.'+(REC.blob&&!up.ok?` <br>⚠️ File ghi âm chưa gửi được (${up.msg}). <a href="${$('#rplay').src}" download="ghi-am-delf-a2.${REC.ext}">Tải file ghi âm về máy</a> rồi gửi qua <a href="https://zalo.me/0904580503" target="_blank" rel="noopener">Zalo 0904 580 503</a>.`:'');}
+  catch(e){$('#sendst').textContent='⚠️ Chưa gửi được bài (mất mạng). Hãy chụp màn hình kết quả và gửi cho giáo viên.';}
+}
+function grade(){KEYS.forEach(([k,a])=>{$$(`input[name="${k}"]`).forEach(inp=>{const l=inp.closest('label');if(inp.value===a)l.classList.add('right');else if(inp.checked)l.classList.add('wrong');});
+  const q=document.querySelector(`input[name="${k}"]`).closest('.q');if(!q.querySelector('.res'))q.insertAdjacentHTML('beforeend',`<div class="res ${pick(k)===a?'ok':'no'}">${pick(k)===a?'✓ Juste':'✗ Réponse : '+a}</div>`);});}
+$('#rv').onclick=()=>{grade();['#s1','#s2','#s3'].forEach(s=>{$(s).hidden=false;});$('#lect').hidden=true;$$('.next').forEach(n=>{if(!n.closest('#s5'))n.hidden=true;});$('#s1').scrollIntoView({behavior:'smooth'});};
+$('#testsnd').onclick=()=>{const a=audios[0];if(!a.paused){a.pause();a.currentTime=0;return;}a.currentTime=0;a.play();setTimeout(()=>{a.pause();a.currentTime=0;},4000);};
+$('#go').onclick=async()=>{const er=$('#er0');if(!$('#nm').value.trim()||!$('#ph').value.trim()){er.hidden=false;er.textContent='Vui lòng điền họ tên và số điện thoại.';return;}
+  er.hidden=true;if(!await modal('Bắt đầu thi?','Phần Nghe sẽ phát tự động ngay sau khi bấm. Hãy đeo tai nghe. Trong khi thi không tải lại trang.','Commencer',true))return;
+  audios.forEach(a=>{a.muted=true;a.play().then(()=>{a.pause();a.currentTime=0;a.muted=false;}).catch(()=>{a.muted=false;});});
+  inExam=true;step(1);runCO();};
+$('#go2').onclick=()=>modal('Passer aux écrits ?','Sau khi chuyển, bạn không sửa được phần Nghe nữa.','Passer',true).then(ok=>ok&&toCE());
+$('#go3').onclick=()=>modal('Terminer la compréhension des écrits ?','Bạn sẽ không quay lại phần Đọc được nữa.','Terminer',true).then(ok=>ok&&toPE());
+$('#go4').onclick=()=>{const w1=words(1),w2=words(2);modal('Terminer la production écrite ?',(w1<60||w2<60?`Bài 1 có ${w1} từ, bài 2 có ${w2} từ (yêu cầu tối thiểu 60 mỗi bài). `:'')+'Bạn sẽ không sửa được phần Viết nữa. Tiếp theo là phần Nói.','Passer à l’oral',true).then(ok=>ok&&toPO());};
+$('#go5').onclick=()=>modal('Remettre votre copie ?',(REC.blob?'':'Bạn chưa ghi âm hoặc tải file cho phần 1–2. ')+'Bài thi sẽ được gửi về ami.','Remettre',true).then(ok=>ok&&finish());
+const REC={blob:null,ext:'webm',mr:null,iv:null};
+function setRec(blob,ext,label){REC.blob=blob;REC.ext=ext;const a=$('#rplay');a.src=URL.createObjectURL(blob);a.hidden=false;const s=$('#rstat');s.className='rstat ok';s.textContent='✓ '+label+' ('+Math.round(blob.size/1024)+' KB). Bạn có thể nghe lại, ghi lại hoặc chọn file khác.';}
+function toPO(){clearInterval(tick);lockPart('#s3');step(4);$('#clock').hidden=true;}
+$('#rstart').onclick=async()=>{
+  if(!navigator.mediaDevices||!window.MediaRecorder){$('#rstat').textContent='Trình duyệt không hỗ trợ ghi âm – hãy dùng nút “Tải file ghi âm lên”.';return;}
+  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true});}catch(e){$('#rstat').textContent='Chưa được phép dùng micro. Hãy cho phép micro hoặc tải file ghi âm lên.';return;}
+  const mt=['audio/webm','audio/mp4','audio/ogg'].find(m=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||'';
+  const mr=new MediaRecorder(st,mt?{mimeType:mt}:undefined),ch=[];REC.mr=mr;
+  mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
+  mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());clearInterval(REC.iv);const type=mr.mimeType||mt||'audio/webm';setRec(new Blob(ch,{type}),type.includes('mp4')?'m4a':type.includes('ogg')?'ogg':'webm','Đã ghi âm');$('#rstart').hidden=false;$('#rstop').hidden=true;$('#rstart').textContent='● Ghi âm lại';};
+  mr.start();let s=0;const S=$('#rstat');S.className='rstat on';$('#rstart').hidden=true;$('#rstop').hidden=false;
+  const draw=()=>S.textContent='● Đang ghi âm… '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' / 5:00';draw();
+  REC.iv=setInterval(()=>{s++;draw();if(s>=300)mr.stop();},1000);};
+$('#rstop').onclick=()=>REC.mr&&REC.mr.state!=='inactive'&&REC.mr.stop();
+$('#rfile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>20*1024*1024){$('#rstat').className='rstat';$('#rstat').textContent='File quá lớn (tối đa 20 MB).';return;}
+  setRec(f,(f.name.split('.').pop()||'mp3').toLowerCase(),'Đã chọn file '+f.name);};
+$('#paid').onchange=e=>{$('#paidw').hidden=!e.target.checked;};
+const DRIVE_URL='https://script.google.com/macros/s/AKfycbwxhvgqZZWpvbPSgljZl7aK_j8d_7nDMxLRE0tPPuCQ1SSDktxmIUoB-4Q1bxrx2fID/exec'; // Apps Script "ami – Lưu bài thi lên Drive"
+const b64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob);});
+async function saveDrive(nm,ph,note){
+  if(!DRIVE_URL.startsWith('https://'))return {ok:false,msg:'chưa cấu hình Drive'};
+  try{const body={exam:'DELF A2 – Sujet 1',name:nm,phone:ph,note};
+    if(REC.blob){body.audio=await b64(REC.blob);body.mime=REC.blob.type||'audio/webm';body.filename='ghi-am-phan-1-2.'+REC.ext;}
+    const r=await fetch(DRIVE_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+    const j=await r.json();return j.ok?{ok:true,folder:j.folder,audio:j.audio}:{ok:false,msg:j.error||'lỗi Drive'};
+  }catch(e){return {ok:false,msg:'mất mạng'};}
+}
+addEventListener('beforeunload',e=>{if(inExam){e.preventDefault();e.returnValue='';}});
+step(0);
+</script>
+</body>
+</html>
