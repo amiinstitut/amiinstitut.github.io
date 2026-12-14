@@ -941,6 +941,60 @@ html{scroll-behavior:smooth}
 .tcard:hover .tcov{transform:scale(1.04)}
 .tcard .em{margin-top:-34px;position:relative;z-index:1}
 .tcard .em .tic{border:3px solid rgba(255,255,255,.9);box-shadow:0 10px 22px -10px rgba(0,0,0,.45)}
+/*READ-CSS*/
+.rwrap{padding:10px 4px 18px;margin:4px 0 8px}
+.rdoc{position:relative;color:#1F2937;overflow:hidden}
+.rtext p{margin:0 0 10px;font-size:16.5px;line-height:1.75}
+.rtitle{margin:0 0 10px;font-size:20px;line-height:1.3}
+.rkind{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8a7f6e;margin-bottom:6px}
+.rfig{margin:4px 0 14px}.rfig img{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:3px}
+.rfig figcaption{font-size:12px;color:#6b6257;margin-top:5px;font-style:italic}.rfig figcaption span{font-style:normal;opacity:.75}
+.rsrc{font-size:11.5px;color:#8a8170;margin-top:10px;border-top:1px solid rgba(0,0,0,.08);padding-top:8px}
+/* tờ giấy */
+.rk-paper{background:#fffdf7 repeating-linear-gradient(transparent 0 27px,rgba(60,90,160,.06) 27px 28px);padding:30px 34px 22px;border-radius:2px;box-shadow:0 1px 1px rgba(0,0,0,.08),0 2px 0 -1px #f4efe3,0 3px 1px -1px rgba(0,0,0,.07),0 6px 0 -3px #efe9db,0 7px 1px -3px rgba(0,0,0,.06),0 26px 40px -24px rgba(70,50,20,.5);transform:rotate(-.4deg)}
+.rk-paper::before{content:"";position:absolute;top:-9px;left:50%;width:110px;height:26px;margin-left:-55px;background:rgba(255,236,170,.75);transform:rotate(2deg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.rk-paper .rfig{float:right;width:44%;margin:2px 0 10px 18px;padding:6px 6px 4px;background:#fff;box-shadow:0 4px 14px -6px rgba(0,0,0,.35);transform:rotate(1.2deg)}
+.rk-paper .rtitle{font-family:var(--serif,Georgia),Georgia,serif;font-size:24px}
+.rk-paper .rsrc{clear:both}
+/* báo điện tử */
+.rk-news{background:#fff;border:1px solid #e3e3e3;border-radius:10px;box-shadow:0 20px 40px -28px rgba(0,0,0,.45)}
+.rnbar{display:flex;align-items:center;gap:16px;background:#111827;color:#fff;padding:10px 20px;flex-wrap:wrap}
+.rnlogo{font:italic 700 22px Georgia,serif;letter-spacing:-.01em}.rnnav{font-size:12px;opacity:.7}
+.rnin{padding:20px 26px 16px}
+.rncat{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#C8102E;padding:3px 8px;border-radius:3px;margin-bottom:8px}
+.rk-news .rtitle{font:700 27px/1.2 Georgia,serif;margin:0 0 8px}
+.rnlead{font-size:17px;font-weight:600;color:#374151;line-height:1.55;margin:0 0 8px}
+.rnmeta{font-size:12.5px;color:#6b7280;margin:0 0 12px}
+.rk-news .rtext p{font-family:Georgia,serif}
+/* bài đăng mạng xã hội */
+.rk-msg{background:#fff;border:1px solid #e4e6eb;border-radius:12px;max-width:620px;margin:0 auto;box-shadow:0 10px 30px -22px rgba(0,0,0,.4);padding:14px 16px 4px;font-family:var(--sans)}
+.rmh{display:flex;gap:10px;align-items:center;margin-bottom:10px}.rmh b{font-size:15px}.rmh small{display:block;font-size:12px;color:#65676b}
+.rav{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.rmg{font-size:14px;font-weight:600;color:#050505}.rmdots{margin-left:auto;color:#65676b;font-weight:800}
+.rmt{margin:0 0 6px;font-size:16px}
+.rk-msg .rtext p{font-family:var(--sans);font-size:15.5px;line-height:1.6;margin:0 0 8px}
+.rk-msg .rfig{margin:8px -16px 0}.rk-msg .rfig img{border-radius:0;max-height:380px}
+.rmf{display:flex;justify-content:space-between;font-size:13px;color:#65676b;padding:9px 0;border-bottom:1px solid #e4e6eb}
+.rma{display:flex;justify-content:space-around;font-size:14px;font-weight:600;color:#65676b;padding:8px 0}
+/* email */
+.rk-mail{background:#fff;border:1px solid #dfe3ea;border-radius:12px;box-shadow:0 20px 40px -28px rgba(0,0,0,.45)}
+.rwin{display:flex;align-items:center;gap:6px;background:#f1f3f6;padding:9px 14px;border-bottom:1px solid #dfe3ea;font-size:12px;color:#6b7280}.rwin i{width:11px;height:11px;border-radius:50%;background:#f87171}.rwin i:nth-child(2){background:#fbbf24}.rwin i:nth-child(3){background:#34d399}.rwin span{margin-left:10px}
+.rmail{padding:14px 22px 16px}.rmrow{font-size:14px;padding:4px 0;border-bottom:1px solid #f0f1f4}.rmrow b{color:#6b7280;font-weight:600;margin-right:4px}.rmd{color:#6b7280;font-size:12.5px}
+.rk-mail .rtext{margin-top:14px}
+/* tờ rơi, áp phích */
+.rk-ad{background:#fff8ec;border-radius:6px;box-shadow:0 24px 40px -26px rgba(0,0,0,.5);max-width:560px;margin:0 auto;border:8px solid #fff}
+.rk-ad .rfig{margin:0}.rk-ad .rfig img{max-height:260px;border-radius:0}
+.radin{padding:18px 24px 14px;text-align:center}.rk-ad .rtitle{font:800 28px/1.15 var(--sans);color:#C8102E;text-transform:uppercase}
+/* đánh dấu ngữ pháp, từ vựng */
+.rdg{color:var(--red);font-weight:700;background:var(--red-soft);border-radius:4px;padding:0 3px}
+.rdv{border-bottom:2px dotted var(--sky);cursor:pointer;position:relative}
+.rdv.on::after{content:attr(data-vi);position:absolute;left:0;bottom:calc(100% + 6px);white-space:nowrap;background:#1F2937;color:#fff;font:600 13px/1.3 var(--sans);padding:6px 9px;border-radius:8px;z-index:5;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
+.rleg{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--ink2);margin:0 0 8px}
+.rjust{margin-top:8px;font-size:13.5px;color:var(--ink2);background:var(--chip);border-radius:10px;padding:7px 10px}
+.rqh{margin:18px 0 8px;font-size:16px}
+[data-theme="dark"] .rdoc{filter:brightness(.92)}
+@media(max-width:640px){.rk-paper{padding:24px 18px 16px}.rk-paper .rfig{float:none;width:auto;margin:6px 0 12px}.rnin{padding:16px}.rk-news .rtitle{font-size:22px}}
+/*/READ-CSS*/
 </style>
 </head>
 <body>
@@ -6636,6 +6690,2010 @@ Object.entries(VIDEO).forEach(([id,v])=>{ const C = CAHIER[id] || (CAHIER[id] = 
   const n = C.secs.reduce((m,s)=>Math.max(m,...s.ex.map(e=>e.n)),0) + 1;
   C.secs.push({vid:1, h:(C.secs.length+1)+' · Vidéo', vi:'Xem video thật rồi trả lời câu hỏi', ex:[{t:'video', n, q:v.title, vi:'Xem video (có thể bật phụ đề CC), rồi chọn đáp án đúng cho từng câu. Bạn có thể xem lại bao nhiêu lần tùy thích.', yt:v.yt, ch:v.ch, items:v.items}]});
 });
+/* ===== READ-DATA ===== */
+const READ = {
+'a2-01': {
+ lesson: { look:'msg', author:'Camille Moreau', site:'L1 Éco – Lyon 2', date:'Aujourd’hui à 14:05', likes:31, comments:12, title:'Partiels de janvier 😩 Qui révise à la BU ?',
+  img:{src:'https://images.pexels.com/photos/16420457/pexels-photo-16420457.jpeg?auto=compress&cs=tinysrgb&w=900'},
+  text:`Salut tout le monde !
+
+Petite question : qui **est en train de réviser** à la BU en ce moment ? Moi, **je suis en train de faire** mes __fiches de révision__ pour le __partiel__ de micro de lundi, et je suis complètement __débordée__ 😅
+
+Inès et moi, **nous sommes en train de nous organiser** pour former un __groupe de travail__ ce week-end. On a encore l’__exposé__ de statistiques à finir : la __date limite__, c’est mercredi !
+
+Si **vous êtes en train de chercher** les notes du dernier __TD__, pas de panique : **Karim est en train de les photocopier**, il les met sur le groupe ce soir.
+
+Courage à tous, on va __réussir__ ces examens ! 💪`,
+  gloss:[['la BU','thư viện trường đại học'],['fiches de révision','phiếu tóm tắt để ôn'],['débordée','ngập việc'],['groupe de travail','nhóm học'],['exposé','bài thuyết trình'],['date limite','hạn chót'],['TD','giờ bài tập, thảo luận'],['réussir','thi đỗ'],['partiel','bài thi giữa / cuối kỳ']],
+  qs:[['mcq','En ce moment, Camille est en train de…',['faire ses fiches de révision','passer un partiel','écrire son mémoire'],0],
+      ['mcq','Ce week-end, Camille et Inès veulent…',['aller au cinéma','travailler en groupe','rendre leur exposé'],1],
+      ['mcq','L’exposé de statistiques est à rendre…',['lundi','mercredi','ce soir'],1],
+      ['mcq','Qui va mettre les notes du TD sur le groupe ?',['Inès','Karim','Camille'],1]] },
+ ce: { doc:{ look:'paper', kind:'Article d’encyclopédie', title:'Le campus',
+  img:{src:'https://images.pexels.com/photos/39972075/pexels-photo-39972075.jpeg?auto=compress&cs=tinysrgb&w=700', cap:'Un bâtiment universitaire au milieu des arbres.', credit:'Photo : Pexels'},
+  text:`Un campus est le lieu où est installée une université. Il est formé de salles de cours, mais aussi d’une bibliothèque, d’un restaurant étudiant et parfois de logements, souvent au milieu d’un parc. Le terrain est en général très grand et les bâtiments sont nombreux.
+
+En France, les élèves entrent à l’université après avoir passé le baccalauréat.
+
+Sur un campus, les horaires changent beaucoup : les cours commencent le matin à 7 h ou 8 h et finissent le soir à 18 h, 19 h ou même 22 h. De nombreux cours sont en option. C’est pourquoi tous les étudiants n’ont pas le même emploi du temps.`,
+  gloss:[['en option','tự chọn'],['emploi du temps','thời khóa biểu'],['baccalauréat','kỳ thi tốt nghiệp THPT ở Pháp']],
+  src:{t:'Vikidia, « Campus »', url:'https://fr.vikidia.org/wiki/Campus', lic:'CC BY-SA 3.0', adapt:true} },
+  items:[['mcq','Un campus, c’est…',['le lieu où se trouve une université','une résidence pour étudiants','un parc public de la ville'],0],
+         ['mcq','Sur un campus, on ne trouve pas toujours…',['des salles de cours','une bibliothèque','des logements'],2],
+         ['vf','Les élèves entrent à l’université avant le baccalauréat.',false,'les élèves entrent à l’université après avoir passé le baccalauréat'],
+         ['vf','Certains cours peuvent finir à 22 h.',true,'finissent le soir à 18 h, 19 h ou même 22 h'],
+         ['vf','Tous les étudiants ont le même emploi du temps.',false,'tous les étudiants n’ont pas le même emploi du temps'],
+         ['mcq','Pourquoi les emplois du temps sont-ils différents ?',['Beaucoup de cours sont en option.','Les professeurs changent souvent.','Les bâtiments sont trop loin.'],0]] }
+}
+};
+Object.assign(READ, {
+'a1-02': {
+ lesson: { look:'paper', kind:'Mot du professeur', title:'Bienvenue au cours de français !',
+  img:{q:'school supplies notebook pencils', cap:'Les fournitures pour le cours.'},
+  text:`Bonjour à tous !
+
+**Je m’appelle** Paul. Je suis votre professeur de français.
+
+Pour le cours, voici la liste :
+– __un cahier|quyển vở__
+– __un stylo|bút bi__ bleu et __un crayon|bút chì__
+– __une gomme|cục tẩy__ et __une règle|thước kẻ__
+– __un dictionnaire|từ điển__
+
+**C’est un** cours pour débutants. **C’est une** classe sympa !
+
+__À bientôt|Hẹn sớm gặp lại__ !
+Paul`,
+  qs:[['mcq','Paul est…',['le professeur','un étudiant','le directeur'],0],
+      ['mcq','Pour le cours, il faut…',['un cahier et un stylo','une calculatrice','des ciseaux'],0],
+      ['mcq','Le stylo est…',['rouge','bleu','noir'],1]] },
+ ce: { doc:{ look:'ad', kind:'Affiche à l’entrée de l’école', title:'Bienvenue ! Xin chào ! Hello !',
+  img:{q:'language school classroom', cap:''},
+  text:`Bonjour et bienvenue à l’Institut de langues !
+
+__Accueil|quầy lễ tân__ : salle 1, au rez-de-chaussée.
+Cours de français : salle 3, avec Madame Leroy.
+Cours d’anglais : salle 4, avec Monsieur Durand.
+
+Pour un __dictionnaire|từ điển__ ou un livre : la bibliothèque, salle 2.
+
+Bonne journée à tous !` },
+  items:[['mcq','Où est l’accueil ?',['Salle 1','Salle 2','Salle 3'],0],
+         ['vf','Madame Leroy est professeur d’anglais.',false,'Cours de français : salle 3, avec Madame Leroy'],
+         ['vf','La bibliothèque est dans la salle 2.',true,'la bibliothèque, salle 2'],
+         ['mcq','Monsieur Durand est dans la salle…',['2','3','4'],2],
+         ['mcq','« Bonne journée » se dit…',['le matin et la journée','seulement le soir','pour dire « merci »'],0]] }
+},
+'a1-03': {
+ lesson: { look:'msg', author:'Lucie Martin', site:'Club de français – Hà Nội', date:'Lundi à 09:12', likes:12, comments:5,
+  img:{q:'calendar desk planner', cap:''},
+  text:`Bonjour à tous ! 👋
+
+Le club recommence **lundi**. Les cours sont **le lundi** et **le jeudi**, de six heures à huit heures du soir.
+
+Pour vous inscrire, écrivez-moi : **lucie.martin@clubfr.vn** (L-U-C-I-E point M-A-R-T-I-N __arobase|@__ clubfr point vn).
+
+Mon numéro : 09 **71 84 36 52**.
+
+Nous sommes **vingt-deux** étudiants. Il reste __huit|8__ places !`,
+  qs:[['mcq','Les cours sont…',['le lundi et le jeudi','le mardi et le vendredi','le samedi'],0],
+      ['mcq','Combien d’étudiants il y a dans le club ?',['12','22','32'],1],
+      ['mcq','Combien de places il reste ?',['8','18','28'],0]] },
+ ce: { doc:{ look:'paper', kind:'Fiche d’inscription', title:'Médiathèque Jules-Verne – Carte de lecteur',
+  img:{q:'library books shelves', cap:'La médiathèque est ouverte du mardi au samedi.'},
+  text:`Nom : NGUYEN
+Prénom : Thu
+Âge : 24 ans
+Téléphone : 06 45 87 12 93
+Courriel : thu.nguyen@mail.fr
+Jour préféré pour venir : le samedi
+
+Horaires de la médiathèque : du mardi au samedi, de 10 h à 18 h. Fermée le dimanche et le lundi.
+Numéro de la carte : 7 0 6 1 9` },
+  items:[['mcq','Comment s’écrit le nom de la personne ?',['N-G-U-Y-E-N','N-G-U-Y-È-N','N-U-G-Y-E-N'],0],
+         ['mcq','Thu a…',['14 ans','24 ans','34 ans'],1],
+         ['vf','La médiathèque est ouverte le lundi.',false,'Fermée le dimanche et le lundi'],
+         ['vf','Thu préfère venir le samedi.',true,'Jour préféré pour venir : le samedi'],
+         ['mcq','La médiathèque ferme à…',['16 h','18 h','20 h'],1]] }
+},
+'a1-04': {
+ lesson: { look:'msg', author:'Café des langues Lyon', site:'Nouveaux membres', date:'Hier à 18:30', likes:45, comments:9,
+  img:{q:'friends cafe conversation group', cap:''},
+  text:`Ce soir, trois nouveaux membres ! 🎉
+
+**Je suis** Sofia. **Je suis** __espagnole|người Tây Ban Nha__, de Madrid. **Je suis** __infirmière|y tá__.
+
+Lui, c’est Kenji. **Il est** __japonais|người Nhật__. **Il est** __ingénieur|kỹ sư__ chez Renault.
+
+Et elle, c’est Mai. **Elle est** __vietnamienne|người Việt Nam__. **Elle est** étudiante en économie.
+
+Et vous ? Vous êtes de quelle nationalité ?`,
+  qs:[['mcq','Sofia est…',['italienne','espagnole','française'],1],
+      ['mcq','Quelle est la profession de Kenji ?',['médecin','ingénieur','étudiant'],1],
+      ['mcq','Mai est…',['infirmière','étudiante','avocate'],1]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Portrait', title:'Trois amis, trois pays, une ville', author:'Claire Petit', date:'12 mars',
+  img:{q:'three young friends smiling city', cap:'Ana, Tom et Linh à Bordeaux.'},
+  text:`Ana est brésilienne. Elle est avocate et elle travaille à Bordeaux depuis un an.
+
+Tom est canadien, de Montréal. Il est professeur d’anglais dans un lycée.
+
+Linh est vietnamienne. Elle est cuisinière dans un restaurant du centre-ville.
+
+Le samedi, les trois amis vont au marché ensemble. « Nous sommes de trois pays différents, mais nous parlons tous français ! » dit Linh.` },
+  items:[['mcq','Ana est…',['canadienne','brésilienne','vietnamienne'],1],
+         ['mcq','Tom est professeur…',['de français','de cuisine','d’anglais'],2],
+         ['vf','Linh est avocate.',false,'Elle est cuisinière dans un restaurant'],
+         ['vf','Les trois amis parlent français.',true,'nous parlons tous français'],
+         ['mcq','Le samedi, ils vont…',['au marché','au cinéma','au travail'],0]] }
+},
+'a1-05': {
+ lesson: { look:'msg', author:'Hugo Bernard', site:'Échange de langues – Paris', date:'Aujourd’hui à 10:20', likes:18, comments:7,
+  img:{q:'paris apartment window street', cap:''},
+  text:`Bonjour ! Je cherche un partenaire d’échange.
+
+Je m’appelle Hugo. **J’habite à** Paris, dans __un appartement|căn hộ__ près de la Seine. **Je travaille** dans une banque.
+
+**Je parle** français et anglais. **Je ne parle pas** vietnamien, mais **j’étudie** la langue depuis deux mois !
+
+**Ma** sœur **habite au** Viêt Nam, à Đà Nẵng. **Mes** parents **habitent en** Bretagne, à __la campagne|nông thôn__.
+
+Vous **parlez** vietnamien ? Écrivez-moi !`,
+  qs:[['mcq','Hugo habite…',['à Paris','à Đà Nẵng','en Bretagne'],0],
+      ['mcq','Hugo parle…',['français et anglais','français et vietnamien','seulement français'],0],
+      ['mcq','Sa sœur habite…',['en France','au Viêt Nam','au Canada'],1]] },
+ ce: { doc:{ look:'mail', from:'Emma Rousseau', to:'Lan Pham', title:'Ma nouvelle vie à Montréal', date:'Mardi 4 octobre',
+  img:{q:'montreal city street autumn', cap:'Montréal en automne.'},
+  text:`Salut Lan !
+
+Maintenant, j’habite au Canada, à Montréal ! J’ai un petit appartement dans le quartier du Plateau. C’est un quartier très joli.
+
+Je travaille dans une école. Je parle français avec les élèves, mais en ville, je parle aussi anglais.
+
+Ma colocataire s’appelle Rosa. Elle est mexicaine et elle parle espagnol, français et anglais !
+
+Et toi, tu habites toujours à Hanoï ?
+Bises,
+Emma` },
+  items:[['mcq','Emma habite…',['à Paris','à Montréal','à Mexico'],1],
+         ['vf','Emma habite dans une maison.',false,'J’ai un petit appartement'],
+         ['mcq','Emma travaille…',['dans une école','dans une banque','dans un café'],0],
+         ['vf','Rosa parle trois langues.',true,'elle parle espagnol, français et anglais'],
+         ['mcq','Rosa est…',['canadienne','mexicaine','espagnole'],1]] }
+},
+'a1-06': {
+ lesson: { look:'ad', kind:'Invitation', title:'C’est mon anniversaire !',
+  img:{q:'birthday party balloons cake', cap:''},
+  text:`Le **15 juin**, Léa **a** 20 ans !
+
+Fête chez moi, le samedi 15 juin, à 19 heures.
+Adresse : 12, rue des Lilas, Lyon.
+
+**J’ai** __un chat|con mèo__ : si vous êtes allergique, attention !
+
+Apportez __des boissons|đồ uống__ ou __des gâteaux|bánh ngọt__. Réponse avant le 10 juin, s’il vous plaît.`,
+  qs:[['mcq','Quel âge a Léa le 15 juin ?',['18 ans','20 ans','25 ans'],1],
+      ['mcq','La fête est…',['le 10 juin','le 15 juin','le 20 juin'],1],
+      ['mcq','Avant le 10 juin, il faut…',['répondre','acheter un cadeau','téléphoner au chat'],0]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Insolite', title:'Une grand-mère de 101 ans fête son anniversaire au club de danse', author:'Paul Garnier', date:'3 février',
+  img:{q:'elderly woman birthday cake smiling', cap:'Madame Blanc et son gâteau d’anniversaire.'},
+  text:`Jeanne Blanc a 101 ans aujourd’hui. Elle est née le 3 février 1925, à Nice.
+
+Elle a quatre enfants, neuf petits-enfants et deux arrière-petits-enfants. Pour son anniversaire, toute la famille est au club de danse du quartier, son endroit préféré.
+
+« J’ai 101 ans, mais j’adore danser ! » dit Jeanne. Elle va au club tous les mercredis, depuis l’année 1990.` },
+  items:[['mcq','Jeanne est née en…',['1925','1952','1990'],0],
+         ['mcq','Combien d’enfants a-t-elle ?',['Deux','Quatre','Neuf'],1],
+         ['vf','Jeanne fête son anniversaire au restaurant.',false,'toute la famille est au club de danse du quartier'],
+         ['vf','Jeanne va au club de danse le mercredi.',true,'Elle va au club tous les mercredis'],
+         ['mcq','Son anniversaire est le…',['3 février','3 mars','1er janvier'],0]] }
+},
+'a1-07': {
+ lesson: { look:'paper', kind:'Album photo · légende', title:'Ma famille à Huế',
+  img:{q:'vietnamese family portrait', cap:'Photo de famille, Têt 2026.'},
+  text:`**Qui est-ce ?** Sur la photo, **c’est ma** famille.
+
+Au centre, **ce sont mes** __grands-parents|ông bà__. À gauche, **c’est mon** père et **ma** mère.
+
+**Mon** __frère aîné|anh trai__ s’appelle Quân. Il est __marié|đã kết hôn__ et il a un __fils|con trai__, Bin. **C’est le fils de** Quân, donc **c’est mon** __neveu|cháu trai__ !
+
+Moi, je suis à droite. Je suis __célibataire|độc thân__ et je **n’ai pas d’**enfants… mais **j’ai** un chien !`,
+  qs:[['mcq','Au centre de la photo, ce sont…',['les parents','les grands-parents','les enfants'],1],
+      ['mcq','Bin est…',['le frère de Quân','le fils de Quân','le père de Quân'],1],
+      ['mcq','La personne qui écrit…',['est mariée','a un chien','a deux enfants'],1]] },
+ ce: { doc:{ look:'msg', author:'Nathalie Durand', site:'Parents d’élèves – École Jean-Moulin', date:'Vendredi à 20:45', likes:27, comments:14,
+  img:{q:'family picnic park children', cap:''},
+  text:`Bonsoir à tous !
+
+Je suis la maman de Théo (CM1) et de Zoé (CP). Nous habitons ici depuis septembre.
+
+Mon mari travaille à Paris la semaine, donc je suis souvent seule avec les enfants. Mes parents habitent à Marseille, c’est loin…
+
+Dimanche, nous organisons un pique-nique au parc avec les familles de l’école. Les grands-parents, les oncles et les tantes sont aussi invités !
+
+Rendez-vous à midi, devant la fontaine. 🧺` },
+  items:[['mcq','Nathalie a…',['un enfant','deux enfants','trois enfants'],1],
+         ['vf','Le mari de Nathalie travaille à Paris la semaine.',true,'Mon mari travaille à Paris la semaine'],
+         ['vf','Les parents de Nathalie habitent dans la même ville.',false,'Mes parents habitent à Marseille, c’est loin'],
+         ['mcq','Le pique-nique est…',['samedi','dimanche','vendredi'],1],
+         ['mcq','Qui est invité au pique-nique ?',['Seulement les enfants','Seulement les parents','Toute la famille'],2]] }
+},
+'a1-08': {
+ lesson: { look:'paper', kind:'Avis de recherche', title:'Vous avez vu mon amie ?',
+  img:{q:'crowded train station people', cap:''},
+  text:`J’ai rendez-vous avec Clara à la gare, mais je ne la vois pas !
+
+**Elle est comment ?** **Elle est** __grande|cao__ et __mince|mảnh mai__. Elle a __les cheveux longs|tóc dài__ et __blonds|vàng__, et __les yeux bleus|mắt xanh__.
+
+Aujourd’hui, **elle porte** une __robe|váy liền__ verte, une veste **noire** et des __lunettes|kính__ de soleil.
+
+Elle est **sympa** et un peu __timide|nhút nhát__. Si vous la voyez, dites-lui : « Ton ami est au café ! »`,
+  qs:[['mcq','Clara a les cheveux…',['courts et bruns','longs et blonds','frisés et noirs'],1],
+      ['mcq','Aujourd’hui, Clara porte…',['une robe verte','une jupe rouge','un pantalon bleu'],0],
+      ['mcq','Clara est…',['bavarde','timide','sportive'],1]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Mode', title:'Que portent les Parisiens en automne ?', author:'Inès Morel', date:'8 octobre',
+  img:{q:'paris street style autumn coat', cap:'Dans la rue, à Paris.'},
+  text:`Nous avons rencontré trois personnes dans la rue.
+
+Marc, 35 ans, porte un pantalon gris, une chemise blanche et une veste bleue. « Je suis assez classique », dit-il.
+
+Amélie, 22 ans, étudiante, a les cheveux courts et roux. Elle porte une jupe noire, des bottes et une grande écharpe jaune. « J’adore les couleurs ! »
+
+Karim, 50 ans, est très grand. Il porte un jean, un pull vert et une casquette. « Je préfère être confortable. »` },
+  items:[['mcq','Qui porte une chemise blanche ?',['Marc','Amélie','Karim'],0],
+         ['vf','Amélie a les cheveux longs.',false,'a les cheveux courts et roux'],
+         ['mcq','Amélie aime…',['les couleurs','le noir','les casquettes'],0],
+         ['vf','Karim est petit.',false,'Karim, 50 ans, est très grand'],
+         ['mcq','Pour Karim, le plus important, c’est d’être…',['élégant','confortable','à la mode'],1]] }
+},
+'a1-09': {
+ lesson: { look:'msg', author:'Thomas Leroy', site:'Colocation – Nantes', date:'Aujourd’hui à 08:40', likes:9, comments:6,
+  img:{q:'young man playing guitar room', cap:''},
+  text:`Salut ! Je cherche un ou une colocataire. 🏠
+
+Moi, c’est Thomas, 23 ans. **J’adore** __la musique|âm nhạc__ : je **joue de la** __guitare|đàn guitar__ le soir (doucement !). **J’aime bien** __la cuisine|nấu ăn__ et __les jeux vidéo|trò chơi điện tử__.
+
+Le week-end, **je fais du** __vélo|xe đạp__ ou **de la** __randonnée|đi bộ đường dài__.
+
+**Je déteste** le désordre. **Je préfère** une personne calme et organisée.
+
+Tu aimes le sport ? Moi aussi ! Écris-moi.`,
+  qs:[['mcq','Le soir, Thomas…',['joue de la guitare','fait du vélo','regarde un match'],0],
+      ['mcq','Le week-end, Thomas fait…',['de la natation','du vélo ou de la randonnée','du football'],1],
+      ['mcq','Thomas déteste…',['le sport','la cuisine','le désordre'],2]] },
+ ce: { doc:{ look:'ad', kind:'Programme de la Maison des jeunes', title:'Activités du samedi',
+  img:{q:'community center dance class', cap:''},
+  text:`9 h – 11 h : Football au stade (à partir de 12 ans)
+10 h – 12 h : Atelier de peinture (salle B)
+14 h – 15 h 30 : Danse hip-hop (salle A)
+15 h – 17 h : Club photo : balade dans le quartier
+18 h – 20 h : Soirée jeux vidéo (salle multimédia)
+
+Toutes les activités sont gratuites. Inscription à l’accueil.` },
+  items:[['mcq','Lucas adore dessiner. Il choisit…',['le football','l’atelier de peinture','la danse'],1],
+         ['mcq','À quelle heure commence la danse ?',['10 h','14 h','18 h'],1],
+         ['vf','Les activités sont payantes.',false,'Toutes les activités sont gratuites'],
+         ['vf','Le club photo fait une balade dans le quartier.',true,'Club photo : balade dans le quartier'],
+         ['mcq','Pour s’inscrire, on va…',['à l’accueil','au stade','sur Internet'],0]] }
+},
+'a1-10': {
+ lesson: { look:'mail', from:'Minh Anh', to:'Julie (correspondante)', title:'Bonjour de Hanoï !', date:'Dimanche 9 mars',
+  img:{q:'hanoi old quarter street', cap:'Ma ville : Hanoï.'},
+  text:`Chère Julie,
+
+Je m’appelle Minh Anh, j’ai 19 ans et **je viens de** Hanoï, au Viêt Nam. Je suis étudiante en tourisme.
+
+Je suis __curieuse|tò mò__ **et** __organisée|ngăn nắp__, **mais** un peu __distraite|đãng trí__ !
+
+J’apprends le français **parce que** je rêve de travailler en France. J’aime la lecture **et** le badminton.
+
+**Et toi ? Tu habites où ? Qu’est-ce que tu aimes faire ?**
+
+À bientôt,
+Minh Anh`,
+  qs:[['mcq','Minh Anh vient…',['de Huế','de Hanoï','de Paris'],1],
+      ['mcq','Pourquoi elle apprend le français ?',['Pour travailler en France','Pour ses études de médecine','Pour sa famille'],0],
+      ['mcq','Quel est son défaut ?',['Elle est paresseuse','Elle est un peu distraite','Elle est têtue'],1]] },
+ ce: { doc:{ look:'paper', kind:'Fiche de présentation – Club international', title:'Qui sommes-nous ?',
+  img:{q:'international students group smiling', cap:''},
+  text:`DAVID – 28 ans – vient d’Israël. Il est photographe. Il est patient et créatif. Il aime la mer et les voyages.
+
+AÏCHA – 21 ans – vient du Sénégal. Elle est étudiante en médecine. Elle est travailleuse, mais un peu impatiente. Elle adore danser.
+
+PEDRO – 34 ans – vient du Portugal. Il est cuisinier. Il est très ouvert et optimiste. Il apprend le français parce que sa femme est française.` },
+  items:[['mcq','Qui est photographe ?',['David','Aïcha','Pedro'],0],
+         ['vf','Aïcha est très patiente.',false,'Elle est travailleuse, mais un peu impatiente'],
+         ['mcq','Aïcha vient…',['du Portugal','du Sénégal','d’Israël'],1],
+         ['vf','Pedro apprend le français pour sa femme.',true,'il apprend le français parce que sa femme est française'],
+         ['mcq','Qui aime la mer ?',['David','Aïcha','Pedro'],0]] }
+}
+});
+Object.assign(READ, {
+'a1-11': {
+ lesson: { look:'msg', author:'Julien Faure', site:'Vivre à Annecy', date:'Mercredi à 17:02', likes:56, comments:21,
+  img:{q:'annecy old town canal', cap:''},
+  text:`Mon quartier, c’est la Vieille Ville d’Annecy. Je l’adore ! ❤️
+
+**Il y a** __un marché|chợ__ le mardi, **une** __boulangerie|tiệm bánh mì__ super et deux cafés sur __la place|quảng trường__.
+
+__La bibliothèque|thư viện__ est **à côté de** __la mairie|tòa thị chính__, et le lac est **près de** chez moi.
+
+**Il n’y a pas de** __cinéma|rạp chiếu phim__ dans le quartier, mais **il y a** un grand cinéma **en face de** __la gare|nhà ga__.
+
+Et vous, **où est** votre café préféré ?`,
+  qs:[['mcq','Le marché, c’est…',['le lundi','le mardi','le dimanche'],1],
+      ['mcq','La bibliothèque est à côté…',['de la gare','de la mairie','du lac'],1],
+      ['mcq','Dans le quartier de Julien, il n’y a pas de…',['café','cinéma','boulangerie'],1]] },
+ ce: { doc:{ look:'paper', kind:'Plan du quartier – Office de tourisme', title:'Bienvenue à Saint-Rémy',
+  img:{q:'french village square church', cap:'La place de la République.'},
+  text:`Au centre du village, il y a la place de la République. Sur la place, il y a l’église et la mairie.
+
+La pharmacie est entre la boulangerie et la banque, rue Victor-Hugo.
+
+Le musée est en face du parc. Il est ouvert tous les jours sauf le lundi.
+
+L’hôtel du Soleil est près de la gare, à cinq minutes à pied de la place.
+
+Il n’y a pas de supermarché dans le village : le supermarché est à 3 km.` },
+  items:[['mcq','Sur la place, il y a…',['l’église et la mairie','la gare et l’hôtel','le musée et le parc'],0],
+         ['mcq','La pharmacie est entre…',['la mairie et l’église','la boulangerie et la banque','le parc et le musée'],1],
+         ['vf','Le musée est fermé le lundi.',true,'Il est ouvert tous les jours sauf le lundi'],
+         ['vf','Il y a un supermarché sur la place.',false,'Il n’y a pas de supermarché dans le village'],
+         ['mcq','L’hôtel du Soleil est près…',['du musée','de la gare','du parc'],1]] }
+},
+'a1-12': {
+ lesson: { look:'mail', from:'Sophie Lambert', to:'Ngọc', title:'Pour venir chez moi samedi', date:'Jeudi 14 mai',
+  img:{q:'lyon metro station', cap:'La station de métro Saxe-Gambetta.'},
+  text:`Coucou Ngọc !
+
+Pour venir chez moi, c’est facile. **Prends** __le métro|tàu điện ngầm__ ligne B et **descends** à Saxe-Gambetta.
+
+À la sortie, **va tout droit** jusqu’au __carrefour|ngã tư__. **Tourne à gauche**, rue de Créqui. **Prends** __la deuxième rue|con phố thứ hai__ à droite : c’est la rue Rabelais.
+
+J’habite au numéro 8, au __troisième étage|tầng ba__. Si tu viens **à vélo**, il y a un parking à vélos **devant** l’immeuble.
+
+À samedi !
+Sophie`,
+  qs:[['mcq','Ngọc prend le métro et descend à…',['Saxe-Gambetta','Rabelais','Créqui'],0],
+      ['mcq','Au carrefour, il faut…',['tourner à droite','tourner à gauche','traverser le pont'],1],
+      ['mcq','Sophie habite…',['au premier étage','au deuxième étage','au troisième étage'],2]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Transports', title:'Bordeaux : le tram gratuit le dimanche', author:'Marc Lefèvre', date:'2 juin',
+  img:{q:'bordeaux tram street', cap:'Un tram dans le centre de Bordeaux.'},
+  text:`À partir de juillet, à Bordeaux, le tram est gratuit le dimanche pour tout le monde.
+
+Beaucoup d’habitants vont au travail en voiture. La ville veut changer ça : « Le tram est rapide et propre. Laissez votre voiture à la maison ! », explique le maire.
+
+En semaine, le ticket coûte toujours 1,80 €. Les étudiants peuvent aussi prendre un abonnement à 15 € par mois.
+
+Pour les touristes, il y a des vélos en location près de chaque grande station.` },
+  items:[['mcq','Le tram est gratuit…',['tous les jours','le dimanche','le samedi'],1],
+         ['vf','La ville veut moins de voitures.',true,'Laissez votre voiture à la maison'],
+         ['mcq','En semaine, le ticket coûte…',['1,80 €','15 €','gratuit'],0],
+         ['vf','L’abonnement étudiant coûte 15 € par an.',false,'un abonnement à 15 € par mois'],
+         ['mcq','Les touristes peuvent louer…',['des voitures','des vélos','des motos'],1]] }
+},
+'a1-13': {
+ lesson: { look:'msg', author:'Inès', site:'Groupe « Les copains du lycée »', date:'Aujourd’hui à 16:15', likes:6, comments:11,
+  img:{q:'concert crowd lights', cap:''},
+  text:`Salut la bande ! 🎶
+
+Il y a __un concert|buổi hòa nhạc__ de jazz au parc ce soir. **Ça vous dit** ?
+
+Le concert commence **à huit heures et demie**. **On se retrouve vers** huit heures **devant** l’entrée ?
+
+Paul, **tu peux** acheter les __billets|vé__ ? Moi, **je ne peux pas** : je travaille **de deux heures à sept heures**.
+
+Si **vous voulez** manger avant, **on peut** aller au café d’en face. 😊`,
+  qs:[['mcq','Le concert commence à…',['20 h','20 h 30','19 h'],1],
+      ['mcq','Le rendez-vous est vers…',['19 h','20 h','21 h'],1],
+      ['mcq','Inès travaille…',['de 14 h à 19 h','le soir','le matin'],0]] },
+ ce: { doc:{ look:'ad', kind:'Programme culturel – Ville de Tours', title:'Ce week-end à Tours',
+  img:{q:'theater stage performance', cap:''},
+  text:`VENDREDI 20 h 30 – Théâtre : « Le Malade imaginaire » de Molière. Grand Théâtre. Billets : 18 €.
+
+SAMEDI de 10 h à 18 h – Exposition de photos « Loire sauvage ». Château de Tours. Entrée libre.
+
+SAMEDI 21 h – Concert rock au parc. Gratuit. S’il pleut, le concert est annulé.
+
+DIMANCHE 15 h – Match de basket au stade. Billets à partir de 8 €.` },
+  items:[['mcq','Le théâtre est…',['vendredi soir','samedi matin','dimanche après-midi'],0],
+         ['vf','L’exposition de photos est gratuite.',true,'Entrée libre'],
+         ['mcq','Le concert rock commence à…',['20 h 30','21 h','15 h'],1],
+         ['vf','S’il pleut, le concert est au théâtre.',false,'S’il pleut, le concert est annulé'],
+         ['mcq','Le match de basket coûte…',['18 €','gratuit','à partir de 8 €'],2]] }
+},
+'a1-14': {
+ lesson: { look:'news', site:'ami Actu', kind:'Une journée avec…', title:'Lucie, boulangère à Rouen', author:'Anne Roux', date:'18 avril',
+  img:{q:'baker bakery early morning bread', cap:'Lucie dans sa boulangerie.'},
+  text:`Lucie **se lève** à trois heures du matin ! Elle **se douche**, **s’habille** et part à la boulangerie à pied.
+
+De quatre heures à sept heures, elle prépare le pain et les croissants. La boulangerie ouvre à sept heures.
+
+À midi, elle déjeune vite. L’après-midi, elle __se repose|nghỉ ngơi__ un peu. Le soir, elle __fait les courses|đi chợ__ et elle __dîne|ăn tối__ avec ses enfants.
+
+Elle **se couche** **toujours** à neuf heures. « **Je ne me couche jamais** tard ! » dit-elle en riant.`,
+  qs:[['mcq','Lucie se lève à…',['3 h','4 h','7 h'],0],
+      ['mcq','La boulangerie ouvre à…',['4 h','7 h','midi'],1],
+      ['mcq','Lucie se couche…',['tard','à 21 h','à minuit'],1]] },
+ ce: { doc:{ look:'msg', author:'Antoine Girard', site:'Télétravail & bien-être', date:'Lundi à 07:55', likes:88, comments:32,
+  img:{q:'home office morning coffee laptop', cap:''},
+  text:`Ma routine de télétravail 💻☕
+
+Je me réveille à 7 h, mais je ne me lève pas tout de suite : je lis 10 minutes au lit.
+
+À 7 h 30, je fais du sport, puis je me douche et je prends le petit-déjeuner.
+
+Je commence à travailler à 9 h. Je fais toujours une pause à 11 h pour marcher dehors. Je finis à 17 h 30.
+
+Le soir, je ne regarde jamais la télé : je préfère cuisiner ou appeler mes amis.
+
+Et vous, comment est votre journée ?` },
+  items:[['mcq','Antoine se réveille à…',['7 h','7 h 30','9 h'],0],
+         ['vf','Antoine se lève tout de suite.',false,'je ne me lève pas tout de suite'],
+         ['mcq','À 11 h, Antoine…',['déjeune','marche dehors','fait du sport'],1],
+         ['mcq','Il finit le travail à…',['17 h','17 h 30','18 h 30'],1],
+         ['vf','Le soir, il regarde souvent la télé.',false,'je ne regarde jamais la télé'],
+         ['mcq','Le soir, il préfère…',['dormir tôt','cuisiner ou appeler ses amis','travailler'],1]] }
+},
+'a1-15': {
+ lesson: { look:'paper', kind:'Liste de courses', title:'Pour le dîner de samedi',
+  img:{q:'french market vegetables stall', cap:''},
+  text:`Samedi, **on va faire** une raclette avec les voisins ! **Je vais aller** au __marché|chợ__ le matin.
+
+À acheter :
+– **un kilo de** __pommes de terre|khoai tây__
+– **du** __fromage|phô mai__ (500 grammes)
+– **de la** salade
+– **une bouteille d’**eau et **du** __jus d’orange|nước cam__
+– **des** __tomates|cà chua__
+– **une baguette** à la __boulangerie|tiệm bánh mì__
+
+Ne pas oublier : **on n’a pas de** __beurre|bơ__ !`,
+  qs:[['mcq','Combien de pommes de terre ?',['500 grammes','un kilo','deux kilos'],1],
+      ['mcq','La baguette, on l’achète…',['au marché','à la boulangerie','au supermarché'],1],
+      ['mcq','À la maison, il n’y a pas de…',['beurre','fromage','tomates'],0]] },
+ ce: { doc:{ look:'ad', kind:'Prospectus – Marché couvert', title:'Le marché des Halles',
+  img:{q:'covered food market france', cap:''},
+  text:`Ouvert du mardi au dimanche, de 7 h à 13 h.
+
+Cette semaine :
+Fraises de Plougastel : 4 € la barquette
+Poulet fermier : 9,50 € le kilo
+Fromage de chèvre : 3 € pièce
+Pain de campagne : 2,80 €
+
+Le mercredi, marché bio de 15 h à 19 h.
+Parking gratuit pour les clients (1 heure).` },
+  items:[['mcq','Le marché est fermé…',['le lundi','le mardi','le dimanche'],0],
+         ['mcq','Le poulet coûte…',['4 € la barquette','9,50 € le kilo','3 € pièce'],1],
+         ['vf','Le marché bio est le mercredi après-midi.',true,'Le mercredi, marché bio de 15 h à 19 h'],
+         ['vf','Le parking est payant.',false,'Parking gratuit pour les clients'],
+         ['mcq','Le samedi, le marché ferme à…',['13 h','19 h','17 h'],0]] }
+},
+'a1-16': {
+ lesson: { look:'msg', author:'Chloé Martin', site:'Bons plans soldes – Lille', date:'Samedi à 11:24', likes:40, comments:15,
+  img:{q:'clothing store sale rack', cap:''},
+  text:`C’est __les soldes|mùa giảm giá__ ! 🛍️
+
+Dans la petite __boutique|cửa hàng__ de la rue Esquermoise, j’ai trouvé **ce** __manteau|áo khoác dài__ à 45 € au lieu de 90 € !
+
+J’ai aussi __essayé|thử__ **cette** robe rouge, mais elle est **trop** courte pour moi. Et **ces** bottes ? Très jolies, mais **trop** chères.
+
+**Quelle** couleur vous préférez pour **cet** hiver ? Moi, je **le** prends en bleu marine ! 😍`,
+  qs:[['mcq','Combien coûte le manteau en soldes ?',['45 €','90 €','30 €'],0],
+      ['mcq','La robe rouge est…',['trop longue','trop courte','trop chère'],1],
+      ['mcq','Chloé prend le manteau en…',['rouge','noir','bleu marine'],2]] },
+ ce: { doc:{ look:'mail', from:'Service client – Boutique Léon', to:'Vous', title:'Votre commande n° 4521', date:'Lundi 6 janvier',
+  img:{q:'clothes package delivery box', cap:''},
+  text:`Bonjour,
+
+Merci pour votre commande ! Voici le détail :
+– un pull en laine gris, taille M : 39 €
+– une écharpe rouge : 15 €
+– des gants noirs, taille S : 12 €
+
+Total : 66 €. La livraison est gratuite.
+
+Attention : les gants taille S ne sont plus disponibles. Nous vous proposons la taille M au même prix. Répondez à ce message avant mercredi.
+
+Vous pouvez échanger un article pendant 30 jours.
+
+Boutique Léon` },
+  items:[['mcq','Le pull est…',['gris','rouge','noir'],0],
+         ['mcq','Combien coûte la commande ?',['39 €','66 €','15 €'],1],
+         ['vf','La livraison est payante.',false,'La livraison est gratuite'],
+         ['vf','Il n’y a plus de gants en taille S.',true,'les gants taille S ne sont plus disponibles'],
+         ['mcq','On peut échanger un article pendant…',['une semaine','30 jours','un an'],1]] }
+},
+'a1-17': {
+ lesson: { look:'paper', kind:'Message sur le répondeur (transcription)', title:'Message de Laure',
+  img:{q:'smartphone voicemail woman phone', cap:''},
+  text:`« __Allô|A lô__, Minh ? C’est Laure. **Je ne te dérange pas** ?
+
+Bon, tu ne réponds pas, alors **je te laisse un message**. Ce soir, on fait un dîner chez moi. **Tu veux venir** ? On se retrouve **à sept heures et demie**.
+
+Je vais au marché cet après-midi. **Je vais acheter** **du** poisson et **des** légumes. Tu peux apporter **une bouteille de** jus de fruits ?
+
+**Rappelle-moi**, s’il te plaît ! Mon numéro : 06 12 34 56 78. À tout à l’heure ! »`,
+  qs:[['mcq','Laure appelle pour…',['inviter Minh à dîner','acheter un téléphone','annuler un rendez-vous'],0],
+      ['mcq','Le rendez-vous est à…',['19 h','19 h 30','20 h'],1],
+      ['mcq','Minh doit apporter…',['du poisson','des légumes','une bouteille de jus'],2]] },
+ ce: { doc:{ look:'paper', kind:'Ticket de caisse', title:'SUPERMARCHÉ DU CENTRE – Merci de votre visite',
+  img:{q:'supermarket receipt shopping basket', cap:''},
+  text:`Date : 12/03 – 18 h 42
+
+1 baguette ................ 1,20 €
+2 litres de lait .......... 2,40 €
+1 paquet de café .......... 4,50 €
+6 œufs .................... 2,10 €
+1 kg de pommes ............ 2,90 €
+
+TOTAL ..................... 13,10 €
+Payé par carte bancaire
+
+Retours et échanges : 15 jours avec ce ticket.` },
+  items:[['mcq','La personne a acheté combien de litres de lait ?',['1','2','6'],1],
+         ['mcq','Le café coûte…',['1,20 €','2,10 €','4,50 €'],2],
+         ['vf','La personne a payé en espèces.',false,'Payé par carte bancaire'],
+         ['vf','Les courses sont faites le soir.',true,'18 h 42'],
+         ['mcq','Pour échanger un produit, il faut…',['le ticket','une carte de fidélité','téléphoner'],0]] }
+},
+'a1-18': {
+ lesson: { look:'paper', kind:'Recette de cuisine', title:'Les crêpes de ma grand-mère',
+  img:{q:'crepes pancakes plate', cap:'Pour 4 personnes · 30 minutes'},
+  text:`Ingrédients : 250 g **de** __farine|bột mì__, **un demi-litre de** __lait|sữa__, 3 œufs, **un peu de** __sucre|đường__ et **une pincée de** __sel|muối__.
+
+1. **Mettez** la farine dans __un saladier|tô trộn__.
+2. **Ajoutez** les œufs et **mélangez**.
+3. **Versez** le lait petit à petit.
+4. **Laissez** reposer la pâte **pendant** une heure.
+5. **Faites cuire** les crêpes dans __une poêle|chảo__ chaude.
+
+Du chocolat ? Oui, **mangez-en** avec du chocolat ou de la confiture !`,
+  qs:[['mcq','Il faut combien d’œufs ?',['2','3','4'],1],
+      ['mcq','La pâte repose pendant…',['dix minutes','une heure','une nuit'],1],
+      ['mcq','On fait cuire les crêpes dans…',['une casserole','une poêle','le four'],1]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Cuisine du monde', title:'Le phở conquiert Paris', author:'Lucas Bonnet', date:'21 novembre',
+  img:{q:'pho noodle soup bowl', cap:'Un bol de phở dans un restaurant du 13e arrondissement.'},
+  text:`Dans le 13e arrondissement de Paris, il y a plus de cinquante restaurants vietnamiens. Le plat préféré des clients ? Le phở !
+
+Monsieur Trần prépare la soupe chaque matin à cinq heures. « Le bouillon cuit pendant huit heures, avec des os de bœuf, de l’oignon, du gingembre et de la cannelle », explique-t-il.
+
+On mange le phở avec des herbes fraîches, du citron et un peu de piment. Un bol coûte entre 11 et 14 euros.` },
+  items:[['mcq','Dans le 13e arrondissement, il y a…',['5 restaurants vietnamiens','plus de 50 restaurants vietnamiens','un seul restaurant vietnamien'],1],
+         ['mcq','Le bouillon cuit pendant…',['cinq heures','huit heures','une heure'],1],
+         ['vf','Il y a du gingembre dans le bouillon.',true,'de l’oignon, du gingembre et de la cannelle'],
+         ['vf','On mange le phở avec du fromage.',false,'avec des herbes fraîches, du citron et un peu de piment'],
+         ['mcq','Un bol coûte…',['moins de 10 €','entre 11 et 14 €','plus de 20 €'],1]] }
+},
+'a1-19': {
+ lesson: { look:'msg', author:'Margaux Petit', site:'Les bonnes tables de Nice', date:'Dimanche à 21:10', likes:73, comments:19,
+  img:{q:'restaurant terrace dinner france', cap:''},
+  text:`Hier soir, **j’ai dîné** au petit restaurant « Chez Nino », sur le port. ⭐⭐⭐⭐
+
+**J’ai réservé** une table pour deux. **Comme** __entrée|món khai vị__, **j’ai pris** une soupe de poisson. Mon copain **a choisi** une __salade niçoise|salad kiểu Nice__.
+
+Le __plat du jour|món của ngày__, c’était des pâtes aux fruits de mer : délicieux ! **Nous n’avons pas pris** de __dessert|món tráng miệng__, mais **nous avons bu** un café.
+
+__L’addition|hóa đơn__ : 58 € pour deux. **Le serveur a été** très gentil.`,
+  qs:[['mcq','Margaux a dîné au restaurant…',['hier soir','la semaine dernière','ce midi'],0],
+      ['mcq','Comme entrée, elle a pris…',['une salade niçoise','une soupe de poisson','des pâtes'],1],
+      ['mcq','Ils ont pris un dessert ?',['Oui, une tarte','Non','Oui, une crème brûlée'],1]] },
+ ce: { doc:{ look:'paper', kind:'Carte du restaurant', title:'Brasserie du Marché – Menu du midi',
+  img:{q:'french bistro menu chalkboard', cap:''},
+  text:`Menu à 16 € (entrée + plat ou plat + dessert)
+Menu à 20 € (entrée + plat + dessert)
+
+ENTRÉES : soupe de légumes · œuf mayonnaise · salade de chèvre chaud
+PLATS : steak frites · poisson du jour et riz · lasagnes végétariennes
+DESSERTS : tarte aux pommes · mousse au chocolat · fromage blanc
+
+Boissons non comprises. Carafe d’eau gratuite.
+Menu servi du lundi au vendredi, de 12 h à 14 h 30.` },
+  items:[['mcq','Avec une entrée, un plat et un dessert, on paie…',['16 €','20 €','24 €'],1],
+         ['mcq','Pour une personne végétarienne, il y a…',['le steak frites','les lasagnes végétariennes','le poisson du jour'],1],
+         ['vf','Les boissons sont dans le prix du menu.',false,'Boissons non comprises'],
+         ['vf','L’eau en carafe est gratuite.',true,'Carafe d’eau gratuite'],
+         ['mcq','On peut prendre ce menu…',['le samedi midi','le mardi à 13 h','le soir'],1]] }
+},
+'a1-20': {
+ lesson: { look:'msg', author:'Bảo Ngọc', site:'Mes voyages', date:'Lundi à 20:30', likes:64, comments:12,
+  img:{q:'mont saint michel', cap:''},
+  text:`Le week-end dernier, **je suis allée** au Mont-Saint-Michel avec ma sœur ! 🏰
+
+**Nous sommes parties** de Paris à sept heures, en train et en bus. **Nous sommes arrivées** à onze heures.
+
+**Nous sommes montées** jusqu’à l’abbaye : il y a beaucoup de marches ! Ma sœur **est tombée** dans l’escalier, mais ça va 😅
+
+**Nous sommes restées** jusqu’au soir pour voir __la mer|biển__ monter. **Nous sommes rentrées** à minuit.
+
+**C’était** __génial|tuyệt vời__ !`,
+  qs:[['mcq','Bảo Ngọc est partie avec…',['sa mère','sa sœur','une amie'],1],
+      ['mcq','Elles sont arrivées à…',['7 h','11 h','minuit'],1],
+      ['mcq','Qui est tombé dans l’escalier ?',['Bảo Ngọc','sa sœur','un touriste'],1]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Fête', title:'Le Têt à Paris : une fête pour tous', author:'Sarah Dumas', date:'16 février',
+  img:{q:'lunar new year parade dragon dance', cap:'La danse du dragon dans le 13e arrondissement.'},
+  text:`Dimanche, des milliers de personnes sont venues dans le 13e arrondissement pour fêter le Nouvel An lunaire.
+
+Le défilé est parti de la place d’Italie à 14 heures. Les danseurs du dragon sont passés dans les rues pendant trois heures.
+
+Des familles vietnamiennes, chinoises et françaises sont restées toute l’après-midi. Les enfants ont reçu des enveloppes rouges.
+
+« C’était magnifique ! Je suis venue avec mes petits-enfants », raconte Hélène, 72 ans.` },
+  items:[['mcq','La fête a eu lieu…',['samedi','dimanche','lundi'],1],
+         ['mcq','Le défilé est parti de…',['la place d’Italie','la tour Eiffel','la gare de Lyon'],0],
+         ['vf','Le défilé a duré trois heures.',true,'pendant trois heures'],
+         ['vf','Seulement des familles vietnamiennes sont venues.',false,'Des familles vietnamiennes, chinoises et françaises'],
+         ['mcq','Hélène est venue avec…',['ses enfants','ses petits-enfants','ses amis'],1]] }
+}
+});
+Object.assign(READ, {
+'a1-21': {
+ lesson: { look:'mail', from:'Thibault Morin', to:'Madame Royer (professeure)', title:'Absence au cours de jeudi', date:'Jeudi 7 novembre, 7 h 10',
+  img:{q:'sick man bed thermometer', cap:''},
+  text:`Bonjour Madame,
+
+Je suis désolé, mais je ne peux pas venir au cours aujourd’hui. Je suis __malade|bị ốm__ : **j’ai mal à la** __gorge|họng__ et **à la** __tête|đầu__, et **j’ai de la** __fièvre|sốt__.
+
+Le __médecin|bác sĩ__ dit que c’est __la grippe|bệnh cúm__. **Je dois** rester à la maison trois jours. **Il faut** aussi boire beaucoup d’eau et dormir.
+
+Est-ce que je peux avoir les exercices par e-mail ?
+
+Merci et bonne journée,
+Thibault`,
+  qs:[['mcq','Thibault a mal…',['au dos et au ventre','à la gorge et à la tête','aux dents'],1],
+      ['mcq','Selon le médecin, Thibault a…',['un rhume','la grippe','une allergie'],1],
+      ['mcq','Thibault doit rester à la maison…',['un jour','trois jours','une semaine'],1]] },
+ ce: { doc:{ look:'ad', kind:'Affiche – Pharmacie du Centre', title:'L’hiver arrive : protégez-vous !',
+  img:{q:'pharmacy shelves medicine', cap:''},
+  text:`Lavez-vous les mains souvent.
+Buvez au moins 1,5 litre d’eau par jour.
+Dormez 7 ou 8 heures par nuit.
+Ne prenez pas d’antibiotiques sans ordonnance.
+
+Vous toussez depuis plus d’une semaine ? Vous avez de la fièvre plus de trois jours ? Allez chez le médecin.
+
+Vaccination contre la grippe : à la pharmacie, du lundi au samedi, sans rendez-vous.` },
+  items:[['mcq','Il faut boire combien d’eau par jour ?',['Au moins 1,5 litre','1 verre','3 litres'],0],
+         ['vf','On peut prendre des antibiotiques sans ordonnance.',false,'Ne prenez pas d’antibiotiques sans ordonnance'],
+         ['mcq','On va chez le médecin si on tousse depuis…',['un jour','plus d’une semaine','une heure'],1],
+         ['vf','Pour le vaccin, il faut prendre rendez-vous.',false,'sans rendez-vous'],
+         ['mcq','La vaccination est possible…',['le dimanche','du lundi au samedi','seulement le lundi'],1]] }
+},
+'a1-22': {
+ lesson: { look:'msg', author:'Lan Vũ', site:'Mes objectifs 2027 ✨', date:'31 décembre à 23:15', likes:102, comments:28,
+  img:{q:'new year goals notebook', cap:''},
+  text:`Mes projets pour __l’année prochaine|năm sau__ :
+
+1. **Je vais passer** le DELF A2 en juin. **J’espère** __réussir|thi đỗ__ ! 📚
+2. **Dans trois mois**, **je vais** __déménager|chuyển nhà__ à Đà Nẵng, **pour** être près de la mer.
+3. **Je voudrais** apprendre à nager.
+4. Un jour, **je rêve de** __créer une entreprise|thành lập công ty__ de tourisme, **parce que** j’adore les voyages.
+
+Et vous, **qu’est-ce que vous allez faire** en 2027 ?`,
+  qs:[['mcq','Quand Lan va passer le DELF A2 ?',['En janvier','En juin','Dans trois mois'],1],
+      ['mcq','Pourquoi elle va déménager à Đà Nẵng ?',['Pour son travail','Pour être près de la mer','Pour ses études'],1],
+      ['mcq','Un jour, Lan rêve de…',['créer une entreprise de tourisme','devenir professeur','acheter une maison'],0]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Jeunes', title:'Leurs rêves pour l’avenir', author:'Léo Fontaine', date:'5 septembre',
+  img:{q:'young people graduation celebration', cap:'Des lycéens de Grenoble.'},
+  text:`Nous avons demandé à trois jeunes de Grenoble : « Et demain ? »
+
+Yanis, 17 ans : « L’année prochaine, je vais passer le bac. Après, je vais faire des études d’informatique à Lyon. »
+
+Camille, 18 ans : « Je voudrais être vétérinaire parce que j’adore les animaux. Mais les études sont longues : sept ans ! »
+
+Ahmed, 16 ans : « Je ne sais pas encore. Je rêve de voyager en Asie avant de choisir un métier. »` },
+  items:[['mcq','Yanis va faire des études…',['d’informatique','de médecine','de tourisme'],0],
+         ['vf','Camille veut être vétérinaire.',true,'Je voudrais être vétérinaire'],
+         ['mcq','Les études de vétérinaire durent…',['trois ans','cinq ans','sept ans'],2],
+         ['vf','Ahmed sait déjà quel métier il veut faire.',false,'Je ne sais pas encore'],
+         ['mcq','Ahmed rêve de voyager…',['en Afrique','en Asie','en Amérique'],1]] }
+},
+'a1-23': {
+ lesson: { look:'mail', from:'Hôtel Les Mouettes – Biarritz', to:'Monsieur Hoàng', title:'Confirmation de réservation', date:'Mardi 2 juillet',
+  img:{q:'biarritz beach hotel', cap:'La plage de Biarritz, à 200 mètres de l’hôtel.'},
+  text:`Bonjour Monsieur,
+
+Merci pour votre réservation. **Nous la confirmons** :
+– __une chambre double|phòng đôi__ avec vue sur la mer
+– du vendredi 12 au lundi 15 juillet (trois __nuits|đêm__)
+– __petit-déjeuner compris|đã gồm bữa sáng__
+
+**Quel** temps fait-il en juillet ? En général, __il fait beau|trời đẹp__ et __chaud|nóng__ : 26 __degrés|độ__. Mais **il y a** parfois __du vent|gió__ le soir : prenez une veste !
+
+__La réception|quầy lễ tân__ est ouverte 24 h sur 24. Vous pouvez y laisser votre __valise|va li__.
+
+À bientôt à Biarritz !`,
+  qs:[['mcq','Monsieur Hoàng a réservé…',['une chambre simple','une chambre double','un camping'],1],
+      ['mcq','Il reste à l’hôtel combien de nuits ?',['deux','trois','quatre'],1],
+      ['mcq','Le soir, il faut prendre une veste parce qu’…',['il pleut','il fait froid','il y a du vent'],2]] },
+ ce: { doc:{ look:'paper', kind:'Météo du week-end – Journal local', title:'Quel temps pour samedi et dimanche ?',
+  img:{q:'weather clouds sun mountains france', cap:''},
+  text:`Samedi, dans le nord de la France, il pleut toute la journée. Il fait 12 degrés à Lille et à Paris.
+
+Dans le sud, il fait beau et chaud : 28 degrés à Marseille et à Nice. Parfait pour la plage !
+
+À la montagne, dans les Alpes, il y a des nuages et il neige un peu au-dessus de 2 000 mètres.
+
+Dimanche, le soleil revient partout, mais attention : il y a beaucoup de vent en Bretagne.` },
+  items:[['mcq','Samedi, à Paris, il fait…',['12 degrés','28 degrés','20 degrés'],0],
+         ['mcq','Samedi, pour aller à la plage, on va…',['à Lille','à Nice','en Bretagne'],1],
+         ['vf','Il neige dans les Alpes samedi.',true,'il neige un peu au-dessus de 2 000 mètres'],
+         ['vf','Dimanche, il pleut dans toute la France.',false,'Dimanche, le soleil revient partout'],
+         ['mcq','Dimanche, en Bretagne, il y a…',['de la neige','du vent','un orage'],1]] }
+},
+'a1-24': {
+ lesson: { look:'paper', kind:'Biographie – Site d’un professeur', title:'Mon parcours',
+  img:{q:'university graduation cap gown', cap:''},
+  text:`Je m’appelle Đức. **J’ai obtenu** mon __baccalauréat|bằng tú tài__ à Hải Phòng **il y a** dix ans.
+
+Ensuite, **j’ai fait** une __licence|bằng cử nhân__ de français à l’université de Hanoï **pendant** quatre ans. Ma __matière|môn học__ préférée ? La littérature !
+
+**J’ai eu** une __bourse|học bổng__ et **je suis parti** en France pour un __master|thạc sĩ__ à Lyon. **J’ai fait** un __stage|kỳ thực tập__ dans une école.
+
+**J’enseigne** le français **depuis** cinq ans. J’adore mon métier !`,
+  qs:[['mcq','Đức a eu son bac…',['il y a cinq ans','il y a dix ans','il y a quatre ans'],1],
+      ['mcq','Sa licence a duré…',['deux ans','quatre ans','cinq ans'],1],
+      ['mcq','Depuis combien de temps il enseigne ?',['Un an','Quatre ans','Cinq ans'],2]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Éducation', title:'Étudier en France : le choix de 400 000 étrangers', author:'Julie Arnaud', date:'10 octobre',
+  img:{q:'students campus france', cap:'Des étudiants sur un campus.'},
+  text:`Chaque année, environ 400 000 étudiants étrangers viennent faire leurs études en France.
+
+Linh, 22 ans, est arrivée à Toulouse il y a deux ans. Elle prépare un master d’aéronautique. « Au début, c’était difficile : les cours sont en français et je parlais mal. Mais j’ai pris des cours de langue pendant six mois. »
+
+Aujourd’hui, Linh fait un stage chez un constructeur d’avions. « Après mon master, je voudrais rester en France deux ou trois ans. »` },
+  items:[['mcq','Linh est à Toulouse depuis…',['six mois','deux ans','trois ans'],1],
+         ['mcq','Linh étudie…',['l’aéronautique','la médecine','le français'],0],
+         ['vf','Au début, Linh parlait très bien français.',false,'je parlais mal'],
+         ['vf','Linh a pris des cours de langue pendant six mois.',true,'j’ai pris des cours de langue pendant six mois'],
+         ['mcq','Après le master, Linh voudrait…',['rentrer au Viêt Nam','rester en France quelques années','partir aux États-Unis'],1]] }
+},
+'a1-25': {
+ lesson: { look:'ad', kind:'Offre d’emploi', title:'Café Lumière recrute !',
+  img:{q:'barista coffee shop', cap:''},
+  text:`Poste : serveur / serveuse
+__À temps partiel|bán thời gian__ : 20 heures par semaine
+__Horaires|giờ làm__ : le week-end et le mercredi après-midi
+__Salaire|lương__ : 12 € de l’heure
+
+Profil : Vous **savez** parler anglais ? Vous **connaissez** bien le quartier ? Vous êtes souriant(e) et dynamique ?
+
+__Expérience|kinh nghiệm__ : pas nécessaire.
+**Avez-vous** des questions ? Envoyez votre __CV|sơ yếu lý lịch__ à : emploi@cafelumiere.fr`,
+  qs:[['mcq','Le poste est…',['à temps plein','à temps partiel','un stage'],1],
+      ['mcq','Il faut travailler…',['du lundi au vendredi','le week-end et le mercredi après-midi','la nuit'],1],
+      ['mcq','Il faut avoir de l’expérience ?',['Oui, deux ans','Non','Oui, un an'],1]] },
+ ce: { doc:{ look:'mail', from:'Agence Voyages Soleil – Ressources humaines', to:'Mademoiselle Trần Mai', title:'Votre entretien d’embauche', date:'Mercredi 15 avril',
+  img:{q:'job interview office handshake', cap:''},
+  text:`Mademoiselle,
+
+Nous avons bien reçu votre CV et votre lettre de motivation pour le poste d’agent de voyages. Merci !
+
+Nous vous invitons à un entretien le lundi 20 avril, à 10 heures, dans nos bureaux : 25, avenue Jean-Jaurès, 2e étage.
+
+L’entretien dure 45 minutes. Il se passe en français et en anglais. Apportez une copie de votre diplôme.
+
+Le poste est un CDI à temps plein, du lundi au vendredi.
+
+Cordialement,
+Marie Lenoir, responsable des ressources humaines` },
+  items:[['mcq','Mai a envoyé…',['son CV et une lettre de motivation','seulement son diplôme','une photo'],0],
+         ['mcq','L’entretien est…',['le lundi 20 avril à 10 h','le mercredi 15 avril','le vendredi à 14 h'],0],
+         ['vf','L’entretien se passe seulement en français.',false,'Il se passe en français et en anglais'],
+         ['vf','Il faut apporter une copie du diplôme.',true,'Apportez une copie de votre diplôme'],
+         ['mcq','Le contrat est…',['un CDD','un CDI à temps plein','un stage'],1]] }
+},
+'a1-26': {
+ lesson: { look:'ad', kind:'Annonce de location', title:'À louer : T2 lumineux – Montpellier centre',
+  img:{q:'bright apartment living room balcony', cap:''},
+  text:`45 __m²|mét vuông__ au **quatrième étage** avec __ascenseur|thang máy__.
+
+Il y a un grand __salon|phòng khách__, une __chambre|phòng ngủ__, une petite __cuisine|nhà bếp__ équipée et une __salle de bains|phòng tắm__ avec douche.
+
+L’appartement est **plus grand que** l’ancien studio du propriétaire et **moins cher que** les appartements du quartier. Il est __meublé|có sẵn nội thất__ : un lit, un canapé et une armoire.
+
+__Loyer|tiền thuê__ : 650 € + 50 € de __charges|phí dịch vụ__. Libre le 1er septembre.`,
+  qs:[['mcq','L’appartement est au…',['rez-de-chaussée','deuxième étage','quatrième étage'],2],
+      ['mcq','Combien de chambres il y a ?',['Une','Deux','Trois'],0],
+      ['mcq','Avec les charges, on paie…',['650 €','700 €','600 €'],1]] },
+ ce: { doc:{ look:'msg', author:'Paul Renaud', site:'Colocation Toulouse', date:'Hier à 19:48', likes:22, comments:17,
+  img:{q:'shared apartment kitchen friends', cap:''},
+  text:`🏡 Chambre libre dans notre colocation !
+
+Nous sommes trois : Clara (infirmière), Ben (étudiant) et moi (graphiste). Notre maison a quatre chambres, deux salles de bains et un petit jardin.
+
+La chambre libre est au premier étage. Elle fait 14 m², avec un lit, un bureau et une grande armoire.
+
+Le loyer est de 420 € par mois, charges comprises (eau, électricité, Internet).
+
+La maison est à 10 minutes à pied du métro. On cherche une personne calme et sympa. Visites le samedi !` },
+  items:[['mcq','Combien de personnes habitent dans la maison maintenant ?',['Deux','Trois','Quatre'],1],
+         ['mcq','La chambre libre fait…',['10 m²','14 m²','40 m²'],1],
+         ['vf','Internet est compris dans le loyer.',true,'charges comprises (eau, électricité, Internet)'],
+         ['vf','La maison est loin du métro.',false,'à 10 minutes à pied du métro'],
+         ['mcq','On peut visiter…',['le samedi','le dimanche','tous les soirs'],0]] }
+},
+'a1-27': {
+ lesson: { look:'mail', from:'Thanh', to:'Chloé', title:'Mon premier mois à Lyon !', date:'Samedi 30 septembre',
+  img:{q:'lyon city view river', cap:'Lyon, vue de Fourvière.'},
+  text:`Coucou Chloé !
+
+Ça y est, **j’habite à** Lyon **depuis** un mois ! **J’ai** un petit studio **près de** la gare Part-Dieu.
+
+**Je me lève** à 7 h et **je vais** à l’école de langues **en** tram. **J’ai** cours **de** 9 h **à** midi.
+
+Le week-end dernier, **je suis allée** au marché et **j’ai acheté** **du** fromage et **des** fruits. **Il fait** encore beau, c’est génial !
+
+Le mois prochain, **je vais visiter** Annecy. **Tu veux** venir avec moi ?
+
+Bisous,
+Thanh`,
+  qs:[['mcq','Thanh habite à Lyon depuis…',['une semaine','un mois','un an'],1],
+      ['mcq','Elle va à l’école…',['à pied','en tram','en bus'],1],
+      ['mcq','Le mois prochain, elle va visiter…',['Annecy','Paris','Marseille'],0]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Ma ville', title:'Strasbourg, la ville du vélo', author:'Nina Weber', date:'14 mai',
+  img:{q:'strasbourg bicycles canal', cap:'Des vélos dans le quartier de la Petite France.'},
+  text:`À Strasbourg, il y a plus de 600 kilomètres de pistes cyclables. Beaucoup d’habitants vont au travail à vélo.
+
+Marie, 41 ans, est médecin. Elle habite à 5 km de l’hôpital. « Avant, je prenais la voiture. Depuis deux ans, je fais le trajet à vélo : c’est plus rapide et moins cher ! »
+
+La ville propose des vélos en location pour 5 € par jour. Le dimanche, il y a aussi des balades gratuites avec un guide.
+
+L’année prochaine, la ville va construire 50 kilomètres de nouvelles pistes.` },
+  items:[['mcq','À Strasbourg, il y a plus de…',['60 km de pistes cyclables','600 km de pistes cyclables','6 000 km de pistes cyclables'],1],
+         ['mcq','Marie est…',['médecin','infirmière','professeure'],0],
+         ['vf','Marie va au travail à vélo depuis deux ans.',true,'Depuis deux ans, je fais le trajet à vélo'],
+         ['vf','La location de vélo coûte 5 € par heure.',false,'pour 5 € par jour'],
+         ['mcq','L’année prochaine, la ville va…',['fermer les pistes','construire de nouvelles pistes','vendre des vélos'],1]] }
+},
+'a1-29': {
+ lesson: { look:'paper', kind:'Panneaux et affichettes', title:'Dans la gare de Nantes',
+  img:{q:'train station departure board france', cap:''},
+  text:`__QUAI|sân ga__ 3 – TGV pour Paris : départ 14 h 12 – **EN RETARD** (20 minutes)
+
+TOILETTES : 0,50 € – **GRATUIT** pour les enfants
+
+CONSIGNE À BAGAGES : **HORS SERVICE**
+
+GUICHETS : ouverts de 6 h à 21 h, **SAUF** le dimanche
+
+SALLE D’ATTENTE : **INTERDIT DE FUMER**
+
+TRAIN POUR SAINT-NAZAIRE : **ANNULÉ**. Prenez le bus, devant la sortie nord.`,
+  qs:[['mcq','Le TGV pour Paris part…',['à 14 h 12','avec 20 minutes de retard','du quai 2'],1],
+      ['mcq','On peut laisser ses valises à la consigne ?',['Oui','Non, elle ne marche pas','Oui, le dimanche'],1],
+      ['mcq','Pour aller à Saint-Nazaire, il faut…',['prendre le TGV','attendre le prochain train','prendre le bus'],2]] },
+ ce: { doc:{ look:'ad', kind:'Affiche – Piscine municipale', title:'Piscine des Bords de Loire',
+  img:{q:'public swimming pool', cap:''},
+  text:`HORAIRES : du lundi au vendredi, 7 h – 20 h. Samedi et dimanche : 9 h – 18 h. Fermée les jours fériés.
+
+TARIFS : adulte 4 € · étudiant 2,50 € · enfant de moins de 6 ans : gratuit.
+
+Bonnet de bain obligatoire. Short interdit.
+
+Cours de natation pour adultes : mardi et jeudi à 19 h. Inscription obligatoire à l’accueil.
+
+Attention : bassin extérieur fermé pour travaux jusqu’au 30 juin.` },
+  items:[['mcq','Le samedi, la piscine ferme à…',['18 h','20 h','19 h'],0],
+         ['mcq','Un étudiant paie…',['4 €','2,50 €','rien'],1],
+         ['vf','On peut nager en short.',false,'Short interdit'],
+         ['vf','Il faut s’inscrire pour les cours de natation.',true,'Inscription obligatoire à l’accueil'],
+         ['mcq','Le bassin extérieur est fermé…',['le dimanche','jusqu’au 30 juin','tout l’été'],1]] }
+}
+});
+Object.assign(READ, {
+'a2-02': {
+ lesson: { look:'paper', kind:'Livret d’accueil – Résidence universitaire', title:'Bienvenue à la résidence Jean-Monnet !',
+  img:{q:'student dorm room desk', cap:'Une chambre individuelle de la résidence.'},
+  text:`Vous êtes un __nouvel arrivant|người mới đến__ ? Voici quelques informations utiles.
+
+Votre chambre se trouve dans le bâtiment **où** il y a la boîte aux lettres verte. La __cuisine commune|bếp chung__, **que** vous partagez avec dix étudiants, est au rez-de-chaussée.
+
+La __laverie|phòng giặt__ est ouverte de 8 h à 22 h. Votre __tuteur|người hướng dẫn__, **qui** est un étudiant de master, vous aide pendant le premier mois.
+
+Le __resto U|căng tin đại học__ **où** les étudiants déjeunent est à 200 mètres. Le __règlement|nội quy__ **que** vous avez signé interdit le bruit après 23 h.
+
+Bonne installation !`,
+  qs:[['mcq','La cuisine commune est partagée par…',['deux étudiants','dix étudiants','tous les étudiants du campus'],1],
+      ['mcq','Le tuteur est…',['un professeur','un étudiant de master','le directeur'],1],
+      ['mcq','Selon le règlement, après 23 h, il ne faut pas…',['faire du bruit','utiliser la laverie','sortir'],0]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Vie étudiante', title:'Le parrainage, une bonne idée pour les étudiants étrangers', author:'Hélène Caron', date:'22 septembre', lead:'À l’université de Rennes, chaque étudiant étranger qui arrive peut avoir un « parrain » ou une « marraine » français.',
+  img:{q:'students talking campus lawn', cap:'Lucas et Aiko, parrain et filleule.'},
+  text:`Le programme existe depuis cinq ans. Le principe est simple : un étudiant français qui connaît bien la ville aide un étudiant étranger pendant son premier semestre.
+
+Aiko, une Japonaise qui étudie l’histoire de l’art, est arrivée en septembre. « Mon parrain, Lucas, m’a montré la BU, le resto U et le bureau des relations internationales où j’ai fait mes papiers. Sans lui, j’étais perdue ! »
+
+Pour Lucas, c’est aussi une expérience positive : « Aiko m’apprend des mots japonais et je prépare un séjour à Tokyo. »
+
+L’an dernier, 320 étudiants ont participé. L’université cherche encore des parrains : il suffit de s’inscrire au bureau des relations internationales avant le 15 octobre.` },
+  items:[['mcq','Le programme de parrainage existe depuis…',['un an','cinq ans','dix ans'],1],
+         ['mcq','Le parrain aide l’étudiant étranger pendant…',['une semaine','son premier semestre','toutes ses études'],1],
+         ['vf','Aiko étudie l’histoire de l’art.',true,'une Japonaise qui étudie l’histoire de l’art'],
+         ['vf','Aiko a fait ses papiers à la BU.',false,'le bureau des relations internationales où j’ai fait mes papiers'],
+         ['mcq','Grâce à Aiko, Lucas…',['apprend des mots japonais','trouve un travail','apprend à cuisiner'],0],
+         ['mcq','Pour devenir parrain, il faut s’inscrire…',['avant le 15 octobre','en septembre seulement','sur le site de la ville'],0]] }
+},
+'a2-03': {
+ lesson: { look:'msg', author:'Quang Huy', site:'Promo Master Commerce 2026', date:'Aujourd’hui à 18:00', likes:57, comments:23,
+  img:{q:'graduation ceremony diploma', cap:'La remise des diplômes 🎓'},
+  text:`Ça y est, on a notre diplôme ! 🎓 Et maintenant ?
+
+En septembre, **je ferai** une __année de césure|năm nghỉ giữa chừng__ : **je partirai** six mois en Australie. **Je travaillerai** dans une ferme et **j’améliorerai** mon anglais.
+
+**Dès que je reviendrai**, **je postulerai** à des __CDI|hợp đồng vô thời hạn__ dans le marketing. **Dans deux ans**, **je serai** chef de projet, j’espère !
+
+Et vous, les potes, qu’est-ce que **vous ferez** **l’année prochaine** ?`,
+  qs:[['mcq','En septembre, Quang Huy…',['commencera un CDI','partira en Australie','fera un master'],1],
+      ['mcq','En Australie, il…',['travaillera dans une ferme','étudiera à l’université','sera chef de projet'],0],
+      ['mcq','Quand il reviendra, il cherchera un travail dans…',['le tourisme','l’agriculture','le marketing'],2]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Emploi', title:'Jeunes diplômés : l’année de césure séduit de plus en plus', author:'Romain Gilles', date:'2 juillet', lead:'Après le diplôme, de nombreux jeunes Français choisissent de faire une pause avant leur premier emploi.',
+  img:{q:'young backpacker traveling', cap:'Partir un an avant de travailler : un choix de plus en plus fréquent.'},
+  text:`Selon une enquête récente, un jeune diplômé sur cinq fera une année de césure. Les raisons sont variées : voyager, faire du volontariat, apprendre une langue ou simplement réfléchir à son avenir.
+
+Pauline, 24 ans, vient de finir son master de droit. « En octobre, je partirai au Sénégal pour un volontariat dans une école. Quand je rentrerai, je saurai mieux ce que je veux faire. »
+
+Les entreprises ont-elles peur de ces pauses ? Pas vraiment. « Un candidat qui a vécu à l’étranger sera souvent plus autonome », explique une responsable du recrutement.
+
+Attention cependant : une année de césure coûte cher. Il faut économiser avant de partir ou trouver un programme qui paie le logement.` },
+  items:[['mcq','Selon l’enquête, combien de jeunes diplômés feront une année de césure ?',['un sur deux','un sur cinq','un sur dix'],1],
+         ['mcq','Pauline a étudié…',['le commerce','le droit','la médecine'],1],
+         ['vf','Pauline partira en Australie.',false,'je partirai au Sénégal'],
+         ['vf','Les entreprises pensent que ces candidats sont souvent plus autonomes.',true,'Un candidat qui a vécu à l’étranger sera souvent plus autonome'],
+         ['mcq','Quel est l’inconvénient de l’année de césure ?',['Elle coûte cher','Elle est interdite','Elle dure trop longtemps'],0],
+         ['mcq','Selon l’article, avant de partir, il faut…',['économiser','trouver un CDI','passer un examen'],0]] }
+},
+'a2-04': {
+ lesson: { look:'mail', from:'Nguyễn Thảo', to:'Madame Girard', title:'Demande de délai pour le dossier de sociologie', date:'Lundi 18 novembre',
+  img:{q:'student writing email laptop', cap:''},
+  text:`__Chère Madame Girard|Kính gửi cô Girard__,
+
+**Je me permets de vous écrire au sujet du** dossier de sociologie à rendre vendredi.
+
+J’ai été malade toute la semaine dernière et je n’ai pas pu aller à la bibliothèque. Je joins __un certificat médical|giấy chứng nhận của bác sĩ__.
+
+**Serait-il possible d’obtenir** __un délai supplémentaire|thêm thời gian__ d’une semaine ? Je pourrais rendre le dossier le vendredi 29 novembre.
+
+**Je vous remercie par avance** de votre compréhension.
+
+**Bien cordialement,**
+Nguyễn Thảo, L2 Sociologie, groupe B`,
+  qs:[['mcq','Thảo écrit pour…',['demander un délai','annuler un cours','demander une note'],0],
+      ['mcq','Pourquoi Thảo n’a pas fini son dossier ?',['Elle a été malade','Elle était en voyage','Elle a perdu son ordinateur'],0],
+      ['mcq','Avec son e-mail, Thảo envoie…',['son dossier','un certificat médical','une photo'],1]] },
+ ce: { doc:{ look:'mail', from:'Secrétariat – Département de langues', to:'Étudiants de L1', title:'Changement de salle et rattrapage', date:'Mercredi 6 mars',
+  img:{q:'university lecture hall empty', cap:''},
+  text:`Madame, Monsieur,
+
+Nous vous informons que le cours de phonétique du professeur Lemaire n’aura pas lieu le jeudi 7 mars, en raison d’une réunion de l’équipe pédagogique.
+
+Ce cours sera rattrapé le samedi 16 mars, de 9 h à 11 h, en salle 204 (bâtiment C). La présence est obligatoire. Les étudiants qui travaillent le samedi doivent envoyer un justificatif au secrétariat avant le 12 mars.
+
+Par ailleurs, à partir du 11 mars, les cours de grammaire auront lieu dans l’amphi B et non plus en salle 105, qui est en travaux.
+
+Pour toute question, le secrétariat est ouvert du lundi au vendredi, de 9 h à 12 h.
+
+Cordialement,
+Le secrétariat` },
+  items:[['mcq','Pourquoi le cours du 7 mars est-il annulé ?',['Le professeur est malade','Il y a une réunion de l’équipe pédagogique','La salle est en travaux'],1],
+         ['mcq','Le cours sera rattrapé…',['le samedi 16 mars','le jeudi 14 mars','le lundi 11 mars'],0],
+         ['vf','La présence au cours de rattrapage est facultative.',false,'La présence est obligatoire'],
+         ['mcq','Un étudiant qui travaille le samedi doit…',['envoyer un justificatif','changer de groupe','téléphoner au professeur'],0],
+         ['vf','À partir du 11 mars, les cours de grammaire ont lieu dans l’amphi B.',true,'les cours de grammaire auront lieu dans l’amphi B'],
+         ['mcq','Le secrétariat est ouvert…',['le matin en semaine','tous les après-midi','le samedi'],0]] }
+},
+'a2-05': {
+ lesson: { look:'paper', kind:'Conte vietnamien raconté en français', title:'Sơn Tinh et Thủy Tinh',
+  img:{q:'misty mountains river vietnam', cap:'Les montagnes du nord du Viêt Nam.'},
+  text:`__Il était une fois|Ngày xửa ngày xưa__ un __roi|vua__ qui **avait** une fille très belle, la princesse Mị Nương. Le roi **cherchait** un mari pour elle.
+
+Deux hommes **voulaient** __épouser|cưới__ la princesse. Le premier, Sơn Tinh, **était** le génie de la montagne. Il **était** calme et __puissant|hùng mạnh__. Le second, Thủy Tinh, **vivait** dans la mer. Il **commandait** __la pluie|mưa__ et le vent.
+
+Le roi **ne savait pas** qui choisir. Alors il a dit : « Celui qui apportera les cadeaux le premier épousera ma fille. »
+
+C’est pourquoi, chaque année, quand Thủy Tinh se met en colère, __les eaux montent|nước dâng lên__…`,
+  qs:[['mcq','Le roi cherchait…',['un trésor','un mari pour sa fille','un nouveau palais'],1],
+      ['mcq','Sơn Tinh était le génie…',['de la mer','de la montagne','du vent'],1],
+      ['mcq','Thủy Tinh commandait…',['la pluie et le vent','les animaux','le soleil'],0]] },
+ ce: { doc:{ look:'paper', kind:'Légende française', title:'La légende de la fée Mélusine',
+  img:{q:'old castle france forest', cap:'Le château de Lusignan, dans l’ouest de la France (illustration).'},
+  text:`Au Moyen Âge, dans la forêt du Poitou, vivait une jeune femme mystérieuse qui s’appelait Mélusine. Elle était très belle et très intelligente. Personne ne savait d’où elle venait.
+
+Un jour, un jeune seigneur, Raymondin, l’a rencontrée près d’une fontaine. Il est tombé amoureux d’elle et il a voulu l’épouser. Mélusine a accepté, mais à une condition : le samedi, Raymondin ne devait jamais la regarder.
+
+Pendant des années, le couple était heureux. Mélusine construisait des châteaux et des villes en une seule nuit. Ils avaient dix enfants.
+
+Mais un samedi, Raymondin, très curieux, a ouvert la porte de la chambre… Il a vu que sa femme avait une queue de serpent ! Mélusine s’est transformée en dragon et elle s’est envolée par la fenêtre. Elle n’est jamais revenue.` },
+  items:[['mcq','Où vivait Mélusine ?',['Dans une forêt','Au bord de la mer','À Paris'],0],
+         ['mcq','Raymondin a rencontré Mélusine…',['dans un château','près d’une fontaine','au marché'],1],
+         ['vf','Le samedi, Raymondin ne devait pas regarder sa femme.',true,'le samedi, Raymondin ne devait jamais la regarder'],
+         ['vf','Mélusine et Raymondin n’avaient pas d’enfants.',false,'Ils avaient dix enfants'],
+         ['mcq','Que faisait Mélusine en une seule nuit ?',['Elle construisait des châteaux et des villes','Elle cuisinait pour tout le village','Elle allait à la mer'],0],
+         ['mcq','À la fin, Mélusine…',['épouse un autre homme','part et ne revient jamais','devient reine'],1]] }
+},
+'a2-06': {
+ lesson: { look:'news', site:'ami Actu', kind:'Fait divers', title:'Un singe s’échappe du zoo et vole des bananes au marché', author:'Damien Royer', date:'11 août',
+  img:{q:'monkey eating banana', cap:'Coco, le singe farceur.'},
+  text:`Samedi matin, il **faisait** beau et le marché de Mulhouse **était** plein de monde. Les marchands **vendaient** leurs fruits **quand**, **soudain**, un petit __singe|con khỉ__ **est arrivé** sur un stand !
+
+**Pendant que** la marchande **servait** une cliente, l’animal **a pris** trois __bananes|quả chuối__ et **s’est échappé** sur le toit d’un café.
+
+« Je **buvais** mon café **au moment où** il **est passé** devant moi ! » raconte un __témoin|nhân chứng__.
+
+**Tout à coup**, le __gardien|người trông coi__ du zoo **est arrivé** avec une banane à la main. Coco **est descendu** tout de suite. Tout est bien qui finit bien !`,
+  qs:[['mcq','Quel temps faisait-il ?',['Il pleuvait','Il faisait beau','Il neigeait'],1],
+      ['mcq','Le singe a pris des bananes pendant que la marchande…',['buvait un café','servait une cliente','dormait'],1],
+      ['mcq','Comment le gardien a-t-il récupéré Coco ?',['Avec une banane','Avec un filet','Avec l’aide des pompiers'],0]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Fait divers', title:'Un chien retrouve le portefeuille d’une touriste à Lyon', author:'Clara Ménard', date:'29 juin', lead:'Une histoire étonnante s’est passée mardi soir, place Bellecour.',
+  img:{q:'dog city square sitting', cap:'Rocky, un chien très malin.'},
+  text:`Mardi soir, vers 21 heures, une touriste japonaise prenait des photos sur la place Bellecour. Il y avait beaucoup de monde, car un concert gratuit avait lieu dans le centre-ville.
+
+Pendant qu’elle regardait les artistes, un jeune homme a pris son portefeuille dans son sac et a commencé à courir vers la rue de la République.
+
+Au même moment, un retraité promenait son chien, Rocky. Tout à coup, le chien a vu l’homme qui courait. Il s’est échappé et l’a poursuivi. Le voleur a eu peur : il a laissé tomber le portefeuille et il a disparu dans la foule.
+
+Rocky est revenu avec le portefeuille dans la gueule ! « Je n’en croyais pas mes yeux », a déclaré la touriste. La police cherche toujours le voleur.` },
+  items:[['mcq','Que faisait la touriste quand le vol a eu lieu ?',['Elle mangeait au restaurant','Elle regardait un concert','Elle achetait un souvenir'],1],
+         ['mcq','Pourquoi y avait-il beaucoup de monde ?',['Il y avait un concert gratuit','C’était le jour du marché','Il y avait une manifestation'],0],
+         ['vf','Le chien promenait avec une jeune femme.',false,'un retraité promenait son chien'],
+         ['vf','Le voleur a laissé tomber le portefeuille.',true,'il a laissé tomber le portefeuille'],
+         ['mcq','Qui a rapporté le portefeuille ?',['La police','Le chien','Un passant'],1],
+         ['mcq','À la fin de l’article, le voleur…',['est arrêté','est toujours recherché','rend l’argent'],1]] }
+},
+'a2-07': {
+ lesson: { look:'msg', author:'Mathilde Ray', site:'Histoires drôles du quotidien', date:'Dimanche à 12:30', likes:214, comments:47,
+  img:{q:'surprise party friends confetti', cap:''},
+  text:`La pire fête surprise de ma vie 😂
+
+Pour les 30 ans de mon frère, nous **avions tout préparé** en secret. Ma mère **avait commandé** un gâteau et mes cousins **avaient décoré** le salon.
+
+Le jour J, j’ai voulu envoyer un message au groupe : « Il arrive dans 10 min ! » Mais, __par erreur|do nhầm lẫn__, je l’ai envoyé… à mon frère ! 🙈
+
+Quand il est entré, tout le monde a crié « Surprise ! ». Lui, il **avait déjà** tout compris, mais il **a fait semblant** d’être surpris. Personne ne m’**avait prévenue** qu’il lisait tous ses messages tout de suite !`,
+  qs:[['mcq','Qui avait commandé le gâteau ?',['Mathilde','sa mère','ses cousins'],1],
+      ['mcq','Quelle erreur a fait Mathilde ?',['Elle a oublié le gâteau','Elle a envoyé le message à son frère','Elle est arrivée en retard'],1],
+      ['mcq','Le frère…',['n’avait rien compris','avait déjà compris mais a fait semblant','était fâché'],1]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Insolite', title:'Il rate son vol… et retrouve son amour d’enfance', author:'Sophie Laval', date:'14 février', lead:'Une histoire de Saint-Valentin presque incroyable à l’aéroport de Nantes.',
+  img:{q:'airport waiting area couple', cap:'L’aéroport de Nantes Atlantique.'},
+  text:`Le 2 janvier, Antoine, 34 ans, devait prendre un avion pour Montréal à 7 h 20. Il avait mis son réveil, mais la veille, il avait oublié de charger son téléphone. Résultat : il s’est réveillé à 7 heures !
+
+Quand il est arrivé à l’aéroport, l’avion était déjà parti. La compagnie lui a proposé une place dans le vol du soir.
+
+Il attendait dans un café quand une femme s’est assise à côté de lui. C’était Julie, une amie d’école qu’il n’avait pas vue depuis vingt ans ! Elle avait déménagé au Canada à l’âge de quatorze ans.
+
+Ils ont parlé pendant six heures et ils ont pris le même avion. « Si je n’avais pas raté mon vol… », sourit Antoine. Ils vont se marier en juin.` },
+  items:[['mcq','Pourquoi Antoine a-t-il raté son avion ?',['Il y avait des embouteillages','Son téléphone n’était pas chargé','Il s’était trompé de jour'],1],
+         ['mcq','La compagnie lui a proposé…',['un remboursement','une place dans le vol du soir','un hôtel'],1],
+         ['vf','Antoine et Julie s’étaient vus l’année dernière.',false,'qu’il n’avait pas vue depuis vingt ans'],
+         ['vf','Julie était partie au Canada quand elle était adolescente.',true,'Elle avait déménagé au Canada à l’âge de quatorze ans'],
+         ['mcq','Combien de temps ont-ils parlé ?',['Une heure','Six heures','Toute la nuit'],1],
+         ['mcq','Que va-t-il se passer en juin ?',['Ils vont se marier','Antoine va rentrer en France','Julie va changer de travail'],0]] }
+},
+'a2-08': {
+ lesson: { look:'news', site:'ami Actu', kind:'Fait divers', title:'Bloqué dans l’ascenseur, il passe la nuit au musée', author:'Nicolas Perrin', date:'5 mars', lead:'Un agent d’entretien est resté coincé douze heures au musée des Beaux-Arts.',
+  img:{q:'museum gallery night', cap:'Le musée des Beaux-Arts, la nuit.'},
+  text:`**D’abord**, tout était normal. Mardi soir, vers 22 heures, Karim, 45 ans, finissait son travail au musée.
+
+**Ensuite**, il a pris __l’ascenseur|thang máy__ pour descendre au parking. **À ce moment-là**, il y a eu une panne d’électricité ! L’ascenseur s’est arrêté entre deux étages. Le pire, c’est que son téléphone n’avait plus de batterie.
+
+**Heureusement**, il avait une bouteille d’eau et un sandwich. « J’ai dormi par terre », raconte-t-il.
+
+**Finalement**, à 10 heures le lendemain, une gardienne l’a entendu crier. __Selon un témoin|theo một nhân chứng__, Karim souriait en sortant.`,
+  qs:[['mcq','Karim travaille au musée comme…',['guide','agent d’entretien','directeur'],1],
+      ['mcq','Pourquoi l’ascenseur s’est-il arrêté ?',['Il y a eu une panne d’électricité','Karim a appuyé sur le mauvais bouton','Il y avait trop de monde'],0],
+      ['mcq','Qui a trouvé Karim ?',['un pompier','une gardienne','un visiteur'],1]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Fait divers', title:'Brest : un perroquet donne l’alerte et sauve une famille', author:'Yann Le Goff', date:'19 janvier', lead:'Dans la nuit de samedi à dimanche, Kiwi, un perroquet gris du Gabon, a réveillé toute la maison.',
+  img:{q:'grey parrot', cap:'Kiwi, le héros de la famille Morvan.'},
+  text:`Il était environ trois heures du matin. La famille Morvan dormait quand un petit incendie a commencé dans la cuisine, à cause d’un grille-pain resté branché.
+
+D’abord, Kiwi a sifflé très fort. Ensuite, il a crié « Maman ! Maman ! », un des seuls mots qu’il connaît. Madame Morvan s’est réveillée et a senti la fumée.
+
+À ce moment-là, elle a réveillé ses deux enfants et son mari, et toute la famille est sortie dans le jardin. Les pompiers sont arrivés dix minutes plus tard et ont éteint le feu rapidement.
+
+Heureusement, personne n’a été blessé. La cuisine est très abîmée, mais la maison est sauvée. « Sans Kiwi, je ne sais pas ce qui serait arrivé », déclare Madame Morvan. Pour le remercier, la famille lui a offert… une grande cage neuve.` },
+  items:[['mcq','À quelle heure l’incendie a-t-il commencé ?',['Vers 3 heures du matin','Vers minuit','Le dimanche après-midi'],0],
+         ['mcq','Quelle était la cause de l’incendie ?',['Une cigarette','Un grille-pain resté branché','Une bougie'],1],
+         ['vf','Le perroquet a d’abord crié « Maman ! ».',false,'D’abord, Kiwi a sifflé très fort'],
+         ['vf','La famille est sortie dans le jardin.',true,'toute la famille est sortie dans le jardin'],
+         ['mcq','Les pompiers sont arrivés…',['une heure plus tard','dix minutes plus tard','le matin'],1],
+         ['mcq','Pour remercier Kiwi, la famille lui a offert…',['des graines','une grande cage neuve','un jouet'],1]] }
+},
+'a2-09': {
+ lesson: { look:'msg', author:'Élodie Fabre', site:'Les amis des animaux – Bordeaux', date:'Jeudi à 19:20', likes:96, comments:33,
+  img:{q:'puppy golden retriever', cap:'Voici Biscuit !'},
+  text:`On vient d’adopter Biscuit, un __chiot|chó con__ de trois mois ! 🐶
+
+Le matin, mon mari **le** __promène|dắt đi dạo__ avant le travail. Le soir, c’est moi qui **le** __nourris|cho ăn__ : je **lui** donne des __croquettes|thức ăn hạt__.
+
+Les enfants l’adorent. Ils **le** __caressent|vuốt ve__ toute la journée et ils **lui** parlent comme à un bébé 😄
+
+Demain, nous **l’**emmenons chez le vétérinaire pour __le vacciner|tiêm phòng__. Je ne **l’**ai **pas encore** brossé… il déteste ça !
+
+Vous avez des conseils pour **lui** apprendre à être propre ?`,
+  qs:[['mcq','Qui promène Biscuit le matin ?',['Élodie','son mari','les enfants'],1],
+      ['mcq','Le soir, Biscuit mange…',['des croquettes','de la viande','du poisson'],0],
+      ['mcq','Demain, ils vont…',['chez le vétérinaire','au parc','à l’école'],0]] },
+ ce: { doc:{ look:'paper', kind:'Guide pratique – Refuge SPA', title:'Adopter un chat : ce qu’il faut savoir',
+  img:{q:'kitten playing home', cap:'Un chaton du refuge, prêt pour l’adoption.'},
+  text:`Vous voulez adopter un chat ? C’est une belle décision, mais un chat vit en moyenne quinze ans. Réfléchissez bien avant de venir au refuge !
+
+Avant l’arrivée de l’animal, préparez une litière, deux gamelles (une pour l’eau, une pour la nourriture) et un petit coin calme. Les premiers jours, ne le forcez pas à jouer : laissez-le découvrir la maison seul.
+
+Nourrissez-le deux fois par jour avec des croquettes adaptées à son âge. Ne lui donnez pas de lait : beaucoup de chats adultes ne le digèrent pas bien.
+
+Emmenez-le chez le vétérinaire une fois par an. Tous nos chats sont vaccinés et identifiés avant l’adoption.
+
+Prix de l’adoption : 120 € pour un chaton, 80 € pour un chat adulte. Le refuge est ouvert du mercredi au dimanche, de 14 h à 18 h.` },
+  items:[['mcq','En moyenne, un chat vit…',['cinq ans','dix ans','quinze ans'],2],
+         ['mcq','Les premiers jours, il faut…',['laisser le chat découvrir la maison seul','jouer beaucoup avec lui','le garder dans une cage'],0],
+         ['vf','On peut donner du lait à un chat adulte.',false,'Ne lui donnez pas de lait'],
+         ['mcq','Il faut emmener le chat chez le vétérinaire…',['une fois par mois','une fois par an','seulement s’il est malade'],1],
+         ['vf','Les chats du refuge sont déjà vaccinés.',true,'Tous nos chats sont vaccinés et identifiés avant l’adoption'],
+         ['mcq','Adopter un chat adulte coûte…',['80 €','120 €','gratuit'],0]] }
+},
+'a2-10': {
+ lesson: { look:'paper', kind:'Fiche du parc zoologique', title:'Les records du monde animal',
+  img:{q:'cheetah running', cap:'Le guépard, champion de vitesse.'},
+  text:`**Le plus rapide** : le __guépard|báo săn__ court à 110 km/h. Il est **plus rapide qu’**une voiture en ville !
+
+**Le plus grand** : la __girafe|hươu cao cổ__ mesure jusqu’à 5,5 mètres.
+
+**Le plus lourd** : la __baleine|cá voi__ bleue __pèse|nặng__ jusqu’à 150 __tonnes|tấn__. C’est **le plus gros** animal de la planète.
+
+L’__éléphant|con voi__ mange **plus de** nourriture **que** tous les autres animaux du parc : 150 kg par jour ! Mais il dort **moins que** nous : seulement deux heures par nuit.
+
+Et **le meilleur** nageur du parc ? C’est le pingouin, qui nage **mieux qu’**il ne marche !`,
+  qs:[['mcq','Quel animal est le plus rapide ?',['la girafe','le guépard','l’éléphant'],1],
+      ['mcq','La baleine bleue pèse jusqu’à…',['15 tonnes','150 tonnes','1 500 tonnes'],1],
+      ['mcq','L’éléphant dort…',['plus que nous','autant que nous','moins que nous'],2]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Environnement', title:'Le tigre, toujours en danger mais en progrès', author:'Marine Collet', date:'29 juillet', lead:'À l’occasion de la Journée mondiale du tigre, les scientifiques annoncent une bonne nouvelle.',
+  img:{q:'tiger forest', cap:'Un tigre du Bengale dans une réserve en Inde.'},
+  text:`Il y a cent ans, plus de 100 000 tigres vivaient dans les forêts d’Asie. Au début des années 2010, il en restait moins de 4 000. C’est l’une des espèces les plus menacées de la planète.
+
+Aujourd’hui, on compte environ 5 500 tigres sauvages. L’Inde est le pays qui en a le plus : près de trois quarts de la population mondiale. Grâce aux réserves naturelles et à la lutte contre la chasse, le nombre de tigres augmente lentement.
+
+Mais tout n’est pas réglé. La déforestation est la menace la plus grave : chaque année, les tigres ont moins d’espace pour chasser. Au Viêt Nam, au Cambodge et au Laos, il n’y a presque plus de tigres sauvages.
+
+« Le tigre a besoin de plus de forêts, pas seulement de plus de protection », explique une biologiste.` },
+  items:[['mcq','Il y a cent ans, combien de tigres vivaient en Asie ?',['Moins de 4 000','Environ 5 500','Plus de 100 000'],2],
+         ['mcq','Quel pays a le plus de tigres ?',['La Chine','L’Inde','Le Viêt Nam'],1],
+         ['vf','Le nombre de tigres diminue encore aujourd’hui.',false,'le nombre de tigres augmente lentement'],
+         ['mcq','Selon l’article, la menace la plus grave est…',['la chasse','la déforestation','les maladies'],1],
+         ['vf','Au Laos, il reste beaucoup de tigres sauvages.',false,'il n’y a presque plus de tigres sauvages'],
+         ['mcq','Selon la biologiste, le tigre a surtout besoin…',['de plus de zoos','de plus de forêts','de plus de nourriture'],1]] }
+},
+'a2-11': {
+ lesson: { look:'msg', author:'Minh Châu', site:'Randonnées au Viêt Nam', date:'Lundi à 21:05', likes:132, comments:26,
+  img:{q:'sapa rice terraces hiking', cap:'Les rizières près de Sa Pa.'},
+  text:`Week-end magique à Sa Pa ! 🌄
+
+Samedi, nous sommes allés à la __cascade|thác nước__ d’Argent. Nous **y** sommes arrivés à 8 h, avant les touristes. Nous **en** sommes revenus vers midi, morts de faim !
+
+L’après-midi, un __guide|hướng dẫn viên__ nous a emmenés dans les __rizières|ruộng bậc thang__. Il **y** travaille depuis vingt ans et il connaît chaque __sentier|đường mòn__.
+
+Dimanche, nous avons dormi sous __la tente|lều__ près du lac. Le lac ? Je n’**en** suis **pas** encore partie dans ma tête… 😍
+
+Conseil : prenez de la __crème solaire|kem chống nắng__ et un produit contre les __moustiques|muỗi__ !`,
+  qs:[['mcq','À quelle heure sont-ils arrivés à la cascade ?',['8 h','midi','10 h'],0],
+      ['mcq','Le guide travaille dans les rizières depuis…',['deux ans','dix ans','vingt ans'],2],
+      ['mcq','Dimanche, ils ont dormi…',['à l’hôtel','sous la tente','chez le guide'],1]] },
+ ce: { doc:{ look:'ad', kind:'Dépliant – Parc national des Calanques', title:'Bienvenue dans les Calanques !',
+  img:{q:'calanques marseille cliffs sea', cap:''},
+  text:`Entre Marseille et Cassis, le parc national des Calanques offre des falaises blanches et une mer turquoise. Vous y trouverez 400 km de sentiers.
+
+Pour aller à la calanque de Sugiton, prenez le bus 21 jusqu’à Luminy. Vous en avez pour environ une heure de marche.
+
+Attention : de juin à septembre, il faut réserver gratuitement en ligne pour accéder à Sugiton. Les feux de camp et le camping sont interdits dans tout le parc.
+
+Emportez au moins deux litres d’eau par personne : il n’y en a pas sur place ! Les chiens sont acceptés en laisse.
+
+Par temps de vent fort, certains sentiers sont fermés. Renseignez-vous avant de partir.` },
+  items:[['mcq','Le parc est situé entre…',['Marseille et Cassis','Nice et Cannes','Lyon et Grenoble'],0],
+         ['mcq','Pour aller à Sugiton, on prend le bus jusqu’à…',['Cassis','Luminy','Marseille centre'],1],
+         ['vf','En été, il faut réserver pour aller à Sugiton.',true,'de juin à septembre, il faut réserver gratuitement en ligne'],
+         ['vf','On peut faire un feu de camp sur la plage.',false,'Les feux de camp et le camping sont interdits dans tout le parc'],
+         ['mcq','Pourquoi faut-il emporter de l’eau ?',['Il n’y en a pas sur place','L’eau du parc est payante','Les chiens en ont besoin'],0],
+         ['mcq','Quand il y a beaucoup de vent…',['le parc est gratuit','certains sentiers sont fermés','les bus ne circulent pas'],1]] }
+},
+'a2-12': {
+ lesson: { look:'paper', kind:'Fiche d’exposé – Sciences de la vie', title:'Le panda géant',
+  img:{q:'giant panda eating bamboo', cap:'Un panda géant mange du bambou.'},
+  text:`__Nom scientifique|tên khoa học__ : Ailuropoda melanoleuca
+
+__Habitat|môi trường sống__ : les forêts de bambous des montagnes du centre de la Chine, entre 1 500 et 3 000 mètres d’altitude.
+
+__Alimentation|thức ăn__ : il est presque __herbivore|ăn cỏ__. Il mange jusqu’à 15 kg de bambou par jour !
+
+__Espérance de vie|tuổi thọ__ : environ 20 ans dans la nature, 30 ans dans un zoo.
+
+__Menaces|mối đe dọa__ : la __déforestation|phá rừng__ et la petite population.
+
+**Saviez-vous que** le panda passe environ 14 heures par jour à manger ? **Pour conclure**, grâce aux __réserves naturelles|khu bảo tồn__, il n’est plus « en danger » depuis 2016, mais il reste vulnérable.`,
+  qs:[['mcq','Le panda vit…',['dans les déserts','dans les forêts de bambous','au bord de la mer'],1],
+      ['mcq','Il mange par jour jusqu’à…',['1,5 kg de bambou','15 kg de bambou','150 kg de bambou'],1],
+      ['mcq','Depuis 2016, le panda…',['n’est plus « en danger »','a disparu de la nature','vit seulement dans les zoos'],0]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Sciences', title:'La tortue luth, une grande voyageuse menacée', author:'Pierre Bellanger', date:'8 juin', lead:'Pour la Journée mondiale des océans, zoom sur la plus grande tortue du monde.',
+  img:{q:'sea turtle swimming ocean', cap:'Une tortue marine dans l’océan.'},
+  text:`La tortue luth est la plus grande tortue marine : elle peut mesurer deux mètres et peser plus de 600 kilos. Elle peut vivre plus de 50 ans.
+
+C’est une grande voyageuse : chaque année, elle parcourt des milliers de kilomètres dans les océans. Elle se nourrit surtout de méduses. Malheureusement, elle confond souvent les sacs en plastique avec des méduses, et beaucoup de tortues en meurent.
+
+Les femelles reviennent sur la plage où elles sont nées pour pondre leurs œufs. En Guyane française, une des plages les plus importantes du monde, des bénévoles protègent les nids la nuit.
+
+Saviez-vous que la température du sable décide du sexe des bébés ? Quand le sable est chaud, il y a plus de femelles. Avec le réchauffement climatique, les scientifiques sont donc inquiets.` },
+  items:[['mcq','La tortue luth peut peser…',['60 kilos','plus de 600 kilos','6 tonnes'],1],
+         ['mcq','Elle se nourrit surtout…',['de poissons','de méduses','d’algues'],1],
+         ['vf','Les sacs en plastique sont dangereux pour les tortues.',true,'beaucoup de tortues en meurent'],
+         ['vf','Les femelles pondent sur n’importe quelle plage.',false,'Les femelles reviennent sur la plage où elles sont nées'],
+         ['mcq','En Guyane française, les bénévoles…',['nourrissent les tortues','protègent les nids la nuit','vendent des œufs'],1],
+         ['mcq','Quand le sable est chaud, il naît plus…',['de mâles','de femelles','de bébés malades'],1]] }
+}
+});
+Object.assign(READ, {
+'a2-13': {
+ lesson: { look:'mail', from:'Vous', to:'Service client – Opérateur Mobilis', title:'Problème de connexion à mon compte', date:'Mardi 3 février',
+  img:{q:'smartphone app login screen', cap:''},
+  text:`Madame, Monsieur,
+
+Depuis la dernière __mise à jour|bản cập nhật__ de votre __appli|ứng dụng__, je n’arrive plus à __me connecter|đăng nhập__ à mon __compte|tài khoản__. Le message « __identifiant|tên đăng nhập__ incorrect » apparaît à chaque fois.
+
+**Pourriez-vous** m’aider à résoudre ce problème ? **Je voudrais** aussi changer mon __forfait|gói cước__ : un forfait avec plus de __données mobiles|dữ liệu di động__ **serait** plus pratique pour moi.
+
+**Serait-il possible** de me rappeler demain après 18 h ? **J’aimerais** éviter d’attendre au téléphone.
+
+Mon __numéro de client|mã khách hàng__ : 458 912 37.
+
+Cordialement,
+Lê Minh`,
+  qs:[['mcq','Quel est le problème ?',['Le client ne peut plus se connecter','Le téléphone est cassé','La facture est trop chère'],0],
+      ['mcq','Le client voudrait un forfait avec…',['moins d’appels','plus de données mobiles','la télévision'],1],
+      ['mcq','Il préfère être rappelé…',['ce soir','demain après 18 h','le week-end'],1]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Numérique', title:'Personnes âgées : des jeunes les aident à utiliser leur smartphone', author:'Laure Benoît', date:'17 mars', lead:'À Angers, des étudiants bénévoles donnent des cours gratuits aux seniors dans les bibliothèques.',
+  img:{q:'young woman helping elderly man smartphone', cap:'Un atelier « smartphone » à la bibliothèque.'},
+  text:`Chaque mercredi après-midi, la bibliothèque Toussaint accueille un atelier pas comme les autres. Des étudiants expliquent aux personnes âgées comment envoyer un message, faire un appel vidéo ou prendre un rendez-vous médical en ligne.
+
+Jacqueline, 78 ans, vient depuis trois mois. « Avant, je n’osais pas toucher à mon téléphone. Maintenant, je parle avec mes petits-enfants en vidéo tous les dimanches ! »
+
+Selon une étude, un Français de plus de 75 ans sur deux ne sait pas faire de démarches administratives en ligne. « Ce serait bien d’avoir ces ateliers dans toutes les villes », explique Théo, un étudiant bénévole.
+
+La ville voudrait ouvrir deux nouveaux ateliers en septembre. Elle cherche des bénévoles : il n’est pas nécessaire d’être informaticien, il faut surtout être patient !` },
+  items:[['mcq','Les ateliers ont lieu…',['le mercredi après-midi','le samedi matin','tous les jours'],0],
+         ['mcq','Grâce à l’atelier, Jacqueline…',['parle en vidéo avec ses petits-enfants','a trouvé un travail','a acheté un ordinateur'],0],
+         ['vf','Jacqueline vient à l’atelier depuis un an.',false,'Jacqueline, 78 ans, vient depuis trois mois'],
+         ['mcq','Selon l’étude, combien de Français de plus de 75 ans ne savent pas faire de démarches en ligne ?',['un sur deux','un sur quatre','un sur dix'],0],
+         ['vf','Pour être bénévole, il faut être informaticien.',false,'il n’est pas nécessaire d’être informaticien'],
+         ['mcq','La qualité la plus importante pour un bénévole est…',['la patience','la vitesse','la connaissance des langues'],0]] }
+},
+'a2-14': {
+ lesson: { look:'paper', kind:'Notice – Assistance informatique de l’université', title:'Votre ordinateur ne s’allume plus ?',
+  img:{q:'laptop black screen repair', cap:''},
+  text:`Pas de panique ! Suivez ces étapes.
+
+1. **Si** __l’écran est noir|màn hình đen__, **vérifiez** __le chargeur|bộ sạc__ : **branchez-le** sur une autre __prise|ổ cắm__.
+2. **Si** __la batterie est vide|hết pin__, **laissez-la** charger 30 minutes. **Ne la retirez pas** !
+3. Appuyez 10 secondes sur __le bouton|nút__ d’alimentation pour __redémarrer|khởi động lại__.
+4. Votre ordinateur __plante|bị treo__ ? **N’éteignez pas** l’ordinateur pendant une mise à jour.
+5. **Si** rien ne marche, **apportez-le** au bureau 12 (bâtiment A). **Donnez-nous** votre numéro d’étudiant.
+
+Le service est gratuit pour les étudiants.`,
+  qs:[['mcq','Si l’écran est noir, il faut d’abord…',['vérifier le chargeur','acheter un nouvel ordinateur','appeler un ami'],0],
+      ['mcq','Combien de temps faut-il laisser charger la batterie ?',['10 secondes','30 minutes','une nuit'],1],
+      ['mcq','Le service d’assistance coûte…',['10 €','rien pour les étudiants','30 €'],1]] },
+ ce: { doc:{ look:'paper', kind:'Mode d’emploi – Imprimante WX-200', title:'Installer votre imprimante en 5 minutes',
+  img:{q:'home printer desk', cap:''},
+  text:`Merci d’avoir choisi l’imprimante WX-200. Avant de commencer, retirez tous les morceaux de plastique orange.
+
+Étape 1 : Branchez le câble d’alimentation et allumez l’imprimante. Si le voyant clignote en rouge, ouvrez le capot et vérifiez les cartouches.
+
+Étape 2 : Téléchargez l’application « WX Print » sur votre téléphone ou votre ordinateur. Ne branchez pas le câble USB tout de suite : la connexion se fait d’abord par wifi.
+
+Étape 3 : Choisissez votre réseau wifi et saisissez le mot de passe. Si la connexion échoue, rapprochez l’imprimante de votre box.
+
+Étape 4 : Imprimez une page de test.
+
+Si le problème continue, contactez le service client au 09 70 12 34 56 (appel non surtaxé), du lundi au samedi, de 8 h à 20 h. L’imprimante est garantie deux ans.` },
+  items:[['mcq','Avant de commencer, il faut…',['retirer le plastique orange','charger la batterie','installer les cartouches'],0],
+         ['mcq','Si le voyant clignote en rouge, il faut…',['éteindre l’imprimante','vérifier les cartouches','appeler le service client'],1],
+         ['vf','Il faut brancher le câble USB à l’étape 2.',false,'Ne branchez pas le câble USB tout de suite'],
+         ['mcq','Si la connexion wifi échoue, il faut…',['changer de mot de passe','rapprocher l’imprimante de la box','redémarrer le téléphone'],1],
+         ['vf','Le service client est ouvert le dimanche.',false,'du lundi au samedi'],
+         ['mcq','La garantie dure…',['six mois','un an','deux ans'],2]] }
+},
+'a2-15': {
+ lesson: { look:'msg', author:'Forum Débat Jeunes', site:'Sujet du mois : l’IA à l’école', date:'Vendredi à 16:40', likes:48, comments:61,
+  img:{q:'robot student classroom', cap:''},
+  text:`Question : l’__intelligence artificielle|trí tuệ nhân tạo__ va-t-elle changer l’école ?
+
+👩 Sarah, 17 ans : « **Si** les élèves **utilisent** l’IA pour tous les devoirs, ils **n’apprendront** plus rien. **J’ai peur de** devenir __dépendante|phụ thuộc__. »
+
+👨 Louis, 16 ans : « **J’espère que** l’IA **aidera** les élèves en difficulté. **Si** un robot **explique** les maths à 22 h, ce **sera** génial ! »
+
+👩 Ngân, 18 ans : « Je ne suis pas contre, mais **je suis inquiète** pour __la vie privée|đời tư__. **Si** une entreprise **garde** nos __données personnelles|dữ liệu cá nhân__, qu’est-ce qu’elle en **fera** ? »`,
+  qs:[['mcq','Sarah a peur de…',['devenir dépendante','perdre son travail','avoir de mauvaises notes'],0],
+      ['mcq','Louis est plutôt…',['contre l’IA','optimiste','indifférent'],1],
+      ['mcq','Ngân est inquiète pour…',['les professeurs','la vie privée','le prix des ordinateurs'],1]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Société', title:'Voitures autonomes : les Français encore méfiants', author:'Bastien Roy', date:'30 avril', lead:'Un sondage montre que la majorité des Français n’est pas prête à monter dans une voiture sans conducteur.',
+  img:{q:'self driving car city', cap:'Un véhicule autonome en test dans une ville française.'},
+  text:`Selon un sondage publié cette semaine, 62 % des Français auraient peur de monter dans une voiture autonome. Les jeunes sont plus confiants : chez les 18-25 ans, un sur deux serait prêt à essayer.
+
+Les partisans de ces voitures expliquent qu’elles pourraient réduire le nombre d’accidents, car la plupart des accidents sont causés par des erreurs humaines. Elles faciliteraient aussi la vie des personnes âgées ou handicapées.
+
+Mais les inquiétudes sont nombreuses. « Si la voiture a un bug, qui sera responsable ? » demande Martine, 54 ans. D’autres ont peur pour les emplois : les chauffeurs de taxi et de camion pourraient perdre leur travail.
+
+Des tests ont lieu actuellement à Lyon et à Rouen. Le gouvernement espère que les premiers véhicules autonomes circuleront normalement d’ici 2030.` },
+  items:[['mcq','Combien de Français auraient peur de monter dans une voiture autonome ?',['un quart','62 %','90 %'],1],
+         ['vf','Les 18-25 ans sont plus confiants que les autres.',true,'Les jeunes sont plus confiants'],
+         ['mcq','Selon les partisans, ces voitures pourraient…',['réduire le nombre d’accidents','coûter moins cher','aller plus vite'],0],
+         ['mcq','Martine se demande…',['qui sera responsable en cas de bug','combien coûtera la voiture','si la voiture sera électrique'],0],
+         ['vf','Les chauffeurs de taxi ne sont pas concernés.',false,'les chauffeurs de taxi et de camion pourraient perdre leur travail'],
+         ['mcq','Les tests ont lieu…',['à Paris et à Marseille','à Lyon et à Rouen','dans toute la France'],1]] }
+},
+'a2-16': {
+ lesson: { look:'mail', from:'Phan Thị Hà', to:'Service client – MaisonPlus.fr', title:'Réclamation – commande n° 78215', date:'Lundi 10 mars',
+  img:{q:'broken lamp package', cap:''},
+  text:`Madame, Monsieur,
+
+**Je me permets de vous contacter au sujet de** ma __commande|đơn hàng__ n° 78215, __livrée|được giao__ le 7 mars.
+
+En ouvrant __le colis|bưu kiện__, **j’ai constaté que** la lampe de bureau était __abîmée|bị hỏng__ : le pied est cassé. De plus, la couleur **ne correspond pas à** la photo du site.
+
+**Malgré plusieurs essais**, je n’ai pas réussi à vous joindre par téléphone.
+
+Le produit est __sous garantie|còn bảo hành__. **Je souhaiterais** donc être __remboursée|được hoàn tiền__ ou recevoir une nouvelle lampe. **Je vous serais reconnaissante de** me répondre rapidement.
+
+Veuillez agréer, Madame, Monsieur, mes salutations distinguées.
+Phan Thị Hà`,
+  qs:[['mcq','Quel produit pose problème ?',['une lampe de bureau','une chaise','un ordinateur'],0],
+      ['mcq','Quel est le problème ?',['Le colis n’est pas arrivé','Le pied est cassé et la couleur est différente','Le prix est trop élevé'],1],
+      ['mcq','Hà demande…',['un remboursement ou une nouvelle lampe','une réduction de 10 %','des excuses'],0]] },
+ ce: { doc:{ look:'paper', kind:'Conditions de retour – Site de vente en ligne', title:'Retours, échanges et remboursements',
+  img:{q:'returning package parcel post office', cap:''},
+  text:`Vous n’êtes pas satisfait de votre achat ? Vous disposez de 30 jours après la livraison pour nous retourner un produit.
+
+Le produit doit être dans son emballage d’origine et en parfait état. Les vêtements ne doivent pas avoir été portés. Pour des raisons d’hygiène, les écouteurs et les maillots de bain ne peuvent pas être retournés.
+
+Comment faire ? Connectez-vous à votre compte, cliquez sur « Mes commandes », puis sur « Retourner un article ». Imprimez l’étiquette et déposez le colis dans un point relais.
+
+Le retour est gratuit si le produit est défectueux. Dans les autres cas, il coûte 4,90 €.
+
+Le remboursement est effectué sous 14 jours, sur le moyen de paiement utilisé lors de la commande.` },
+  items:[['mcq','On a combien de temps pour retourner un produit ?',['14 jours','30 jours','deux mois'],1],
+         ['vf','On peut retourner des écouteurs.',false,'les écouteurs et les maillots de bain ne peuvent pas être retournés'],
+         ['mcq','Pour retourner un article, on dépose le colis…',['dans un point relais','au magasin','à la poste seulement'],0],
+         ['vf','Le retour est gratuit si le produit est défectueux.',true,'Le retour est gratuit si le produit est défectueux'],
+         ['mcq','Si on change simplement d’avis, le retour coûte…',['rien','4,90 €','14 €'],1],
+         ['mcq','Le remboursement se fait…',['en bon d’achat','sur le moyen de paiement utilisé','en espèces'],1]] }
+},
+'a2-17': {
+ lesson: { look:'msg', author:'Hồng Nhung', site:'Running Club Hà Nội', date:'Dimanche à 11:02', likes:187, comments:40,
+  img:{q:'woman running marathon finish line', cap:'Ligne d’arrivée du semi-marathon 🏅'},
+  text:`J’ai couru mon premier __semi-marathon|bán marathon__ ! 🏃‍♀️
+
+**Il y a** un an, je ne pouvais pas courir 2 km. **Ça fait** dix mois **que** je __m’entraîne|tập luyện__ trois fois par semaine avec le club.
+
+**Pendant** les premiers mois, j’ai eu des __courbatures|đau mỏi cơ__ partout ! Mais j’ai __progressé|tiến bộ__ petit à petit.
+
+Ce matin, j’ai couru les 21 km **en** 2 h 15. Je n’ai pas __battu de record|phá kỷ lục__, mais je suis fière !
+
+Je cours **depuis** seulement dix mois… le marathon, ce sera **dans** un an ? 😄`,
+  qs:[['mcq','Combien de fois par semaine Nhung s’entraîne-t-elle ?',['une fois','trois fois','tous les jours'],1],
+      ['mcq','Elle a couru le semi-marathon en…',['1 h 15','2 h 15','3 h'],1],
+      ['mcq','Depuis combien de temps court-elle ?',['un an','dix mois','deux mois'],1]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Sport', title:'À 70 ans, il traverse la France à vélo', author:'Gilles Moreau', date:'25 août', lead:'Parti de Lille le 1er juillet, Jean-Pierre Dumont est arrivé à Marseille dimanche après avoir parcouru 1 600 km.',
+  img:{q:'senior man cycling countryside', cap:'Jean-Pierre sur une route de Provence.'},
+  text:`Jean-Pierre fait du vélo depuis l’âge de quinze ans, mais il n’avait jamais fait un aussi long voyage. « Ça faisait des années que j’en rêvais. À la retraite, je me suis dit : c’est maintenant ou jamais ! »
+
+Il a traversé la France en 54 jours. Pendant tout le voyage, il a roulé environ 30 km par jour et il a dormi chez l’habitant ou au camping.
+
+Il s’est préparé pendant six mois : il faisait du vélo tous les matins et de la natation deux fois par semaine. « Il y a trois ans, j’ai eu une blessure au genou. Mon médecin m’a conseillé de ne pas forcer. »
+
+Et maintenant ? « Dans deux ans, j’aimerais faire le tour de l’Italie. Mais d’abord, je vais me reposer ! »` },
+  items:[['mcq','Jean-Pierre fait du vélo depuis…',['sa retraite','l’âge de quinze ans','trois ans'],1],
+         ['mcq','Combien de temps a duré le voyage ?',['15 jours','30 jours','54 jours'],2],
+         ['vf','Il a dormi à l’hôtel pendant tout le voyage.',false,'il a dormi chez l’habitant ou au camping'],
+         ['mcq','Pour se préparer, il a fait aussi…',['de la course','de la natation','de l’escalade'],1],
+         ['vf','Il a eu une blessure au genou il y a trois ans.',true,'Il y a trois ans, j’ai eu une blessure au genou'],
+         ['mcq','Dans deux ans, il aimerait…',['faire le tour de l’Italie','courir un marathon','arrêter le vélo'],0]] }
+},
+'a2-18': {
+ lesson: { look:'paper', kind:'Carnet de préparation', title:'Mon défi : le mont Fansipan (3 143 m)',
+  img:{q:'mountain summit hiking fog', cap:'Le sommet dans le brouillard.'},
+  text:`Le grand jour, c’est samedi ! Voici mon plan.
+
+**Avant de** partir : vérifier la météo et préparer mon __sac à dos|ba lô__ (veste __imperméable|chống thấm__, __gourde|bình nước__, __trousse de secours|túi cứu thương__).
+
+**Avant** la montée : __s’échauffer|khởi động__ **lentement** pendant 10 minutes.
+
+Pendant la montée : marcher **régulièrement**, boire **souvent** et faire une pause toutes les heures. Attention, le chemin est __glissant|trơn__ !
+
+**Après avoir atteint** le __sommet|đỉnh núi__, prendre une photo, bien sûr ! 📸
+
+**Après être redescendue**, dormir au __refuge|nhà nghỉ trên núi__ et manger **tranquillement**.`,
+  qs:[['mcq','Avant la montée, il faut…',['s’échauffer','prendre une photo','dormir au refuge'],0],
+      ['mcq','Pendant la montée, la personne fera une pause…',['toutes les heures','toutes les dix minutes','jamais'],0],
+      ['mcq','Après être redescendue, elle va…',['prendre le bus','dormir au refuge','remonter'],1]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Aventure', title:'Elle traverse la Manche à la nage pour une association', author:'Léa Marchand', date:'14 septembre', lead:'Camille Roux, 29 ans, a nagé 34 kilomètres entre l’Angleterre et la France pour aider les enfants malades.',
+  img:{q:'open water swimmer sea', cap:'Camille à l’arrivée, au cap Gris-Nez.'},
+  text:`Camille est partie de Douvres samedi à 5 heures du matin. Elle est arrivée au cap Gris-Nez, en France, après avoir nagé pendant 13 heures et 20 minutes.
+
+Avant de se lancer, elle s’était entraînée pendant deux ans : quatre heures de natation par jour, dans la piscine et surtout en mer. « Avant chaque entraînement, je m’échauffais longuement. Après avoir nagé, je m’étirais toujours. »
+
+Le plus difficile ? Le froid : l’eau était à 17 degrés. Un bateau la suivait pendant toute la traversée. Toutes les 30 minutes, son entraîneur lui donnait une boisson chaude et sucrée.
+
+Grâce à ce défi, Camille a récolté 25 000 euros pour une association qui aide les enfants hospitalisés. « Après avoir touché le sable, j’ai pleuré de joie ! »` },
+  items:[['mcq','Camille a nagé pendant…',['3 heures','13 heures 20','34 heures'],1],
+         ['mcq','Combien de temps s’est-elle entraînée ?',['six mois','un an','deux ans'],2],
+         ['vf','Après ses entraînements, elle s’étirait toujours.',true,'Après avoir nagé, je m’étirais toujours'],
+         ['mcq','Selon Camille, le plus difficile, c’était…',['les vagues','le froid','la faim'],1],
+         ['vf','Son entraîneur lui donnait une boisson toutes les heures.',false,'Toutes les 30 minutes, son entraîneur lui donnait une boisson'],
+         ['mcq','L’argent récolté va servir à…',['construire une piscine','aider des enfants hospitalisés','payer le bateau'],1]] }
+},
+'a2-19': {
+ lesson: { look:'paper', kind:'Journal de bord – Programme 30 jours', title:'Bilan de la semaine 3',
+  img:{q:'woman workout plank home', cap:''},
+  text:`Bonne nouvelle : j’ai **déjà** perdu deux kilos et je suis moins __essoufflée|hụt hơi__ dans l’escalier !
+
+Par contre, je **n’**arrive **pas encore** à faire 20 __pompes|chống đẩy__. J’en fais 12.
+
+Je **ne** bois **plus** de soda et je **ne** regarde **plus** __les écrans|màn hình__ après 22 h. Résultat : je dors mieux !
+
+Mes points faibles ? Je mange encore **trop de** __sucre|đường__ et je **ne** dors **pas assez**. Je n’ai **pas assez de** temps pour cuisiner.
+
+Mais je ne vais pas __abandonner|bỏ cuộc__ : encore une semaine et je serai __fière de|tự hào về__ moi !`,
+  qs:[['mcq','Combien de kilos a-t-elle perdus ?',['un','deux','cinq'],1],
+      ['mcq','Combien de pompes arrive-t-elle à faire ?',['12','20','30'],0],
+      ['mcq','Elle ne boit plus…',['de café','de soda','d’eau'],1]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Santé', title:'Les jeunes ne dorment pas assez', author:'Docteur Anne Lemoine', date:'12 mars', lead:'À l’occasion de la Journée du sommeil, une étude révèle que les 15-24 ans dorment en moyenne moins de sept heures par nuit.',
+  img:{q:'teenager phone bed night', cap:'Les écrans le soir : un ennemi du sommeil.'},
+  text:`Les médecins recommandent entre huit et neuf heures de sommeil pour les adolescents. Pourtant, selon l’étude, un jeune sur trois dort moins de six heures pendant la semaine.
+
+La cause principale ? Les écrans. 80 % des jeunes utilisent leur téléphone au lit. La lumière des écrans empêche le cerveau de préparer le sommeil.
+
+Les conséquences sont nombreuses : fatigue, difficultés de concentration, mauvaise humeur… Certains jeunes boivent trop de boissons énergisantes pour rester éveillés, ce qui aggrave le problème.
+
+Les conseils des médecins : ne plus utiliser d’écran une heure avant de dormir, se coucher à heure fixe, et faire du sport, mais pas trop tard le soir. « Le sommeil n’est pas du temps perdu : c’est là que le cerveau apprend », rappelle le docteur Lemoine.` },
+  items:[['mcq','Combien d’heures de sommeil les médecins recommandent-ils aux adolescents ?',['six à sept heures','huit à neuf heures','dix heures'],1],
+         ['mcq','Un jeune sur trois dort…',['moins de six heures','plus de neuf heures','huit heures'],0],
+         ['vf','La majorité des jeunes utilisent leur téléphone au lit.',true,'80 % des jeunes utilisent leur téléphone au lit'],
+         ['mcq','Les boissons énergisantes…',['aident à bien dormir','aggravent le problème','sont recommandées'],1],
+         ['vf','Les médecins conseillent de faire du sport tard le soir.',false,'faire du sport, mais pas trop tard le soir'],
+         ['mcq','Selon le docteur Lemoine, pendant le sommeil, le cerveau…',['se repose complètement','apprend','perd du temps'],1]] }
+},
+'a2-20': {
+ lesson: { look:'msg', author:'Trọng Nghĩa', site:'Défi 100 jours de français', date:'Jour 100 · Aujourd’hui à 20:00', likes:342, comments:89,
+  img:{q:'person celebrating mountain top arms raised', cap:''},
+  text:`JOUR 100 ✅ J’ai réussi mon défi : étudier le français tous les jours pendant 100 jours !
+
+__Le plus dur, c’était|điều khó nhất là__ les jours de fatigue, après le travail. Plusieurs fois, j’ai eu envie d’abandonner.
+
+Mais vos __commentaires|bình luận__ m’ont aidé. Merci à tous mes __abonnés|người theo dõi__ ! __Je n’aurais jamais cru que|tôi không bao giờ nghĩ rằng__ je pourrais regarder un film en français sans sous-titres.
+
+À tous ceux qui commencent : **Courage !** **Ne lâchez rien !** **Vous allez y arriver !** 💪
+
+#100joursdefrançais`,
+  qs:[['mcq','Quel était le défi de Nghĩa ?',['Courir 100 km','Étudier le français tous les jours pendant 100 jours','Lire 100 livres'],1],
+      ['mcq','Le plus difficile, c’était…',['les jours de fatigue','la grammaire','le prix des cours'],0],
+      ['mcq','Maintenant, il peut…',['regarder un film sans sous-titres','travailler en France','enseigner le français'],0]] },
+ ce: { doc:{ look:'msg', author:'Aurélie Masson', site:'Course solidaire « Les Foulées roses »', date:'Lundi à 09:30', likes:256, comments:74,
+  img:{q:'charity run women pink', cap:'Avec mes collègues, au départ de la course.'},
+  text:`Il y a un an, on m’a annoncé une maladie grave. Pendant six mois, je n’ai presque pas quitté mon lit. Le plus dur, c’était de ne plus reconnaître mon corps.
+
+Après les traitements, mon médecin m’a conseillé de reprendre une activité douce. J’ai commencé par marcher dix minutes par jour. Puis quinze. Puis trente.
+
+Hier, j’ai couru les 5 km des Foulées roses avec cinq collègues de bureau. Je ne suis pas arrivée la première, loin de là… mais j’ai franchi la ligne d’arrivée en souriant.
+
+Je n’aurais jamais cru que c’était possible. Merci à mon équipe qui a couru à mon rythme, et à toutes les personnes qui m’ont envoyé des messages.
+
+Si vous traversez une période difficile : avancez à petits pas. Chaque pas compte. 💗` },
+  items:[['mcq','Pendant six mois, Aurélie…',['a beaucoup voyagé','n’a presque pas quitté son lit','a couru tous les jours'],1],
+         ['mcq','Qu’est-ce que son médecin lui a conseillé ?',['de courir un marathon','de reprendre une activité douce','de changer de travail'],1],
+         ['vf','Au début, elle marchait une heure par jour.',false,'J’ai commencé par marcher dix minutes par jour'],
+         ['mcq','Avec qui a-t-elle couru ?',['sa famille','des collègues de bureau','des sportifs professionnels'],1],
+         ['vf','Aurélie est arrivée la première.',false,'Je ne suis pas arrivée la première'],
+         ['mcq','Quel est le message principal de son texte ?',['Il faut gagner','Avancer à petits pas','Le sport est dangereux'],1]] }
+},
+'a2-21': {
+ lesson: { look:'paper', kind:'Affiche – Objets trouvés de la gare', title:'Vous avez perdu quelque chose ?',
+  img:{q:'lost and found box items', cap:''},
+  text:`Cette semaine, nous avons trouvé :
+– __un portefeuille|ví__ __en cuir|bằng da__ marron, quai 4
+– __un parapluie|ô__ noir __à pois|chấm bi__ blancs
+– __un trousseau de clés|chùm chìa khóa__ avec une petite tour Eiffel
+– une __gourde|bình nước__ __en métal|bằng kim loại__ bleue
+
+« Excusez-moi, ce parapluie, **c’est le mien** ! » – « Vous êtes sûre ? Une autre dame dit que **c’est le sien**… »
+
+Ces objets **sont à vous** ? Présentez-vous au guichet avec une pièce d’identité. Si un objet **n’est à personne** après trois mois, il sera donné à une association.`,
+  qs:[['mcq','Le portefeuille est…',['en tissu','en cuir','en plastique'],1],
+      ['mcq','Sur le trousseau de clés, il y a…',['une petite tour Eiffel','un ours','un cœur'],0],
+      ['mcq','Après trois mois, les objets sont…',['jetés','vendus','donnés à une association'],2]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Insolite', title:'Un sac oublié dans le train retrouvé… 40 ans plus tard', author:'Bruno Faure', date:'6 novembre', lead:'Un employé de la SNCF a découvert un vieux sac dans un placard de la gare de Limoges.',
+  img:{q:'vintage leather bag old photos', cap:'Le sac et les objets retrouvés.'},
+  text:`En rangeant un vieux placard, un employé a trouvé un sac en tissu vert, oublié en 1985. À l’intérieur, il y avait des cartes postales, une montre en or et un carnet avec un nom : Marie-Claire Barbier.
+
+Après plusieurs semaines de recherches, la SNCF a retrouvé la propriétaire. Marie-Claire, aujourd’hui âgée de 75 ans, habite toujours dans la région.
+
+« Quand on m’a montré le sac, j’ai tout de suite reconnu le mien ! La montre, c’était celle de ma mère. Je l’avais cherchée partout. »
+
+Les cartes postales, elles, étaient à son mari, qui les avait écrites pendant son service militaire. « Il est mort il y a cinq ans. Relire ses mots, c’est un cadeau. »
+
+La SNCF rappelle que chaque année, 400 000 objets sont perdus dans les gares et les trains.` },
+  items:[['mcq','Le sac a été oublié en…',['1975','1985','2005'],1],
+         ['mcq','Le sac était…',['en cuir marron','en tissu vert','en plastique noir'],1],
+         ['vf','La montre était à la mère de Marie-Claire.',true,'La montre, c’était celle de ma mère'],
+         ['vf','Les cartes postales étaient à Marie-Claire.',false,'Les cartes postales, elles, étaient à son mari'],
+         ['mcq','Pour Marie-Claire, relire les cartes postales, c’est…',['triste','un cadeau','inutile'],1],
+         ['mcq','Chaque année, combien d’objets sont perdus dans les gares et les trains ?',['4 000','40 000','400 000'],2]] }
+},
+'a2-22': {
+ lesson: { look:'paper', kind:'Dialogue au marché aux puces (BD)', title:'Une bonne affaire ?',
+  img:{q:'flea market vintage stall', cap:'Le marché aux puces de Saint-Ouen.'},
+  text:`— Bonjour ! Je cherche une lampe __vintage|cổ điển__. Vous en avez deux : **laquelle** fonctionne ?
+— **Celle-ci**, la verte. **Celle-là** est __abîmée|bị hỏng__.
+— Et ces chaises ? **Lesquelles** sont __en bon état|còn tốt__ ?
+— **Celles qui** sont près de la table. **Celles de** droite sont un peu __rayées|bị xước__.
+— Elle coûte combien, la lampe ?
+— 45 euros.
+— C’est trop cher ! **Vous me la laissez à** 30 ?
+— 35, __c’est mon dernier prix|đây là giá cuối__.
+— D’accord ! Je paie __en espèces|bằng tiền mặt__. __Une bonne affaire|một món hời__ !`,
+  qs:[['mcq','Quelle lampe fonctionne ?',['la verte','celle qui est abîmée','aucune'],0],
+      ['mcq','Les chaises en bon état sont…',['à droite','près de la table','dans la boutique'],1],
+      ['mcq','Finalement, la lampe coûte…',['30 €','35 €','45 €'],1]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Consommation', title:'Seconde main : les Français achètent de plus en plus d’occasion', author:'Inès Fabre', date:'20 janvier', lead:'Vêtements, meubles, téléphones… La moitié des Français a acheté un objet d’occasion l’année dernière.',
+  img:{q:'second hand clothing shop', cap:'Une boutique de vêtements d’occasion à Nantes.'},
+  text:`Il y a dix ans, acheter d’occasion, c’était surtout pour économiser. Aujourd’hui, les raisons ont changé : 60 % des acheteurs disent le faire pour protéger la planète.
+
+Les vêtements sont les plus vendus, suivis par les livres et les meubles. Les sites de vente entre particuliers sont très populaires, mais les brocantes et les vide-greniers du dimanche gardent leur charme.
+
+Lucie, 27 ans, n’achète plus de vêtements neufs depuis deux ans. « Le pull que je porte ? Je l’ai payé 4 euros. Celui de ma sœur, neuf, a coûté 60 euros ! »
+
+Attention cependant aux téléphones d’occasion : les experts conseillent de choisir ceux qui sont vendus avec une garantie, par un professionnel.` },
+  items:[['mcq','Combien de Français ont acheté un objet d’occasion l’année dernière ?',['un sur dix','la moitié','presque tous'],1],
+         ['mcq','Aujourd’hui, la raison principale est…',['protéger la planète','économiser','trouver des objets rares'],0],
+         ['vf','Les meubles sont les objets d’occasion les plus vendus.',false,'Les vêtements sont les plus vendus'],
+         ['vf','Lucie n’achète plus de vêtements neufs.',true,'n’achète plus de vêtements neufs depuis deux ans'],
+         ['mcq','Le pull de Lucie a coûté…',['4 €','40 €','60 €'],0],
+         ['mcq','Pour un téléphone d’occasion, les experts conseillent…',['de l’acheter dans une brocante','de choisir un téléphone avec une garantie','d’éviter les professionnels'],1]] }
+},
+'a2-23': {
+ lesson: { look:'news', site:'ami Actu', kind:'Portrait', title:'Gérard, 4 000 cartes postales et une passion', author:'Annie Collin', date:'3 octobre',
+  img:{q:'vintage postcards collection', cap:'Une partie de la collection de Gérard.'},
+  text:`Gérard __collectionne|sưu tầm__ les cartes postales depuis cinquante ans. Combien **en** a-t-il ? « J’**en** ai plus de 4 000 ! »
+
+Il **ne** cherche **que** des cartes de villages français d’avant 1950. **Chaque** carte a une histoire. **Plusieurs** cartes __ont de la valeur|có giá trị__ : une carte de 1905 __vaut|đáng giá__ 300 euros.
+
+« J’**en** achète **quelques**-unes chaque mois, sur les brocantes. Mais je n’**en** vends **aucune** ! »
+
+Sa femme sourit : « Il **n’**a **que** deux __étagères|kệ__ libres dans la maison… »`,
+  qs:[['mcq','Gérard collectionne les cartes postales depuis…',['cinq ans','vingt ans','cinquante ans'],2],
+      ['mcq','Il cherche seulement des cartes…',['de pays étrangers','de villages français d’avant 1950','de Paris'],1],
+      ['mcq','Combien de cartes vend-il ?',['quelques-unes','aucune','plusieurs chaque mois'],1]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Culture', title:'Le retour du vinyle', author:'Maxime Lebrun', date:'21 juin', lead:'Pour la Fête de la musique, enquête sur un objet qu’on croyait disparu.',
+  img:{q:'vinyl records shop', cap:'Un disquaire à Bordeaux.'},
+  text:`Dans les années 2000, avec l’arrivée du CD puis du streaming, plus personne n’achetait de vinyles. Aujourd’hui, c’est l’inverse : en France, il s’en vend plus de 5 millions chaque année.
+
+Qui les achète ? Pas seulement des collectionneurs âgés. Plus de la moitié des acheteurs a moins de 35 ans. « On écoute la musique en streaming, mais on achète le vinyle de ses artistes préférés pour avoir un bel objet », explique Clément, disquaire à Bordeaux.
+
+Certains disques rares ont une grande valeur. Une édition limitée d’un album des années 60 peut valoir plusieurs milliers d’euros. Chaque samedi, des clients viennent en chercher dans sa boutique.
+
+Il n’y a qu’un problème : le prix. Un vinyle neuf coûte en moyenne 25 euros, contre seulement quelques euros par mois pour un abonnement de streaming.` },
+  items:[['mcq','Dans les années 2000, les vinyles…',['étaient très populaires','ne se vendaient presque plus','coûtaient très cher'],1],
+         ['mcq','Combien de vinyles se vendent chaque année en France ?',['500 000','plus de 5 millions','50 millions'],1],
+         ['vf','La plupart des acheteurs ont plus de 60 ans.',false,'Plus de la moitié des acheteurs a moins de 35 ans'],
+         ['mcq','Selon Clément, les gens achètent des vinyles pour…',['avoir un bel objet','écouter sans Internet','les revendre'],0],
+         ['vf','Certains disques rares valent plusieurs milliers d’euros.',true,'peut valoir plusieurs milliers d’euros'],
+         ['mcq','Quel est le problème des vinyles ?',['Le son est mauvais','Le prix','Ils sont difficiles à trouver'],1]] }
+},
+'a2-24': {
+ lesson: { look:'ad', kind:'Petite annonce en ligne', title:'À vendre : vélo de ville',
+  img:{q:'city bike vintage basket', cap:''},
+  text:`Vélo de ville, __marque|nhãn hiệu__ française, couleur bleu ciel. Acheté il y a deux ans, __peu servi|ít dùng__ : je l’ai utilisé seulement le week-end.
+
+__Très bon état|tình trạng rất tốt__ : pneus neufs, freins révisés en mars. Un panier en osier est __offert|tặng kèm__.
+
+__Taille|cỡ__ : 1,60 m – 1,80 m.
+Prix : 180 € (neuf : 420 €) – __prix à débattre|giá có thể thương lượng__.
+__Remise en main propre|giao tận tay__ à Nantes, quartier Chantenay. Pas d’__envoi|gửi hàng__.
+
+__Me contacter par message|liên hệ qua tin nhắn__ uniquement, merci !`,
+  qs:[['mcq','Le vendeur a utilisé le vélo…',['tous les jours','seulement le week-end','jamais'],1],
+      ['mcq','Qu’est-ce qui est offert avec le vélo ?',['un casque','un panier','un antivol'],1],
+      ['mcq','Comment récupérer le vélo ?',['par la poste','en main propre à Nantes','dans un magasin'],1]] },
+ ce: { doc:{ look:'paper', kind:'Annonces de la semaine – Site d’échange de quartier', title:'Donner, échanger, vendre',
+  img:{q:'neighborhood bulletin board notes', cap:''},
+  text:`1. À DONNER : canapé deux places, gris, quelques taches mais très confortable. À récupérer avant samedi, 3e étage sans ascenseur. Prévoir deux personnes !
+
+2. À ÉCHANGER : je propose une machine à pain jamais utilisée (avec sa boîte d’origine) contre un robot de cuisine ou une poêle de bonne qualité.
+
+3. RECHERCHE : poussette pour jumeaux, en bon état. Budget : 80 € maximum. Je peux me déplacer dans tout le département.
+
+4. À VENDRE : 30 bandes dessinées pour enfants (8-12 ans), 2 € pièce ou 45 € le lot complet. Envoi possible (frais de port en plus).
+
+5. À VENDRE : ordinateur portable, 3 ans, écran légèrement rayé, batterie neuve. 250 €. Pas d’échange.` },
+  items:[['mcq','Pour récupérer le canapé, il faut…',['payer 20 €','être deux personnes','avoir une voiture'],1],
+         ['mcq','Que veut la personne de l’annonce 2 en échange de sa machine à pain ?',['un robot de cuisine ou une poêle','un canapé','des bandes dessinées'],0],
+         ['vf','La personne de l’annonce 3 cherche une poussette neuve.',false,'poussette pour jumeaux, en bon état'],
+         ['mcq','Toutes les bandes dessinées ensemble coûtent…',['2 €','30 €','45 €'],2],
+         ['vf','Les bandes dessinées peuvent être envoyées par la poste.',true,'Envoi possible (frais de port en plus)'],
+         ['mcq','Quel est le défaut de l’ordinateur ?',['La batterie est vieille','L’écran est un peu rayé','Le clavier ne marche pas'],1]] }
+}
+});
+Object.assign(READ, {
+'a2-25': {
+ lesson: { look:'news', site:'ami Actu', kind:'Cinéma', title:'Un jour sur le plateau avec les figurants', author:'Chloé Vidal', date:'15 mai',
+  img:{q:'film set camera crew', cap:'Sur le plateau de tournage, à Marseille.'},
+  text:`Ce matin, 200 __figurants|diễn viên quần chúng__ attendent sur le port de Marseille. On __tourne|quay__ une scène de __film d’action|phim hành động__.
+
+« Moteur ! Action ! » Les figurants marchent **en parlant** entre eux, d’autres boivent un café **en lisant** le journal.
+
+« **En faisant** de la figuration, on découvre les secrets d’un tournage », explique Rachid, étudiant. « Mais il faut être patient : on refait la même __prise|cảnh quay__ dix fois ! »
+
+La __réalisatrice|đạo diễn nữ__ donne ses conseils **en criant** dans un micro. « Coupez ! C’est parfait ! »`,
+  qs:[['mcq','Combien de figurants y a-t-il ?',['20','200','2 000'],1],
+      ['mcq','Que font certains figurants pendant la scène ?',['Ils boivent un café en lisant le journal','Ils dansent','Ils courent sur la plage'],0],
+      ['mcq','Selon Rachid, il faut être…',['rapide','patient','drôle'],1]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Cinéma', title:'Ces Français qui apprennent les langues en regardant des films en VO', author:'Paul Mercier', date:'9 février', lead:'De plus en plus de spectateurs choisissent la version originale sous-titrée.',
+  img:{q:'cinema audience watching film', cap:'Une salle de cinéma à Paris.'},
+  text:`Pendant longtemps, les Français ont préféré regarder les films étrangers en version doublée. Ce n’est plus vraiment le cas : aujourd’hui, presque la moitié des spectateurs de moins de 30 ans choisissent la VO.
+
+Pourquoi ? D’abord pour entendre la vraie voix des acteurs. Mais aussi pour apprendre. « J’ai beaucoup progressé en anglais en regardant des séries avec les sous-titres en anglais », raconte Emma, 22 ans.
+
+Les professeurs de langues sont d’accord, mais ils donnent un conseil : commencer avec des sous-titres dans sa langue, puis passer aux sous-titres dans la langue du film. « En lisant et en écoutant en même temps, le cerveau fait le lien entre l’écrit et l’oral. »
+
+Attention toutefois : en regardant un film d’action, on comprend souvent l’histoire sans comprendre les dialogues ! Les spécialistes recommandent plutôt les comédies et les séries, qui utilisent une langue plus quotidienne.` },
+  items:[['mcq','Pendant longtemps, les Français préféraient…',['les films en version doublée','les films en VO','les films sans son'],0],
+         ['mcq','Presque la moitié des spectateurs de moins de 30 ans…',['choisissent la VO','ne vont plus au cinéma','regardent des films d’action'],0],
+         ['vf','Emma a progressé en anglais grâce aux séries.',true,'J’ai beaucoup progressé en anglais en regardant des séries'],
+         ['mcq','Selon les professeurs, il faut commencer avec des sous-titres…',['dans la langue du film','dans sa propre langue','sans sous-titres'],1],
+         ['vf','Les films d’action sont les meilleurs pour apprendre une langue.',false,'Les spécialistes recommandent plutôt les comédies et les séries'],
+         ['mcq','Pourquoi les comédies et les séries sont-elles recommandées ?',['Elles sont plus courtes','Elles utilisent une langue plus quotidienne','Elles sont gratuites'],1]] }
+},
+'a2-26': {
+ lesson: { look:'msg', author:'Les Sériephiles', site:'Critique de la semaine', date:'Mardi à 19:00', likes:120, comments:58,
+  img:{q:'person watching tv series couch', cap:''},
+  text:`Vous avez vu la nouvelle __série|phim truyền hình nhiều tập__ « Les Voisins » ? 📺
+
+**Grâce aux** acteurs, très __bien joués|diễn tốt__, on s’attache vite aux __personnages|nhân vật__. L’__intrigue|cốt truyện__ est __captivante|hấp dẫn__ : **du coup**, j’ai __enchaîné|xem liền__ les six __épisodes|tập phim__ en une soirée !
+
+**Par contre**, __la fin|cái kết__ est un peu __prévisible|dễ đoán__. **Comme** on connaît déjà le méchant dès l’épisode 2, il n’y a pas de vrai __rebondissement|tình tiết bất ngờ__.
+
+**Pourtant**, je la recommande ! **C’est pourquoi** je lui donne 4 étoiles sur 5 ⭐⭐⭐⭐`,
+  qs:[['mcq','Pourquoi on s’attache vite aux personnages ?',['grâce aux acteurs','à cause de la musique','grâce aux effets spéciaux'],0],
+      ['mcq','Quel est le point faible de la série ?',['les acteurs','la fin prévisible','la longueur des épisodes'],1],
+      ['mcq','Combien d’étoiles donne la critique ?',['3','4','5'],1]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Critique', title:'« L’Été à Hội An » : un film émouvant mais trop long', author:'Sandrine Mallet', date:'2 avril',
+  img:{q:'hoi an lanterns evening', cap:'Les lanternes de Hội An, décor principal du film.'},
+  text:`Le nouveau film de la réalisatrice franco-vietnamienne Anh Lê raconte l’histoire de Camille, une Française de 30 ans qui part au Viêt Nam pour retrouver la famille de sa grand-mère.
+
+Grâce à de magnifiques images de Hội An, on voyage pendant deux heures. Les acteurs sont excellents, surtout la jeune Mai Linh dans le rôle de la cousine, à la fois drôle et touchante.
+
+Pourtant, le film a un défaut important : il est trop long. Comme le scénario répète plusieurs fois les mêmes scènes de famille, la deuxième partie est un peu ennuyeuse. Du coup, certains spectateurs regardaient leur téléphone dans la salle.
+
+Malgré cela, la dernière scène, très émouvante, fait pleurer presque tout le public. Alors que la critique parisienne est divisée, le public, lui, adore : le film a déjà attiré 800 000 spectateurs en deux semaines.` },
+  items:[['mcq','Camille part au Viêt Nam pour…',['travailler','retrouver la famille de sa grand-mère','tourner un film'],1],
+         ['mcq','Selon la journaliste, le point fort du film, ce sont…',['les images et les acteurs','la musique','les effets spéciaux'],0],
+         ['vf','La journaliste trouve le film trop court.',false,'il est trop long'],
+         ['mcq','Pourquoi la deuxième partie est-elle ennuyeuse ?',['Il n’y a pas de dialogues','Le scénario répète les mêmes scènes','Les acteurs jouent mal'],1],
+         ['vf','La dernière scène fait pleurer beaucoup de spectateurs.',true,'fait pleurer presque tout le public'],
+         ['mcq','Combien de spectateurs ont vu le film en deux semaines ?',['80 000','800 000','8 millions'],1]] }
+},
+'a2-27': {
+ lesson: { look:'msg', author:'Bích Ngọc', site:'J’apprends le français en chanson 🎵', date:'Samedi à 22:10', likes:77, comments:30,
+  img:{q:'young woman headphones music', cap:''},
+  text:`**C’est cette chanson qui** m’a donné envie d’apprendre le français ! 💛
+
+J’avais 15 ans. Je **ne** comprenais **rien** aux __paroles|lời bài hát__, mais j’adorais __la mélodie|giai điệu__. **C’est le refrain que** je chantais tout le temps… __faux|lạc giọng__, bien sûr 😅
+
+Dans ma famille, **personne ne** parlait français. Je **n’**avais **ni** professeur **ni** livre.
+
+Aujourd’hui, je comprends chaque mot. **C’est la musique qui** m’a appris la langue !
+
+Et vous, **c’est quelle chanson qui** vous a fait aimer le français ?`,
+  qs:[['mcq','Quand Bích Ngọc a découvert la chanson, elle avait…',['10 ans','15 ans','20 ans'],1],
+      ['mcq','Au début, elle comprenait…',['tout','rien','le refrain'],1],
+      ['mcq','Dans sa famille…',['tout le monde parlait français','personne ne parlait français','sa mère était professeur'],1]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Musique', title:'La Fête de la musique fête ses 45 ans', author:'Hugo Lambert', date:'20 juin', lead:'Chaque 21 juin, des millions de personnes jouent et écoutent de la musique dans les rues.',
+  img:{q:'street music festival crowd night', cap:'La Fête de la musique dans une rue de Lyon.'},
+  text:`C’est en 1982 que le ministre de la Culture, Jack Lang, a créé la Fête de la musique. L’idée était simple : le jour le plus long de l’année, tout le monde peut jouer de la musique dans la rue, gratuitement.
+
+Au début, personne ne croyait au succès de cette fête. Aujourd’hui, elle est célébrée dans plus de 120 pays !
+
+Ce qui rend cette fête unique, c’est qu’il n’y a ni billet ni inscription. Des groupes amateurs jouent à côté de musiciens professionnels. On entend du rock, du rap, du jazz, de la musique classique… et parfois des chanteurs qui chantent un peu faux !
+
+Attention, cependant : le soir, il y a beaucoup de monde dans les transports. La mairie conseille de venir à pied ou à vélo et de ne rien laisser dans sa voiture.` },
+  items:[['mcq','La Fête de la musique a été créée en…',['1962','1982','2002'],1],
+         ['mcq','Elle a lieu…',['le jour le plus long de l’année','le premier jour de l’année','le 14 juillet'],0],
+         ['vf','Au début, tout le monde pensait que la fête aurait du succès.',false,'Au début, personne ne croyait au succès de cette fête'],
+         ['mcq','Aujourd’hui, la fête est célébrée dans…',['seulement en France','plus de 120 pays','une dizaine de pays'],1],
+         ['vf','Il faut acheter un billet pour les concerts.',false,'il n’y a ni billet ni inscription'],
+         ['mcq','La mairie conseille de venir…',['en voiture','à pied ou à vélo','en taxi'],1]] }
+},
+'a2-28': {
+ lesson: { look:'paper', kind:'Critique publiée sur un blog de cinéma', title:'« Le Petit Prince » (2015) : à voir absolument',
+  img:{q:'little girl looking at stars night', cap:''},
+  text:`__Le film raconte l’histoire de|bộ phim kể câu chuyện về__ une petite fille très sérieuse qui rencontre son voisin, un vieil aviateur. Il lui raconte l’histoire du Petit Prince.
+
+__Ce qui m’a plu, c’est|điều tôi thích là__ le mélange de deux techniques d’animation : l’histoire du Petit Prince est faite en papier, comme un vieux livre. C’est magnifique !
+
+__Ce qui m’a déçu, c’est|điều làm tôi thất vọng là__ la dernière partie, trop longue et un peu bizarre.
+
+__J’ai été touchée par|tôi đã cảm động bởi__ l’amitié entre la fillette et le vieil homme.
+
+__En résumé|tóm lại__ : un film poétique pour toute la famille. __Je recommande|tôi giới thiệu__ ! Note : 4/5.`,
+  qs:[['mcq','Qui raconte l’histoire du Petit Prince à la fillette ?',['sa mère','son voisin aviateur','son professeur'],1],
+      ['mcq','Ce qui a plu à l’auteur, c’est…',['l’animation en papier','la musique','la fin'],0],
+      ['mcq','Ce qui a déçu l’auteur, c’est…',['les personnages','la dernière partie','les couleurs'],1]] },
+ ce: { doc:{ look:'msg', author:'CinéClub Lyon 2', site:'Discussion : « Intouchables »', date:'Mercredi à 21:30', likes:64, comments:3,
+  img:{q:'friends watching movie popcorn', cap:''},
+  text:`💬 Julien : Je viens de revoir « Intouchables ». Quinze ans après, c’est toujours aussi drôle ! L’histoire d’amitié entre Philippe, un homme riche en fauteuil roulant, et Driss, un jeune de banlieue, me touche à chaque fois. 5/5 !
+
+💬 Sarah : Je comprends ton point de vue, mais je ne suis pas tout à fait d’accord. Les acteurs sont excellents, c’est vrai. Par contre, je trouve que certains personnages sont un peu caricaturaux. 3/5 pour moi.
+
+💬 Ahmed : Tu as raison sur un point, Sarah : c’est un film qui simplifie la réalité. Mais c’est une comédie, pas un documentaire ! Ce qui m’a plu, c’est la musique, surtout la scène de danse. Je recommande, sans hésiter.
+
+💬 Julien : Merci pour vos avis ! On le projette au ciné-club jeudi prochain à 20 h, salle 12. Venez nombreux, l’entrée est gratuite.` },
+  items:[['mcq','Selon Julien, le film est…',['toujours aussi drôle','trop long','ennuyeux'],0],
+         ['mcq','Philippe est…',['un jeune de banlieue','un homme riche en fauteuil roulant','un musicien'],1],
+         ['vf','Sarah donne la même note que Julien.',false,'3/5 pour moi'],
+         ['mcq','Sarah critique…',['les acteurs','certains personnages un peu caricaturaux','la musique'],1],
+         ['mcq','Ce qu’Ahmed a aimé, c’est…',['la musique et la scène de danse','la fin','les dialogues'],0],
+         ['vf','Il faut payer pour voir le film au ciné-club.',false,'l’entrée est gratuite']] }
+},
+'a2-29': {
+ lesson: { look:'news', site:'ami Actu', kind:'Histoire des sciences', title:'Louis Braille : l’invention d’un garçon de 15 ans', author:'Marc Aubry', date:'4 janvier', lead:'**Naissance** d’un génie, **invention** d’un alphabet, **découverte** du monde par les doigts…',
+  img:{q:'braille reading fingers', cap:'Lire avec les doigts grâce au braille.'},
+  text:`Louis Braille est né en 1809 près de Paris. À trois ans, il se blesse à l’œil dans l’atelier de son père et devient aveugle.
+
+À l’école pour enfants aveugles, la **lecture** est très difficile : les livres sont énormes et lents à lire. En 1824, à seulement 15 ans, Louis __met au point|phát triển__ un système de six points en relief.
+
+L’**utilisation** de son alphabet est d’abord interdite à l’école ! La **reconnaissance** officielle arrive en 1854, deux ans après sa **mort**.
+
+Aujourd’hui, l’__écriture braille|chữ nổi Braille__ est utilisée dans le monde entier. Une **invention** qui a changé la vie de millions de personnes.`,
+  qs:[['mcq','Louis Braille est devenu aveugle à…',['trois ans','quinze ans','dix ans'],0],
+      ['mcq','Il a inventé son système à…',['3 ans','15 ans','45 ans'],1],
+      ['mcq','Au début, son alphabet était…',['interdit à l’école','utilisé partout','vendu très cher'],0]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Sciences', title:'Le stéthoscope : une invention née d’un moment de gêne', author:'Élise Barre', date:'17 février', lead:'Comment un médecin timide a inventé l’un des objets les plus célèbres de la médecine.',
+  img:{q:'stethoscope doctor', cap:'Le stéthoscope, inventé il y a plus de 200 ans.'},
+  text:`En 1816, à l’hôpital Necker de Paris, le médecin René Laennec doit examiner une jeune femme qui a des problèmes au cœur. À l’époque, pour écouter le cœur, le médecin pose directement son oreille sur la poitrine du patient.
+
+Laennec est gêné. Il se souvient alors d’une observation : des enfants qui jouaient avec une longue planche de bois, et qui entendaient très bien le bruit d’une petite épingle à l’autre bout. Il roule une feuille de papier en forme de tube et la pose sur la poitrine de la patiente. Surprise : il entend le cœur beaucoup mieux qu’avec son oreille !
+
+Après plusieurs essais, il fabrique un tube en bois de 30 cm. Il appelle son invention « stéthoscope », du grec stêthos (la poitrine) et skopein (examiner).
+
+La découverte de Laennec a permis de grands progrès dans le diagnostic des maladies du cœur et des poumons.` },
+  items:[['mcq','En quelle année Laennec a-t-il eu son idée ?',['1716','1816','1916'],1],
+         ['mcq','Pourquoi Laennec était-il gêné ?',['Il devait poser son oreille sur la poitrine d’une jeune femme','Il ne savait pas soigner la patiente','Il était en retard'],0],
+         ['vf','Il a eu l’idée en observant des enfants qui jouaient.',true,'Il se souvient alors d’une observation : des enfants qui jouaient'],
+         ['mcq','Son premier « stéthoscope » était…',['en métal','une feuille de papier roulée','en plastique'],1],
+         ['vf','Le stéthoscope final mesurait un mètre.',false,'il fabrique un tube en bois de 30 cm'],
+         ['mcq','Le mot « stéthoscope » vient…',['du latin','du grec','de l’anglais'],1]] }
+},
+'a2-30': {
+ lesson: { look:'news', site:'ami Actu', kind:'Interview', title:'Une chercheuse vietnamienne récompensée à Paris', author:'Laure Simon', date:'28 novembre',
+  img:{q:'female scientist laboratory microscope', cap:'Dr Nguyễn Lan Hương dans son laboratoire.'},
+  text:`Le docteur Nguyễn Lan Hương a reçu hier un __prix scientifique|giải thưởng khoa học__ pour ses __recherches|nghiên cứu__ sur le riz.
+
+Elle **explique qu’**elle étudie des variétés de riz qui résistent à l’eau salée. Elle **dit que** c’est très important pour le delta du Mékong.
+
+Un journaliste lui **a demandé si** elle était fière. Elle **a répondu qu’**elle pensait surtout aux agriculteurs.
+
+Quand on lui **demande quand** le riz sera dans les champs, elle **dit que** les premiers essais commenceront l’année prochaine. Elle **ajoute qu’**il faut encore __analyser|phân tích__ beaucoup d’__échantillons|mẫu thử__.`,
+  qs:[['mcq','Sur quoi portent ses recherches ?',['le riz','le café','les poissons'],0],
+      ['mcq','Le riz qu’elle étudie résiste…',['au froid','à l’eau salée','aux insectes'],1],
+      ['mcq','Les premiers essais commenceront…',['cette année','l’année prochaine','dans dix ans'],1]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Sciences', title:'Les abeilles savent compter, selon une étude', author:'Thomas Girard', date:'7 mai', lead:'Des chercheurs français et australiens publient des résultats surprenants.',
+  img:{q:'honey bee flower macro', cap:'Une abeille sur une fleur.'},
+  text:`Une équipe de chercheurs de Toulouse et de Melbourne explique que les abeilles sont capables de compter jusqu’à quatre, et même de comprendre le zéro.
+
+Pour le prouver, les scientifiques ont montré aux abeilles des images avec plusieurs formes. Quand elles choisissaient la bonne image, elles recevaient de l’eau sucrée. Après quelques jours, elles choisissaient la bonne réponse dans 75 % des cas.
+
+« Nous nous demandions si un petit cerveau pouvait faire des calculs simples. La réponse est oui ! », raconte Adrian, l’un des chercheurs.
+
+Un journaliste lui a demandé pourquoi c’était important. Il a répondu que ces résultats pourraient aider à créer des intelligences artificielles plus simples et qui consomment moins d’énergie.
+
+Les chercheurs ajoutent que les abeilles sont aujourd’hui menacées par les pesticides et qu’il faut absolument les protéger.` },
+  items:[['mcq','Selon l’étude, les abeilles peuvent compter jusqu’à…',['deux','quatre','dix'],1],
+         ['mcq','Quand une abeille choisissait la bonne image, elle recevait…',['du pollen','de l’eau sucrée','une fleur'],1],
+         ['vf','Les abeilles choisissaient la bonne réponse dans tous les cas.',false,'dans 75 % des cas'],
+         ['mcq','Les chercheurs se demandaient si…',['un petit cerveau pouvait faire des calculs simples','les abeilles aimaient le sucre','les abeilles dormaient la nuit'],0],
+         ['mcq','Selon Adrian, ces résultats pourraient aider à…',['fabriquer du miel','créer des IA plus simples','soigner les abeilles malades'],1],
+         ['vf','Les chercheurs disent que les abeilles sont menacées par les pesticides.',true,'les abeilles sont aujourd’hui menacées par les pesticides']] }
+},
+'a2-31': {
+ lesson: { look:'news', site:'ami Actu', kind:'Ville de demain', title:'Lyon 2050 : le quartier dont rêvent les habitants', author:'Nadia Rami', date:'12 octobre',
+  img:{q:'green city rooftop garden solar panels', cap:'Projet du futur écoquartier de la Confluence.'},
+  text:`La ville de Lyon présente un projet **dont** tout le monde parle : un __quartier écologique|khu phố sinh thái__ pour 2050.
+
+Les immeubles auront des __toits végétalisés|mái nhà phủ cây xanh__ et des __panneaux solaires|tấm pin mặt trời__. Il y aura une __ferme verticale|nông trại thẳng đứng__ **dont** les légumes seront vendus au marché du quartier.
+
+Le parc, **dont** la surface sera de dix hectares, aidera à lutter contre __la chaleur|cái nóng__ en été.
+
+« C’est un projet **dont** je suis fier », dit le maire. Mais certains habitants **ont peur** du prix des logements, **dont** on ne parle pas encore…`,
+  qs:[['mcq','Les toits des immeubles auront…',['des plantes et des panneaux solaires','des piscines','des parkings'],0],
+      ['mcq','Les légumes de la ferme verticale seront vendus…',['au supermarché','au marché du quartier','à l’étranger'],1],
+      ['mcq','De quoi certains habitants ont-ils peur ?',['du bruit','du prix des logements','de la pollution'],1]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Environnement', title:'Copenhague, la ville où le vélo est roi', author:'Julie Hansen', date:'3 juin', lead:'La capitale danoise, dont on parle souvent comme d’un modèle, veut devenir la première capitale neutre en carbone.',
+  img:{q:'copenhagen bicycles street', cap:'Des cyclistes dans le centre de Copenhague.'},
+  text:`À Copenhague, il y a plus de vélos que de voitures. Plus de 60 % des habitants vont au travail ou à l’école à vélo, même en hiver, quand il fait froid et qu’il pleut.
+
+La ville a construit des « autoroutes à vélos » qui relient les banlieues au centre. Elles sont larges, éclairées et déneigées en priorité.
+
+Copenhague produit aussi une grande partie de son électricité grâce aux éoliennes installées en mer. Une usine qui transforme les déchets en énergie a même une piste de ski sur son toit !
+
+Tout n’est pas parfait : les logements sont très chers, et certains habitants pensent que la ville est devenue trop chère pour les familles. Mais les experts sont d’accord : c’est une ville dont beaucoup de pays peuvent s’inspirer.` },
+  items:[['mcq','À Copenhague, il y a…',['plus de voitures que de vélos','plus de vélos que de voitures','autant de vélos que de voitures'],1],
+         ['vf','Les habitants ne prennent pas le vélo en hiver.',false,'même en hiver, quand il fait froid et qu’il pleut'],
+         ['mcq','Les « autoroutes à vélos » relient…',['les banlieues au centre','les plages aux montagnes','les écoles entre elles'],0],
+         ['mcq','Une grande partie de l’électricité vient…',['du soleil','des éoliennes en mer','du charbon'],1],
+         ['vf','Sur le toit d’une usine, on peut faire du ski.',true,'a même une piste de ski sur son toit'],
+         ['mcq','Quel problème est mentionné ?',['la pollution','le prix des logements','le manque de transports'],1]] }
+},
+'a2-32': {
+ lesson: { look:'paper', kind:'Plan d’exposé – Projet étudiant', title:'« Bếp Chung » : une cuisine partagée pour les étudiants',
+  img:{q:'students cooking together kitchen', cap:''},
+  text:`**Aujourd’hui, je vais vous présenter** mon projet : une __cuisine partagée|bếp dùng chung__ sur le campus.
+
+**Mon exposé comporte trois parties.**
+
+**D’abord**, le problème : beaucoup d’étudiants mangent mal et seuls dans leur chambre.
+
+**Ensuite**, ma solution : une grande cuisine ouverte le soir, où les étudiants cuisinent ensemble. __Le public cible|đối tượng mục tiêu__ : les étudiants étrangers et ceux qui habitent en résidence.
+
+**Enfin**, __le budget|ngân sách__ et __les étapes|các bước__ : 8 000 euros pour l’équipement, ouverture en septembre.
+
+**Comme vous pouvez le voir sur cette diapo**, 70 % des étudiants interrogés sont intéressés. **Je vous remercie de votre attention.**`,
+  qs:[['mcq','Quel problème le projet veut-il résoudre ?',['Les étudiants mangent mal et seuls','Les cours sont trop chers','Il n’y a pas assez de chambres'],0],
+      ['mcq','Le budget pour l’équipement est de…',['800 €','8 000 €','80 000 €'],1],
+      ['mcq','Combien d’étudiants interrogés sont intéressés ?',['30 %','50 %','70 %'],2]] },
+ ce: { doc:{ look:'mail', from:'Fondation Jeunes Talents', to:'Candidats au concours', title:'Concours « Mon idée pour ma ville » – règlement', date:'Lundi 2 février',
+  img:{q:'young people presentation audience', cap:''},
+  text:`Bonjour à tous,
+
+Vous avez entre 18 et 30 ans et vous avez une idée pour améliorer la vie dans votre ville ? Participez à notre concours !
+
+Votre projet doit concerner l’un des thèmes suivants : l’environnement, la solidarité ou la culture. Vous pouvez participer seul ou en équipe de trois personnes maximum.
+
+Envoyez-nous avant le 15 mars un dossier de cinq pages au maximum, avec : la présentation de votre idée, le public cible, le budget et un calendrier.
+
+Les dix meilleurs projets seront présentés devant un jury le 20 avril. Chaque équipe aura cinq minutes pour présenter son projet et cinq minutes pour répondre aux questions. Les supports visuels (diapos, vidéos) sont acceptés.
+
+Les trois gagnants recevront 5 000 euros pour réaliser leur projet et seront accompagnés pendant un an par un professionnel.
+
+Bonne chance !` },
+  items:[['mcq','Qui peut participer ?',['les jeunes de 18 à 30 ans','tous les habitants','les étudiants seulement'],0],
+         ['vf','On peut participer en équipe de cinq personnes.',false,'en équipe de trois personnes maximum'],
+         ['mcq','Le dossier doit être envoyé avant…',['le 2 février','le 15 mars','le 20 avril'],1],
+         ['mcq','Combien de temps dure la présentation devant le jury ?',['cinq minutes','dix minutes','vingt minutes'],0],
+         ['vf','Les diapos et les vidéos sont autorisées.',true,'Les supports visuels (diapos, vidéos) sont acceptés'],
+         ['mcq','Les gagnants recevront…',['un voyage','5 000 euros et un accompagnement','un ordinateur'],1]] }
+},
+'a2-33': {
+ lesson: { look:'mail', from:'Hải Yến', to:'Madame Petit (ancienne professeure)', title:'Des nouvelles de Montréal !', date:'Dimanche 1er juin',
+  img:{q:'montreal skyline summer', cap:''},
+  text:`Chère Madame Petit,
+
+Je vous écris de Montréal, **où** j’habite depuis six mois !
+
+Quand je **suis arrivée** en décembre, il **faisait** −20 degrés. Je n’**avais jamais vu** autant de neige ! Mais tout le monde **était** très gentil.
+
+En ce moment, **je suis en train de** préparer un stage dans une entreprise **dont** le directeur est français. **Si** tout se passe bien, **je resterai** ici un an de plus.
+
+Je pense souvent à vos cours. **C’est vous qui** m’avez donné le goût du français ! **Pourriez-vous** m’envoyer le nom du livre **que** vous nous **aviez conseillé** ?
+
+Avec toute ma reconnaissance,
+Hải Yến`,
+  qs:[['mcq','Depuis combien de temps Hải Yến habite-t-elle à Montréal ?',['six mois','un an','deux ans'],0],
+      ['mcq','Quand elle est arrivée, il faisait…',['très chaud','−20 degrés','doux'],1],
+      ['mcq','Que demande-t-elle à son ancienne professeure ?',['une lettre de recommandation','le nom d’un livre','des nouvelles de la classe'],1]] },
+ ce: { doc:{ look:'news', site:'ami Actu', kind:'Témoignage', title:'« J’ai appris le français à 60 ans »', author:'Bernard Lopez', date:'11 septembre', lead:'Retraité vietnamien installé en Bretagne, Monsieur Đặng raconte son parcours.',
+  img:{q:'senior asian man reading book', cap:'Monsieur Đặng dans son jardin, à Quimper.'},
+  text:`Quand il était jeune, Monsieur Đặng rêvait de visiter la France, mais il n’avait jamais eu le temps d’apprendre la langue. Il travaillait comme ingénieur à Hải Phòng et sa vie était très chargée.
+
+Il y a cinq ans, sa fille, qui avait épousé un Français, lui a proposé de venir vivre près d’elle à Quimper. « Au début, je ne comprenais rien. Je ne pouvais ni faire mes courses ni prendre le bus seul. »
+
+Alors, il s’est inscrit à l’association de quartier, dont les cours sont gratuits pour les retraités. Il y va deux fois par semaine. Il apprend aussi en regardant les informations et en parlant avec ses voisins.
+
+Aujourd’hui, il lit le journal tous les matins. « Si vous voulez apprendre une langue, n’ayez pas peur de faire des erreurs. C’est en parlant qu’on apprend ! » Le mois prochain, il passera le DELF A2.` },
+  items:[['mcq','Autrefois, Monsieur Đặng travaillait comme…',['professeur','ingénieur','médecin'],1],
+         ['mcq','Pourquoi est-il venu en France ?',['pour travailler','pour vivre près de sa fille','pour étudier'],1],
+         ['vf','Au début, il pouvait prendre le bus seul.',false,'Je ne pouvais ni faire mes courses ni prendre le bus seul'],
+         ['vf','Les cours de l’association sont gratuits pour les retraités.',true,'dont les cours sont gratuits pour les retraités'],
+         ['mcq','Quel est son conseil ?',['Il faut étudier la grammaire tous les jours','Il ne faut pas avoir peur de faire des erreurs','Il faut vivre en France'],1],
+         ['mcq','Le mois prochain, il va…',['rentrer au Viêt Nam','passer le DELF A2','devenir professeur'],1]] }
+},
+'a2-35': {
+ lesson: { look:'paper', kind:'Annonces et affichettes – Mairie de quartier', title:'Informations de la semaine',
+  img:{q:'town hall notice board france', cap:''},
+  text:`BIBLIOTHÈQUE : __fermeture exceptionnelle|đóng cửa đột xuất__ le samedi 12 avril **en raison de** travaux. Réouverture mardi à 10 h.
+
+ATELIER INFORMATIQUE POUR SENIORS : le jeudi de 14 h à 16 h. __Inscription obligatoire|bắt buộc đăng ký__, __places limitées|số chỗ có hạn__ (10 personnes).
+
+PISCINE : __tarif réduit|giá ưu đãi__ pour les étudiants et __gratuit pour les moins de 12 ans|miễn phí cho trẻ dưới 12 tuổi__ **à partir du** 1er mai.
+
+BUS 14 : déviation **jusqu’au** 30 avril. L’arrêt « Mairie » est déplacé rue Pasteur. **Nous vous prions de nous excuser** pour la gêne occasionnée.`,
+  qs:[['mcq','Pourquoi la bibliothèque est-elle fermée le 12 avril ?',['À cause d’une grève','À cause de travaux','Parce que c’est un jour férié'],1],
+      ['mcq','Pour l’atelier informatique, il faut…',['s’inscrire','payer 10 €','apporter un ordinateur'],0],
+      ['mcq','Jusqu’au 30 avril, l’arrêt de bus « Mairie » est…',['fermé','rue Pasteur','devant la piscine'],1]] },
+ ce: { doc:{ look:'mail', from:'Agence de voyages Évasion', to:'Monsieur et Madame Lý', title:'Modification de votre voyage en Provence', date:'Vendredi 9 mai',
+  img:{q:'provence lavender fields', cap:'Les champs de lavande du plateau de Valensole.'},
+  text:`Madame, Monsieur,
+
+Nous vous écrivons au sujet de votre voyage en Provence du 20 au 27 juin.
+
+En raison d’une grève des contrôleurs aériens prévue le 20 juin, votre vol Paris–Marseille de 8 h 15 est annulé. Nous vous proposons deux solutions :
+– un vol le 19 juin à 18 h 40, avec une nuit supplémentaire à l’hôtel offerte ;
+– un train TGV le 20 juin à 7 h 30, arrivée à Marseille à 10 h 50.
+
+Le reste du programme ne change pas : visite d’Avignon le 21, champs de lavande le 23 et journée libre à Aix-en-Provence le 25.
+
+Merci de nous indiquer votre choix avant le 15 mai. Sans réponse de votre part, nous réserverons le train.
+
+Nous vous prions de nous excuser pour ce changement.
+
+L’équipe Évasion` },
+  items:[['mcq','Pourquoi le vol est-il annulé ?',['à cause d’une grève','à cause de la météo','à cause d’un problème technique'],0],
+         ['mcq','Si les clients choisissent le vol du 19 juin, ils auront…',['une nuit d’hôtel offerte','un repas gratuit','une réduction de 50 %'],0],
+         ['vf','Le train arrive à Marseille le matin.',true,'arrivée à Marseille à 10 h 50'],
+         ['mcq','Quand visiteront-ils les champs de lavande ?',['le 21 juin','le 23 juin','le 25 juin'],1],
+         ['vf','La journée à Aix-en-Provence est annulée.',false,'Le reste du programme ne change pas'],
+         ['mcq','Si les clients ne répondent pas avant le 15 mai…',['le voyage est annulé','l’agence réservera le train','ils seront remboursés'],1]] }
+}
+});
+const READ_IMG = {"a1-02:ce": "https://images.pexels.com/photos/6503133/pexels-photo-6503133.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-02:lesson": "https://images.pexels.com/photos/37121878/pexels-photo-37121878.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-03:ce": "https://images.pexels.com/photos/37165246/pexels-photo-37165246.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-03:lesson": "https://images.pexels.com/photos/29509484/pexels-photo-29509484.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-04:ce": "https://images.pexels.com/photos/29647519/pexels-photo-29647519.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-04:lesson": "https://images.pexels.com/photos/6140394/pexels-photo-6140394.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-05:ce": "https://images.pexels.com/photos/41575764/pexels-photo-41575764.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-05:lesson": "https://images.pexels.com/photos/2422433/pexels-photo-2422433.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-06:ce": "https://images.pexels.com/photos/7561059/pexels-photo-7561059.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-06:lesson": "https://images.pexels.com/photos/30682919/pexels-photo-30682919.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-07:ce": "https://images.pexels.com/photos/7669127/pexels-photo-7669127.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-07:lesson": "https://images.pexels.com/photos/36814441/pexels-photo-36814441.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-08:ce": "https://images.pexels.com/photos/29512644/pexels-photo-29512644.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-08:lesson": "https://images.pexels.com/photos/31998710/pexels-photo-31998710.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-09:ce": "https://images.pexels.com/photos/7337618/pexels-photo-7337618.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-09:lesson": "https://images.pexels.com/photos/36812545/pexels-photo-36812545.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-10:ce": "https://images.pexels.com/photos/6238120/pexels-photo-6238120.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-10:lesson": "https://images.pexels.com/photos/32014789/pexels-photo-32014789.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-11:ce": "https://images.pexels.com/photos/32767065/pexels-photo-32767065.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-11:lesson": "https://images.pexels.com/photos/12780953/pexels-photo-12780953.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-12:ce": "https://images.pexels.com/photos/11808220/pexels-photo-11808220.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-12:lesson": "https://images.pexels.com/photos/40652729/pexels-photo-40652729.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-13:ce": "https://images.pexels.com/photos/12327994/pexels-photo-12327994.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-13:lesson": "https://images.pexels.com/photos/38780318/pexels-photo-38780318.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-14:ce": "https://images.pexels.com/photos/19935029/pexels-photo-19935029.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-14:lesson": "https://images.pexels.com/photos/39762841/pexels-photo-39762841.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-15:ce": "https://images.pexels.com/photos/13987840/pexels-photo-13987840.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-15:lesson": "https://images.pexels.com/photos/14131891/pexels-photo-14131891.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-16:ce": "https://images.pexels.com/photos/4464883/pexels-photo-4464883.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-16:lesson": "https://images.pexels.com/photos/30254262/pexels-photo-30254262.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-17:ce": "https://images.pexels.com/photos/8422701/pexels-photo-8422701.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-17:lesson": "https://images.pexels.com/photos/1552636/pexels-photo-1552636.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-18:ce": "https://images.pexels.com/photos/6646022/pexels-photo-6646022.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-18:lesson": "https://images.pexels.com/photos/1439319/pexels-photo-1439319.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-19:ce": "https://images.pexels.com/photos/36266459/pexels-photo-36266459.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-19:lesson": "https://images.pexels.com/photos/35126192/pexels-photo-35126192.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-20:ce": "https://images.pexels.com/photos/15473417/pexels-photo-15473417.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-20:lesson": "https://images.pexels.com/photos/14117951/pexels-photo-14117951.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-21:ce": "https://images.pexels.com/photos/9629685/pexels-photo-9629685.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-21:lesson": "https://images.pexels.com/photos/5858743/pexels-photo-5858743.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-22:ce": "https://images.pexels.com/photos/8093031/pexels-photo-8093031.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-22:lesson": "https://images.pexels.com/photos/19915941/pexels-photo-19915941.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-23:ce": "https://images.pexels.com/photos/36643950/pexels-photo-36643950.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-23:lesson": "https://images.pexels.com/photos/21550498/pexels-photo-21550498.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-24:ce": "https://images.pexels.com/photos/8197508/pexels-photo-8197508.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-24:lesson": "https://images.pexels.com/photos/31290552/pexels-photo-31290552.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-25:ce": "https://images.pexels.com/photos/7979601/pexels-photo-7979601.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-25:lesson": "https://images.pexels.com/photos/12420819/pexels-photo-12420819.png?auto=compress&cs=tinysrgb&w=900", "a1-26:ce": "https://images.pexels.com/photos/7794557/pexels-photo-7794557.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-26:lesson": "https://images.pexels.com/photos/36816986/pexels-photo-36816986.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-27:ce": "https://images.pexels.com/photos/31691733/pexels-photo-31691733.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-27:lesson": "https://images.pexels.com/photos/34811176/pexels-photo-34811176.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-29:ce": "https://images.pexels.com/photos/38093211/pexels-photo-38093211.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-29:lesson": "https://images.pexels.com/photos/258490/pexels-photo-258490.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-02:ce": "https://images.pexels.com/photos/7972677/pexels-photo-7972677.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-02:lesson": "https://images.pexels.com/photos/4769485/pexels-photo-4769485.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-03:ce": "https://images.pexels.com/photos/4881163/pexels-photo-4881163.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-03:lesson": "https://images.pexels.com/photos/7972735/pexels-photo-7972735.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-04:ce": "https://images.pexels.com/photos/36834057/pexels-photo-36834057.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-04:lesson": "https://images.pexels.com/photos/3202235/pexels-photo-3202235.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-05:ce": "https://images.pexels.com/photos/33505431/pexels-photo-33505431.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-05:lesson": "https://images.pexels.com/photos/24604487/pexels-photo-24604487.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-06:ce": "https://images.pexels.com/photos/31444183/pexels-photo-31444183.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-06:lesson": "https://images.pexels.com/photos/32230143/pexels-photo-32230143.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-07:ce": "https://images.pexels.com/photos/21235995/pexels-photo-21235995.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-07:lesson": "https://images.pexels.com/photos/6463605/pexels-photo-6463605.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-08:ce": "https://images.pexels.com/photos/30409459/pexels-photo-30409459.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-08:lesson": "https://images.pexels.com/photos/17198492/pexels-photo-17198492.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-09:ce": "https://images.pexels.com/photos/39705288/pexels-photo-39705288.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-09:lesson": "https://images.pexels.com/photos/15859773/pexels-photo-15859773.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-10:ce": "https://images.pexels.com/photos/17374833/pexels-photo-17374833.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-10:lesson": "https://images.pexels.com/photos/12411011/pexels-photo-12411011.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-11:ce": "https://images.pexels.com/photos/34091834/pexels-photo-34091834.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-11:lesson": "https://images.pexels.com/photos/27629390/pexels-photo-27629390.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-12:ce": "https://images.pexels.com/photos/5277692/pexels-photo-5277692.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-12:lesson": "https://images.pexels.com/photos/33023073/pexels-photo-33023073.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-13:ce": "https://images.pexels.com/photos/3823542/pexels-photo-3823542.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-13:lesson": "https://images.pexels.com/photos/479354/pexels-photo-479354.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-14:ce": "https://images.pexels.com/photos/7014416/pexels-photo-7014416.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-14:lesson": "https://images.pexels.com/photos/28380001/pexels-photo-28380001.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-15:ce": "https://images.pexels.com/photos/35076211/pexels-photo-35076211.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-15:lesson": "https://images.pexels.com/photos/7869084/pexels-photo-7869084.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-16:ce": "https://images.pexels.com/photos/4440800/pexels-photo-4440800.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-16:lesson": "https://images.pexels.com/photos/4562327/pexels-photo-4562327.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-17:ce": "https://images.pexels.com/photos/14121821/pexels-photo-14121821.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-17:lesson": "https://images.pexels.com/photos/40254400/pexels-photo-40254400.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-18:ce": "https://images.pexels.com/photos/27504485/pexels-photo-27504485.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-18:lesson": "https://images.pexels.com/photos/27962171/pexels-photo-27962171.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-19:ce": "https://images.pexels.com/photos/10387709/pexels-photo-10387709.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-19:lesson": "https://images.pexels.com/photos/8033004/pexels-photo-8033004.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-20:ce": "https://images.pexels.com/photos/35261924/pexels-photo-35261924.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-20:lesson": "https://images.pexels.com/photos/9717570/pexels-photo-9717570.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-21:ce": "https://images.pexels.com/photos/36732/camera-old-antique-voigtlander.jpg?auto=compress&cs=tinysrgb&w=900", "a2-21:lesson": "https://images.pexels.com/photos/20218995/pexels-photo-20218995.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-22:ce": "https://images.pexels.com/photos/6069531/pexels-photo-6069531.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-22:lesson": "https://images.pexels.com/photos/33803666/pexels-photo-33803666.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-23:ce": "https://images.pexels.com/photos/6131931/pexels-photo-6131931.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-23:lesson": "https://images.pexels.com/photos/37947894/pexels-photo-37947894.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-24:ce": "https://images.pexels.com/photos/8581050/pexels-photo-8581050.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-24:lesson": "https://images.pexels.com/photos/17890733/pexels-photo-17890733.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-25:ce": "https://images.pexels.com/photos/7991266/pexels-photo-7991266.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-25:lesson": "https://images.pexels.com/photos/3062541/pexels-photo-3062541.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-26:ce": "https://images.pexels.com/photos/29818789/pexels-photo-29818789.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-26:lesson": "https://images.pexels.com/photos/4009402/pexels-photo-4009402.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-27:ce": "https://images.pexels.com/photos/7192878/pexels-photo-7192878.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-27:lesson": "https://images.pexels.com/photos/7679491/pexels-photo-7679491.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-28:ce": "https://images.pexels.com/photos/8263369/pexels-photo-8263369.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-28:lesson": "https://images.pexels.com/photos/7139881/pexels-photo-7139881.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-29:ce": "https://images.pexels.com/photos/20100299/pexels-photo-20100299.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-29:lesson": "https://images.pexels.com/photos/7188777/pexels-photo-7188777.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-30:ce": "https://images.pexels.com/photos/29562511/pexels-photo-29562511.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-30:lesson": "https://images.pexels.com/photos/8442568/pexels-photo-8442568.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-31:ce": "https://images.pexels.com/photos/20816766/pexels-photo-20816766.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-31:lesson": "https://images.pexels.com/photos/40273149/pexels-photo-40273149.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-32:ce": "https://images.pexels.com/photos/3856027/pexels-photo-3856027.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-32:lesson": "https://images.pexels.com/photos/4781433/pexels-photo-4781433.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-33:ce": "https://images.pexels.com/photos/20705277/pexels-photo-20705277.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-33:lesson": "https://images.pexels.com/photos/17602704/pexels-photo-17602704.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-35:ce": "https://images.pexels.com/photos/11681893/pexels-photo-11681893.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-35:lesson": "https://images.pexels.com/photos/36620390/pexels-photo-36620390.jpeg?auto=compress&cs=tinysrgb&w=900"};
+
+/* ===== READ-CORE ===== */
+Object.entries(READ).forEach(([id,r])=>{ [['lesson',r.lesson],['ce',r.ce&&r.ce.doc]].forEach(([k,d])=>{ if(d && d.img && !d.img.src) d.img.src = (typeof READ_IMG!=='undefined' && READ_IMG[id+':'+k]) || ''; if(d && d.img && !d.img.src) delete d.img; }); });
+// Trộn thứ tự đáp án trắc nghiệm (cố định theo nội dung câu hỏi)
+(function(){ const h = s => { let x = 2166136261; for(const c of s){ x ^= c.charCodeAt(0); x = Math.imul(x, 16777619); } return x >>> 0; };
+  const mix = list => (list||[]).forEach(it => { if(it[0]!=='mcq' || it._mx) return; let seed = h(it[1]); const o = it[2].map((t,i)=>[t,i]);
+    for(let i=o.length-1;i>0;i--){ seed = (Math.imul(seed, 1103515245) + 12345) >>> 0; const j = seed % (i+1); [o[i],o[j]] = [o[j],o[i]]; }
+    it[2] = o.map(x=>x[0]); it[3] = o.findIndex(x=>x[1]===it[3]); it._mx = 1; });
+  Object.values(READ).forEach(r => { if(r.lesson) mix(r.lesson.qs); if(r.ce) mix(r.ce.items); }); })();
+// Gắn bài đọc vào bài học (tab "Đọc hiểu") và bài đọc CE vào Cahier
+[typeof LESSONS_A1!=='undefined'?LESSONS_A1:[], typeof LESSONS_A2!=='undefined'?LESSONS_A2:[]].flat().forEach(l=>{ const r = READ[l.id]; if(r && r.lesson) l.read = r.lesson; });
+Object.entries(READ).forEach(([id,r])=>{ if(!r.ce) return; const C = CAHIER[id] || (CAHIER[id] = {secs:[]});
+  if(C.secs.some(s=>s.ce)) return;
+  const vi = C.secs.findIndex(s=>s.vid), at = vi < 0 ? C.secs.length : vi;
+  const n = at ? C.secs.slice(0,at).reduce((m,s)=>Math.max(m,...s.ex.map(e=>e.n)),0) + 1 : 1;
+  C.secs.slice(at).forEach(s=>s.ex.forEach(e=>e.n++));
+  C.secs.splice(at, 0, {ce:1, h:'', vi:'', ex:[Object.assign({t:'read', n, q:'Lisez le document, puis répondez aux questions.', vi:'Câu Vrai/Faux: chọn đúng/sai rồi xem câu trích dẫn chứng minh trong bài.'}, r.ce)]});
+  C.secs.forEach((s,i)=>{ if(s.ce) s.h = (i+1)+' · Compréhension des écrits'; else if(s.vid) s.h = (i+1)+' · Vidéo'; });
+});
+// **ngữ pháp**  __từ vựng__  (từ vựng: bấm để xem nghĩa)
+function readHTML(d, vocab){
+  const vmap = {}; (vocab||[]).forEach(([fr,vi])=>{ if(fr!=='§') vmap[fr.toLowerCase().replace(/^(un|une|le|la|les|l’|des) /,'')] = vi; });
+  (d.gloss||[]).forEach(([fr,vi])=>{ vmap[fr.toLowerCase()] = vi; });
+  const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g,'<b class="rdg">$1</b>').replace(/__(.+?)__/g,(m,w0)=>{ const [w,g] = w0.split('|'), k = w.toLowerCase(), vi = g || vmap[k] || Object.entries(vmap).find(([f])=>k.startsWith(f.split(' ')[0]) && f.length>3)?.[1] || ''; return `<span class="rdv" tabindex="0" data-vi="${esc(vi)}">${w}</span>`; });
+  const paras = d.text.split(/\n{2,}/).map(p=>`<p>${fmt(p).replace(/\n/g,'<br>')}</p>`).join('');
+  const look = d.look || 'paper', T = d.title ? fmt(d.title) : '';
+  const fig = d.img ? `<figure class="rfig"><img src="${esc(d.img.src)}" alt="" loading="lazy">${d.img.cap||d.img.credit?`<figcaption>${esc(d.img.cap||'')}${d.img.credit?` <span>${esc(d.img.credit)}</span>`:''}</figcaption>`:''}</figure>` : '';
+  const src = d.src ? `<div class="rsrc">${d.src.adapt?'Texte adapté de ':'Source : '}<a href="${esc(d.src.url)}" target="_blank" rel="noopener">${esc(d.src.t)}</a>${d.src.lic?` · Licence ${esc(d.src.lic)}`:''}</div>` : '';
+  let inner;
+  if(look==='news') inner = `<header class="rnbar"><span class="rnlogo">${esc(d.site||'Le Quotidien')}</span><span class="rnnav">Actualité · Société · Culture · Sport · Vie pratique</span></header>
+    <div class="rnin"><div class="rncat">${esc(d.kind||'')}</div><h3 class="rtitle fr">${T}</h3>${d.lead?`<p class="rnlead fr">${fmt(d.lead)}</p>`:''}<p class="rnmeta">${esc(d.author?'Par '+d.author:'')}${d.date?' · '+esc(d.date):''}</p>${fig}<div class="rtext fr">${paras}</div>${src}</div>`;
+  else if(look==='msg'){ const who = d.author||'Anonyme', ini = who.split(/\s+/).map(x=>x[0]).join('').slice(0,2);
+    inner = `<div class="rmh"><span class="rav">${esc(ini)}</span><div><b>${esc(who)}</b> <span class="rmg">▸ ${esc(d.site||'')}</span><small>${esc(d.date||'il y a 2 h')} · 🌐</small></div><span class="rmdots">···</span></div>
+    ${T?`<p class="rmt fr"><b>${T}</b></p>`:''}<div class="rtext fr">${paras}</div>${fig}<div class="rmf"><span>👍 ❤️ ${esc(String(d.likes||24))}</span><span>${esc(String(d.comments||8))} commentaires</span></div><div class="rma"><span>👍 J’aime</span><span>💬 Commenter</span><span>↗ Partager</span></div>${src}`; }
+  else if(look==='mail') inner = `<div class="rwin"><i></i><i></i><i></i><span>Boîte de réception</span></div><div class="rmail"><div class="rmrow"><b>De :</b> ${esc(d.from||'')}</div><div class="rmrow"><b>À :</b> ${esc(d.to||'moi')}</div><div class="rmrow"><b>Objet :</b> <span class="fr">${T}</span></div>${d.date?`<div class="rmrow rmd">${esc(d.date)}</div>`:''}<div class="rtext fr">${paras}</div>${fig}${src}</div>`;
+  else if(look==='ad') inner = `${fig}<div class="radin"><div class="rkind">${esc(d.kind||'')}</div><h3 class="rtitle fr">${T}</h3><div class="rtext fr">${paras}</div>${src}</div>`;
+  else inner = `<div class="rkind">${esc(d.kind||'')}</div>${T?`<h3 class="rtitle fr">${T}</h3>`:''}${fig}<div class="rtext fr">${paras}</div>${src}`;
+  return `<div class="rwrap"><article class="rdoc rk-${esc(look)}">${inner}</article></div>`;
+}
+function bindRead(root){
+  root.querySelectorAll('.rdv').forEach(w=>{ const show = () => { root.querySelectorAll('.rdv.on').forEach(x=>{ if(x!==w) x.classList.remove('on'); }); if(w.dataset.vi) w.classList.toggle('on'); say(w.textContent); };
+    w.onclick = show; w.onkeydown = e => { if(e.key==='Enter') show(); }; });
+}
+function readQs(items){   // [['mcq',q,[o],a]] | [['vf',câu,true/false,'trích dẫn']]
+  return `<div class="lsn rqs">${items.map((it,i)=>it[0]==='vf'
+    ? `<div class="ls" data-i="${i}"><div class="lsh"><span class="lsn-n">${i+1}.</span><span class="fr">${esc(it[1])}</span></div><div class="lso"><button data-k="1">Vrai</button><button data-k="0">Faux</button></div><div class="rjust" hidden>${ic('bulb')} Justification : <i class="fr">« ${esc(it[3])} »</i></div></div>`
+    : `<div class="ls" data-i="${i}"><div class="lsh"><span class="lsn-n">${i+1}.</span><span class="fr">${esc(it[1])}</span></div><div class="lso">${it[2].map((o,k)=>`<button data-k="${k}" class="fr">${esc(o)}</button>`).join('')}</div></div>`).join('')}</div>`;
+}
+function gradeRead(box, items){ let ok = 0;
+  box.querySelectorAll('.rqs .ls').forEach(row=>{ const it = items[+row.dataset.i], a = it[0]==='vf' ? (it[2]?1:0) : it[3], good = +row.dataset.pick === a && row.dataset.pick !== undefined; if(good) ok++;
+    row.classList.add(good?'ok':'bad'); row.querySelectorAll('[data-k]').forEach(x=>{ x.disabled = true; if(+x.dataset.k===a) x.classList.add('right'); });
+    const j = row.querySelector('.rjust'); if(j) j.hidden = false; });
+  return ok; }
+function bindPick(box){ box.querySelectorAll('.rqs .ls').forEach(row=>row.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ if(box.dataset.locked) return; row.querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('on', x===b)); row.dataset.pick = b.dataset.k; })); }
+/* ===== /READ-CORE ===== */
 function cahierSt(id){ return ((S.cahier || (S.cahier = {}))[id]) || {}; }
 function pCahier(m, id){
   const C = CAHIER[id], l = lvListOf(id).find(x=>x.id===id);
@@ -6667,6 +8725,11 @@ function pCahier(m, id){
     box.querySelector('[data-redo]').onclick = () => { delete res[e.n]; build(e); summary(); };
     summary(); };
   const R = {
+    read(e, box){
+      box.innerHTML = frame(e, readHTML(e.doc, (lvListOf(id).find(x=>x.id===id)||{}).vocab) + readQs(e.items));
+      bindRead(box); bindPick(box);
+      box.querySelector('[data-chk]').onclick = () => { if(box.querySelectorAll('.rqs .ls:not([data-pick])').length){ toast('Hãy trả lời hết các câu trước khi kiểm tra.'); return; } box.dataset.locked = 1; finish(e, box, gradeRead(box, e.items), e.items.length); };
+    },
     video(e, box){
       box.innerHTML = frame(e, `<div class="vid" data-yt="${esc(e.yt)}"><img src="https://i.ytimg.com/vi/${esc(e.yt)}/hqdefault.jpg" alt="" loading="lazy"><button class="vplay" aria-label="Phát video"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="var(--red,#C8102E)"/><path d="M45 24 27 14v20" fill="#fff"/></svg></button></div><p class="muted sm vsrc">▶ ${esc(e.ch)} · <a href="https://www.youtube.com/watch?v=${esc(e.yt)}" target="_blank" rel="noopener">Mở trên YouTube</a></p><div class="lsn">${e.items.map(([t,o],i)=>`<div class="ls" data-i="${i}"><div class="lsh"><span class="lsn-n">${i+1}.</span><b class="fr">${esc(t)}</b></div><div class="lso">${o.map((x,k)=>`<button data-k="${k}">${esc(x)}</button>`).join('')}</div></div>`).join('')}</div>`);
       const v = box.querySelector('.vid');
@@ -8117,6 +10180,7 @@ function pLesson(m, id){
   if(l.vocab && l.vocab.length) tabs.push(['learn','Từ vựng']);
   if(l.grammar && l.grammar.length) tabs.push(['gram','Ngữ pháp']);
   if(l.dialogue) tabs.push(['dlg','Hội thoại']);
+  if(l.read) tabs.push(['read','Đọc hiểu']);
   if(l.info || l.oral || l.write) tabs.push(['oral', l.info ? 'Cấu trúc đề & luyện nói' : 'Thực hành nói']);
   if(l.ex && l.ex.length) tabs.push(['ex','Bài tập']);
   let tab = tabs[0][0];
@@ -8127,7 +10191,7 @@ function pLesson(m, id){
       + `<details class="lgoals"><summary>${ic('target','ic-red')} Mục tiêu bài học</summary><ul>${(l.goals||[]).map(g=>`<li>${esc(g)}</li>`).join('')}</ul>${l.link?`<a class="btn pri sm" href="${esc(l.link.href)}">${esc(l.link.label)} ${ic('right')}</a>`:''}</details>`
       + `<div class="lsteps">${tabs.map(([k,t],i)=>`<button class="${k===tab?'on':''} ${i<ti||(k==='ex'&&lessonDone(l))?'dn':''}" data-tab="${k}"><span>${i<ti||(k==='ex'&&lessonDone(l))?'✓':i+1}</span>${t}</button>`).join('')}</div><div class="card" id="lbody"></div>`;
     $$('[data-tab]').forEach(b=>b.onclick=()=>{ tab = b.dataset.tab; draw(); });
-    ({abc:drawAbc, snd:drawSnd, learn:drawVocab, gram:drawGram, dlg:drawDlg, oral:drawOral, ex:drawEx})[tab]();
+    ({abc:drawAbc, snd:drawSnd, learn:drawVocab, gram:drawGram, dlg:drawDlg, read:drawRead, oral:drawOral, ex:drawEx})[tab]();
   };
   const nextTab = () => { const i = tabs.findIndex(t=>t[0]===tab); return tabs[i+1] ? `<div style="display:flex;justify-content:flex-end;margin-top:20px"><button class="btn pri" id="lnext">Tiếp: ${tabs[i+1][1]} ${ic('right')}</button></div>` : ''; };
   const bindNext = () => { const b = $('#lnext'); if(b) b.onclick = () => { const i = tabs.findIndex(t=>t[0]===tab); tab = tabs[i+1][0]; draw(); window.scrollTo(0, 0); }; };
@@ -8173,6 +10237,16 @@ function pLesson(m, id){
       <div class="dlg">${d.lines.map(([p,fr,vi],i)=>`<div class="dl ${who.indexOf(p)%2?'r':''}" data-i="${i}"><span class="dp">${esc(p)}</span><button class="db" data-say="${esc(fr)}"><span class="fr">${esc(fr)}</span>${ipaHTML(fr)}<span class="vw">${esc(vi)}</span></button></div>`).join('')}</div>${nextTab()}`;
     $('#dall').onclick = () => sayQ(d.lines.map(x=>x[1]), i => { $$('.dl').forEach((e,j)=>e.classList.toggle('on', j===i)); }, () => $$('.dl').forEach(e=>e.classList.remove('on')));
     $('#dvi').onclick = () => $('.dlg').classList.toggle('novi');
+    bindNext();
+  };
+  const drawRead = () => {
+    const d = l.read, B = $('#lbody');
+    B.innerHTML = `<div class="ginfo"><span class="pill">${ic('book','ic-red')} Đọc hiểu</span><span><button class="btn sm" id="rall">${ic('play','ic-red')} Nghe cả bài</button></span></div>
+      <div class="rleg"><span><b class="rdg">chữ tô màu</b> = ngữ pháp của bài</span><span><span class="rdv">gạch chấm</span> = từ vựng, bấm để xem nghĩa</span></div>`
+      + readHTML(d, l.vocab) + (d.qs && d.qs.length ? `<h3 class="rqh">Avez-vous compris ? <small class="muted">Bạn đã hiểu chưa?</small></h3>${readQs(d.qs)}<div class="chact"><button class="btn pri sm" id="rchk">Kiểm tra</button><span class="chres" id="rres"></span></div>` : '') + nextTab();
+    bindRead(B); bindPick(B);
+    $('#rall').onclick = () => sayQ(d.text.replace(/__([^_|]+)(\|[^_]*)?__/g,'$1').replace(/\*\*/g,'').split(/(?<=[.!?…])\s+|\n+/).map(s=>s.trim()).filter(s=>/[a-zA-ZÀ-ÿ]/.test(s)));
+    if($('#rchk')) $('#rchk').onclick = () => { if(B.dataset.locked) return; B.dataset.locked = 1; const ok = gradeRead(B, d.qs); sfx(ok===d.qs.length?'ok':'bad'); $('#rres').innerHTML = `<b class="${ok===d.qs.length?'okc':'badc'}">${ok}/${d.qs.length}</b> ${ok===d.qs.length?'Chính xác!':'Xem đáp án đã tô màu.'}`; };
     bindNext();
   };
   const drawOral = () => {
