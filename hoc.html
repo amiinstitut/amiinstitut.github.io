@@ -1082,6 +1082,16 @@ html{scroll-behavior:smooth}
 .vgin{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(0,0,0,.15);font-size:13.5px;font-weight:700}.vgin .fr{font-weight:800}
 .vchip{cursor:pointer}.vtab.flash{animation:vflash 1.2s}
 @keyframes vflash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 4px var(--red-soft)}}
+.abvid{margin:4px 0 18px}.abvh{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}.abvh b{display:block}.abvid .vid{max-width:720px}
+.sndr{margin-top:22px;border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;background:linear-gradient(135deg,var(--card),var(--chip))}
+.sndrh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:10px}.sndrh .btn{margin-left:auto}
+.sndg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.sndc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.sndt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.snds{font:800 20px var(--serif,Georgia),Georgia,serif;color:#9F1239}.sndp{font:700 15px var(--sans);color:var(--ink3);background:var(--chip);border-radius:8px;padding:2px 8px}.sndt .btn{margin-left:auto}
+.sndtip{margin:8px 0;font-size:14px;line-height:1.55;color:var(--ink2)}
+.sndw{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.sndw>span{flex-basis:100%}
+.sndw button{display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 10px;font:inherit;cursor:pointer;color:var(--ink)}
+.sndw button .fr{font-size:16px}.sndw button b{color:#9F1239;background:#FFF1F3;border-radius:3px;padding:0 1px}.sndw button small{font-size:11.5px;color:var(--ink3)}
 /*/EXTRA-CSS*/
 </style>
 </head>
@@ -9064,6 +9074,44 @@ function gramBody(p){
   flushList(); return html;
 }
 /* ===== /GRAM-CORE ===== */
+/* ===== SOUND-CORE ===== */
+// Video bảng chữ cái (bài 0) + nhắc lại 1–2 âm vần của bài 0 trong tab Từ vựng mỗi bài, chọn theo từ vựng của bài
+const ABC_VIDEO = {yt:'akKplmnr01M', t:'Bảng chữ cái tiếng Pháp do giáo viên người Pháp đọc', by:'Kênh Français avec Pierre'};
+function abcVideoHTML(){
+  return `<div class="abvid"><div class="abvh">${ic('play','ic-red')}<div><b>Video: ${esc(ABC_VIDEO.t)}</b><span class="muted sm">${esc(ABC_VIDEO.by)} · Xem một lượt, rồi bấm từng chữ bên dưới để luyện lại.</span></div></div>
+    <div class="vid" data-yv="${ABC_VIDEO.yt}"><img src="https://i.ytimg.com/vi/${ABC_VIDEO.yt}/hqdefault.jpg" alt="" loading="lazy"><button class="vplay" aria-label="Phát video"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg></button></div></div>`;
+}
+document.addEventListener('click', e => { const v = e.target.closest('.vid[data-yv]'); if(!v || v.dataset.on) return; v.dataset.on = 1;
+  v.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.dataset.yv)}?autoplay=1&rel=0&hl=fr&playsinline=1" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; });
+let _SND = null;
+const _TRICKY = new Set(['y','u','ø','œ','ɑ̃','ɔ̃','ɛ̃','wa','wɛ̃','j','ɥi','jɛ̃','ʃ','ʒ','ɲ','z','ʁ','e','ɛ']);
+function _hasPh(ipa, p){ let i = -1; while((i = ipa.indexOf(p, i+1)) > -1){ const nx = ipa[i+p.length], pv = ipa[i-1]; if(!p.endsWith('̃') && nx === '̃') continue; if((p==='ɛ̃' || p==='i') && (pv==='w' || pv==='j' || pv==='ɥ')) continue; if(p==='j' && ipa.slice(i+1,i+3)==='ɛ̃') continue; return true; } return false; }
+function _soundPicks(){
+  if(_SND) return _SND; _SND = {};
+  const L0 = (typeof LESSONS_A1!=='undefined' ? LESSONS_A1 : []).find(l=>l.id==='a1-01'); if(!L0 || !L0.sounds) return _SND;
+  const items = []; L0.sounds.forEach(g=>g.items.forEach(it=>{ if(it.p && it.p!=='—' && it.p!=='ə') items.push(it); }));
+  items.forEach(it=>{ const set = new Set(); it.s.replace(/\([^)]*\)/g,'').split(/\s*·\s*/).forEach(x=>{ x = x.trim(); if(/^[a-zàâéèêëîïôûùüç]+$/i.test(x)) set.add(x.toLowerCase()); });
+    it.w.forEach(w=>(w[0].match(/\[([^\]]+)\]/g)||[]).forEach(m=>set.add(m.slice(1,-1).toLowerCase()))); it._g = [...set].sort((a,b)=>b.length-a.length); });
+  const uses = new Map(), order = [].concat((typeof LESSONS_A1!=='undefined'?LESSONS_A1:[]).filter(l=>l.id!=='a1-01'), typeof LESSONS_A2!=='undefined'?LESSONS_A2:[]);
+  let last = [];
+  order.forEach(l=>{
+    const words = (l.vocab||[]).filter(v=>v[0]!=='§').map(v=>[v[0].split(' / ')[0], v[1], ipaOf(v[0].split(' / ')[0]) || ipaOf(v[0])]).filter(v=>v[2] && v[0].split(/\s+/).length<=3 && v[0].length<=24 && !/[?!.…]$/.test(v[0]));
+    const scored = items.map(it=>{ const core = w => w.toLowerCase().replace(/^(un|une|le|la|les|des|du|de|l’|l')\s*/,''); const hits = words.filter(w=>_hasPh(w[2], it.p) && it._g.some(g=>core(w[0]).includes(g)));
+      const sc = hits.length ? (Math.min(hits.length,6) * (_TRICKY.has(it.p)?2:1)) - 4*(uses.get(it)||0) - (last.includes(it)?20:0) : -999; return {it, hits, sc}; })
+      .filter(x=>x.hits.length>=2).sort((a,b)=>b.sc-a.sc);
+    const pick = scored.slice(0,2); pick.forEach(x=>uses.set(x.it,(uses.get(x.it)||0)+1)); last = pick.map(x=>x.it);
+    _SND[l.id] = pick.map(x=>({it:x.it, words:x.hits.slice(0,6)}));
+  });
+  return _SND;
+}
+function _markG(word, gs){ const lw = word.toLowerCase(), st = (lw.match(/^(un|une|le|la|les|des|du|de|l’|l')\s*/)||[''])[0].length; for(const g of gs){ const i = lw.indexOf(g, st); if(i>-1) return esc(word.slice(0,i))+`<b>${esc(word.slice(i,i+g.length))}</b>`+esc(word.slice(i+g.length)); } return esc(word); }
+function soundRecallHTML(l){
+  const P = _soundPicks()[l.id]; if(!P || !P.length) return '';
+  return `<div class="sndr"><div class="sndrh"><b>${ic('reset','ic-red')} Nhắc lại âm vần</b><span class="muted sm">Hôm nay ôn ${P.length===1?'1 âm':'2 âm'} của bài Âm vần (Leçon 0) xuất hiện nhiều trong từ vựng bài này.</span><a class="btn sm" href="#lesson-a1-01">Ôn cả bài âm vần ${ic('right')}</a></div>
+    <div class="sndg">${P.map(({it,words})=>`<div class="sndc"><div class="sndt"><span class="snds fr">${esc(it.s)}</span><span class="sndp">/${esc(it.p)}/</span><button class="btn sm" data-say="${esc(it.w[0][0].replace(/[\[\]]/g,''))}">${ic('vol','ic-red')} Mẫu: <span class="fr">${esc(it.w[0][0].replace(/[\[\]]/g,''))}</span></button></div>
+      <p class="sndtip">${esc(it.h)}</p><div class="sndw"><span class="muted sm">Trong bài hôm nay:</span>${words.map(w=>`<button data-say="${esc(w[0])}"><span class="fr">${_markG(w[0], it._g)}</span><small>${esc(w[1])}</small></button>`).join('')}</div></div>`).join('')}</div></div>`;
+}
+/* ===== /SOUND-CORE ===== */
 function cahierSt(id){ return ((S.cahier || (S.cahier = {}))[id]) || {}; }
 function pCahier(m, id){
   const C = CAHIER[id], l = lvListOf(id).find(x=>x.id===id);
@@ -10570,7 +10618,7 @@ function pLesson(m, id){
   const plain = w => w.replace(/[\[\]]/g,'');
   const drawAbc = () => {
     $('#lbody').innerHTML = `<div class="ginfo"><span class="pill">26 chữ cái · Bấm vào chữ để nghe</span><button class="btn sm" id="aball">${ic('play','ic-red')} Nghe cả bảng chữ cái</button></div>
-      <div class="abc">${l.alpha.map(([L,p,w,wp,vi],i)=>`<button class="abk ${'AEIOUY'.includes(L)?'vow':''}" data-say="${L}" data-i="${i}"><span class="abl">${L}<small>${L.toLowerCase()}</small></span><span class="abp">/${esc(p)}/</span><span class="abw" data-say="${esc(w)}">${esc(w)} <i>${esc(vi)}</i></span></button>`).join('')}</div>
+      ${abcVideoHTML()}<div class="abc">${l.alpha.map(([L,p,w,wp,vi],i)=>`<button class="abk ${'AEIOUY'.includes(L)?'vow':''}" data-say="${L}" data-i="${i}"><span class="abl">${L}<small>${L.toLowerCase()}</small></span><span class="abp">/${esc(p)}/</span><span class="abw" data-say="${esc(w)}">${esc(w)} <i>${esc(vi)}</i></span></button>`).join('')}</div>
       <p class="muted sm" style="margin:10px 2px 0"><span class="dotv"></span> Ô màu đỏ là nguyên âm (A, E, I, O, U, Y), còn lại là phụ âm. Bấm vào từ ví dụ nhỏ để nghe cả từ.</p>
       <h3 class="abh">Các dấu trong tiếng Pháp</h3>
       <div class="acs">${l.accents.map(([c,n,p,w,wp])=>`<button class="ack" data-say="${esc(w)}"><span class="acc1">${c}</span><span class="acn">${esc(n)}</span><span class="abp">/${esc(p)}/</span><span class="acw">${esc(w)} <i>/${esc(wp)}/</i></span></button>`).join('')}</div>${nextTab()}`;
@@ -10593,7 +10641,7 @@ function pLesson(m, id){
     const v = l.vocab || [];
     const vw = v.filter(x=>x[0]!=='§');
     $('#lbody').innerHTML = v.length ? `<div class="ginfo"><span class="pill">${vw.length} từ & cụm từ</span><button class="btn sm" id="vall">${ic('play','ic-red')} Nghe tất cả</button></div>
-      <div class="lvocab">${v.map(([fr,vi])=>fr==='§' ? `<h3 class="lvh">${esc(vi)}</h3>` : `<button class="lv ${vimgOf(fr)?'hasimg':''}" data-say="${esc(fr)}">${vimgOf(fr)?`<img class="lvimg" src="${vimgOf(fr)}" alt="" loading="lazy">`:''}<div><div class="fw">${esc(fr)}</div>${ipaHTML(fr)}<div class="vw">${esc(vi)}</div></div><span class="say">${ic('vol')}</span></button>`).join('')}</div><div id="vpract"></div>${nextTab()}`
+      <div class="lvocab">${v.map(([fr,vi])=>fr==='§' ? `<h3 class="lvh">${esc(vi)}</h3>` : `<button class="lv ${vimgOf(fr)?'hasimg':''}" data-say="${esc(fr)}">${vimgOf(fr)?`<img class="lvimg" src="${vimgOf(fr)}" alt="" loading="lazy">`:''}<div><div class="fw">${esc(fr)}</div>${ipaHTML(fr)}<div class="vw">${esc(vi)}</div></div><span class="say">${ic('vol')}</span></button>`).join('')}</div>${soundRecallHTML(l)}<div id="vpract"></div>${nextTab()}`
       : `<p class="muted">Buổi này là buổi ôn tập, không có từ mới. Chuyển sang phần bài tập nhé.</p>${nextTab()}`;
     if($('#vall')) $('#vall').onclick = () => sayQ(vw.map(x=>x[0]));
     if($('#vpract')) vocabPractice($('#vpract'), l);
