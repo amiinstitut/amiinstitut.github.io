@@ -995,6 +995,58 @@ html{scroll-behavior:smooth}
 [data-theme="dark"] .rdoc{filter:brightness(.92)}
 @media(max-width:640px){.rk-paper{padding:24px 18px 16px}.rk-paper .rfig{float:none;width:auto;margin:6px 0 12px}.rnin{padding:16px}.rk-news .rtitle{font-size:22px}}
 /*/READ-CSS*/
+/*EXTRA-CSS*/
+.vpx [hidden],.abx [hidden]{display:none!important}
+.vpx{margin-top:22px;border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--card)}
+.vpxh{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start;margin-bottom:12px}.vpxh p{margin:4px 0 0}
+.vpxseg{display:flex;gap:6px;background:var(--chip);padding:4px;border-radius:999px}.vpxseg button{border:0;background:none;font:inherit;font-weight:700;font-size:13.5px;padding:8px 14px;border-radius:999px;color:var(--ink2);cursor:pointer}.vpxseg button.on{background:var(--ink);color:#fff}
+.vpxq{display:flex;flex-direction:column;gap:12px}.vpxp{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink3);font-weight:700}.vpxp .lbar{flex:1}
+.vpxqh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:16px}
+.vpxopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.vpxopts button,.abopts button{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;font:inherit;font-size:15.5px;color:var(--ink);cursor:pointer;text-align:left}
+.vpxopts button:hover:not(:disabled),.abopts button:hover:not(:disabled){border-color:var(--ink3)}
+.vpxopts button.right,.abopts button.right{border-color:#16A34A;background:#E7F8EE;color:#14532d}.vpxopts button.wrong,.abopts button.wrong{border-color:#DC2626;background:#FDECEC}
+.vpxtype{display:flex;gap:8px}.vpxtype input{flex:1}
+.vpxfb{min-height:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vpxend{text-align:center;padding:10px}.vpxend .sc{font-size:34px;font-weight:800}
+.vclz{font-size:16.5px;line-height:2.4;background:#FFFDF8;border:1px solid #E9E1D3;border-radius:6px;padding:16px 20px;color:#1F2937}.vclz p{margin:0 0 6px}
+.vbl{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;min-width:92px;border:0;border-bottom:2px dashed var(--ink3);background:var(--chip);border-radius:8px 8px 0 0;padding:2px 8px 0;font:inherit;line-height:1.3;cursor:pointer;color:var(--ink)}
+.vbl i{font-style:normal;font-weight:700;min-height:20px}.vbl small{font:600 10.5px var(--sans);color:var(--ink3)}
+.vbl.on{background:var(--sky-soft);border-bottom-color:var(--sky)}.vbl.filled{border-bottom-style:solid}.vbl.ok{background:#E7F8EE;border-bottom-color:#16A34A}.vbl.bad{background:#FDECEC;border-bottom-color:#DC2626}.vbl s{color:#B91C1C;font-weight:400}
+.vbank{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.vbank button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font:inherit;font-size:15px;cursor:pointer;color:var(--ink)}.vbank button.used{opacity:.35}
+.abx{margin:4px 0 26px}.abx .abh small{font-weight:500}
+.abgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.abg{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--card)}.abgh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.abgl,.abnl{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}
+.abgl button,.abnl button,.abp2 button{min-width:52px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:6px 8px;font:800 20px var(--sans);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.abgl button small,.abnl button small{font:500 11px var(--sans);color:var(--ink3)}.abgl button.on,.abnl button.on{background:var(--red-soft);border-color:var(--red)}
+.abnl .sp{width:16px}
+.abg.g0{border-top:4px solid #0EA5E9}.abg.g1{border-top:4px solid #8B5CF6}.abg.g2{border-top:4px solid #F59E0B}.abg.g3{border-top:4px solid #10B981}.abg.g4{border-top:4px solid #EC4899}.abg.g5{border-top:4px solid #64748B}
+.abpr{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.abp2{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--card)}.abp2>div{display:flex;align-items:center;gap:10px}.abp2 span{font-weight:800;color:var(--ink3)}.abp2 p{margin:8px 0 0}
+.abopts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:460px}.abopts button{text-align:center;font-size:26px;font-weight:800}
+.abme{display:flex;gap:8px;max-width:520px}.abme input{flex:1;text-transform:uppercase}
+.abx .rbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.abtips ul{margin:6px 0 0;padding-left:20px;line-height:1.7}
+.abpay{border:2px dashed var(--red);border-radius:18px;padding:16px 18px;background:var(--red-soft)}.abpay>p{margin:6px 0 12px;line-height:1.6}
+.abpf{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.abpf label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:var(--ink2)}.abpf .full{grid-column:1/-1}
+.abchk{display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:500}.abchk label{flex-direction:row;align-items:center;gap:6px;font-size:14px;color:var(--ink)}.abchk input{width:auto}
+.abpbtn{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:640px){.abpf{grid-template-columns:1fr}.abopts{grid-template-columns:repeat(2,1fr)}}
+.vblk details{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--card);margin:6px 0 14px}.vblk summary{cursor:pointer}
+.vg3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:8px}
+.vg{border-radius:12px;padding:10px 12px;border-top:4px solid}.vg p{margin:4px 0 6px;font-size:14px}.vge{font:700 13px var(--sans);margin-bottom:4px}
+.g1.vg,.vtab.g1{border-color:#0EA5E9}.g2.vg,.vtab.g2{border-color:#10B981}.g3.vg,.vtab.g3{border-color:#F59E0B}
+.vg.g1{background:#EFF8FE}.vg.g2{background:#ECFBF4}.vg.g3{background:#FFF8EB}
+.vstep{margin:8px 0 14px}.vlist{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.vchip{display:flex;align-items:baseline;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}.vchip .fr{font-weight:800}.vchip small{color:var(--ink3)}
+.vchip i,.vth i{font-style:normal;font:800 11px var(--sans);padding:2px 7px;border-radius:999px;color:#fff}.g1 i{background:#0EA5E9}.g2 i{background:#10B981}.g3 i{background:#F59E0B}
+.vtabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:10px}
+.vtab{border:1.5px solid var(--line);border-top:4px solid;border-radius:14px;padding:10px 12px;background:var(--card)}
+.vth{display:flex;align-items:center;gap:8px;margin-bottom:6px}.vth b{font-size:18px}.vth .btn{margin-left:auto}
+.vrows{display:flex;flex-direction:column}.vrow{display:flex;justify-content:space-between;gap:8px;border:0;border-bottom:1px dashed var(--line);background:none;padding:7px 4px;font:inherit;font-size:16px;text-align:left;cursor:pointer;color:var(--ink)}
+.vrow:hover,.vrow.on{background:var(--chip)}.vvi{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+.vend{color:var(--red);font-weight:800}.vnote{font-size:13.5px;color:var(--ink2);margin:8px 0 0;line-height:1.5}
+/*/EXTRA-CSS*/
 </style>
 </head>
 <body>
@@ -8694,6 +8746,196 @@ function gradeRead(box, items){ let ok = 0;
   return ok; }
 function bindPick(box){ box.querySelectorAll('.rqs .ls').forEach(row=>row.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ if(box.dataset.locked) return; row.querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('on', x===b)); row.dataset.pick = b.dataset.k; })); }
 /* ===== /READ-CORE ===== */
+/* ===== EXTRA-CORE ===== */
+const _noAcc = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[’']/g,"'").replace(/[^a-z' -]/g,'').replace(/\s+/g,' ').trim();
+/* ---------- Luyện từ vựng: quiz + đọc điền ---------- */
+function vocabPractice(box, l){
+  const words = (l.vocab||[]).filter(x=>x[0]!=='§' && x[0].split(' ').length<=6 && x[1]);
+  const r = (typeof READ!=='undefined') && READ[l.id] && READ[l.id].lesson;
+  const hasCloze = !!(r && /__[^_]+__/.test(r.text));
+  if(words.length < 4 && !hasCloze){ box.innerHTML = ''; return; }
+  box.innerHTML = `<div class="vpx"><div class="vpxh"><div><b>${ic('target','ic-red')} Luyện ngay để nhớ lâu</b><p class="muted sm">Chỉ đọc danh sách thì rất nhanh quên. Làm bài nhỏ dưới đây để kiểm tra xem mình nhớ được bao nhiêu từ.</p></div>
+    <div class="vpxseg">${words.length>=4?`<button data-m="quiz" class="on">Quiz 10 câu</button>`:''}${hasCloze?`<button data-m="cloze" class="${words.length<4?'on':''}">Đọc & điền từ</button>`:''}</div></div><div class="vpxb"></div></div>`;
+  const B = box.querySelector('.vpxb');
+  const modes = {quiz:()=>quiz(), cloze:()=>cloze()};
+  box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ box.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b)); modes[b.dataset.m](); });
+  const main = fr => fr.split(' / ')[0];
+  function quiz(){
+    const pool = shuffle(words), n = Math.min(10, pool.length), qs = [];
+    for(let i=0;i<n;i++){ const w = pool[i], others = shuffle(words.filter(x=>x!==w)).slice(0,3), kind = ['listen','vi2fr','fr2vi','type'][i%4];
+      qs.push({w, kind, opts: shuffle([w, ...others])}); }
+    let i = 0, ok = 0;
+    const draw = () => {
+      if(i>=qs.length){ const sc = ok/qs.length; if(sc>=.8) addXP(10, 'Luyện từ vựng'); sfx(sc>=.8?'win':'ok');
+        B.innerHTML = `<div class="vpxend"><div class="sc">${ok}/${qs.length}</div><p class="muted">${sc>=.8?'Rất tốt! Bạn đã nhớ phần lớn từ của bài.':sc>=.5?'Khá rồi! Xem lại các từ bạn sai rồi làm lại nhé.':'Hãy nghe lại danh sách từ một lượt rồi thử lại.'}</p><button class="btn pri sm" id="vqagain">${ic('reset')} Làm lại với câu khác</button></div>`;
+        $('#vqagain').onclick = quiz; return; }
+      const q = qs[i], fr = main(q.w[0]);
+      const head = {listen:`<button class="btn sm" data-say="${esc(q.w[0])}">${ic('vol','ic-red')} Nghe</button><b>Bạn nghe thấy từ nào? Chọn nghĩa đúng.</b>`,
+        vi2fr:`<b>Từ tiếng Pháp nào có nghĩa là « ${esc(q.w[1])} »?</b>`, fr2vi:`<b>« <span class="fr">${esc(q.w[0])}</span> » nghĩa là gì?</b>`,
+        type:`<b>Gõ từ tiếng Pháp có nghĩa « ${esc(q.w[1])} »</b><span class="muted sm"> · gợi ý: bắt đầu bằng « ${esc(fr.replace(/^(un|une|le|la|les|des) /i,'').slice(0,1))} »</span>`}[q.kind];
+      const body = q.kind==='type' ? `<div class="vpxtype"><input id="vqin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ (có thể bỏ dấu)…"><button class="btn pri sm" id="vqok">Kiểm tra</button></div>`
+        : `<div class="vpxopts">${q.opts.map((o,k)=>`<button data-k="${k}" class="${q.kind==='vi2fr'?'fr':''}">${esc(q.kind==='vi2fr'?o[0]:o[1])}</button>`).join('')}</div>`;
+      B.innerHTML = `<div class="vpxq"><div class="vpxp"><span>Câu ${i+1}/${qs.length}</span><div class="lbar"><div style="width:${i/qs.length*100}%"></div></div></div><div class="vpxqh">${head}</div>${body}<div class="vpxfb" id="vqfb"></div></div>`;
+      B.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say));
+      if(q.kind==='listen') setTimeout(()=>say(q.w[0]), 250);
+      const done = good => { if(good) ok++; sfx(good?'ok':'bad');
+        $('#vqfb').innerHTML = `<b class="${good?'okc':'badc'}">${good?'✓ Đúng rồi!':'✗ Chưa đúng.'}</b> <span class="fr">${esc(q.w[0])}</span> = ${esc(q.w[1])} <button class="btn sm" id="vqnext">Câu tiếp ${ic('right')}</button>`;
+        say(q.w[0]); $('#vqnext').onclick = () => { i++; draw(); }; $('#vqnext').focus(); };
+      if(q.kind==='type'){ const go = () => { const v = _noAcc($('#vqin').value); if(!v) return; const ans = q.w[0].split(' / ').map(_noAcc); const strip = s => s.replace(/^(un |une |le |la |les |des |l')/,'');
+          $('#vqin').disabled = true; $('#vqok').hidden = true; done(ans.some(a=>a===v || strip(a)===strip(v))); };
+        $('#vqok').onclick = go; $('#vqin').onkeydown = e => { if(e.key==='Enter') go(); }; $('#vqin').focus(); }
+      else B.querySelectorAll('.vpxopts [data-k]').forEach(b=>b.onclick=()=>{ const good = q.opts[+b.dataset.k]===q.w;
+        B.querySelectorAll('.vpxopts [data-k]').forEach(x=>{ x.disabled = true; if(q.opts[+x.dataset.k]===q.w) x.classList.add('right'); }); if(!good) b.classList.add('wrong'); done(good); });
+    };
+    draw();
+  }
+  function cloze(){
+    const slots = []; let html = esc(r.text.replace(/\*\*/g,'')).replace(/__([^_|]+)(?:\|([^_]*))?__/g,(m,w,g)=>{ slots.push({w, g:g||''}); return `<button class="vbl" data-s="${slots.length-1}"><i></i><small>${esc(g||'?')}</small></button>`; });
+    html = html.split(/\n{2,}/).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('');
+    const bank = shuffle([...new Set(slots.map(s=>s.w))]); const fill = {}; let sel = 0;
+    B.innerHTML = `<p class="muted sm">Đọc đoạn văn và điền từ còn thiếu. Dòng chữ nhỏ dưới mỗi ô là nghĩa tiếng Việt. Bấm vào một ô, rồi bấm từ bên dưới để điền; bấm lại ô đã điền để xóa.</p>
+      <div class="vclz fr">${html}</div><div class="vbank">${bank.map(w=>`<button class="fr" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>
+      <div class="chact"><button class="btn pri sm" id="vcchk">Kiểm tra</button><button class="btn sm" id="vcredo">${ic('reset')} Làm lại</button><span class="chres" id="vcres"></span></div>`;
+    const blanks = [...B.querySelectorAll('.vbl')];
+    const paint = () => { blanks.forEach((b,k)=>{ b.querySelector('i').textContent = fill[k] || ''; b.classList.toggle('on', k===sel && !B.dataset.locked); b.classList.toggle('filled', !!fill[k]); });
+      const used = Object.values(fill); B.querySelectorAll('.vbank [data-w]').forEach(x=>x.classList.toggle('used', used.filter(u=>u===x.dataset.w).length >= slots.filter(s=>s.w===x.dataset.w).length)); };
+    blanks.forEach((b,k)=>b.onclick=()=>{ if(B.dataset.locked) return; if(fill[k] && sel===k){ delete fill[k]; } sel = k; paint(); });
+    B.querySelectorAll('.vbank [data-w]').forEach(c=>c.onclick=()=>{ if(B.dataset.locked) return; fill[sel] = c.dataset.w; say(c.dataset.w);
+      const next = blanks.findIndex((_,k)=>!fill[k]); sel = next<0 ? sel : next; paint(); });
+    $('#vcredo').onclick = () => { delete B.dataset.locked; cloze(); };
+    $('#vcchk').onclick = () => { if(Object.keys(fill).length < slots.length){ toast('Hãy điền hết các ô trước khi kiểm tra.'); return; }
+      B.dataset.locked = 1; let ok = 0; blanks.forEach((b,k)=>{ const good = fill[k]===slots[k].w; if(good) ok++; b.classList.add(good?'ok':'bad'); if(!good) b.querySelector('i').innerHTML = `<s>${esc(fill[k])}</s> ${esc(slots[k].w)}`; });
+      b2(ok); };
+    const b2 = ok => { const t = slots.length; sfx(ok===t?'win':'ok'); if(ok/t>=.8) addXP(10,'Đọc & điền từ'); $('#vcres').innerHTML = `<b class="${ok===t?'okc':'badc'}">${ok}/${t}</b> ${ok===t?'Hoàn hảo!':'Từ đúng được ghi bên cạnh từ sai.'}`; paint(); };
+    paint();
+  }
+  modes[words.length>=4 ? 'quiz' : 'cloze']();
+}
+/* ---------- Luyện chữ cái ---------- */
+function abcPractice(box, l){
+  const A = l.alpha, IP = Object.fromEntries(A.map(a=>[a[0],a[1]]));
+  const GR = [['Vần « ê » /e/','BCDGPTVW','Các chữ này đều kết thúc bằng âm /e/ (như « ê » tiếng Việt): bé, cé, dé, gé…'],['Vần « e » /ɛ/','FLMNRSZ','Bắt đầu bằng âm /ɛ/ (như « e » tiếng Việt): ef, el, em, en, er, es, zed.'],['Vần « a » /a/','AHK','A, ache, ka.'],['Vần « i » /i/','IJXY','I, ji, iks, i grec.'],['Vần « uy » /y/','QU','Tròn môi như nói « u » nhưng lưỡi đặt như « i ».'],['Riêng lẻ','EO','E đọc như « ơ » ngắn, O đọc như « ô ».']];
+  const PAIRS = [['G','J','G đọc « giê », J đọc « gi ». Nhớ: G đi với « ê », J đi với « i ».'],['E','I','E đọc « ơ », I đọc « i ». Người Việt hay đọc E thành « e », hãy để miệng thả lỏng.'],['U','I','U tròn môi, I bành môi. Giữ lưỡi y nguyên, chỉ đổi môi.'],['Q','K','Q đọc « kuy », K đọc « ka ».'],['H','A','H đọc « át-sơ », nhưng trong từ thì H luôn câm: hôtel = « ô-ten ».'],['R','L','R đọc « e-gh » (âm R trong họng), L đọc « e-l ».']];
+  const WORDS = ['PARIS','LYON','MAISON','KIWI','JUDO','TAXI','YOGA','NGUYEN','GIRAFE','WAGON'];
+  const pf = (typeof PROFILE!=='undefined' && PROFILE) || {};
+  box.innerHTML = `
+  <div class="abx"><h3 class="abh">1 · Trò chơi: nghe và chọn chữ <small>10 lượt</small></h3><div id="abgame"></div></div>
+  <div class="abx"><h3 class="abh">2 · Nghe đánh vần, viết lại từ <small>Kỹ năng có trong đề DELF A1</small></h3><div id="abspell"></div></div>
+  <div class="abx"><h3 class="abh">3 · Đánh vần tên của bạn và ghi âm <small>Ghi âm rồi nghe lại để so với giọng mẫu</small></h3>
+    <div class="abme"><input id="abname" maxlength="30" placeholder="Gõ tên bạn, VD: NGUYEN MAI" value="${esc((pf.full_name||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'D').toUpperCase())}"><button class="btn sm" id="abnplay">${ic('vol','ic-red')} Nghe đánh vần</button></div>
+    <div class="abnl" id="abnl"></div>
+    <div class="rbtns"><button class="btn pri sm" id="abrec">● Ghi âm giọng tôi</button><button class="btn sm" id="abstop" hidden>■ Dừng</button><audio id="abplay" controls hidden></audio></div><p class="muted sm" id="abrst"></p></div>
+  <div class="abx abtips"><h3 class="abh">${ic('bulb','ic-red')} Mẹo học chữ cái hiệu quả</h3><ul>
+    <li><b>5 phút mỗi ngày</b> hiệu quả hơn 1 tiếng mỗi tuần: mỗi ngày làm 1 lượt trò chơi ở mục 1.</li>
+    <li><b>Đánh vần mọi thứ quanh bạn</b>: biển số xe, tên đường, tên bạn bè, email của bạn. Đọc thầm bằng tiếng Pháp.</li>
+    <li><b>Học theo nhóm vần</b>: B, C, D, G, P, T, V, W đều kết thúc bằng âm « ê »; F, L, M, N, R, S, Z đều bắt đầu bằng âm « e ». Nhớ theo nhóm dễ hơn nhớ từng chữ.</li>
+    <li><b>Ghi âm và so sánh</b>: tai mình thường không nhận ra lỗi của mình khi đang nói, nhưng nghe lại thì thấy ngay.</li>
+    <li><b>Đánh vần thành tiếng</b> tên và địa chỉ email của bạn: đây là câu hỏi gần như chắc chắn có khi gọi điện, đăng ký hay thi nói.</li></ul></div>
+  <div class="abx abpay"><h3 class="abh">💬 Học 1 kèm 1 với giáo viên ami để sửa phát âm <small>Có phí</small></h3>
+    <p>Giáo viên nghe bạn đọc, chỉ ra đúng âm bạn đang sai (chữ cái, nguyên âm mũi, âm R, nối âm, ngữ điệu…) và giao bài luyện riêng. Học online qua Zoom, mỗi buổi 30–45 phút. ami sẽ báo học phí và xếp lịch qua Zalo.</p>
+    <form id="abpay" class="abpf">
+      <label>Họ tên<input name="name" required value="${esc(pf.full_name||(typeof S!=='undefined'&&S.name!=='bạn'?S.name:'')||'')}"></label>
+      <label>Số Zalo / điện thoại<input name="phone" required inputmode="tel" value="${esc(pf.zalo||pf.phone||'')}"></label>
+      <label class="full">Bạn muốn cải thiện<div class="abchk">${['Chữ cái & đánh vần','Nguyên âm mũi','Âm R','Nối âm','Ngữ điệu','Luyện thi nói DELF'].map(t=>`<label><input type="checkbox" name="topic" value="${t}"> ${t}</label>`).join('')}</div></label>
+      <label class="full">Thời gian bạn rảnh<input name="time" placeholder="VD: tối thứ 3 và thứ 5, sau 19 h"></label>
+      <div class="full abpbtn"><button class="btn pri" type="submit">Đăng ký học sửa phát âm</button><a class="btn" href="https://zalo.me/0904580503" target="_blank" rel="noopener">Nhắn Zalo 0904 580 503</a></div>
+      <p class="full muted sm" id="abpst"></p></form></div>`;
+  box.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say));
+  /* trò chơi nghe chọn chữ */
+  const CONF = {G:'JQE',J:'GIY',E:'IAU',I:'EYJ',U:'IQO',Q:'KUC',K:'QCA',H:'ARK',A:'HKE',R:'LHE',L:'RNE',B:'PDV',P:'BTD',D:'TBP',T:'DPC',V:'WBF',W:'VDY',M:'NLE',N:'MLE',S:'FXC',F:'SVL',C:'SKZ',Z:'SCX',X:'SZI',Y:'IJU',O:'UAE'};
+  const game = () => { const G = $('#abgame'), qs = shuffle(Object.keys(CONF)).slice(0,10); let i = 0, ok = 0;
+    const draw = () => { if(i>=10){ if(ok>=8) addXP(10,'Trò chơi chữ cái'); sfx(ok>=8?'win':'ok'); G.innerHTML = `<div class="vpxend"><div class="sc">${ok}/10</div><p class="muted">${ok>=8?'Tai bạn rất tốt!':'Nghe lại bảng chữ cái ở tab trước rồi chơi lại nhé.'}</p><button class="btn pri sm" id="abg2">${ic('reset')} Chơi lại</button></div>`; $('#abg2').onclick = game; return; }
+      const c = qs[i], opts = shuffle([c, ...CONF[c].split('')]);
+      G.innerHTML = `<div class="vpxq"><div class="vpxp"><span>Lượt ${i+1}/10 · Đúng ${ok}</span><div class="lbar"><div style="width:${i*10}%"></div></div></div><div class="vpxqh"><button class="btn sm" id="abrep">${ic('vol','ic-red')} Nghe lại</button><b>Bạn nghe thấy chữ nào?</b></div><div class="abopts">${opts.map(o=>`<button data-o="${o}">${o}</button>`).join('')}</div><div class="vpxfb" id="abfb"></div></div>`;
+      $('#abrep').onclick = () => say(c); setTimeout(()=>say(c), 250);
+      G.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{ const good = b.dataset.o===c; if(good) ok++; sfx(good?'ok':'bad');
+        G.querySelectorAll('[data-o]').forEach(x=>{ x.disabled = true; if(x.dataset.o===c) x.classList.add('right'); }); if(!good) b.classList.add('wrong');
+        $('#abfb').innerHTML = `<b class="${good?'okc':'badc'}">${good?'✓ Đúng!':'✗ Đó là chữ '+c}</b> <span class="muted">/${esc(IP[c]||'')}/</span> <button class="btn sm" id="abnx">Tiếp ${ic('right')}</button>`; $('#abnx').onclick = () => { i++; draw(); }; }); };
+    draw(); };
+  game();
+  /* nghe đánh vần */
+  const spell = () => { const S2 = $('#abspell'), list = shuffle(WORDS).slice(0,5); let i = 0, ok = 0;
+    const draw = () => { if(i>=list.length){ sfx(ok>=4?'win':'ok'); S2.innerHTML = `<div class="vpxend"><div class="sc">${ok}/${list.length}</div><button class="btn pri sm" id="absp2">${ic('reset')} Làm lại</button></div>`; $('#absp2').onclick = spell; return; }
+      const w = list[i]; S2.innerHTML = `<div class="vpxq"><div class="vpxp"><span>Từ ${i+1}/${list.length}</span></div><div class="vpxqh"><button class="btn sm" id="absplay">${ic('vol','ic-red')} Nghe đánh vần</button></div><div class="vpxtype"><input id="absin" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Viết từ bạn nghe được…"><button class="btn pri sm" id="absok">Kiểm tra</button></div><div class="vpxfb" id="absfb"></div></div>`;
+      const play = () => sayQ([...w]); $('#absplay').onclick = play; setTimeout(play, 250);
+      const go = () => { const v = _noAcc($('#absin').value).replace(/ /g,'').toUpperCase(); if(!v) return; const good = v===w; if(good) ok++; sfx(good?'ok':'bad'); $('#absin').disabled = true; $('#absok').hidden = true;
+        $('#absfb').innerHTML = `<b class="${good?'okc':'badc'}">${good?'✓ Chính xác!':'✗ Đáp án: '+w}</b> <span class="muted">${[...w].join(' - ')}</span> <button class="btn sm" id="absnx">Tiếp ${ic('right')}</button>`; $('#absnx').onclick = () => { i++; draw(); }; };
+      $('#absok').onclick = go; $('#absin').onkeydown = e => { if(e.key==='Enter') go(); }; };
+    draw(); };
+  spell();
+  /* đánh vần tên + ghi âm */
+  const nl = () => { const v = $('#abname').value.toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/Đ/g,'D'); $('#abnl').innerHTML = [...v].map(c=>c===' '?'<i class="sp"></i>':IP[c]?`<button data-say="${c}">${c}<small>/${esc(IP[c])}/</small></button>`:'').join(''); $('#abnl').querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say)); return v; };
+  $('#abname').oninput = nl; nl();
+  $('#abnplay').onclick = () => { const v = nl().replace(/[^A-Z]/g,''); if(v) sayQ([...v], i=>$$('#abnl button').forEach((x,j)=>x.classList.toggle('on',j===i)), ()=>$$('#abnl button').forEach(x=>x.classList.remove('on'))); };
+  let mr = null;
+  $('#abrec').onclick = async () => { const st = $('#abrst'); if(!navigator.mediaDevices || !window.MediaRecorder){ st.textContent = 'Trình duyệt này không hỗ trợ ghi âm.'; return; }
+    let s; try{ s = await navigator.mediaDevices.getUserMedia({audio:true}); }catch(e){ st.textContent = 'Bạn cần cho phép dùng micro để ghi âm.'; return; }
+    const ch = []; mr = new MediaRecorder(s); mr.ondataavailable = e => e.data.size && ch.push(e.data);
+    mr.onstop = () => { s.getTracks().forEach(t=>t.stop()); const a = $('#abplay'); a.src = URL.createObjectURL(new Blob(ch,{type:mr.mimeType||'audio/webm'})); a.hidden = false; $('#abrec').hidden = false; $('#abstop').hidden = true; st.textContent = 'Nghe lại giọng bạn, rồi bấm « Nghe đánh vần » để so sánh với giọng mẫu.'; };
+    mr.start(); $('#abrec').hidden = true; $('#abstop').hidden = false; st.textContent = '● Đang ghi âm… đánh vần tên của bạn thật rõ.'; setTimeout(()=>{ if(mr && mr.state==='recording') mr.stop(); }, 30000); };
+  $('#abstop').onclick = () => mr && mr.state==='recording' && mr.stop();
+  /* đăng ký học sửa phát âm */
+  $('#abpay').onsubmit = async e => { e.preventDefault(); const f = new FormData(e.target), btn = e.target.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Đang gửi…';
+    const note = ['Đăng ký HỌC SỬA PHÁT ÂM 1-1 (có phí)', 'Muốn cải thiện: ' + (f.getAll('topic').join(', ') || 'chưa chọn'), (typeof SESSION!=='undefined' && SESSION && SESSION.user && SESSION.user.email) || '', 'Từ bài Bảng chữ cái trong app'].filter(Boolean).join(' · ');
+    try{ await fetch(FORM_URL, {method:'POST', mode:'no-cors', body:JSON.stringify({name:f.get('name'), phone:f.get('phone'), course:'Sửa phát âm 1-1 với giáo viên (có phí)', time:f.get('time')||'', note})}); $('#abpst').innerHTML = '✓ Đã gửi! <span class="ami">ami</span> sẽ nhắn Zalo để báo học phí và xếp lịch trong vòng 24 giờ.'; btn.textContent = 'Đã gửi'; }
+    catch(err){ $('#abpst').textContent = 'Chưa gửi được (mất mạng). Hãy nhắn Zalo 0904 580 503.'; btn.disabled = false; btn.textContent = 'Đăng ký học sửa phát âm'; } };
+}
+/* ===== /EXTRA-CORE ===== */
+/* ===== VERB-CORE ===== */
+// Động từ xuất hiện lần đầu trong từng bài A1: [nguyên mẫu, nhóm, nghĩa, 6 dạng chia (không kèm chủ ngữ, hoặc đầy đủ nếu là động từ phản thân), ghi chú]
+const LVERBS = {
+'a1-02':[['s’appeler',1,'tên là',['je m’appelle','tu t’appelles','il / elle / on s’appelle','nous nous appelons','vous vous appelez','ils / elles s’appellent'],'Động từ phản thân: luôn có me, te, se, nous, vous, se đi kèm. Chú ý: appelle có hai chữ l khi đuôi không đọc (je, tu, il, ils), nhưng nous appelons, vous appelez chỉ có một chữ l.']],
+'a1-03':[['épeler',1,'đánh vần',['épelle','épelles','épelle','épelons','épelez','épellent'],'Giống s’appeler: đổi l thành ll ở je, tu, il, ils.']],
+'a1-04':[['être',3,'là, thì, ở',['suis','es','est','sommes','êtes','sont'],'Động từ bất quy tắc quan trọng nhất. Phải học thuộc lòng.']],
+'a1-05':[['habiter',1,'sống, ở',['habite','habites','habite','habitons','habitez','habitent'],'Bắt đầu bằng h câm nên je → j’habite.'],['parler',1,'nói',['parle','parles','parle','parlons','parlez','parlent'],''],['travailler',1,'làm việc',['travaille','travailles','travaille','travaillons','travaillez','travaillent'],''],['étudier',1,'học (ở trường)',['étudie','étudies','étudie','étudions','étudiez','étudient'],'Bắt đầu bằng nguyên âm nên je → j’étudie.'],['aimer',1,'thích, yêu',['aime','aimes','aime','aimons','aimez','aiment'],'']],
+'a1-06':[['avoir',3,'có',['ai','as','a','avons','avez','ont'],'Bất quy tắc, quan trọng thứ hai sau être. Chú ý nối âm: nous‿avons, vous‿avez, ils‿ont (đọc « z »).']],
+'a1-08':[['porter',1,'mặc, đeo',['porte','portes','porte','portons','portez','portent'],'']],
+'a1-09':[['préférer',1,'thích hơn',['préfère','préfères','préfère','préférons','préférez','préfèrent'],'Nhóm 1 nhưng đổi dấu: é → è khi đuôi không đọc (je, tu, il, ils).'],['jouer',1,'chơi',['joue','joues','joue','jouons','jouez','jouent'],''],['faire',3,'làm',['fais','fais','fait','faisons','faites','font'],'Bất quy tắc. Chú ý vous faites (không phải « faisez ») và ils font.']],
+'a1-10':[['venir',3,'đến',['viens','viens','vient','venons','venez','viennent'],'Bất quy tắc: gốc đổi thành vien- ở je, tu, il và vienn- ở ils.']],
+'a1-12':[['aller',3,'đi',['vais','vas','va','allons','allez','vont'],'Đuôi -er nhưng KHÔNG thuộc nhóm 1: aller là động từ bất quy tắc duy nhất có đuôi -er.'],['prendre',3,'lấy, đi (xe)',['prends','prends','prend','prenons','prenez','prennent'],'Bất quy tắc: nous prenons, vous prenez (mất chữ d), ils prennent (hai chữ n).'],['tourner',1,'rẽ',['tourne','tournes','tourne','tournons','tournez','tournent'],'']],
+'a1-13':[['vouloir',3,'muốn',['veux','veux','veut','voulons','voulez','veulent'],'Bất quy tắc. Nói lịch sự: je voudrais (tôi muốn…).'],['pouvoir',3,'có thể',['peux','peux','peut','pouvons','pouvez','peuvent'],'Bất quy tắc, giống vouloir: -x, -x, -t ở je, tu, il.'],['sortir',3,'ra ngoài, đi chơi',['sors','sors','sort','sortons','sortez','sortent'],'Đuôi -ir nhưng thuộc nhóm 3 (không có -iss-): bỏ chữ t ở je, tu.']],
+'a1-14':[['se lever',1,'thức dậy (rời giường)',['je me lève','tu te lèves','il / elle / on se lève','nous nous levons','vous vous levez','ils / elles se lèvent'],'Phản thân + đổi dấu: e → è khi đuôi không đọc.'],['se coucher',1,'đi ngủ',['je me couche','tu te couches','il / elle / on se couche','nous nous couchons','vous vous couchez','ils / elles se couchent'],''],['finir',2,'kết thúc, xong',['finis','finis','finit','finissons','finissez','finissent'],'Mẫu của nhóm 2: -is, -is, -it, -issons, -issez, -issent.'],['partir',3,'rời đi',['pars','pars','part','partons','partez','partent'],'Đuôi -ir nhưng thuộc nhóm 3 (không có -iss-).'],['dormir',3,'ngủ',['dors','dors','dort','dormons','dormez','dorment'],'Giống partir, sortir: bỏ chữ m ở je, tu, il.']],
+'a1-15':[['acheter',1,'mua',['achète','achètes','achète','achetons','achetez','achètent'],'Nhóm 1 nhưng đổi dấu: e → è ở je, tu, il, ils.']],
+'a1-16':[['essayer',1,'thử',['essaie','essaies','essaie','essayons','essayez','essaient'],'y → i ở je, tu, il, ils (cũng có thể giữ y: j’essaye).'],['payer',1,'trả tiền',['paie','paies','paie','payons','payez','paient'],'Giống essayer: y → i (cũng có thể nói je paye).']],
+'a1-17':[['appeler',1,'gọi (điện)',['appelle','appelles','appelle','appelons','appelez','appellent'],'l → ll ở je, tu, il, ils, giống s’appeler.']],
+'a1-18':[['manger',1,'ăn',['mange','manges','mange','mangeons','mangez','mangent'],'Thêm e ở nous mangeons để giữ âm « j ».'],['boire',3,'uống',['bois','bois','boit','buvons','buvez','boivent'],'Bất quy tắc: gốc đổi ba lần (boi-, buv-, boiv-).'],['mettre',3,'đặt, để, cho vào',['mets','mets','met','mettons','mettez','mettent'],'Bất quy tắc: chỉ một chữ t ở je, tu, il.']],
+'a1-19':[['commander',1,'gọi (món)',['commande','commandes','commande','commandons','commandez','commandent'],''],['choisir',2,'chọn',['choisis','choisis','choisit','choisissons','choisissez','choisissent'],'Chia giống finir.']],
+'a1-20':[['arriver',1,'đến nơi',['arrive','arrives','arrive','arrivons','arrivez','arrivent'],'Bắt đầu bằng nguyên âm nên je → j’arrive.'],['monter',1,'đi lên',['monte','montes','monte','montons','montez','montent'],''],['descendre',3,'đi xuống',['descends','descends','descend','descendons','descendez','descendent'],'Đuôi -re: -s, -s, (không có đuôi), -ons, -ez, -ent.']],
+'a1-21':[['devoir',3,'phải',['dois','dois','doit','devons','devez','doivent'],'Bất quy tắc: gốc doi-, dev-, doiv-.']],
+'a1-22':[['espérer',1,'hy vọng',['espère','espères','espère','espérons','espérez','espèrent'],'Giống préférer: é → è. Je → j’espère.'],['voyager',1,'đi du lịch',['voyage','voyages','voyage','voyageons','voyagez','voyagent'],'Giống manger: nous voyageons.'],['apprendre',3,'học',['apprends','apprends','apprend','apprenons','apprenez','apprennent'],'Chia giống prendre. Je → j’apprends.']],
+'a1-24':[['réussir',2,'thành công, thi đỗ',['réussis','réussis','réussit','réussissons','réussissez','réussissent'],'Chia giống finir.'],['réviser',1,'ôn bài',['révise','révises','révise','révisons','révisez','révisent'],'']],
+'a1-25':[['savoir',3,'biết (kiến thức, kỹ năng)',['sais','sais','sait','savons','savez','savent'],'Bất quy tắc.'],['connaître',3,'biết (người, nơi chốn)',['connais','connais','connaît','connaissons','connaissez','connaissent'],'Bất quy tắc: il connaît có dấu mũ.'],['vendre',3,'bán',['vends','vends','vend','vendons','vendez','vendent'],'Đuôi -re, chia giống descendre.']],
+'a1-26':[['louer',1,'thuê, cho thuê',['loue','loues','loue','louons','louez','louent'],'']]
+};
+const _PR = ['je','tu','il / elle / on','nous','vous','ils / elles'];
+const _vow = s => /^[aeiouyéèêàâîôûœh]/i.test(s);
+function _forms(v){ return v[3][0].includes(' ') && /^(je|j’)/.test(v[3][0]) ? v[3] : v[3].map((f,i)=> i===0 && _vow(f) ? 'j’'+f : _PR[i]+' '+f); }
+function _end(v, f, i){ // tô màu đuôi cho nhóm 1, 2
+  const E = v[1]===1 ? ['e','es','e','ons','ez','ent'] : v[1]===2 ? ['is','is','it','issons','issez','issent'] : null;
+  if(!E) return esc(f); const e = E[i]; return f.endsWith(e) ? esc(f.slice(0,-e.length))+`<b class="vend">${e}</b>` : esc(f); }
+function verbBlock(id, n){
+  const V = LVERBS[id]; if(!V) return '';
+  const first = ['a1-02','a1-03','a1-04','a1-05'].includes(id);
+  const G = [[1,'Nhóm 1','Đuôi -er (trừ aller). Chiếm khoảng 90% động từ.','-e · -es · -e · -ons · -ez · -ent','parler → je parle'],
+             [2,'Nhóm 2','Đuôi -ir, khi chia với nous có -issons.','-is · -is · -it · -issons · -issez · -issent','finir → nous finissons'],
+             [3,'Nhóm 3','Bất quy tắc: être, avoir, aller, faire… và phần lớn động từ đuôi -re, -oir, một số -ir.','Phải học thuộc từng động từ','prendre → je prends']];
+  return `<div class="gblock vblk"><h3><span class="gnum">${n}</span>Động từ trong bài: nhóm và cách chia</h3>
+    <details class="vgrp" ${first?'open':''}><summary><b>Bước 1 · Động từ tiếng Pháp có 3 nhóm</b>${first?'':' <span class="muted sm">(bấm để xem lại)</span>'}</summary>
+      <p>Muốn chia đúng một động từ, trước hết xem nó thuộc nhóm nào. Nhóm quyết định cách chia.</p>
+      <div class="vg3">${G.map(([k,t,d,e,x])=>`<div class="vg g${k}"><b>${t}</b><p>${d}</p><div class="vge">${e}</div><span class="muted sm">VD: ${x}</span></div>`).join('')}</div></details>
+    <div class="vstep"><b>Bước 2 · Động từ mới trong bài này thuộc nhóm nào?</b>
+      <div class="vlist">${V.map(v=>`<span class="vchip g${v[1]}"><span class="fr">${esc(v[0])}</span><i>nhóm ${v[1]}</i><small>${esc(v[2])}</small></span>`).join('')}</div></div>
+    <div class="vstep"><b>Bước 3 · Chia với đầy đủ các ngôi</b> <span class="muted sm">(bấm vào từng dòng để nghe${V.some(v=>v[1]<3)?'; phần tô màu là đuôi của nhóm':''})</span>
+      <div class="vtabs">${V.map((v,k)=>{ const F = _forms(v); return `<div class="vtab g${v[1]}"><div class="vth"><b class="fr">${esc(v[0])}</b><i>nhóm ${v[1]}</i><button class="btn sm" data-vall="${k}">${ic('play','ic-red')} Nghe</button></div>
+        <div class="vrows">${F.map((f,i)=>`<button class="vrow" data-say="${esc(f.replace(/^(il|ils) \/ elles?( \/ on)? /,'$1 '))}"><span class="fr">${_end(v,f,i)}</span><span class="vvi">${['tôi','bạn','anh ấy / cô ấy','chúng tôi','các bạn / ngài','họ'][i]}</span></button>`).join('')}</div>
+        ${v[4]?`<p class="vnote">${ic('bulb','ic-red')} ${esc(v[4])}</p>`:''}</div>`; }).join('')}</div></div></div>`;
+}
+function bindVerbs(root, id){
+  const V = LVERBS[id]; if(!V) return;
+  root.querySelectorAll('[data-vall]').forEach(b=>b.onclick=()=>{ const tab = b.closest('.vtab'), rows = [...tab.querySelectorAll('.vrow')];
+    sayQ(rows.map(r=>r.dataset.say), i=>rows.forEach((r,j)=>r.classList.toggle('on',j===i)), ()=>rows.forEach(r=>r.classList.remove('on'))); });
+}
+/* ===== /VERB-CORE ===== */
 function cahierSt(id){ return ((S.cahier || (S.cahier = {}))[id]) || {}; }
 function pCahier(m, id){
   const C = CAHIER[id], l = lvListOf(id).find(x=>x.id===id);
@@ -10176,6 +10418,7 @@ function pLesson(m, id){
   m.dataset.lt = document.body.dataset.lt = lessonTheme(l);
   const tabs = [];
   if(l.alpha) tabs.push(['abc','Bảng chữ cái']);
+  if(l.alpha) tabs.push(['abcx','Luyện chữ cái']);
   if(l.sounds) tabs.push(['snd','Âm vần']);
   if(l.vocab && l.vocab.length) tabs.push(['learn','Từ vựng']);
   if(l.grammar && l.grammar.length) tabs.push(['gram','Ngữ pháp']);
@@ -10191,7 +10434,7 @@ function pLesson(m, id){
       + `<details class="lgoals"><summary>${ic('target','ic-red')} Mục tiêu bài học</summary><ul>${(l.goals||[]).map(g=>`<li>${esc(g)}</li>`).join('')}</ul>${l.link?`<a class="btn pri sm" href="${esc(l.link.href)}">${esc(l.link.label)} ${ic('right')}</a>`:''}</details>`
       + `<div class="lsteps">${tabs.map(([k,t],i)=>`<button class="${k===tab?'on':''} ${i<ti||(k==='ex'&&lessonDone(l))?'dn':''}" data-tab="${k}"><span>${i<ti||(k==='ex'&&lessonDone(l))?'✓':i+1}</span>${t}</button>`).join('')}</div><div class="card" id="lbody"></div>`;
     $$('[data-tab]').forEach(b=>b.onclick=()=>{ tab = b.dataset.tab; draw(); });
-    ({abc:drawAbc, snd:drawSnd, learn:drawVocab, gram:drawGram, dlg:drawDlg, read:drawRead, oral:drawOral, ex:drawEx})[tab]();
+    ({abc:drawAbc, abcx:drawAbcX, snd:drawSnd, learn:drawVocab, gram:drawGram, dlg:drawDlg, read:drawRead, oral:drawOral, ex:drawEx})[tab]();
   };
   const nextTab = () => { const i = tabs.findIndex(t=>t[0]===tab); return tabs[i+1] ? `<div style="display:flex;justify-content:flex-end;margin-top:20px"><button class="btn pri" id="lnext">Tiếp: ${tabs[i+1][1]} ${ic('right')}</button></div>` : ''; };
   const bindNext = () => { const b = $('#lnext'); if(b) b.onclick = () => { const i = tabs.findIndex(t=>t[0]===tab); tab = tabs[i+1][0]; draw(); window.scrollTo(0, 0); }; };
@@ -10207,6 +10450,7 @@ function pLesson(m, id){
     $('#aball').onclick = () => sayQ(l.alpha.map(x=>x[0]), i => $$('.abk').forEach((e,j)=>e.classList.toggle('on', j===i)), () => $$('.abk').forEach(e=>e.classList.remove('on')));
     bindNext();
   };
+  const drawAbcX = () => { $('#lbody').innerHTML = '<div id="abxw"></div>' + nextTab(); abcPractice($('#abxw'), l); bindNext(); };
   const drawSnd = () => {
     const n = l.sounds.reduce((a,g)=>a+g.items.length,0), nw = l.sounds.reduce((a,g)=>a+g.items.reduce((b,x)=>b+x.w.length,0),0);
     $('#lbody').innerHTML = `<div class="ginfo"><span class="pill">${n} âm vần · ${nw} từ ví dụ</span><span class="muted sm">Chữ tô đỏ là phần tạo nên âm. Bấm vào từ để nghe.</span></div>
@@ -10221,14 +10465,17 @@ function pLesson(m, id){
     const v = l.vocab || [];
     const vw = v.filter(x=>x[0]!=='§');
     $('#lbody').innerHTML = v.length ? `<div class="ginfo"><span class="pill">${vw.length} từ & cụm từ</span><button class="btn sm" id="vall">${ic('play','ic-red')} Nghe tất cả</button></div>
-      <div class="lvocab">${v.map(([fr,vi])=>fr==='§' ? `<h3 class="lvh">${esc(vi)}</h3>` : `<button class="lv ${vimgOf(fr)?'hasimg':''}" data-say="${esc(fr)}">${vimgOf(fr)?`<img class="lvimg" src="${vimgOf(fr)}" alt="" loading="lazy">`:''}<div><div class="fw">${esc(fr)}</div>${ipaHTML(fr)}<div class="vw">${esc(vi)}</div></div><span class="say">${ic('vol')}</span></button>`).join('')}</div>${nextTab()}`
+      <div class="lvocab">${v.map(([fr,vi])=>fr==='§' ? `<h3 class="lvh">${esc(vi)}</h3>` : `<button class="lv ${vimgOf(fr)?'hasimg':''}" data-say="${esc(fr)}">${vimgOf(fr)?`<img class="lvimg" src="${vimgOf(fr)}" alt="" loading="lazy">`:''}<div><div class="fw">${esc(fr)}</div>${ipaHTML(fr)}<div class="vw">${esc(vi)}</div></div><span class="say">${ic('vol')}</span></button>`).join('')}</div><div id="vpract"></div>${nextTab()}`
       : `<p class="muted">Buổi này là buổi ôn tập, không có từ mới. Chuyển sang phần bài tập nhé.</p>${nextTab()}`;
     if($('#vall')) $('#vall').onclick = () => sayQ(vw.map(x=>x[0]));
+    if($('#vpract')) vocabPractice($('#vpract'), l);
     bindNext();
   };
   const drawGram = () => {
-    $('#lbody').innerHTML = l.grammar.map((g,i)=>`<div class="gblock"><h3><span class="gnum">${i+1}</span>${esc(g.h)}</h3><p>${esc(g.p)}</p>
+    const vb = verbBlock(l.id, 1);
+    $('#lbody').innerHTML = vb + l.grammar.map((g,i)=>`<div class="gblock"><h3><span class="gnum">${i+1+(vb?1:0)}</span>${esc(g.h)}</h3><p>${esc(g.p)}</p>
       <div class="gex">${(g.ex||[]).map(([fr,vi])=>`<button class="gl" data-say="${esc(fr)}">${ic('vol')}<div><div class="fr">${esc(fr)}</div>${ipaHTML(fr)}<div class="vw">${esc(vi)}</div></div></button>`).join('')}</div></div>`).join('') + nextTab();
+    bindVerbs($('#lbody'), l.id);
     bindNext();
   };
   const drawDlg = () => {
