@@ -1046,6 +1046,42 @@ html{scroll-behavior:smooth}
 .vrows{display:flex;flex-direction:column}.vrow{display:flex;justify-content:space-between;gap:8px;border:0;border-bottom:1px dashed var(--line);background:none;padding:7px 4px;font:inherit;font-size:16px;text-align:left;cursor:pointer;color:var(--ink)}
 .vrow:hover,.vrow.on{background:var(--chip)}.vvi{font-size:12.5px;color:var(--ink3);white-space:nowrap}
 .vend{color:var(--red);font-weight:800}.vnote{font-size:13.5px;color:var(--ink2);margin:8px 0 0;line-height:1.5}
+.gbody{margin:4px 0 12px}
+.glead{font-size:16.5px;line-height:1.65;margin:0 0 10px;color:var(--ink)}
+.gline{margin:8px 0 4px;line-height:1.6}
+.glist{margin:6px 0 10px;padding-left:0;list-style:none}.glist li{position:relative;padding:6px 0 6px 22px;line-height:1.6;border-bottom:1px dashed var(--line)}.glist li:last-child{border-bottom:0}
+.glist li::before{content:"";position:absolute;left:6px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.gnum2{margin:6px 0 10px;padding-left:0;list-style:none;counter-reset:g}.gnum2 li{counter-increment:g;position:relative;padding:7px 0 7px 34px;line-height:1.6}
+.gnum2 li::before{content:counter(g);position:absolute;left:0;top:6px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font:800 12px/24px var(--sans);text-align:center}
+.gfr{font-family:var(--serif,Georgia),Georgia,serif;font-weight:700;color:#9F1239;background:#FFF1F3;border-radius:6px;padding:1px 6px;cursor:pointer;white-space:normal;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.gfr:hover{background:#FFE1E7}
+[data-theme="dark"] .gfr{background:rgba(244,63,94,.15);color:#FDA4AF}
+.grl{font-weight:700;margin:10px 0 6px}
+.grules{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}
+.grule{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.gside{font-size:15.5px}.gside.to .gfr{background:#E7F8EE;color:#166534}
+.garr{font-weight:800;color:var(--ink3);font-size:18px}
+.gnote{font-size:13px;color:var(--ink3)}.gex2{flex-basis:100%;font-size:14px;color:var(--ink2);padding-left:2px}.gex2::before{content:"VD: ";font-weight:700;color:var(--ink3)}
+.gdefs{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}.gdef{display:grid;grid-template-columns:minmax(120px,auto) 24px 1fr;align-items:center;gap:6px;background:var(--chip);border-radius:12px;padding:8px 12px;border:1px solid var(--line)}.geq{font-weight:800;color:var(--ink3);text-align:center}
+.gcall{display:flex;gap:10px;align-items:flex-start;background:#FFF8E6;border:1px solid #F7D9A0;border-left:4px solid #F59E0B;border-radius:12px;padding:10px 12px;margin:10px 0;line-height:1.6}
+.gcall b{color:#92400E}[data-theme="dark"] .gcall{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.35)}
+.gblock .gexh{font:800 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:12px 0 6px}
+.gconj{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px;margin:6px 0 12px}
+.gcj{display:flex;gap:8px;align-items:baseline;border:1px solid var(--line);background:var(--chip);border-radius:10px;padding:7px 10px;font:inherit;cursor:pointer;color:var(--ink);text-align:left}
+.gcj span{color:var(--ink3);font-size:13.5px}.gcj b{color:#9F1239;font-size:16px}
+.grules{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.grule.wide{grid-column:1/-1}
+.vchip i,.vth i{white-space:nowrap}
+.vg{transition:opacity .25s,transform .25s,box-shadow .25s,filter .25s}
+.vg.dim{opacity:.38;filter:grayscale(.6)}
+.vg.lit{box-shadow:0 0 0 2px currentColor,0 12px 28px -14px currentColor}
+.vg.g1.lit{color:#0EA5E9}.vg.g2.lit{color:#10B981}.vg.g3.lit{color:#F59E0B}
+.vg.lit>*{color:var(--ink)}.vg.lit .muted{color:var(--ink3)}
+.vg.focus{opacity:1;filter:none;transform:translateY(-3px) scale(1.02);box-shadow:0 0 0 3px currentColor,0 18px 34px -14px currentColor}
+.vg.g1.focus{color:#0EA5E9}.vg.g2.focus{color:#10B981}.vg.g3.focus{color:#F59E0B}
+.vg.off{opacity:.3;filter:grayscale(.7)}
+.vgin{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(0,0,0,.15);font-size:13.5px;font-weight:700}.vgin .fr{font-weight:800}
+.vchip{cursor:pointer}.vtab.flash{animation:vflash 1.2s}
+@keyframes vflash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 4px var(--red-soft)}}
 /*/EXTRA-CSS*/
 </style>
 </head>
@@ -2348,7 +2384,7 @@ const LESSONS_A1 = [
   ['§','Đồ đạc · Les meubles'],['un canapé','ghế sofa'],['un fauteuil','ghế bành'],['un lit','giường'],['une armoire','tủ quần áo'],['une étagère','kệ sách'],['un bureau','bàn làm việc'],['une lampe','đèn'],['un tapis','thảm'],['un frigo','tủ lạnh'],['une machine à laver','máy giặt'],['un miroir','gương'],
   ['§','Miêu tả · Décrire'],['clair / sombre','sáng sủa / tối'],['calme / bruyant','yên tĩnh / ồn ào'],['grand / petit','rộng / nhỏ'],['neuf / ancien','mới / cũ'],['propre / sale','sạch / bẩn'],['cher / bon marché','đắt / rẻ']],
  grammar:[
-  {h:'So sánh với tính từ', p:'plus + tính từ + que (hơn), moins + tính từ + que (kém), aussi + tính từ + que (bằng). Tính từ hòa hợp với danh từ thứ nhất. Đặc biệt: bon → meilleur (tốt hơn).', ex:[['Le studio est plus petit que l’appartement.','Căn studio nhỏ hơn căn hộ.'],['Cette chambre est moins chère que l’autre.','Phòng này rẻ hơn phòng kia.'],['Le salon est aussi grand que la cuisine.','Phòng khách rộng bằng bếp.'],['Ce quartier est meilleur pour les étudiants.','Khu này tốt hơn cho sinh viên.']]},
+  {h:'So sánh với tính từ', p:'plus + tính từ + que (hơn), moins + tính từ + que (kém), aussi + tính từ + que (bằng). Tính từ hòa hợp với danh từ thứ nhất. Chú ý: một vài từ bất quy tắc không dùng plus. Đặc biệt: bon → meilleur (tốt hơn); mauvais → pire (tệ hơn); bien → mieux (giỏi hơn, tốt hơn).', ex:[['Le studio est plus petit que l’appartement.','Căn studio nhỏ hơn căn hộ.'],['Cette chambre est moins chère que l’autre.','Phòng này rẻ hơn phòng kia.'],['Le salon est aussi grand que la cuisine.','Phòng khách rộng bằng bếp.'],['Ce quartier est meilleur pour les étudiants.','Khu này tốt hơn cho sinh viên.']]},
   {h:'Giới từ chỉ vị trí đồ vật', p:'sur (trên), sous (dưới), dans (trong), devant (trước), derrière (sau), à côté de (bên cạnh), en face de (đối diện), entre… et… (giữa), contre (sát, tựa vào).', ex:[['La lampe est sur le bureau.','Cái đèn ở trên bàn làm việc.'],['Le chat dort sous le lit.','Con mèo ngủ dưới gầm giường.'],['L’armoire est à côté de la fenêtre.','Tủ quần áo ở cạnh cửa sổ.']]},
   {h:'Số thứ tự cho tầng', p:'Tầng tiếng Pháp tính từ trên tầng trệt: le rez-de-chaussée (tầng trệt) = tầng 1 ở Việt Nam; le premier étage = tầng 2 ở Việt Nam. J’habite au troisième étage.', ex:[['L’appartement est au deuxième étage, avec ascenseur.','Căn hộ ở tầng hai (tầng ba ở VN), có thang máy.'],['La boulangerie est au rez-de-chaussée.','Tiệm bánh ở tầng trệt.']]},
   {h:'Đọc tin cho thuê nhà', p:'Từ viết tắt: T2 (2 phòng), m² (mét vuông), cc (charges comprises: đã gồm phí), sdb (salle de bains), cuis. éq. (cuisine équipée: bếp có thiết bị), dispo (disponible: còn trống).', ex:[['À louer : T2 meublé, 40 m², 650 € cc.','Cho thuê: căn hai phòng có đồ, 40 m², 650 € đã gồm phí.'],['Studio lumineux, cuisine équipée, dispo le 1er mars.','Studio sáng sủa, bếp có thiết bị, trống từ 1/3.']]},
@@ -4921,7 +4957,7 @@ LESSONS_A2.push(
   ['§','Địa danh tự nhiên · La nature'],['une grotte','hang động'],['une chute d’eau','thác nước'],['un fleuve','con sông lớn (đổ ra biển)'],['un sommet','đỉnh núi'],['un désert','sa mạc'],['un océan','đại dương'],['un record','kỷ lục']],
  grammar:[
   {h:'So sánh nhất: le / la / les plus, le moins + tính từ', p:'Mạo từ (le, la, les) hòa hợp với danh từ, rồi plus / moins + tính từ. Muốn nói “… nhất ở đâu / trong số…” dùng de: le plus grand du monde, la plus haute du Viêt Nam. Tính từ đứng sau danh từ thì nhắc lại mạo từ: l’animal le plus rapide.', ex:[['Le guépard est l’animal le plus rapide du monde.','Báo săn là loài vật nhanh nhất thế giới.'],['Sơn Đoòng est la plus grande grotte du monde.','Sơn Đoòng là hang động lớn nhất thế giới.'],['C’est le serpent le moins dangereux.','Đó là con rắn ít nguy hiểm nhất.']]},
-  {h:'Meilleur và mieux', p:'Bon (tính từ) → meilleur(e)(s), le meilleur. Bien (trạng từ) → mieux, le mieux. Không nói “plus bon” hay “plus bien”.', ex:[['Le chien a un meilleur odorat que l’homme.','Chó có khứu giác tốt hơn người.'],['C’est la meilleure saison pour voir les baleines.','Đó là mùa tốt nhất để ngắm cá voi.'],['L’aigle voit mieux que nous.','Đại bàng nhìn rõ hơn chúng ta.'],['C’est le dauphin qui nage le mieux.','Cá heo là con bơi giỏi nhất.']]},
+  {h:'So sánh bất quy tắc: meilleur, mieux, pire…', p:'Một vài tính từ và trạng từ rất hay dùng không so sánh với plus mà đổi thành từ khác. Tính từ (đi với danh từ): bon → meilleur(e)(s) → le meilleur; mauvais → pire (hoặc plus mauvais) → le pire; petit → moindre (chỉ mức độ, trang trọng) → le moindre. Trạng từ (đi với động từ): bien → mieux → le mieux; mal → plus mal → le plus mal; beaucoup → plus → le plus; peu → moins → le moins. Chú ý: không bao giờ nói « plus bon » hay « plus bien ». Mẹo phân biệt: meilleur đi với danh từ (un meilleur film), mieux đi với động từ (il chante mieux).', ex:[['Ce film est pire que le premier.','Phim này còn tệ hơn phim đầu.'],['C’est le pire jour de ma vie !','Đó là ngày tệ nhất đời tôi!'],['Le moindre bruit réveille le chat.','Tiếng động nhỏ nhất cũng làm con mèo thức giấc.'],['Il travaille plus que moi, mais il gagne moins.','Anh ấy làm nhiều hơn tôi nhưng kiếm ít hơn.'],['Le chien a un meilleur odorat que l’homme.','Chó có khứu giác tốt hơn người.'],['C’est la meilleure saison pour voir les baleines.','Đó là mùa tốt nhất để ngắm cá voi.'],['L’aigle voit mieux que nous.','Đại bàng nhìn rõ hơn chúng ta.'],['C’est le dauphin qui nage le mieux.','Cá heo là con bơi giỏi nhất.']]},
   {h:'So sánh với danh từ và động từ', p:'Với danh từ: plus de / moins de / autant de + danh từ + que (không có mạo từ sau de). Với động từ: động từ + plus / moins / autant + que. Ở A1 đã học so sánh với tính từ (plus… que); đây là phần mở rộng.', ex:[['L’éléphant mange plus que le tigre.','Voi ăn nhiều hơn hổ.'],['Il y a moins de tigres que d’éléphants en Asie.','Ở châu Á có ít hổ hơn voi.'],['Le Viêt Nam a autant de forêts que le Laos ?','Việt Nam có nhiều rừng bằng Lào không?'],['Le chat dort autant que le lion.','Mèo ngủ nhiều bằng sư tử.']]}],
  dialogue:{title:'Quiz “Kỷ lục thiên nhiên” trên đài phát thanh', lines:[
   ['Animatrice','Bienvenue au quiz « Records de la nature » ! Première question : quel est l’animal le plus rapide du monde ?','Chào mừng đến với quiz “Kỷ lục thiên nhiên”! Câu hỏi thứ nhất: loài vật nào nhanh nhất thế giới?'],
@@ -8691,6 +8727,7 @@ L’équipe Évasion` },
 }
 });
 const READ_IMG = {"a1-02:ce": "https://images.pexels.com/photos/6503133/pexels-photo-6503133.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-02:lesson": "https://images.pexels.com/photos/37121878/pexels-photo-37121878.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-03:ce": "https://images.pexels.com/photos/37165246/pexels-photo-37165246.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-03:lesson": "https://images.pexels.com/photos/29509484/pexels-photo-29509484.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-04:ce": "https://images.pexels.com/photos/29647519/pexels-photo-29647519.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-04:lesson": "https://images.pexels.com/photos/6140394/pexels-photo-6140394.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-05:ce": "https://images.pexels.com/photos/41575764/pexels-photo-41575764.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-05:lesson": "https://images.pexels.com/photos/2422433/pexels-photo-2422433.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-06:ce": "https://images.pexels.com/photos/7561059/pexels-photo-7561059.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-06:lesson": "https://images.pexels.com/photos/30682919/pexels-photo-30682919.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-07:ce": "https://images.pexels.com/photos/7669127/pexels-photo-7669127.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-07:lesson": "https://images.pexels.com/photos/36814441/pexels-photo-36814441.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-08:ce": "https://images.pexels.com/photos/29512644/pexels-photo-29512644.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-08:lesson": "https://images.pexels.com/photos/31998710/pexels-photo-31998710.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-09:ce": "https://images.pexels.com/photos/7337618/pexels-photo-7337618.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-09:lesson": "https://images.pexels.com/photos/36812545/pexels-photo-36812545.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-10:ce": "https://images.pexels.com/photos/6238120/pexels-photo-6238120.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-10:lesson": "https://images.pexels.com/photos/32014789/pexels-photo-32014789.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-11:ce": "https://images.pexels.com/photos/32767065/pexels-photo-32767065.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-11:lesson": "https://images.pexels.com/photos/12780953/pexels-photo-12780953.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-12:ce": "https://images.pexels.com/photos/11808220/pexels-photo-11808220.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-12:lesson": "https://images.pexels.com/photos/40652729/pexels-photo-40652729.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-13:ce": "https://images.pexels.com/photos/12327994/pexels-photo-12327994.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-13:lesson": "https://images.pexels.com/photos/38780318/pexels-photo-38780318.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-14:ce": "https://images.pexels.com/photos/19935029/pexels-photo-19935029.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-14:lesson": "https://images.pexels.com/photos/39762841/pexels-photo-39762841.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-15:ce": "https://images.pexels.com/photos/13987840/pexels-photo-13987840.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-15:lesson": "https://images.pexels.com/photos/14131891/pexels-photo-14131891.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-16:ce": "https://images.pexels.com/photos/4464883/pexels-photo-4464883.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-16:lesson": "https://images.pexels.com/photos/30254262/pexels-photo-30254262.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-17:ce": "https://images.pexels.com/photos/8422701/pexels-photo-8422701.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-17:lesson": "https://images.pexels.com/photos/1552636/pexels-photo-1552636.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-18:ce": "https://images.pexels.com/photos/6646022/pexels-photo-6646022.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-18:lesson": "https://images.pexels.com/photos/1439319/pexels-photo-1439319.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-19:ce": "https://images.pexels.com/photos/36266459/pexels-photo-36266459.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-19:lesson": "https://images.pexels.com/photos/35126192/pexels-photo-35126192.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-20:ce": "https://images.pexels.com/photos/15473417/pexels-photo-15473417.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-20:lesson": "https://images.pexels.com/photos/14117951/pexels-photo-14117951.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-21:ce": "https://images.pexels.com/photos/9629685/pexels-photo-9629685.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-21:lesson": "https://images.pexels.com/photos/5858743/pexels-photo-5858743.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-22:ce": "https://images.pexels.com/photos/8093031/pexels-photo-8093031.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-22:lesson": "https://images.pexels.com/photos/19915941/pexels-photo-19915941.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-23:ce": "https://images.pexels.com/photos/36643950/pexels-photo-36643950.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-23:lesson": "https://images.pexels.com/photos/21550498/pexels-photo-21550498.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-24:ce": "https://images.pexels.com/photos/8197508/pexels-photo-8197508.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-24:lesson": "https://images.pexels.com/photos/31290552/pexels-photo-31290552.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-25:ce": "https://images.pexels.com/photos/7979601/pexels-photo-7979601.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-25:lesson": "https://images.pexels.com/photos/12420819/pexels-photo-12420819.png?auto=compress&cs=tinysrgb&w=900", "a1-26:ce": "https://images.pexels.com/photos/7794557/pexels-photo-7794557.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-26:lesson": "https://images.pexels.com/photos/36816986/pexels-photo-36816986.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-27:ce": "https://images.pexels.com/photos/31691733/pexels-photo-31691733.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-27:lesson": "https://images.pexels.com/photos/34811176/pexels-photo-34811176.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-29:ce": "https://images.pexels.com/photos/38093211/pexels-photo-38093211.jpeg?auto=compress&cs=tinysrgb&w=900", "a1-29:lesson": "https://images.pexels.com/photos/258490/pexels-photo-258490.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-02:ce": "https://images.pexels.com/photos/7972677/pexels-photo-7972677.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-02:lesson": "https://images.pexels.com/photos/4769485/pexels-photo-4769485.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-03:ce": "https://images.pexels.com/photos/4881163/pexels-photo-4881163.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-03:lesson": "https://images.pexels.com/photos/7972735/pexels-photo-7972735.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-04:ce": "https://images.pexels.com/photos/36834057/pexels-photo-36834057.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-04:lesson": "https://images.pexels.com/photos/3202235/pexels-photo-3202235.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-05:ce": "https://images.pexels.com/photos/33505431/pexels-photo-33505431.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-05:lesson": "https://images.pexels.com/photos/24604487/pexels-photo-24604487.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-06:ce": "https://images.pexels.com/photos/31444183/pexels-photo-31444183.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-06:lesson": "https://images.pexels.com/photos/32230143/pexels-photo-32230143.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-07:ce": "https://images.pexels.com/photos/21235995/pexels-photo-21235995.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-07:lesson": "https://images.pexels.com/photos/6463605/pexels-photo-6463605.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-08:ce": "https://images.pexels.com/photos/30409459/pexels-photo-30409459.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-08:lesson": "https://images.pexels.com/photos/17198492/pexels-photo-17198492.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-09:ce": "https://images.pexels.com/photos/39705288/pexels-photo-39705288.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-09:lesson": "https://images.pexels.com/photos/15859773/pexels-photo-15859773.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-10:ce": "https://images.pexels.com/photos/17374833/pexels-photo-17374833.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-10:lesson": "https://images.pexels.com/photos/12411011/pexels-photo-12411011.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-11:ce": "https://images.pexels.com/photos/34091834/pexels-photo-34091834.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-11:lesson": "https://images.pexels.com/photos/27629390/pexels-photo-27629390.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-12:ce": "https://images.pexels.com/photos/5277692/pexels-photo-5277692.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-12:lesson": "https://images.pexels.com/photos/33023073/pexels-photo-33023073.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-13:ce": "https://images.pexels.com/photos/3823542/pexels-photo-3823542.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-13:lesson": "https://images.pexels.com/photos/479354/pexels-photo-479354.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-14:ce": "https://images.pexels.com/photos/7014416/pexels-photo-7014416.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-14:lesson": "https://images.pexels.com/photos/28380001/pexels-photo-28380001.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-15:ce": "https://images.pexels.com/photos/35076211/pexels-photo-35076211.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-15:lesson": "https://images.pexels.com/photos/7869084/pexels-photo-7869084.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-16:ce": "https://images.pexels.com/photos/4440800/pexels-photo-4440800.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-16:lesson": "https://images.pexels.com/photos/4562327/pexels-photo-4562327.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-17:ce": "https://images.pexels.com/photos/14121821/pexels-photo-14121821.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-17:lesson": "https://images.pexels.com/photos/40254400/pexels-photo-40254400.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-18:ce": "https://images.pexels.com/photos/27504485/pexels-photo-27504485.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-18:lesson": "https://images.pexels.com/photos/27962171/pexels-photo-27962171.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-19:ce": "https://images.pexels.com/photos/10387709/pexels-photo-10387709.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-19:lesson": "https://images.pexels.com/photos/8033004/pexels-photo-8033004.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-20:ce": "https://images.pexels.com/photos/35261924/pexels-photo-35261924.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-20:lesson": "https://images.pexels.com/photos/9717570/pexels-photo-9717570.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-21:ce": "https://images.pexels.com/photos/36732/camera-old-antique-voigtlander.jpg?auto=compress&cs=tinysrgb&w=900", "a2-21:lesson": "https://images.pexels.com/photos/20218995/pexels-photo-20218995.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-22:ce": "https://images.pexels.com/photos/6069531/pexels-photo-6069531.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-22:lesson": "https://images.pexels.com/photos/33803666/pexels-photo-33803666.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-23:ce": "https://images.pexels.com/photos/6131931/pexels-photo-6131931.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-23:lesson": "https://images.pexels.com/photos/37947894/pexels-photo-37947894.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-24:ce": "https://images.pexels.com/photos/8581050/pexels-photo-8581050.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-24:lesson": "https://images.pexels.com/photos/17890733/pexels-photo-17890733.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-25:ce": "https://images.pexels.com/photos/7991266/pexels-photo-7991266.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-25:lesson": "https://images.pexels.com/photos/3062541/pexels-photo-3062541.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-26:ce": "https://images.pexels.com/photos/29818789/pexels-photo-29818789.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-26:lesson": "https://images.pexels.com/photos/4009402/pexels-photo-4009402.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-27:ce": "https://images.pexels.com/photos/7192878/pexels-photo-7192878.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-27:lesson": "https://images.pexels.com/photos/7679491/pexels-photo-7679491.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-28:ce": "https://images.pexels.com/photos/8263369/pexels-photo-8263369.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-28:lesson": "https://images.pexels.com/photos/7139881/pexels-photo-7139881.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-29:ce": "https://images.pexels.com/photos/20100299/pexels-photo-20100299.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-29:lesson": "https://images.pexels.com/photos/7188777/pexels-photo-7188777.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-30:ce": "https://images.pexels.com/photos/29562511/pexels-photo-29562511.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-30:lesson": "https://images.pexels.com/photos/8442568/pexels-photo-8442568.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-31:ce": "https://images.pexels.com/photos/20816766/pexels-photo-20816766.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-31:lesson": "https://images.pexels.com/photos/40273149/pexels-photo-40273149.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-32:ce": "https://images.pexels.com/photos/3856027/pexels-photo-3856027.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-32:lesson": "https://images.pexels.com/photos/4781433/pexels-photo-4781433.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-33:ce": "https://images.pexels.com/photos/20705277/pexels-photo-20705277.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-33:lesson": "https://images.pexels.com/photos/17602704/pexels-photo-17602704.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-35:ce": "https://images.pexels.com/photos/11681893/pexels-photo-11681893.jpeg?auto=compress&cs=tinysrgb&w=900", "a2-35:lesson": "https://images.pexels.com/photos/36620390/pexels-photo-36620390.jpeg?auto=compress&cs=tinysrgb&w=900"};
+if(typeof IPA!=="undefined") Object.assign(IPA, {"Ce film est pire que le premier.": "sə film ɛ piʁ kə lə pʁəmje", "C’est le pire jour de ma vie !": "sɛ lə piʁ ʒuʁ də ma vi", "Le moindre bruit réveille le chat.": "lə mwɛ̃dʁ bʁɥi ʁevɛj lə ʃa", "Il travaille plus que moi, mais il gagne moins.": "il tʁavaj ply kə mwa mɛ il ɡaɲ mwɛ̃"});
 
 /* ===== READ-CORE ===== */
 Object.entries(READ).forEach(([id,r])=>{ [['lesson',r.lesson],['ce',r.ce&&r.ce.doc]].forEach(([k,d])=>{ if(d && d.img && !d.img.src) d.img.src = (typeof READ_IMG!=='undefined' && READ_IMG[id+':'+k]) || ''; if(d && d.img && !d.img.src) delete d.img; }); });
@@ -8915,16 +8952,15 @@ function _end(v, f, i){ // tô màu đuôi cho nhóm 1, 2
   if(!E) return esc(f); const e = E[i]; return f.endsWith(e) ? esc(f.slice(0,-e.length))+`<b class="vend">${e}</b>` : esc(f); }
 function verbBlock(id, n){
   const V = LVERBS[id]; if(!V) return '';
-  const first = ['a1-02','a1-03','a1-04','a1-05'].includes(id);
   const G = [[1,'Nhóm 1','Đuôi -er (trừ aller). Chiếm khoảng 90% động từ.','-e · -es · -e · -ons · -ez · -ent','parler → je parle'],
              [2,'Nhóm 2','Đuôi -ir, khi chia với nous có -issons.','-is · -is · -it · -issons · -issez · -issent','finir → nous finissons'],
              [3,'Nhóm 3','Bất quy tắc: être, avoir, aller, faire… và phần lớn động từ đuôi -re, -oir, một số -ir.','Phải học thuộc từng động từ','prendre → je prends']];
+  const used = g => V.filter(v=>v[1]===g).map(v=>v[0]);
   return `<div class="gblock vblk"><h3><span class="gnum">${n}</span>Động từ trong bài: nhóm và cách chia</h3>
-    <details class="vgrp" ${first?'open':''}><summary><b>Bước 1 · Động từ tiếng Pháp có 3 nhóm</b>${first?'':' <span class="muted sm">(bấm để xem lại)</span>'}</summary>
-      <p>Muốn chia đúng một động từ, trước hết xem nó thuộc nhóm nào. Nhóm quyết định cách chia.</p>
-      <div class="vg3">${G.map(([k,t,d,e,x])=>`<div class="vg g${k}"><b>${t}</b><p>${d}</p><div class="vge">${e}</div><span class="muted sm">VD: ${x}</span></div>`).join('')}</div></details>
+    <div class="vstep"><b>Bước 1 · Động từ tiếng Pháp có 3 nhóm</b> <span class="muted sm">(nhóm sáng lên là nhóm của động từ trong bài; bấm vào một động từ ở bước 2 để xem nó thuộc nhóm nào)</span>
+      <div class="vg3">${G.map(([k,t,d,e,x])=>`<div class="vg g${k} ${used(k).length?'lit':'dim'}" data-g="${k}"><b>${t}</b><p>${d}</p><div class="vge">${e}</div><span class="muted sm">VD: ${x}</span>${used(k).length?`<div class="vgin">✓ Trong bài: <span class="fr">${used(k).map(esc).join(', ')}</span></div>`:''}</div>`).join('')}</div></div>
     <div class="vstep"><b>Bước 2 · Động từ mới trong bài này thuộc nhóm nào?</b>
-      <div class="vlist">${V.map(v=>`<span class="vchip g${v[1]}"><span class="fr">${esc(v[0])}</span><i>nhóm ${v[1]}</i><small>${esc(v[2])}</small></span>`).join('')}</div></div>
+      <div class="vlist">${V.map(v=>`<span class="vchip g${v[1]}" data-vg="${v[1]}" tabindex="0"><span class="fr">${esc(v[0])}</span><i>nhóm ${v[1]}</i><small>${esc(v[2])}</small></span>`).join('')}</div></div>
     <div class="vstep"><b>Bước 3 · Chia với đầy đủ các ngôi</b> <span class="muted sm">(bấm vào từng dòng để nghe${V.some(v=>v[1]<3)?'; phần tô màu là đuôi của nhóm':''})</span>
       <div class="vtabs">${V.map((v,k)=>{ const F = _forms(v); return `<div class="vtab g${v[1]}"><div class="vth"><b class="fr">${esc(v[0])}</b><i>nhóm ${v[1]}</i><button class="btn sm" data-vall="${k}">${ic('play','ic-red')} Nghe</button></div>
         <div class="vrows">${F.map((f,i)=>`<button class="vrow" data-say="${esc(f.replace(/^(il|ils) \/ elles?( \/ on)? /,'$1 '))}"><span class="fr">${_end(v,f,i)}</span><span class="vvi">${['tôi','bạn','anh ấy / cô ấy','chúng tôi','các bạn / ngài','họ'][i]}</span></button>`).join('')}</div>
@@ -8932,10 +8968,102 @@ function verbBlock(id, n){
 }
 function bindVerbs(root, id){
   const V = LVERBS[id]; if(!V) return;
+  const cells = [...root.querySelectorAll('.vg[data-g]')], reset = () => cells.forEach(c=>{ c.classList.remove('focus','off'); });
+  const focus = g => cells.forEach(c=>{ c.classList.toggle('focus', c.dataset.g==g); c.classList.toggle('off', c.dataset.g!=g); });
+  root.querySelectorAll('[data-vg]').forEach(ch=>{ ch.onmouseenter = () => focus(ch.dataset.vg); ch.onmouseleave = reset; ch.onfocus = () => focus(ch.dataset.vg); ch.onblur = reset;
+    ch.onclick = () => { focus(ch.dataset.vg); const t = root.querySelectorAll('.vtab')[[...root.querySelectorAll('[data-vg]')].indexOf(ch)]; if(t){ t.scrollIntoView({behavior:'smooth',block:'center'}); t.classList.add('flash'); setTimeout(()=>t.classList.remove('flash'),1200); } }; });
+  root.querySelectorAll('.vtab').forEach((t,k)=>{ t.onmouseenter = () => focus(V[k][1]); t.onmouseleave = reset; });
   root.querySelectorAll('[data-vall]').forEach(b=>b.onclick=()=>{ const tab = b.closest('.vtab'), rows = [...tab.querySelectorAll('.vrow')];
     sayQ(rows.map(r=>r.dataset.say), i=>rows.forEach((r,j)=>r.classList.toggle('on',j===i)), ()=>rows.forEach(r=>r.classList.remove('on'))); });
 }
 /* ===== /VERB-CORE ===== */
+/* ===== GRAM-CORE ===== */
+// Trình bày lại phần giải thích ngữ pháp: tách câu, nhận diện quy tắc (→), định nghĩa (=), danh sách, lưu ý; tô sáng tiếng Pháp và bấm để nghe.
+const _VN1 = /[ăđơưạảãấầẩẫậắằẳẵặẹẻẽếềểễệỉĩịọỏõốồổỗộớờởỡợụủũứừửữựỳỷỹỵýíìóòúá]/i;
+let _FRW = null, _VNW = null;
+function _gramSets(){
+  if(_FRW) return; _FRW = new Set(); _VNW = new Set();
+  const addFr = s => (s||'').toLowerCase().split(/[^a-zà-ÿœ’'\-]+/).forEach(w=>{ w = w.replace(/^[’'\-]+|[’'\-]+$/g,''); if(w && !_VN1.test(w)) _FRW.add(w); });
+  const addVn = s => (s||'').toLowerCase().split(/[^a-zà-ỹđ]+/).forEach(w=>{ if(w && !_VN1.test(w)) _VNW.add(w); });
+  const all = [].concat(typeof LESSONS_A1!=='undefined'?LESSONS_A1:[], typeof LESSONS_A2!=='undefined'?LESSONS_A2:[]);
+  all.forEach(l=>{ (l.vocab||[]).forEach(([fr,vi])=>{ if(fr!=='§'){ addFr(fr); addVn(vi); } });
+    (l.grammar||[]).forEach(g=>(g.ex||[]).forEach(([fr,vi])=>{ addFr(fr); addVn(vi); }));
+    if(l.dialogue) l.dialogue.lines.forEach(x=>{ addFr(x[1]); addVn(x[2]); }); });
+  if(typeof READ!=='undefined') Object.values(READ).forEach(r=>{ if(r.lesson) addFr(r.lesson.text.replace(/\|[^_]*__/g,'__')); });
+  if(typeof LVERBS!=='undefined') Object.values(LVERBS).forEach(vs=>vs.forEach(v=>_FRW.add(v[0].toLowerCase())));
+  ['être','avoir','aller','faire','venir','prendre','vouloir','pouvoir','devoir','savoir','dire','voir','mettre','finir','partir','sortir','je','tu','il','elle','on','nous','vous','ils','elles','le','la','les','l','un','une','des','du','de','d','au','aux','à','en','y','ne','pas','est','sont','a','ce','qui','que','qu'].forEach(w=>_FRW.add(w));
+  ['là','và','nguyên','tên','nên','trên','bên','khi','cho','theo','hay','sau','trong','con','hai','ba','ta','mà','nam','câu','sâu','cô','mô','hô','tô','thì','khô','âm','khác','dùng','giống','sang','chung','thêm','thành','thường','nhưng'].forEach(w=>_VNW.add(w));
+  ['là','và','nguyên','tên','nên','trên','bên','khi','cho','theo','sau','trong','con','hai','câu','âm','thì','thêm','thành','thường','dùng','giống','khác'].forEach(w=>_FRW.delete(w));
+}
+function _isFrTok(w, ctx){
+  const lw = w.toLowerCase();
+  if(_VN1.test(w)) return 0;
+  if(/^-[a-zà-ÿ]+$/i.test(w)) return 2;                       // đuôi: -er, -ienne
+  if(/[çœëïîûÿ]/i.test(w) || /^[a-zà-ÿ]+[’'][a-zà-ÿ]+/i.test(w) || /[’']$/.test(w)) return 2;   // l’, c’est, qu’
+  const f = _FRW.has(lw.replace(/[’']/g,'’')) || _FRW.has(lw.replace(/[’']/g,"'")) || _FRW.has(lw);
+  if(!f) return 0;
+  return _VNW.has(lw) ? 1 : 2;                                // 1 = chưa chắc, quyết định theo từ bên cạnh
+}
+function _frHL(s){   // s: chuỗi gốc chưa escape
+  _gramSets();
+  const parts = s.split(/([A-Za-zÀ-ÿœŒĐđƠơƯưĂăÂâÊêÔôẠ-ỹ’'\-]+)/);
+  const kind = parts.map((p,i)=> i%2 ? _isFrTok(p.replace(/^[’']+/,''), null) : -1);
+  // từ "chưa chắc" thành tiếng Pháp nếu đứng cạnh từ tiếng Pháp chắc chắn (chỉ cách bởi khoảng trắng, / hay …)
+  for(let i=1;i<parts.length;i+=2) if(kind[i]===0 && !_VN1.test(parts[i]) && !_VNW.has(parts[i].toLowerCase())) kind[i] = 1;
+  for(let pass=0; pass<3; pass++) for(let i=1;i<parts.length;i+=2){ if(kind[i]!==1) continue;
+    const near = (j,sep) => j>0 && j<parts.length && kind[j]===2 && /^[\s\/…]*$/.test(sep);
+    if(near(i-2, parts[i-1]) || near(i+2, parts[i+1])) kind[i] = 2; }
+  let out = '', buf = '', pend = '';
+  const flush = () => { if(buf){ const t = buf.trim(); out += `<span class="gfr" data-say="${esc(t.replace(/^-/,''))}">${esc(buf)}</span>`; buf = ''; } };
+  for(let i=0;i<parts.length;i++){
+    if(i%2){ if(kind[i]===2){ buf += pend + parts[i]; pend = ''; } else { flush(); out += esc(pend) + esc(parts[i]); pend = ''; } }
+    else { const sep = parts[i]; if(buf && /^[ \/…]+$/.test(sep) && i+1<parts.length && kind[i+1]===2) pend = sep; else { flush(); out += esc(sep); } }
+  }
+  flush(); return out;
+}
+function _sentences(p){ return p.replace(/\s+/g,' ').trim().split(/(?<=[.!?])\s+(?=[A-ZĐÀ-ỸÉ0-9“«(])|(?<=[.!?])\s+(?=[a-zà-ÿ’']+\s\+)/).filter(Boolean); }
+function _rules(s){  // câu có →: tách thành các dòng quy tắc
+  let label = '', body = s.replace(/\.$/,'');
+  const ci = body.indexOf(':'), ai = body.indexOf('→');
+  if(ci>-1 && ci<ai){ label = body.slice(0,ci); body = body.slice(ci+1).trim(); }
+  const segs = body.split(/[;,]\s+(?=[^;,]*→)/);
+  return `${label?`<div class="grl">${_frHL(label)}</div>`:''}<div class="grules">${segs.map(seg=>{
+    let ex = ''; const c2 = seg.indexOf(':', seg.indexOf('→')); if(c2>-1){ ex = seg.slice(c2+1).trim(); seg = seg.slice(0,c2); }
+    let note = ''; const pm = seg.match(/\s*(\([^)]*\))\s*$/); if(pm){ note = pm[1]; seg = seg.slice(0,pm.index); }
+    const sides = seg.split('→').map(x=>x.trim());
+    const side = x => { const m = x.match(/^(.*?)(\s*\([^)]*\))?$/); const core = m[1], par = m[2]||'';
+      if(!_VN1.test(core) && core.trim() && !/\b(tính|từ|danh|động)\b/.test(core)) return core.split(/(\s\+\s|\s\/\s)/).map((t,j)=>j%2?esc(t):t.trim()?`<span class="gfr" data-say="${esc(t.trim().replace(/^-/,''))}">${esc(t)}</span>`:'').join('') + (par?` <span class="gnote">${_frHL(par.trim())}</span>`:'');
+      return _frHL(x); };
+    return `<div class="grule${ex||note||seg.length>26?' wide':''}">${sides.map((x,k)=>`<span class="gside ${k?'to':''}">${side(x)}</span>`).join('<span class="garr">→</span>')}${note?`<span class="gnote">${_frHL(note)}</span>`:''}${ex?`<span class="gex2">${_frHL(ex)}</span>`:''}</div>`; }).join('')}</div>`;
+}
+function _defs(s){   // "A = B; C = D" → bảng định nghĩa
+  const items = s.replace(/\.$/,'').split(/;\s+|\.\s+/).filter(x=>x.includes('='));
+  return `<div class="gdefs">${items.map(it=>{ const [a,...b] = it.split('='); return `<div class="gdef"><span>${_frHL(a.trim())}</span><span class="geq">=</span><span>${_frHL(b.join('=').trim())}</span></div>`; }).join('')}</div>`;
+}
+function gramBody(p){
+  const ss = _sentences(p); let html = '', list = [];
+  const flushList = () => { if(list.length){ html += `<ul class="glist">${list.map(x=>`<li>${x}</li>`).join('')}</ul>`; list = []; } };
+  ss.forEach((s,i)=>{
+    const callout = /^(Chú ý|Lưu ý|Ngoại lệ|Mẹo|Cẩn thận|Quan trọng)(?=[\s:,])/i.test(s);
+    const numbered = s.match(/^\d\)\s/);
+    if(callout){ flushList(); const m = s.match(/^([^:]+):\s*(.*)$/); const t = m && m[1].length<20 ? m[1] : 'Chú ý', b = m && m[1].length<20 ? m[2] : s.replace(/^(Chú ý|Lưu ý)[,\s]*/i,'');
+      html += `<div class="gcall">${ic('bulb','ic-red')}<div><b>${esc(t)}</b> ${_frHL(b)}</div></div>`; return; }
+    const cj = s.match(/^(.{0,110}?):\s*(.+?)\.?$/);
+    if(cj){ const its = cj[2].split(/,\s+|;\s+/); if(its.length>=5 && its.filter(x=>/^(je|j’|j'|tu|il|elle|on|nous|vous|ils|elles)\b/i.test(x.trim())).length>=5){ flushList();
+      html += `<div class="grl">${_frHL(cj[1])}</div><div class="gconj">${its.map(x=>{ const m = x.trim().match(/^((?:je|j’|j'|tu|ils|elles|il|elle|on|nous|vous)(?:\s*\/\s*(?:ils|elles|il|elle|on))*)\s*(.*)$/i); return m ? `<button class="gcj" data-say="${esc(x.trim().replace(/\s*\/\s*(elle|on|elles)/g,''))}"><span>${esc(m[1])}</span><b class="fr">${esc(m[2])}</b></button>` : `<span class="gcj">${_frHL(x)}</span>`; }).join('')}</div>`; return; } }
+    if(/→/.test(s)){ flushList(); html += _rules(s); return; }
+    if((s.match(/=/g)||[]).length>=1 && /^[^=]{1,60}=/.test(s)){ flushList(); html += _defs(s); return; }
+    if(/(^|\s)1\)\s/.test(s) && /\s2\)\s/.test(s)){ flushList(); const its = s.split(/\s*(?=\d\)\s)/).filter(x=>x.trim()); const pre = /^\d\)/.test(its[0]) ? '' : its.shift();
+      if(pre) html += `<p class="gline">${_frHL(pre)}</p>`;
+      html += `<ol class="gnum2">${its.map(x=>`<li>${_frHL(x.replace(/^\d\)\s*/,''))}</li>`).join('')}</ol>`; return; }
+    if(s.split(/;\s/).length>=3){ flushList(); const m = s.match(/^([^:;]{3,80}):\s*(.*)$/); const head = m ? m[1] : '', rest = m ? m[2] : s;
+      html += `${head?`<p class="gline">${_frHL(head)} :</p>`:''}<ul class="glist">${rest.replace(/\.$/,'').split(/;\s/).map(x=>`<li>${_frHL(x)}</li>`).join('')}</ul>`; return; }
+    if(i===0){ html += `<p class="glead">${_frHL(s)}</p>`; return; }
+    list.push(_frHL(s));
+  });
+  flushList(); return html;
+}
+/* ===== /GRAM-CORE ===== */
 function cahierSt(id){ return ((S.cahier || (S.cahier = {}))[id]) || {}; }
 function pCahier(m, id){
   const C = CAHIER[id], l = lvListOf(id).find(x=>x.id===id);
@@ -10473,7 +10601,7 @@ function pLesson(m, id){
   };
   const drawGram = () => {
     const vb = verbBlock(l.id, 1);
-    $('#lbody').innerHTML = vb + l.grammar.map((g,i)=>`<div class="gblock"><h3><span class="gnum">${i+1+(vb?1:0)}</span>${esc(g.h)}</h3><p>${esc(g.p)}</p>
+    $('#lbody').innerHTML = vb + l.grammar.map((g,i)=>`<div class="gblock"><h3><span class="gnum">${i+1+(vb?1:0)}</span>${esc(g.h)}</h3><div class="gbody">${gramBody(g.p)}</div>${(g.ex||[]).length?'<div class="gexh">Ví dụ</div>':''}
       <div class="gex">${(g.ex||[]).map(([fr,vi])=>`<button class="gl" data-say="${esc(fr)}">${ic('vol')}<div><div class="fr">${esc(fr)}</div>${ipaHTML(fr)}<div class="vw">${esc(vi)}</div></div></button>`).join('')}</div></div>`).join('') + nextTab();
     bindVerbs($('#lbody'), l.id);
     bindNext();
