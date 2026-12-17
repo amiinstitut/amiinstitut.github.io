@@ -1194,6 +1194,36 @@ body.b1lv[data-b1u="6"] .b1no{color:transparent;background:linear-gradient(120de
 .sndw button{display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 10px;font:inherit;cursor:pointer;color:var(--ink)}
 .sndw button .fr{font-size:16px}.sndw button b{color:#9F1239;background:#FFF1F3;border-radius:3px;padding:0 1px}.sndw button small{font-size:11.5px;color:var(--ink3)}
 /*/EXTRA-CSS*/
+
+/* ADMIN-PROG-CSS */
+.adl{cursor:pointer;border-bottom:1px dashed var(--ink3)}.adl:hover{color:var(--red,#d0103a)}
+.apg{min-width:150px}.apg-t{font-size:13px}.apg-b{height:6px;border-radius:6px;background:var(--line);overflow:hidden;display:flex;margin:4px 0 2px}.apg-b i{background:#16a34a}.apg-b s{background:#f59e0b;text-decoration:none}
+.modal.apd{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:#1c1b22;max-width:820px;width:calc(100vw - 32px);max-height:86vh;overflow:auto;position:relative;text-align:left}
+.apd-x{position:absolute;right:14px;top:10px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--ink3)}
+.apd-sum{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0}.apd-sum div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px}.apd-sum b{display:block;font-size:22px}.apd-sum span{font-size:12px;color:var(--ink3)}
+.apd-lv{margin:14px 0}.apd-h{display:flex;gap:10px;align-items:baseline;margin-bottom:6px}
+.apd-u{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:4px 0}.apd-un{width:30px;font-size:11px;font-weight:700;color:var(--ink3)}
+.apd-c{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:#f1f1f5;font-size:12px;font-weight:700;color:var(--ink3);line-height:1.05;border:2px solid transparent}
+.apd-c em{font-style:normal;font-size:10px;font-weight:600}
+.apd-c.seen{background:#e0e7ff;color:#3730a3}.apd-c.mid{background:#fef3c7;color:#92400e}.apd-c.ok{background:#dcfce7;color:#166534}.apd-c.ch{border-color:#16a34a}
+.apd-leg{font-size:12px;color:var(--ink3);display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}.apd-leg .apd-c{width:24px;height:24px;font-size:10px}
+@media(max-width:640px){.apd-sum{grid-template-columns:repeat(2,1fr)}}
+
+/* KPI-CSS */
+.kpi-tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.kpi-f{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px}.kpi-f button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink2)}.kpi-f button.on{background:var(--ink);color:#fff;border-color:var(--ink)}.kpi-f b{font-weight:700;margin-left:4px}
+.kpi-b{margin:6px 0 14px}.kpi-hd{margin-bottom:10px;font-weight:600}
+.kpi-g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.kpi-c{border:1px solid #ececf1;border-radius:14px;padding:10px 12px;font-size:13px}.kpi-c>b{display:block;margin-bottom:6px}
+.kpi-r{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-top:1px dashed #ececf1}.kpi-r span{color:#6b6b78}.kpi-r em{font-style:normal;font-weight:700;text-align:right}.kpi-r em.g{color:#15803d}.kpi-r em.m{color:#b45309}.kpi-r em.b{color:#b91c1c}
+@media(max-width:760px){.kpi-g{grid-template-columns:1fr 1fr}}
+.myj{display:flex;flex-direction:column;gap:14px}.myj-h{display:flex;gap:16px;align-items:center}.myj h3{margin:0 0 2px}
+.myj-ring{--p:0;width:84px;height:84px;flex:none;border-radius:50%;background:conic-gradient(var(--red,#d0103a) calc(var(--p)*1%),var(--chip,#eee) 0);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.myj-ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:#fff}[data-theme="dark"] .myj-ring:before{background:#1c1b22}.myj-ring b,.myj-ring small{position:relative}.myj-ring b{font-size:19px}.myj-ring small{font-size:11px;color:var(--ink3)}
+.myj-cheer .i{width:16px;height:16px;vertical-align:-3px}.myj-cheer{margin:6px 0 0;font-weight:600;color:#15803d;font-size:14px}
+.myj-w{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.myj-w>div{background:var(--chip);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column}.myj-w span .i{width:20px;height:20px;color:var(--red,#d0103a)!important;stroke:var(--red,#d0103a)!important}.myj-w b{font-size:19px}.myj-w small{color:var(--ink3);font-size:12px}
+.myj-bd{display:flex;flex-wrap:wrap;gap:6px}.myj-bd span{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--ink3);opacity:.6}.myj-bd span .i{width:14px;height:14px}.myj-bd span.on{opacity:1;color:#92400e;background:#fef3c7}
+.myj-tip .i{width:18px;height:18px;flex:none}.myj-tip{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;font-size:14px;background:#eef2ff;color:#3730a3}.myj-tip.up{background:#ede9fe;color:#5b21b6}.myj-tip.back{background:#fff7ed;color:#9a3412}
+@media(max-width:600px){.myj-w{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -14650,13 +14680,165 @@ async function startAccount(){
 }
 
 /* ===================== QUẢN LÝ NGƯỜI HỌC (chỉ quản trị) ===================== */
+
+
+/* ===== KPI ===== */
+Object.assign(IC, {
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  star:'<path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
+  medal:'<path d="M8 3h3l1 4 1-4h3l-2.5 7"/><path d="M8 3l2.5 7"/><circle cx="12" cy="15.5" r="5"/><path d="M12 13.2v4.6M10.2 14.2 12 13l1.8 1.2"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/>',
+  rise:'<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>'
+});
+const KPI_RULE = {pass:.7, good:.85, weak:.6, pace:2.5, behind:4, absent:7, lost:14, stuck:3};
+/* Tính chỉ tiêu từ trạng thái học (state) – dùng chung cho admin và học viên */
+function kpiOf(st, o){
+  o = o || {}; st = st || {};
+  const P = progOf(st), now = o.now || Date.now(), D = 864e5;
+  const days = st.days || {};
+  const act = k => { const x = days[k]; return x && ((x.min||0) >= 1 || (x.xp||0) > 0); };
+  let d7 = 0, m7 = 0, mAll = 0;
+  for(let i = 0; i < 7; i++){ const k = dkey(new Date(now - i*D)); if(act(k)){ d7++; m7 += days[k].min||0; } }
+  Object.values(days).forEach(x => mAll += x.min||0);
+  const keys = Object.keys(days).filter(act).sort();
+  const firstT = keys.length ? new Date(keys[0]).getTime() : (o.first ? new Date(o.first).getTime() : now);
+  const lastT = o.last ? new Date(o.last).getTime() : (keys.length ? new Date(keys[keys.length-1]).getTime() : now);
+  const absent = Math.max(0, Math.floor((now - lastT)/D));
+  const weeks = Math.max(1, (now - firstT)/(7*D));
+  const pace = P.done / weeks, expected = Math.min(P.total, Math.round(weeks * KPI_RULE.pace)), behind = Math.max(0, expected - P.done);
+  const L = st.lessons || {};
+  let notPass = 0, open = 0, best3 = 0, top = 0;
+  Object.values(L).forEach(x => { if(x.best == null) open++; else if(x.best < KPI_RULE.pass) notPass++; else { if(x.best >= .95) best3++; top = Math.max(top, x.best); } });
+  const cRate = P.done ? Math.min(1, P.cdone / P.done) : null;
+  const speak = o.speak != null ? o.speak : (() => { const v = Object.values(st.speak||{}); return v.length ? v.reduce((a,b)=>a+b,0)/v.length : null; })();
+  const known = o.known != null ? o.known : Object.keys(st.known||{}).length;
+  const lvNow = PROG_LV.slice().reverse().find(k => P.lv[k].opened) || o.level || 'A1';
+  const lvO = P.lv[lvNow] || {n:0, done:0};
+  const ready = lvO.n && lvO.done/lvO.n >= .8 && (P.avg||0) >= .75 && (P.cavg==null || P.cavg >= .7);
+  let tag = 'ok';
+  if(ready) tag = 'ready';
+  else if(absent >= KPI_RULE.absent || (P.opened === 0 && (now - firstT) > 14*D)) tag = 'risk';
+  else if((P.avg != null && P.avg < KPI_RULE.weak) || (notPass >= KPI_RULE.stuck && notPass > .3*P.opened)) tag = 'help';
+  else if((P.avg||0) >= KPI_RULE.good && behind === 0 && d7 >= 4) tag = 'star';
+  else if(P.done === 0) tag = 'new';
+  return {P, d7, m7:Math.round(m7), mAll:Math.round(mAll), absent, pace, expected, behind, notPass, open, best3, top, cRate, speak, known, lvNow, lvO, ready, tag, weeks};
+}
+const KPI_TAG = {star:['Xuất sắc','#15803d','#dcfce7'], ok:['Đúng tiến độ','#1d4ed8','#dbeafe'], ready:['Sẵn sàng lên trình độ','#7c3aed','#ede9fe'], help:['Cần hỗ trợ','#b45309','#fef3c7'], risk:['Nguy cơ bỏ học','#b91c1c','#fee2e2'], new:['Mới bắt đầu','#475569','#f1f5f9']};
+const kpiPill = t => `<span class="kpi-tag" style="color:${KPI_TAG[t][1]};background:${KPI_TAG[t][2]}">${KPI_TAG[t][0]}</span>`;
+/* Khối chỉ tiêu trong bảng chi tiết (admin) */
+function kpiBlock(K, r){
+  const pct = v => v == null ? '–' : Math.round(v*100) + '%';
+  const lv = (v, good, bad, rev) => v == null ? '' : (rev ? (v <= good ? 'g' : v >= bad ? 'b' : 'm') : (v >= good ? 'g' : v <= bad ? 'b' : 'm'));
+  const rows = [
+    ['Chuyên cần', [
+      ['Ngày học / 7 ngày', K.d7 + '/7', lv(K.d7, 4, 1)],
+      ['Phút học / 7 ngày', K.m7 + ' phút', lv(K.m7, 90, 15)],
+      ['Số ngày vắng', K.absent + ' ngày', lv(K.absent, 2, KPI_RULE.absent, true)],
+      ['Chuỗi ngày', (r.streak||0) + ' ngày', '']]],
+    ['Tiến độ', [
+      ['Hoàn thành ' + K.lvNow, K.lvO.done + '/' + K.lvO.n + ' (' + (K.lvO.n ? Math.round(K.lvO.done/K.lvO.n*100) : 0) + '%)', ''],
+      ['Tốc độ', (Math.round(K.pace*10)/10) + ' bài/tuần', lv(K.pace, KPI_RULE.pace, 1)],
+      ['So với lộ trình', K.behind ? 'chậm ' + K.behind + ' bài' : 'đúng / vượt', K.behind >= KPI_RULE.behind ? 'b' : K.behind ? 'm' : 'g'],
+      ['Bài chưa đạt / đang dở', K.notPass + ' / ' + K.open, lv(K.notPass, 0, KPI_RULE.stuck, true)]]],
+    ['Chất lượng', [
+      ['Điểm TB bài tập', pct(K.P.avg), lv(K.P.avg, KPI_RULE.good, KPI_RULE.weak)],
+      ['Điểm TB Cahier', pct(K.P.cavg), lv(K.P.cavg, KPI_RULE.good, KPI_RULE.weak)],
+      ['Tỉ lệ làm Cahier', pct(K.cRate), lv(K.cRate, .6, .2)],
+      ['Bài 3 sao (≥95%)', K.best3, '']]],
+    ['Kỹ năng', [
+      ['Từ vựng đã thuộc', K.known + ' từ', ''],
+      ['Phát âm (máy chấm)', K.speak == null || !K.speak ? '–' : Math.round(K.speak) + '%', lv(K.speak||null, 80, 55)],
+      ['Bài viết đã làm', (r.write_sessions||0) + ' bài', ''],
+      ['Nghe · Đọc theo bài', 'cần bảng « mỗi lần nộp »', '']]]];
+  return `<div class="kpi-b"><div class="kpi-hd">Xếp loại: ${kpiPill(K.tag)}${K.ready ? ' <span class="muted sm">→ nên mời làm bài test trình độ tiếp theo</span>' : ''}</div><div class="kpi-g">`
+    + rows.map(([h, it]) => `<div class="kpi-c"><b>${h}</b>${it.map(([a,v,c]) => `<div class="kpi-r"><span>${a}</span><em class="${c}">${v}</em></div>`).join('')}</div>`).join('') + '</div></div>';
+}
+/* Thẻ « Hành trình của bạn » cho học viên – ưu tiên điểm tích cực, nhắc nhẹ */
+function myJourney(){
+  const K = kpiOf(S, {speak: speakAvg() || null, known: Object.keys(S.known||{}).length, level: S.level});
+  const lv = S.level || K.lvNow, o = K.P.lv[lv] || K.lvO, pct = o.n ? Math.round(o.done/o.n*100) : 0;
+  const wins = [];
+  if(K.P.done) wins.push(['check', K.P.done, 'bài đã hoàn thành']);
+  if(K.best3) wins.push(['star', K.best3, 'bài đạt 3 sao']);
+  if(K.top) wins.push(['trophy', Math.round(K.top*100) + '%', 'điểm cao nhất']);
+  if(K.P.avg != null && K.P.avg >= KPI_RULE.pass) wins.push(['target', Math.round(K.P.avg*100) + '%', 'điểm trung bình']);
+  if(K.known) wins.push(['book', K.known, 'từ đã thuộc']);
+  if(K.mAll >= 1) wins.push(['clock', K.mAll >= 60 ? Math.floor(K.mAll/60) + ' giờ ' + (K.mAll%60) + ' p' : K.mAll + ' phút', 'thời gian học']);
+  if(K.speak && K.speak >= 60) wins.push(['mic', Math.round(K.speak) + '%', 'phát âm']);
+  if(K.P.cdone) wins.push(['pen', K.P.cdone, 'Cahier đã xong']);
+  const badges = [[K.P.done>=1,'Bài đầu tiên'],[K.P.done>=5,'5 bài'],[K.P.done>=10,'10 bài'],[K.P.done>=20,'20 bài'],[streak()>=3,'Chuỗi 3 ngày'],[streak()>=7,'Chuỗi 7 ngày'],[K.known>=100,'100 từ'],[K.known>=300,'300 từ'],[K.best3>=5,'5 bài 3 sao']];
+  const tips = [];
+  if(K.ready) tips.push(['up', `Bạn đã sẵn sàng thử sức trình độ tiếp theo! Làm bài test để mở khóa.`]);
+  if(K.notPass) tips.push(['go', `Còn ${K.notPass} bài chỉ thiếu chút nữa là đạt. Làm lại một lần là bạn chạm mốc ${o.done + K.notPass} bài đấy!`]);
+  else if(K.open) tips.push(['go', `Bạn có ${K.open} bài đang học dở. Hoàn thành để tiến thêm một bước nhé.`]);
+  if(K.absent >= 3) tips.push(['back', `Đã ${K.absent} ngày rồi ami chưa gặp bạn. Chỉ cần 5 phút ôn từ vựng là bắt lại nhịp ngay!`]);
+  else if(K.behind >= 2) tips.push(['go', `Mục tiêu tuần này: thêm ${Math.min(K.behind, 3)} bài để bám sát lộ trình.`]);
+  if(!K.P.done && !tips.length) tips.push(['go', 'Bắt đầu bài đầu tiên hôm nay, chỉ mất khoảng 15 phút!']);
+  return `<div class="card mt myj"><div class="myj-h"><div class="myj-ring" style="--p:${pct}"><b>${pct}%</b><small>${esc(lv)}</small></div>
+      <div><h3>Hành trình của bạn</h3><p class="muted sm">${o.done}/${o.n} bài trình độ ${esc(lv)}${K.d7 ? ` · tuần này bạn đã học ${K.d7} ngày` : ''}</p>${K.tag==='star'?`<p class="myj-cheer">Bạn đang học rất xuất sắc, cứ giữ phong độ nhé! ${ic('spark')}</p>`:''}</div></div>
+    ${wins.length ? `<div class="myj-w">${wins.slice(0,6).map(([i,v,t]) => `<div><span>${ic(i,'ic-red')}</span><b>${v}</b><small>${t}</small></div>`).join('')}</div>` : ''}
+    <div class="myj-bd">${badges.map(([ok,t]) => `<span class="${ok?'on':''}">${ic(ok?'medal':'lock')} ${t}</span>`).join('')}</div>
+    ${tips.slice(0,2).map(([k,t]) => `<div class="myj-tip ${k}">${ic(k==='up'?'rise':k==='back'?'fire':'bolt')}<span>${t}</span></div>`).join('')}</div>`;
+}
+/* ===== /KPI ===== */
+/* ===== ADMIN-PROG ===== */
+const PROG_LV = ['A1','A2','B1'];
+function progOf(st){
+  const L = (st && st.lessons) || {}, C = (st && st.cahier) || {};
+  const P = {lv:{}, opened:0, done:0, avg:null, cdone:0, cavg:null, last:null, has:!!st};
+  let sum = 0, n = 0, csum = 0, cn = 0, lastAt = 0;
+  PROG_LV.forEach(k => {
+    const arr = (typeof LESSONS!=='undefined' && LESSONS[k]) || [];
+    const o = {n:arr.length, opened:0, done:0};
+    arr.forEach(l => { const x = L[l.id], c = C[l.id];
+      if(x){ o.opened++; if((x.best||0) >= .7) o.done++; if(x.best!=null){ sum += x.best; n++; } if((x.at||0) > lastAt){ lastAt = x.at; P.last = l; } }
+      if(c){ if(c.done) P.cdone++; if(c.best!=null){ csum += c.best; cn++; } if((c.at||0) > lastAt){ lastAt = c.at; P.last = l; } } });
+    P.lv[k] = o; P.opened += o.opened; P.done += o.done; P.total = (P.total||0) + o.n; });
+  P.avg = n ? sum/n : null; P.cavg = cn ? csum/cn : null; P.lastAt = lastAt;
+  return P;
+}
+function progCell(P){
+  if(!P.has || !P.opened) return '<span class="muted sm">Chưa học bài nào</span>';
+  const k = PROG_LV.slice().reverse().find(k => P.lv[k].opened) || 'A1', o = P.lv[k];
+  return `<div class="apg"><div class="apg-t"><b>${o.done}/${o.n}</b> bài ${k}${P.avg!=null?` · TB ${Math.round(P.avg*100)}%`:''}</div><div class="apg-b"><i style="width:${o.n?o.done/o.n*100:0}%"></i><s style="width:${o.n?(o.opened-o.done)/o.n*100:0}%"></s></div>${P.last?`<div class="muted sm">Gần nhất: ${esc(P.last.lc)} ${esc(P.last.id.slice(0,2).toUpperCase())}</div>`:''}</div>`;
+}
+function progDetail(r){
+  if(!r) return;
+  const P = r.P, st = r.state || {}, L = st.lessons || {}, C = st.cahier || {};
+  const pct = v => v==null ? '' : Math.round(v*100) + '%';
+  const levels = PROG_LV.filter(k => (LESSONS[k]||[]).length).map(k => {
+    const arr = LESSONS[k], units = [...new Set(arr.map(l => l.unit))];
+    if(!P.lv[k].opened) return `<div class="apd-lv"><div class="apd-h"><b>${k}</b><span class="muted sm">Chưa học bài nào (${P.lv[k].n} bài)</span></div></div>`;
+    return `<div class="apd-lv"><div class="apd-h"><b>${k}</b><span class="muted sm">${P.lv[k].done}/${P.lv[k].n} bài hoàn thành · đã mở ${P.lv[k].opened}</span></div>`
+      + units.map(u => `<div class="apd-u"><span class="apd-un">U${u}</span>` + arr.filter(l => l.unit===u).map(l => {
+          const x = L[l.id], c = C[l.id], b = x && x.best!=null ? x.best : null;
+          const cls = !x ? '' : b!=null && b >= .7 ? 'ok' : b!=null ? 'mid' : 'seen';
+          const tip = `${l.lc} · ${l.title}\nBài tập: ${b!=null?pct(b):x?'đã mở, chưa làm':'chưa mở'}${c?`\nCahier: ${pct(c.best)}${c.done?' (xong)':''}`:''}${x&&x.at?`\nLần cuối: ${new Date(x.at).toLocaleDateString('vi-VN')}`:''}`;
+          return `<span class="apd-c ${cls}${c&&c.done?' ch':''}" title="${esc(tip)}">${l.atelier?'At':(esc(String(l.lc).replace(/\D/g,''))||'Ôn')}${b!=null?`<em>${Math.round(b*100)}</em>`:''}</span>`;
+        }).join('') + '</div>').join('') + '</div>';
+  }).join('');
+  const bg = document.createElement('div'); bg.className = 'modal-bg';
+  bg.innerHTML = `<div class="modal apd" role="dialog" aria-modal="true"><button class="apd-x" data-x>×</button>
+    <h3>${esc(r.full_name||r.name||'')}</h3><p class="muted sm">${esc(r.email||'')}${r.level?' · Trình độ khai: '+esc(r.level):''}</p>
+    <div class="apd-sum"><div><b>${P.done}</b><span>bài hoàn thành</span></div><div><b>${P.opened}</b><span>bài đã mở</span></div><div><b>${pct(P.avg)||'–'}</b><span>điểm TB bài tập</span></div><div><b>${P.cdone}</b><span>Cahier xong · TB ${pct(P.cavg)||'–'}</span></div><div><b>${Math.round(r.minutes||0)}</b><span>phút học</span></div></div>
+    ${kpiBlock(r.K, r)}
+    ${P.has ? levels : '<p class="muted">Chưa có dữ liệu tiến độ (học viên chưa đồng bộ lần nào).</p>'}
+    <div class="apd-leg"><span class="apd-c ok">7</span> hoàn thành (≥70%) <span class="apd-c mid">7</span> đã làm, chưa đạt <span class="apd-c seen">7</span> mới mở <span class="apd-c">7</span> chưa mở <span class="apd-c ok ch">7</span> có viền: Cahier xong · Di chuột vào ô để xem điểm</div></div>`;
+  document.body.appendChild(bg);
+  bg.onclick = e => { if(e.target===bg || e.target.closest('[data-x]')) bg.remove(); };
+}
+/* ===== /ADMIN-PROG ===== */
+
 async function pAdmin(m){
   if(!IS_ADMIN){ m.innerHTML = head('Quản lý người học', 'Trang này chỉ dành cho quản trị viên ami.'); return; }
   m.innerHTML = head('Quản lý người học', 'Ai đã vào học, học bao nhiêu, lần cuối vào khi nào.', `<button class="btn" id="acsv">${ic('chart','ic-red')} Tải CSV</button>`) + '<div class="card muted">Đang tải…</div>';
-  const {data, error} = await sb.from('learners').select('user_id,email,name,avatar,first_seen,last_seen,visits,xp,streak,known,write_sessions,speak_avg,minutes,blocked,note,full_name,phone,birth_date,job,level,goal,source,zalo,city,profile_at').order('last_seen', {ascending:false}).limit(5000);
+  let {data, error} = await sb.from('learners').select('user_id,email,name,avatar,first_seen,last_seen,visits,xp,streak,known,write_sessions,speak_avg,minutes,blocked,note,full_name,phone,birth_date,job,level,goal,source,zalo,city,profile_at,state').order('last_seen', {ascending:false}).limit(5000);
+  if(error){ ({data, error} = await sb.from('learners').select('user_id,email,name,avatar,first_seen,last_seen,visits,xp,streak,known,write_sessions,speak_avg,minutes,blocked,note,full_name,phone,birth_date,job,level,goal,source,zalo,city,profile_at').order('last_seen', {ascending:false}).limit(5000)); }
   if(curRoute().base !== 'admin') return;
   if(error){ m.querySelector('.card').textContent = 'Lỗi: ' + error.message; return; }
   const rows = data || [], now = Date.now(), D = 864e5;
+  rows.forEach(r => { r.P = progOf(r.state); r.prog = r.P.done + r.P.opened/1000; r.K = kpiOf(r.state, {now, first:r.first_seen, last:r.last_seen, speak:r.speak_avg, known:r.known, level:r.level}); r.kt = ['risk','help','new','ok','ready','star'].indexOf(r.K.tag); });
+  let ftag = '';
   const ago = t => { const d = (now - new Date(t)) / 6e4; return d < 60 ? Math.max(1, Math.round(d)) + ' phút trước' : d < 1440 ? Math.round(d/60) + ' giờ trước' : Math.round(d/1440) + ' ngày trước'; };
   const fdate = t => new Date(t).toLocaleDateString('vi-VN');
   const cnt = f => rows.filter(f).length;
@@ -14664,24 +14846,29 @@ async function pAdmin(m){
   const sum = [['Tổng người học', rows.length], ['Vào hôm nay', cnt(r=>now-new Date(r.last_seen) < D)], ['Hoạt động 7 ngày', cnt(r=>now-new Date(r.last_seen) < 7*D)], ['Mới trong 7 ngày', cnt(r=>now-new Date(r.first_seen) < 7*D)]];
   m.innerHTML = head('Quản lý người học', 'Ai đã vào học, học bao nhiêu, lần cuối vào khi nào.', `<button class="btn" id="acsv">${ic('chart','ic-red')} Tải CSV</button>`)
     + `<div class="grid g4">${sum.map(([t,v])=>`<div class="card"><div class="muted sm">${t}</div><div style="font-size:32px;font-weight:800">${v}</div></div>`).join('')}</div>
-    <div class="card" style="margin-top:18px"><input id="aq" class="ainp" placeholder="Tìm theo tên, email, SĐT, nghề nghiệp…"><div class="atw"><table class="atb"><thead><tr>
-      ${[['name','Người học'],['last_seen','Lần cuối'],['visits','Lượt vào'],['minutes','Phút học'],['xp','XP'],['known','Từ thuộc'],['first_seen','Ngày đầu'],['blocked','Trạng thái']].map(([k,t])=>`<th data-s="${k}">${t}</th>`).join('')}
+    <div class="card" style="margin-top:18px"><input id="aq" class="ainp" placeholder="Tìm theo tên, email, SĐT, nghề nghiệp…"><div class="kpi-f" id="kf"></div><div class="atw"><table class="atb"><thead><tr>
+      ${[['name','Người học'],['kt','Xếp loại'],['prog','Tiến độ'],['last_seen','Lần cuối'],['visits','Lượt vào'],['minutes','Phút học'],['xp','XP'],['known','Từ thuộc'],['first_seen','Ngày đầu'],['blocked','Trạng thái']].map(([k,t])=>`<th data-s="${k}">${t}</th>`).join('')}
     </tr></thead><tbody id="atb"></tbody></table></div></div>`;
   const draw = () => {
-    const list = rows.filter(r => !q || [r.name,r.email,r.phone,r.job,r.city,r.goal].join(' ').toLowerCase().includes(q)).sort((a,b) => { const x = a[sort], y = b[sort]; return (x > y ? 1 : x < y ? -1 : 0) * dir; });
+    const list = rows.filter(r => !ftag || r.K.tag === ftag).filter(r => !q || [r.name,r.email,r.phone,r.job,r.city,r.goal].join(' ').toLowerCase().includes(q)).sort((a,b) => { const x = a[sort], y = b[sort]; return (x > y ? 1 : x < y ? -1 : 0) * dir; });
     $('#atb').innerHTML = list.map(r => `<tr>
-      <td><div class="au">${r.avatar ? `<img src="${esc(r.avatar)}" alt="" referrerpolicy="no-referrer">` : '<span></span>'}<div><b>${esc(r.full_name||r.name||'')}</b><div class="muted sm">${esc(r.email||'')}</div>${r.phone?`<div class="muted sm">${ic('phone')} ${esc(r.phone)}${r.job?' · '+esc(r.job):''}${r.birth_date?' · '+new Date(r.birth_date).getFullYear():''}</div>`:'<div class="muted sm" style="color:var(--amber)">Chưa khai hồ sơ</div>'}${r.goal?`<div class="muted sm">${ic('target')} ${esc(r.goal)}${r.level?' · Trình độ: '+esc(r.level):''}</div>`:''}</div></div></td>
-      <td title="${new Date(r.last_seen).toLocaleString('vi-VN')}">${ago(r.last_seen)}</td><td>${r.visits}</td><td>${Math.round(r.minutes)}</td><td>${r.xp}</td><td>${r.known}</td><td>${fdate(r.first_seen)}</td>
-      <td><button class="pill ${r.blocked?'':'g'}" data-blk="${r.user_id}">${r.blocked?'Đã khóa':'Đang học'}</button></td></tr>`).join('') || '<tr><td colspan="8" class="muted">Chưa có ai.</td></tr>';
+      <td><div class="au">${r.avatar ? `<img src="${esc(r.avatar)}" alt="" referrerpolicy="no-referrer">` : '<span></span>'}<div><b class="adl" data-det="${r.user_id}">${esc(r.full_name||r.name||'')}</b><div class="muted sm">${esc(r.email||'')}</div>${r.phone?`<div class="muted sm">${ic('phone')} ${esc(r.phone)}${r.job?' · '+esc(r.job):''}${r.birth_date?' · '+new Date(r.birth_date).getFullYear():''}</div>`:'<div class="muted sm" style="color:var(--amber)">Chưa khai hồ sơ</div>'}${r.goal?`<div class="muted sm">${ic('target')} ${esc(r.goal)}${r.level?' · Trình độ: '+esc(r.level):''}</div>`:''}</div></div></td>
+      <td>${kpiPill(r.K.tag)}</td><td>${progCell(r.P)}</td><td title="${new Date(r.last_seen).toLocaleString('vi-VN')}">${ago(r.last_seen)}</td><td>${r.visits}</td><td>${Math.round(r.minutes)}</td><td>${r.xp}</td><td>${r.known}</td><td>${fdate(r.first_seen)}</td>
+      <td><button class="pill ${r.blocked?'':'g'}" data-blk="${r.user_id}">${r.blocked?'Đã khóa':'Đang học'}</button></td></tr>`).join('') || '<tr><td colspan="10" class="muted">Không có ai.</td></tr>';
   };
+  const drawF = () => { $('#kf').innerHTML = [['','Tất cả', rows.length]].concat(['risk','help','ready','star','ok','new'].map(t => [t, KPI_TAG[t][0], rows.filter(r=>r.K.tag===t).length])).map(([t,n,c]) => `<button data-f="${t}" class="${ftag===t?'on':''}">${n}<b>${c}</b></button>`).join(''); };
+  drawF(); $('#kf').onclick = e => { const b = e.target.closest('[data-f]'); if(!b) return; ftag = b.dataset.f; drawF(); draw(); };
   $('#aq').oninput = e => { q = e.target.value.toLowerCase().trim(); draw(); };
   $$('[data-s]').forEach(th => th.onclick = () => { const k = th.dataset.s; dir = sort === k ? -dir : -1; sort = k; draw(); });
-  $('#atb').onclick = e => { const b = e.target.closest('[data-blk]'); if(!b) return; const r = rows.find(x=>x.user_id===b.dataset.blk);
+  $('#atb').onclick = e => { const dt = e.target.closest('[data-det]'); if(dt){ progDetail(rows.find(x=>x.user_id===dt.dataset.det)); return; }
+    const b = e.target.closest('[data-blk]'); if(!b) return; const r = rows.find(x=>x.user_id===b.dataset.blk);
     modal(r.blocked ? 'Mở khóa tài khoản?' : 'Khóa tài khoản này?', `${r.name} (${r.email}) ${r.blocked ? 'sẽ vào học lại được.' : 'sẽ không vào được app học nữa cho đến khi bạn mở khóa.'}`, r.blocked ? 'Mở khóa' : 'Khóa',
       async () => { const {error} = await sb.rpc('admin_update_learner', {p_user:r.user_id, p_blocked:!r.blocked, p_note:null}); if(error) return toast(error.message); r.blocked = !r.blocked; draw(); toast('Đã cập nhật.'); }); };
   $('#acsv').onclick = () => {
     const cols = ['full_name','email','phone','zalo','birth_date','job','city','level','goal','source','first_seen','last_seen','visits','minutes','xp','streak','known','write_sessions','speak_avg','blocked'];
-    const csv = '\ufeff' + cols.join(',') + '\n' + rows.map(r => cols.map(c => '"' + String(r[c] ?? '').replace(/"/g,'""') + '"').join(',')).join('\n');
+    const pc = ['xep_loai','ngay_hoc_7n','phut_7n','so_ngay_vang','bai_moi_tuan','cham_lo_trinh','bai_chua_dat','ti_le_cahier','bai_3_sao','bai_da_mo','bai_hoan_thanh','A1_xong','A2_xong','B1_xong','diem_tb_bai','cahier_xong','diem_tb_cahier','bai_gan_nhat'];
+    const pv = (P, K) => [KPI_TAG[K.tag][0], K.d7, K.m7, K.absent, Math.round(K.pace*10)/10, K.behind, K.notPass, K.cRate==null?'':Math.round(K.cRate*100), K.best3, P.opened, P.done, P.lv.A1.done, P.lv.A2.done, P.lv.B1.done, P.avg==null?'':Math.round(P.avg*100), P.cdone, P.cavg==null?'':Math.round(P.cavg*100), P.last?P.last.id:''];
+    const csv = '\ufeff' + cols.concat(pc).join(',') + '\n' + rows.map(r => cols.map(c => r[c] ?? '').concat(pv(r.P, r.K)).map(v => '"' + String(v).replace(/"/g,'""') + '"').join(',')).join('\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.download = 'ami-nguoi-hoc-' + todayKey() + '.csv'; a.click();
   };
   draw();
@@ -15117,6 +15304,7 @@ function pMe(m){
     <div class="meid">${md.avatar_url ? `<img src="${esc(md.avatar_url)}" alt="" referrerpolicy="no-referrer">` : `<span class="lg">a<b>.</b></span>`}
       <div><b>${esc((PROFILE&&PROFILE.full_name) || md.full_name || S.name)}</b><span class="muted sm">${u ? esc(u.email) : ''}</span></div></div>
     <div class="mest"><div><small>Trình độ</small><b>${lv ? esc(lv.id) : '–'}</b></div><div><small>Bài đã xong</small><b>${doneN}</b></div><div><small>Chuỗi ngày</small><b>${ic('fire','ic-red')} ${streak()}</b></div><div><small>XP</small><b>${ic('bolt','ic-red')} ${S.xp}</b></div></div></div>
+    ${myJourney()}
     <div class="card mt">${calendar()}</div>
     <div class="card mt meset">
       <a href="#level">${ic('cap','ic-red')}<span>Đổi trình độ</span>${ic('right')}</a>
