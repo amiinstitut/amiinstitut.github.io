@@ -14674,7 +14674,7 @@ async function startAccount(){
   if(!S.name || S.name === 'bạn'){ const n = (session.user.user_metadata||{}).full_name; if(n) S.name = n.split(' ').slice(-1)[0]; }
   try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
   PROFILE = (MY && MY.profile) || {};
-  if(MY && MY.profile_done === false){ profileScreen(PROFILE); }
+  if(MY && MY.profile_done === false && !IS_ADMIN){ profileScreen(PROFILE); }
   else { document.body.classList.remove('gated'); route(); pushNow(); }
   sb.auth.onAuthStateChange((ev, s) => { if(ev === 'SIGNED_OUT') location.reload(); else if(s) SESSION = s; });
 }
