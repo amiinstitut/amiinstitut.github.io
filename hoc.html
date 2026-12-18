@@ -1250,7 +1250,15 @@ body.b1lv[data-b1u="6"] .b1no{color:transparent;background:linear-gradient(120de
 .bkmine{margin-top:18px}.bkmine h3{margin:0 0 10px}.bkls{display:flex;flex-direction:column;gap:8px}.bkli{display:flex;gap:12px;align-items:center}
 .bkst{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}.bkst.w{background:#fff4d6;color:#9a6a00}.bkst.b{background:#e6efff;color:#2850a8}.bkst.g{background:#e3f6ea;color:#1c7a43}.bkst.x{background:#eee;color:#777}
 .bkok{text-align:center;padding:34px}.bkokic svg{width:54px;height:54px;padding:12px;border-radius:50%;background:#e3f6ea;stroke:#1c7a43}.bkx{max-width:520px;margin:40px auto;text-align:center}
-@media(max-width:860px){.bkgrid{grid-template-columns:1fr}.bkg{grid-template-columns:1fr}.bksum{position:static;order:-1}.lhbtn{justify-content:flex-start}}</style>
+@media(max-width:860px){.bkgrid{grid-template-columns:1fr}.bkg{grid-template-columns:1fr}.bksum{position:static;order:-1}.lhbtn{justify-content:flex-start}}.bkfix{display:block;margin-top:3px}.bkfix svg{width:14px;height:14px;vertical-align:-2px;margin-right:3px;stroke:var(--red,#c8102e)}
+.bkmeet{display:inline-flex;align-items:center;gap:6px;margin-top:5px;padding:5px 10px;border-radius:99px;background:#e3f6ea;color:#1c7a43;font-weight:700;font-size:12.5px;text-decoration:none}.bkmeet svg{width:13px;height:13px;stroke:#1c7a43}.bkmeet.big{font-size:15px;padding:10px 16px;margin:8px 0}
+.bkli{flex-wrap:wrap}.bkli>div{flex:1;min-width:180px}.bkjoin{margin-left:auto}
+.pmod{max-width:520px;display:flex;flex-direction:column;gap:10px;text-align:left}.pm-hd{display:flex;gap:12px;align-items:center;margin-bottom:6px}.pm-ic svg{width:42px;height:42px;padding:10px;border-radius:14px;background:rgba(200,16,46,.1);stroke:var(--red,#c8102e)}
+.pm-sl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pm-sl input{display:none}.pm-sl input+span{display:flex;flex-direction:column;padding:10px 12px;border:1px solid var(--line);border-radius:14px;cursor:pointer;font-weight:700;font-size:14px}.pm-sl small{font-weight:500;color:var(--ink2);font-size:11.5px}.pm-sl input:checked+span{border-color:var(--red,#c8102e);background:rgba(200,16,46,.07);color:var(--red,#c8102e)}
+.pm-ot{grid-template-columns:1fr 1fr;gap:8px}.pm-ot input{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.pm-do{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:14px;background:var(--bg);font-size:13.5px}.pm-do div{display:flex;gap:8px;align-items:center}.pm-do svg{width:15px;height:15px;flex:none;stroke:#1c7a43}
+.pm-jn{flex-direction:column;gap:8px}.pm-jn input{display:none}.pm-jn input+span{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:14px;cursor:pointer;font-size:14px}.pm-jn small{display:block;color:var(--ink2);font-size:12px;margin-top:2px}.pm-jn .fr{font-size:12px}.pm-jn input:checked+span{border-color:var(--red,#c8102e);background:rgba(200,16,46,.07)}.pm-lim{color:#b26a00;align-items:flex-start!important}.pm-lim svg{stroke:#b26a00!important;margin-top:2px}.bk-t,.bk-s{min-width:128px}#bka td.sm{max-width:230px;white-space:normal}#bka td.sm div{white-space:normal}.bkedit{display:flex;width:max-content;align-items:center;gap:4px;margin-top:6px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;background:var(--bg);font:inherit;font-size:12px;font-weight:600;color:var(--ink2);cursor:pointer}.bkedit svg{width:12px;height:12px}.bkedit:hover{color:var(--red,#c8102e);border-color:var(--red,#c8102e)}.pm-hint{display:flex;gap:6px;align-items:center;font-size:12.5px;color:#1c7a43}.pm-hint svg{width:15px;height:15px;stroke:#1c7a43}.pm-new{display:flex;flex-direction:column;gap:10px}.pm-warn{margin:0;color:#b26a00;font-size:13px;display:flex;gap:6px;align-items:flex-start}.pm-warn svg{width:15px;height:15px;flex:none;stroke:#b26a00;margin-top:2px}
+.pm-bt{display:flex;justify-content:flex-end;gap:8px}.pm-ok{text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}.pm-ok h3{margin:8px 0 0}</style>
 </head>
 <body>
 <nav class="side" id="side" aria-label="Điều hướng chính"></nav>
@@ -14898,6 +14906,7 @@ async function staffPanel(){
 
 /* ===================== HỌC TRỰC TIẾP VỚI GIÁO VIÊN (có phí) ===================== */
 const GV_PRICE = {A1:50000, A2:70000, B1:100000};
+const MEET_URL = 'https://script.google.com/macros/s/AKfycbxVmbrATE4njtSS-YakXQqMddOhC7b1SAtMf1CC_fpbcevboYyjVKaAaSwP70UJS1tgNg/exec';  // link Web App của "Máy chủ lịch học" (apps-script-meet.gs)
 const vnd = n => Math.round(n).toLocaleString('vi-VN') + 'đ';
 const lvOfId = id => (id||'').slice(0,2).toUpperCase();
 function gvBtn(l, k){
@@ -14955,10 +14964,10 @@ async function pBook(m, id){
   f.querySelectorAll('[name=hours]').forEach(r => r.onchange = upd);
   const mine = async () => {
     const box = $('#bkmine'); if(!box || !sb) return;
-    const {data} = await sb.from('bookings').select('id,created_at,lesson_id,lesson_title,level,hours,total,slots,status').order('created_at',{ascending:false}).limit(20);
+    const {data} = await sb.from('bookings').select('id,created_at,lesson_id,lesson_title,level,hours,total,slots,status,confirmed_start,meet_link').order('created_at',{ascending:false}).limit(20);
     if(!data || !data.length){ box.style.display = 'none'; return; }
     box.style.display = '';
-    box.innerHTML = `<h3>Các buổi bạn đã đặt</h3><div class="bkls">${data.map(b=>`<div class="bkli"><span class="bkst ${BK_ST[b.status][1]}">${BK_ST[b.status][0]}</span><div><b class="fr">${esc(b.lesson_title||b.lesson_id)}</b><div class="muted sm">${b.level} · ${String(b.hours).replace('.',',')} giờ · ${vnd(b.total)} · gửi ${new Date(b.created_at).toLocaleDateString('vi-VN')}</div></div></div>`).join('')}</div>`;
+    box.innerHTML = `<h3>Các buổi bạn đã đặt</h3><div class="bkls">${data.map(b=>`<div class="bkli"><span class="bkst ${BK_ST[b.status][1]}">${BK_ST[b.status][0]}</span><div><b class="fr">${esc(b.lesson_title||b.lesson_id)}</b><div class="muted sm">${b.level} · ${String(b.hours).replace('.',',')} giờ · ${vnd(b.total)} · gửi ${new Date(b.created_at).toLocaleDateString('vi-VN')}</div>${b.confirmed_start?`<div class="bkfix">${ic('cal')} Lịch học: <b>${fmtStart(b.confirmed_start)}</b></div>`:''}</div>${b.meet_link && ['paid','confirmed'].includes(b.status)?`<a class="btn pri sm bkjoin" href="${esc(b.meet_link)}" target="_blank" rel="noopener">${ic('play')} Vào lớp Google Meet</a>`:''}</div>`).join('')}</div>`;
   };
   mine();
   f.onsubmit = async e => {
@@ -14981,6 +14990,97 @@ async function pBook(m, id){
   };
 }
 
+
+const fmtStart = t => { const d = new Date(t), w = ['CN','T2','T3','T4','T5','T6','T7'][d.getDay()]; return `${w} ${d.toLocaleDateString('vi-VN')} · ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; };
+
+function timeModal(b){
+  const pad2 = n => String(n).padStart(2,'0'), d = b.confirmed_start ? new Date(b.confirmed_start) : null;
+  const s0 = (b.slots||[])[0] || {};
+  const dv = d ? `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}` : (s0.date||''), tv = d ? `${pad2(d.getHours())}:${pad2(d.getMinutes())}` : (s0.time||'');
+  const bg = document.createElement('div'); bg.className = 'modal-bg';
+  bg.innerHTML = `<form class="modal pmod" novalidate>
+    <div class="pm-hd"><span class="pm-ic">${ic('edit')}</span><div><b>Sửa giờ học đã thoả thuận</b><div class="muted sm">${esc(b.full_name||'')} · ${b.level} · <span class="fr">${esc(b.lesson_title||'')}</span></div></div></div>
+    <div class="muted sm">Học viên đăng ký: ${(b.slots||[]).map(x=>esc((x.date||'').split('-').reverse().join('/')+' '+(x.time||''))).join(' · ') || '—'}</div>
+    <div class="plab">Giờ mới sau khi trao đổi</div>
+    <div class="pm-ot" style="display:grid"><input type="date" name="od" value="${dv}"><input type="time" name="ot" step="900" value="${tv}"></div>
+    <div class="pm-do"><div>${ic('check')} Học viên thấy giờ mới trên trang « Các buổi bạn đã đặt »</div><div>${ic('check')} Khi chọn « Đã thanh toán », giờ này được chọn sẵn để tạo lịch & Meet</div><div>${ic('check')} Chưa gửi email (email chỉ gửi khi đã thanh toán)</div></div>
+    <p class="bkerr" id="tmerr"></p>
+    <div class="pm-bt">${b.confirmed_start?'<button type="button" class="btn" data-clr>Bỏ giờ đã chốt</button>':''}<button type="button" class="btn" data-x>Huỷ</button><button class="btn pri" type="submit">Lưu giờ mới</button></div></form>`;
+  document.body.appendChild(bg);
+  const f = bg.querySelector('form'), close = () => bg.remove();
+  bg.querySelector('[data-x]').onclick = close; bg.onclick = e => { if(e.target === bg) close(); };
+  const put = async v => { const {error} = await sb.from('bookings').update({confirmed_start: v}).eq('id', b.id); if(error){ f.querySelector('#tmerr').textContent = error.message; return; } close(); toast(v ? 'Đã lưu giờ học mới.' : 'Đã bỏ giờ đã chốt.'); bookAdmin(); };
+  const c = bg.querySelector('[data-clr]'); if(c) c.onclick = () => put(null);
+  f.onsubmit = e => { e.preventDefault(); if(!f.od.value || !f.ot.value){ f.querySelector('#tmerr').textContent = 'Chọn ngày và giờ.'; return; } put(new Date(f.od.value + 'T' + f.ot.value).toISOString()); };
+}
+
+function payModal(b, T, L){
+  L = L || [];
+  const pad2 = n => String(n).padStart(2,'0'), loc = t => { const d = new Date(t); return {date:`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`, time:`${pad2(d.getHours())}:${pad2(d.getMinutes())}`, agreed:true}; };
+  const opts = (b.confirmed_start ? [loc(b.confirmed_start)] : []).concat((b.slots||[]).filter(x=>x.date&&x.time && !(b.confirmed_start && +new Date(x.date+'T'+x.time) === +new Date(b.confirmed_start)))), now = Date.now();
+  const tname = e => ((T.find(t=>t.email===e)||{}).full_name || e || '');
+  const live = L.filter(x => x.id!==b.id && x.meet_link && x.confirmed_start && ['paid','confirmed'].includes(x.status) && new Date(x.confirmed_start) > now);
+  const groups = {}; live.forEach(x => { (groups[x.meet_link] = groups[x.meet_link] || []).push(x); });
+  let auto = null;
+  const joins = Object.values(groups).filter(g => g.length < 2 && g[0].lesson_id === b.lesson_id).map(g => g[0]).sort((a,b)=>new Date(a.confirmed_start)-new Date(b.confirmed_start));
+  auto = joins.find(j => opts.some(x => +new Date(x.date+'T'+x.time) === +new Date(j.confirmed_start))) || null;
+  const bg = document.createElement('div'); bg.className = 'modal-bg';
+  bg.innerHTML = `<form class="modal pmod" novalidate>
+    <div class="pm-hd"><span class="pm-ic">${ic('cal')}</span><div><b>Đã thanh toán · tạo lịch học</b><div class="muted sm">${esc(b.full_name||'')} · ${b.level} · <span class="fr">${esc(b.lesson_title||'')}</span> · ${vnd(b.total||0)}</div></div></div>
+    ${joins.length?`<div class="plab">Hình thức</div><div class="pm-sl pm-md"><label><input type="radio" name="md" value="new" ${auto?'':'checked'}><span>Mở buổi mới<small>tạo lịch & Meet riêng</small></span></label><label><input type="radio" name="md" value="join" ${auto?'checked':''}><span>Học chung buổi đã có<small>cùng bài · 2 học viên · cùng link Meet</small></span></label></div>
+    <div class="pm-jn">${auto?`<div class="pm-hint">${ic('users')} Học viên chọn đúng giờ của buổi bên dưới · đã chọn sẵn « Học chung »</div>`:''}${joins.map((j,i)=>`<label><input type="radio" name="jn" value="${j.id}" ${(auto?j===auto:!i)?'checked':''}><span><b>${fmtStart(j.confirmed_start)}</b> · ${esc(tname(j.teacher_email))}<small>${(groups[j.meet_link]||[j]).map(x=>esc(x.full_name||'')).join(', ')} · ${j.level} · <span class="fr">${esc(j.lesson_title||'')}</span></small></span></label>`).join('')}</div>`:''}
+    <div class="pm-new">
+    <div class="plab">Giờ học chốt</div>
+    <div class="pm-sl">${opts.map((x,i)=>`<label><input type="radio" name="sl" value="${x.date}T${x.time}" ${i?'':'checked'}><span>${fmtStart(x.date+'T'+x.time)}<small>${x.agreed?'đã thoả thuận qua Zalo':'học viên chọn '+(b.confirmed_start?i:i+1)}</small></span></label>`).join('')}
+      <label><input type="radio" name="sl" value="other" ${opts.length?'':'checked'}><span>Giờ khác<small>nhập ngày giờ mới</small></span></label></div>
+    <div class="pm-ot"><input type="date" name="od"><input type="time" name="ot" step="900"></div>
+    <div class="plab">Giáo viên dạy <small class="muted">· được mời vào sự kiện</small></div>
+    <select class="ainp" name="tc"><option value="">— Chọn giáo viên —</option>${T.map(t=>`<option value="${esc(t.email)}" ${(b.teacher_email||'')===t.email?'selected':''}>${esc(t.full_name||t.email)}</option>`).join('')}</select>
+    <p class="pm-warn" id="pmw"></p></div>
+    <div class="pm-do"><div>${ic('check')} Tạo sự kiện ${String(b.hours).replace('.',',')} giờ trên Google Lịch của ami</div><div>${ic('check')} Tạo link Google Meet</div><div>${ic('check')} Gửi email xác nhận cho <b>${esc(b.email||'')}</b></div><div>${ic('check')} Học viên thấy nút « Vào lớp » trên trang của mình</div></div>
+    <p class="bkerr" id="pmerr"></p>
+    <div class="pm-bt"><button type="button" class="btn" data-x>Huỷ</button><button class="btn pri" type="submit">Xác nhận & tạo Google Meet</button></div></form>`;
+  document.body.appendChild(bg);
+  const f = bg.querySelector('form'), close = () => bg.remove();
+  const startOf = () => { let v = f.sl.value; if(v === 'other') v = f.od.value && f.ot.value ? f.od.value + 'T' + f.ot.value : ''; return v ? new Date(v) : null; };
+  const isJoin = () => f.md && f.md.value === 'join';
+  const ot = () => {
+    f.querySelector('.pm-ot').style.display = f.sl.value === 'other' ? 'grid' : 'none';
+    if(f.querySelector('.pm-jn')){ f.querySelector('.pm-jn').style.display = isJoin() ? 'flex' : 'none'; f.querySelector('.pm-new').style.display = isJoin() ? 'none' : 'block'; }
+    const s0 = startOf(), w = f.querySelector('#pmw'); w.textContent = '';
+    if(s0 && f.tc.value){ const e0 = +s0 + b.hours*36e5;
+      const hit = live.find(x => x.teacher_email===f.tc.value && new Date(x.confirmed_start) < e0 && +new Date(x.confirmed_start) + x.hours*36e5 > +s0);
+      if(hit) w.innerHTML = `${ic('clock')} ${esc(tname(f.tc.value))} đã có buổi ${fmtStart(hit.confirmed_start)} với ${esc(hit.full_name||'')}. Chọn « Học chung buổi đã có » nếu muốn ghép.`; }
+    f.querySelector('.pm-do').innerHTML = isJoin()
+      ? `<div>${ic('check')} Thêm học viên vào sự kiện & phòng Meet đã có</div><div>${ic('check')} Gửi email xác nhận cho <b>${esc(b.email||'')}</b></div><div>${ic('check')} Báo giáo viên có thêm 1 học viên</div>${(()=>{ const j = L.find(x=>x.id===(f.jn||{}).value); return j && j.hours > 1 ? `<div class="pm-lim">${ic('clock')}<span>Phòng có 3 người (GV + 2 học viên): Meet miễn phí tự kết thúc sau <b>60 phút</b>, buổi này dài ${String(j.hours).replace('.',',')} giờ.</span></div>` : ''; })()}`
+      : `<div>${ic('check')} Tạo sự kiện ${String(b.hours).replace('.',',')} giờ trên Google Lịch của ami</div><div>${ic('check')} Tạo link Google Meet</div><div>${ic('check')} Gửi email xác nhận cho <b>${esc(b.email||'')}</b></div><div>${ic('check')} Học viên thấy nút « Vào lớp » trên trang của mình</div>`;
+    f.querySelector('[type=submit]').textContent = isJoin() ? 'Xác nhận & ghép vào buổi' : 'Xác nhận & tạo Google Meet';
+  }; ot();
+  f.querySelectorAll('input,select').forEach(r => r.addEventListener('change', ot));
+  bg.querySelector('[data-x]').onclick = close; bg.onclick = e => { if(e.target === bg) close(); };
+  f.onsubmit = async e => {
+    e.preventDefault(); const err = f.querySelector('#pmerr'); err.textContent = '';
+    const J = isJoin() ? L.find(x=>x.id===f.jn.value) : null;
+    const start = J ? new Date(J.confirmed_start) : startOf(), teacher = J ? J.teacher_email : f.tc.value;
+    if(!start || isNaN(start)){ err.textContent = 'Chọn ngày và giờ học.'; return; }
+    if(!teacher){ err.textContent = 'Chọn giáo viên dạy buổi này.'; return; }
+    if(!MEET_URL){ err.textContent = 'Chưa kết nối « Máy chủ lịch học » (MEET_URL).'; return; }
+    const btn = f.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Đang tạo lịch & Meet…';
+    try{
+      const {data:{session}} = await sb.auth.getSession();
+      const emails = [b.email].concat(J ? L.filter(x=>x.meet_link===J.meet_link).map(x=>x.email) : []).filter(Boolean);
+      const progress = {};
+      try{ const {data:lr} = await sb.from('learners').select('email,state').in('email', emails);
+        (lr||[]).forEach(r => { const P = progOf(r.state), o = P.lv[b.level] || {done:0,n:0}, x = r.state && r.state.lessons && r.state.lessons[b.lesson_id];
+          progress[(r.email||'').toLowerCase()] = `${o.done}/${o.n} bài ${b.level}${P.avg!=null?` · điểm TB ${Math.round(P.avg*100)}%`:''} · bài này ${x && x.best!=null ? Math.round(x.best*100)+'%' : 'chưa làm'}`; }); }catch(x){}
+      const r = await fetch(MEET_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({token:session.access_token, booking_id:b.id, start:start.toISOString(), teacher_email:teacher, join_booking_id:J ? J.id : null, progress})});
+      const j = await r.json(); if(!j.ok) throw new Error(j.error || 'Không tạo được lịch.');
+      bg.querySelector('.modal').innerHTML = `<div class="pm-ok"><div class="bkokic">${ic('check')}</div><h3>Đã tạo lịch học!</h3><p>${fmtStart(start)} · ${String(b.hours).replace('.',',')} giờ</p><a class="bkmeet big" href="${esc(j.meet)}" target="_blank" rel="noopener">${ic('play')} ${esc(j.meet.replace('https://',''))}</a><p class="muted sm">${J ? 'Đã ghép vào buổi có sẵn · ' : ''}Đã gửi email cho ${esc(b.email||'')} và báo giáo viên.</p><button class="btn" data-x>Đóng</button></div>`;
+      bg.querySelector('[data-x]').onclick = () => { close(); bookAdmin(); };
+    }catch(x){ err.textContent = x.message; btn.disabled = false; btn.textContent = 'Xác nhận & tạo Google Meet'; }
+  };
+}
+
 /* Quản trị: yêu cầu học với giáo viên */
 async function bookAdmin(){
   const box = $('#bka'); if(!box) return;
@@ -14993,13 +15093,16 @@ async function bookAdmin(){
   <div class="atw"><table class="atb"><thead><tr><th>Học viên</th><th>Bài</th><th>Giờ mong muốn</th><th>Học phí</th><th>Giáo viên</th><th>Trạng thái</th></tr></thead><tbody>
   ${L.map(b=>`<tr><td><b>${esc(b.full_name||'')}</b><div class="muted sm">${esc(b.phone||'')}${b.zalo&&b.zalo!==b.phone?' · Zalo '+esc(b.zalo):''}</div><div class="muted sm">${esc(b.email||'')}</div></td>
     <td><span class="pill">${b.level}</span> <span class="fr">${esc(b.lesson_title||b.lesson_id)}</span><div class="muted sm">${esc(b.focus||'')}</div>${b.note?`<div class="sm">“${esc(b.note)}”</div>`:''}</td>
-    <td class="sm">${(b.slots||[]).map(x=>esc((x.date||'').split('-').reverse().join('/')+' '+(x.time||''))).join('<br>')}<div class="muted sm">gửi ${new Date(b.created_at).toLocaleString('vi-VN')}</div></td>
+    <td class="sm">${b.confirmed_start ? `<div class="bkfix">${ic('cal')} ${b.meet_link?'Chốt':'Đã thoả thuận'}: <b>${fmtStart(b.confirmed_start)}</b></div>${b.meet_link?`<a class="bkmeet" href="${esc(b.meet_link)}" target="_blank" rel="noopener">${ic('play')} Google Meet</a>`:`<div class="muted sm">HV đăng ký: ${(b.slots||[]).map(x=>esc((x.date||'').split('-').reverse().join('/')+' '+(x.time||''))).join(' · ')}</div>`}` : (b.slots||[]).map(x=>esc((x.date||'').split('-').reverse().join('/')+' '+(x.time||''))).join('<br>')}${!b.meet_link && !['done','cancelled'].includes(b.status)?`<button class="bkedit" data-ed="${b.id}">${ic('edit')} Sửa giờ</button>`:''}<div class="muted sm">gửi ${new Date(b.created_at).toLocaleString('vi-VN')}</div></td>
     <td><b>${vnd(b.total||0)}</b><div class="muted sm">${String(b.hours).replace('.',',')} giờ</div></td>
     <td><select class="ainp bk-t" data-id="${b.id}"><option value="">— Chọn —</option>${T.map(t=>`<option value="${esc(t.email)}" ${(b.teacher_email||'')===t.email?'selected':''}>${esc(t.full_name||t.email)}</option>`).join('')}</select></td>
     <td><select class="ainp bk-s" data-id="${b.id}">${Object.entries(BK_ST).map(([k,v])=>`<option value="${k}" ${b.status===k?'selected':''}>${v[0]}</option>`).join('')}</select></td></tr>`).join('') || '<tr><td colspan="6" class="muted">Chưa có yêu cầu nào.</td></tr>'}
   </tbody></table></div>`;
   const save = async (id, patch, msg) => { const {error} = await sb.from('bookings').update(patch).eq('id', id); toast(error ? error.message : msg); if(!error) bookAdmin(); };
-  box.querySelectorAll('.bk-s').forEach(s => s.onchange = () => save(s.dataset.id, {status:s.value}, 'Đã cập nhật trạng thái.'));
+  box.querySelectorAll('.bk-s').forEach(s => s.onchange = () => { const b = L.find(x=>x.id===s.dataset.id);
+    if(s.value === 'paid' && !b.meet_link){ s.value = b.status; return payModal(b, T, L); }
+    save(s.dataset.id, {status:s.value}, 'Đã cập nhật trạng thái.'); });
+  box.querySelectorAll('[data-ed]').forEach(x => x.onclick = () => timeModal(L.find(b=>b.id===x.dataset.ed)));
   box.querySelectorAll('.bk-t').forEach(s => s.onchange = () => save(s.dataset.id, {teacher_email:s.value||null}, 'Đã giao giáo viên.'));
 }
 
