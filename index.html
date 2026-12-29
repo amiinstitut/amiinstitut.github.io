@@ -672,6 +672,7 @@ header.shrink{box-shadow:0 8px 24px -18px rgba(30,42,68,.5)}
 .tb-l.on i{opacity:1}
 .tb-l.on:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
 .tb-l.soon{cursor:default}
+.menu a.nav-lop{color:var(--red);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--red)}.menu a.nav-lop:hover{background:var(--red-soft)}
 .menu a.nav-test{background:var(--red);color:#fff}.menu a.nav-test:hover{background:var(--red-dark);color:#fff}
 @media(max-width:640px){.tb-t strong{font-size:28px}.tb-lv{width:100%;grid-template-columns:repeat(4,1fr);gap:8px}.tb-l{padding:12px 4px}.tb-l b{font-size:26px}.tb-l i{font-size:11.5px}}
 @media(prefers-reduced-motion:reduce){.testban,.tb-l.on{animation:none}}
@@ -692,7 +693,7 @@ header.shrink{box-shadow:0 8px 24px -18px rgba(30,42,68,.5)}
 .menu a{white-space:nowrap}
 .nav .btn,#auth a,#auth button{white-space:nowrap}
 @media(max-width:1300px) and (min-width:1121px){.nav .btn-red.top{display:none}}
-@media(max-width:1260px){.menu a{padding:8px 9px;font-size:14px}.menu{gap:0}}
+@media(min-width:1121px){.menu a{padding:8px 9px;font-size:14px}.menu{gap:0}.wrap.nav{max-width:1320px}.la-gv .nav .btn-red.top{display:none}}
 @media(max-width:1120px) and (min-width:761px){.burger{display:inline-flex;align-items:center;justify-content:center}.menu{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:12px 16px 20px;border-bottom:1px solid var(--line)}.menu.open{display:flex}}
 .clink{color:inherit;text-decoration:none;border-bottom:1.5px solid rgba(200,16,46,.35)}.clink:hover{color:var(--red)}
 .soc{display:flex;flex-wrap:wrap;gap:8px}.sochip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid rgba(31,41,55,.12);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;transition:transform .2s,box-shadow .2s}.sochip:hover{transform:translateY(-1px);box-shadow:0 8px 18px -10px rgba(31,41,55,.4)}.sochip i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font-style:normal;font-weight:800;font-size:13px}
@@ -715,12 +716,14 @@ header.shrink{box-shadow:0 8px 24px -18px rgba(30,42,68,.5)}
       <a href="#home" data-nav="home">Trang chủ</a>
       <a href="#khoa-hoc" data-nav="khoa-hoc">Khóa học &amp; lịch</a>
       <a href="hoc.html" target="_blank" rel="noopener" style="color:var(--red);font-weight:700">Học miễn phí ✦</a>
+      <a href="phong.html" class="nav-lop">Vào lớp học</a>
       <a href="#tai-lieu" data-nav="tai-lieu">Giáo trình</a>
       <a href="du-hoc-phap.html">Du học Pháp</a>
       <a href="#lien-he" data-nav="lien-he">Liên hệ</a>
       <a href="#test-trinh-do" class="nav-test">Test trình độ</a>
       <a href="#diem" data-nav="diem" id="nav-diem" style="display:none">Điểm của tôi</a>
       <a href="#cham-bai" data-nav="cham-bai" id="nav-staff" style="display:none">Chấm bài</a>
+      <a href="quan-ly.html" id="nav-ql" style="display:none">Quản lý lớp</a>
     </nav>
     <div style="display:flex;gap:10px;align-items:center">
       <div id="auth"></div>
@@ -1118,7 +1121,7 @@ header.shrink{box-shadow:0 8px 24px -18px rgba(30,42,68,.5)}
         <div class="f-slogan">Apprendre Mieux Ici</div>
       </div>
       <div><h4>Khóa học</h4><a href="#khoa-hoc">A0–A2 trọn khóa</a><a href="#khoa-hoc">A1</a><a href="#khoa-hoc">A2</a><a href="#khoa-hoc">B1</a><a href="#khoa-hoc">Mục tiêu DELF &amp; TCF</a></div>
-      <div><h4>Học tập</h4><a href="hoc.html" target="_blank" rel="noopener">App học miễn phí</a><a href="#tai-lieu">Bài học theo giáo trình</a><a href="#khoa-hoc">Lịch khai giảng</a><a href="du-hoc-phap.html">Du học Pháp 2027</a></div>
+      <div><h4>Học tập</h4><a href="phong.html">Vào lớp học</a><a href="hoc.html" target="_blank" rel="noopener">App học miễn phí</a><a href="#tai-lieu">Bài học theo giáo trình</a><a href="#khoa-hoc">Lịch khai giảng</a><a href="du-hoc-phap.html">Du học Pháp 2027</a><a href="quan-ly.html">Quản lý lớp (giáo viên)</a></div>
       <div><h4>Liên hệ</h4><a href="#lien-he">Đăng ký học thử</a><a href="https://zalo.me/0904580503" target="_blank" rel="noopener">Zalo · 0904 580 503</a><span data-soc-f></span></div>
     </div>
     <div class="f-bot"><span>© 2026 <span class="ami">ami</span> Institut</span><span>Học tiếng Pháp online qua Zoom · lớp nhỏ · DELF &amp; TCF</span></div>
@@ -2167,13 +2170,15 @@ function renderAuth(){
     const name = CTX.name || SESSION.user.email || '?';
     box.innerHTML = `<div class="userchip"><button class="avatar" id="u-btn" aria-label="Tài khoản">${esc(name.trim()[0].toUpperCase())}</button>
       <div class="udd" id="u-dd"><div class="u-name">${esc(name)}</div><div class="muted sm">${esc(CTX.email||'')} · ${ROLE_LABEL[CTX.role]||''}</div>
-      ${CTX.role==='student'?'<a href="#diem">📊 Điểm của tôi</a>':''}${['admin','teacher'].includes(CTX.role)?'<a href="#cham-bai">✍️ Chấm bài &amp; bảng điểm</a>':''}
+      <a href="phong.html">🎥 Vào lớp học</a>
+      ${CTX.role==='student'?'<a href="#diem">📊 Điểm của tôi</a>':''}${['admin','teacher'].includes(CTX.role)?'<a href="quan-ly.html">🗂️ Quản lý lớp</a><a href="#cham-bai">✍️ Chấm bài &amp; bảng điểm</a>':''}
       <button id="u-out">Đăng xuất</button></div></div>`;
     $('#u-btn').onclick = e=>{ e.stopPropagation(); $('#u-dd').classList.toggle('open'); };
     $('#u-out').onclick = async ()=>{ await sb.auth.signOut(); toast('Đã đăng xuất.'); };
   }
   $('#nav-diem').style.display = SESSION && CTX.role==='student' ? '' : 'none';
-  $('#nav-staff').style.display = SESSION && ['admin','teacher'].includes(CTX.role) ? '' : 'none';
+  document.body.classList.toggle('la-gv',!!SESSION && ['admin','teacher'].includes(CTX.role));
+  $('#nav-staff').style.display = $('#nav-ql').style.display = SESSION && ['admin','teacher'].includes(CTX.role) ? '' : 'none';
 }
 document.addEventListener('click', e=>{
   if(e.target.closest('[data-login]')){ e.preventDefault(); login(); }
