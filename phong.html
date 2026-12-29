@@ -150,7 +150,6 @@ const MAX_NGUOI = 8;            // các máy gọi thẳng cho nhau, đông hơn
 const TURN_FN = '';             // tên Edge Function cấp TURN (Cloudflare); để trống = chỉ nối thẳng
 const ICE = [{urls:['stun:stun.cloudflare.com:3478','stun:stun.l.google.com:19302']}];
 const DRIVE_URL = 'https://script.google.com/macros/s/AKfycbweD1eSF8vIYv28_xAdbGhC68GFZibq1ND6ZGlNQVlSFPPzRx1G16Rk4YxXNwQcKJ1n/exec';           // link Web App "Lưu bản ghi" (luu-ban-ghi.gs)
-const DRIVE_LOP = ['FR05'];     // các lớp tự ghi hình và lưu lên Drive
 const MIEN = '@hocvien.ami-institut.com';
 const TEST_ROOM = 'PHONG-THU';  // phòng thử, chỉ giáo viên và quản trị vào được
 
@@ -501,7 +500,7 @@ let had = false; const _r = render; render = function(){ const now = !!sharer();
 /* ============ GHI HÌNH (giáo viên) ============
    Vẽ lớp lên khung 1280x720, trộn tiếng mọi người, ghi thẳng xuống file trên máy. */
 let REC = null, saving = null;
-const toDrive = () => !!DRIVE_URL && DRIVE_LOP.includes(ROOM);
+const toDrive = () => !!DRIVE_URL && ROOM!==TEST_ROOM;
 const autoRec = toDrive;
 async function driveOpen(name, type){
   const {data:{session}} = await sb.auth.getSession();
