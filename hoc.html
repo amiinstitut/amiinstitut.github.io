@@ -14747,9 +14747,14 @@ function loginScreen(err){
     <h1>Học tiếng Pháp miễn phí cùng <span class="ami">ami</span></h1>
     <p class="muted">Đăng nhập bằng Gmail để bắt đầu. Tiến độ học (từ đã thuộc, XP, chuỗi ngày) được lưu vào tài khoản, học trên điện thoại hay máy tính đều tiếp tục được.</p>
     <button class="btn pri gbtn" id="glogin"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#fff" d="M44.5 20H24v8.5h11.8C34.7 33.9 30.1 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 11.8 2 2 11.8 2 24s9.8 22 22 22c11 0 21-8 21-22 0-1.3-.2-2.7-.5-4z"/></svg> Đăng nhập bằng Google</button>
+    <form id="plogin" style="display:grid;gap:10px;margin:18px auto 0;max-width:340px;text-align:left"><b class="sm">Học viên lớp <span class="ami">ami</span> dùng email và mật khẩu được cấp</b>
+      <input id="pu" aria-label="Email" placeholder="Email" autocomplete="username" autocapitalize="none" required style="font:inherit;font-size:16px;padding:12px 14px;border:1px solid #cfd3dc;border-radius:12px;width:100%;box-sizing:border-box">
+      <input id="pp" type="password" aria-label="Mật khẩu" placeholder="Mật khẩu" autocomplete="current-password" required style="font:inherit;font-size:16px;padding:12px 14px;border:1px solid #cfd3dc;border-radius:12px;width:100%;box-sizing:border-box">
+      <button class="btn" style="justify-content:center">Đăng nhập bằng mật khẩu</button><p class="gerr" id="perr" role="alert" style="margin:0"></p></form>
     ${err ? `<p class="gerr">${esc(err)}</p>` : ''}
     <p class="muted sm">Miễn phí, không cần thẻ thanh toán. <a href="index.html">← Về trang chủ <span class="ami">ami</span> Institut</a></p>
   </div>`);
+  $('#plogin').onsubmit = async e => { e.preventDefault(); const u = $('#pu').value.trim().toLowerCase(); const {error} = await sb.auth.signInWithPassword({email: u.includes('@') ? u : u + '@hocvien.ami-institut.com', password: $('#pp').value}); if(error) $('#perr').textContent = /invalid/i.test(error.message) ? 'Email hoặc mật khẩu chưa đúng.' : error.message; else location.reload(); };
   $('#glogin').onclick = async () => { const {error} = await sb.auth.signInWithOAuth({provider:'google', options:{redirectTo: location.origin + location.pathname}}); if(error) toast(error.message); };
 }
 function blockedScreen(){

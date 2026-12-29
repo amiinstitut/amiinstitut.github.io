@@ -672,6 +672,11 @@ header.shrink{box-shadow:0 8px 24px -18px rgba(30,42,68,.5)}
 .tb-l.on i{opacity:1}
 .tb-l.on:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
 .tb-l.soon{cursor:default}
+.lct+.lct{margin-top:56px}.lct-h{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}.lct-h p{line-height:1.7}.lct h3{margin:32px 0 12px}
+.lct-k{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}.lct-k div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}.lct-k b{display:block;font-size:28px;line-height:1.2}.lct-k span{color:var(--muted,#5b6475);font-size:14px}
+.lct-t{display:inline-block;white-space:nowrap;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px}.lct-t.g{background:#e3f4e6;color:#1d6b2f}.lct-t.o{background:#fff0d6;color:#8a4b00}.lct-t.r{background:#fde4e7;color:#a30f26}.lct-l{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px}.lct-l a{color:var(--red);font-weight:600}
+@media(max-width:760px){.lct-k{grid-template-columns:1fr 1fr}}
+#dn{position:fixed;inset:0;z-index:500;background:rgba(20,24,38,.5);display:flex;padding:16px;overflow:auto}#dn[hidden]{display:none}.dn-box{position:relative;margin:auto;width:100%;max-width:400px;background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column}.dn-box h2{font-size:26px;margin:0 0 4px}.dn-box .btn{justify-content:center;min-height:48px}.dn-box p{margin:0}.dn-box label{margin:14px 0 6px;font-weight:600;font-size:14px}.dn-box input{margin:0;width:100%;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px}.dn-e{color:#a30f26;font-size:14px;min-height:22px;padding:8px 0}.dn-x{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;background:none;font-size:18px;border-radius:50%}.dn-or{text-align:center;margin:12px 0;color:#5b6475;font-size:14px}.dn-box .btn-ghost{margin-bottom:16px}
 .menu a.nav-lop{color:var(--red);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--red)}.menu a.nav-lop:hover{background:var(--red-soft)}
 .menu a.nav-test{background:var(--red);color:#fff}.menu a.nav-test:hover{background:var(--red-dark);color:#fff}
 @media(max-width:640px){.tb-t strong{font-size:28px}.tb-lv{width:100%;grid-template-columns:repeat(4,1fr);gap:8px}.tb-l{padding:12px 4px}.tb-l b{font-size:26px}.tb-l i{font-size:11.5px}}
@@ -716,14 +721,13 @@ header.shrink{box-shadow:0 8px 24px -18px rgba(30,42,68,.5)}
       <a href="#home" data-nav="home">Trang chủ</a>
       <a href="#khoa-hoc" data-nav="khoa-hoc">Khóa học &amp; lịch</a>
       <a href="hoc.html" target="_blank" rel="noopener" style="color:var(--red);font-weight:700">Học miễn phí ✦</a>
-      <a href="phong.html" class="nav-lop">Vào lớp học</a>
+      <a href="#lop-cua-toi" data-nav="lop-cua-toi" class="nav-lop" id="nav-lop" style="display:none">Lớp học của tôi</a>
       <a href="#tai-lieu" data-nav="tai-lieu">Giáo trình</a>
       <a href="du-hoc-phap.html">Du học Pháp</a>
       <a href="#lien-he" data-nav="lien-he">Liên hệ</a>
       <a href="#test-trinh-do" class="nav-test">Test trình độ</a>
-      <a href="#diem" data-nav="diem" id="nav-diem" style="display:none">Điểm của tôi</a>
       <a href="#cham-bai" data-nav="cham-bai" id="nav-staff" style="display:none">Chấm bài</a>
-      <a href="quan-ly.html" id="nav-ql" style="display:none">Quản lý lớp</a>
+      <a href="quan-ly.html" class="nav-lop" id="nav-ql" style="display:none">Quản lý lớp học</a>
     </nav>
     <div style="display:flex;gap:10px;align-items:center">
       <div id="auth"></div>
@@ -1095,10 +1099,25 @@ header.shrink{box-shadow:0 8px 24px -18px rgba(30,42,68,.5)}
 <div class="view" id="v-diem">
   <section><div class="wrap"><div class="sec-head"><div class="eyebrow">Học viên</div><h2>Điểm của tôi</h2></div><div id="diem-root"></div></div></section>
 </div>
+<div class="view" id="v-lop-cua-toi">
+  <section><div class="wrap" id="lct-root"></div></section>
+</div>
 <div class="view" id="v-cham-bai">
   <section><div class="wrap"><div class="sec-head"><div class="eyebrow">Giáo viên</div><h2>Chấm bài &amp; bảng điểm</h2></div><div id="staff-root"></div></div></section>
 </div>
 </main>
+<div id="dn" hidden><form class="dn-box" id="dn-f" role="dialog" aria-modal="true" aria-labelledby="dn-h">
+  <button type="button" class="dn-x" id="dn-x" aria-label="Đóng">✕</button>
+  <h2 id="dn-h">Đăng nhập</h2>
+  <p class="muted sm">Học viên lớp <span class="ami">ami</span>: dùng email và mật khẩu được cấp.</p>
+  <label for="dn-u">Email</label><input id="dn-u" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+  <label for="dn-p">Mật khẩu</label><input id="dn-p" type="password" autocomplete="current-password" required>
+  <p class="dn-e" id="dn-e" role="alert"></p>
+  <button class="btn btn-red" id="dn-ok">Đăng nhập</button>
+  <div class="dn-or"><span>hoặc</span></div>
+  <button type="button" class="btn btn-ghost" id="dn-g">Đăng nhập bằng Google</button>
+  <p class="muted sm">Giáo viên, quản trị và người tự học miễn phí dùng Google. Quên mật khẩu? Nhắn Zalo 0904 580 503.</p>
+</form></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <div class="fab" id="fab">
@@ -1121,7 +1140,7 @@ header.shrink{box-shadow:0 8px 24px -18px rgba(30,42,68,.5)}
         <div class="f-slogan">Apprendre Mieux Ici</div>
       </div>
       <div><h4>Khóa học</h4><a href="#khoa-hoc">A0–A2 trọn khóa</a><a href="#khoa-hoc">A1</a><a href="#khoa-hoc">A2</a><a href="#khoa-hoc">B1</a><a href="#khoa-hoc">Mục tiêu DELF &amp; TCF</a></div>
-      <div><h4>Học tập</h4><a href="phong.html">Vào lớp học</a><a href="hoc.html" target="_blank" rel="noopener">App học miễn phí</a><a href="#tai-lieu">Bài học theo giáo trình</a><a href="#khoa-hoc">Lịch khai giảng</a><a href="du-hoc-phap.html">Du học Pháp 2027</a><a href="quan-ly.html">Quản lý lớp (giáo viên)</a></div>
+      <div><h4>Học tập</h4><a href="hoc.html" target="_blank" rel="noopener">App học miễn phí</a><a href="#tai-lieu">Bài học theo giáo trình</a><a href="#khoa-hoc">Lịch khai giảng</a><a href="du-hoc-phap.html">Du học Pháp 2027</a></div>
       <div><h4>Liên hệ</h4><a href="#lien-he">Đăng ký học thử</a><a href="https://zalo.me/0904580503" target="_blank" rel="noopener">Zalo · 0904 580 503</a><span data-soc-f></span></div>
     </div>
     <div class="f-bot"><span>© 2026 <span class="ami">ami</span> Institut</span><span>Học tiếng Pháp online qua Zoom · lớp nhỏ · DELF &amp; TCF</span></div>
@@ -1359,7 +1378,7 @@ async function renderLib(){
         ? `<a class="lesson-link" href="#${l.id}"><span class="code">Leçon ${l.l}</span><div><div class="ttl">${esc(l.title)}</div><div class="vi">${esc(l.vi||'')} · ${l.nWords} từ${l.nTests?` · ${l.nTests} bài kiểm tra`:''}</div></div><span class="go">${l.free?'<span class="free">Miễn phí</span> ':''}Học bài →</span></a>`
         : `<div class="lesson-link" style="cursor:default;opacity:.6"><span class="code">Leçon ${l.l}</span><div><div class="ttl">${esc(l.title)}</div><div class="vi">${esc(l.vi||'')}</div></div><span class="go">🔒</span></div>`
       ).join('')}</div></div>`;
-  }).join('') + (!SESSION && sb ? `<div class="note-box">Bạn là học viên <span class="ami">ami</span>? <button class="btn btn-red" data-login>Đăng nhập bằng Google</button> để mở các bài của lớp mình.</div>` : '');
+  }).join('') + (!SESSION && sb ? `<div class="note-box">Bạn là học viên <span class="ami">ami</span>? <button class="btn btn-red" data-login>Đăng nhập</button> để mở các bài của lớp mình.</div>` : '');
 }
 $('#lvl-tabs').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; curLvl=b.dataset.lvl; renderLib(); });
 
@@ -1385,7 +1404,7 @@ function lockedHTML(item){
   return `<div class="crumb"><a href="#tai-lieu">Tài liệu</a></div><div class="empty"><div style="font-size:40px">🔒</div>
     <h2>${item?esc(item.title):'Bài học'} chưa mở với bạn</h2>
     <p class="muted">${!SESSION?'Học viên <span class="ami">ami</span> vui lòng đăng nhập bằng Gmail đã đăng ký với trung tâm.':'Tài khoản '+esc(CTX.email||'')+' chưa thuộc lớp nào còn hạn học bài này. Bạn liên hệ <span class="ami">ami</span> để được thêm vào lớp nhé.'}</p>
-    ${!SESSION?'<button class="btn btn-red" data-login>Đăng nhập bằng Google</button>':''}</div>`;
+    ${!SESSION?'<button class="btn btn-red" data-login>Đăng nhập</button>':''}</div>`;
 }
 const SKILLS = [
   {k:'listening', icon:'🎧', label:'Nghe'},
@@ -2044,7 +2063,7 @@ async function testTitles(ids){
 async function renderMyScores(){
   const root = $('#diem-root');
   if(!sb){ root.innerHTML = '<div class="note-box">Bản demo: mục này hoạt động khi web đã kết nối Supabase.</div>'; return; }
-  if(!SESSION){ root.innerHTML = loginPrompt('Đăng nhập bằng Gmail đã đăng ký với ami để xem điểm của bạn.'); return; }
+  if(!SESSION){ root.innerHTML = loginPrompt('Đăng nhập để xem điểm của bạn.'); return; }
   root.innerHTML = '<p class="muted">Đang tải…</p>';
   const {data,error} = await sb.from('submissions').select('id,test_id,class_id,auto_score,auto_max,manual_score,manual_max,feedback,status,created_at').eq('user_id', SESSION.user.id).order('created_at', {ascending:false});
   if(error){ root.innerHTML = errBox(error); return; }
@@ -2055,6 +2074,22 @@ async function renderMyScores(){
     <td>${s.manual_max>0 ? (s.status==='graded' ? fmt(s.manual_score)+'/'+fmt(s.manual_max) : '<span class="tag-pending">Chờ chấm</span>') : '—'}</td>
     <td><b>${total(s)}</b></td><td>${esc(s.feedback||'')}</td></tr>`).join('')}</tbody></table></div>
     <p class="muted sm">* Tổng tạm tính, còn phần giáo viên chưa chấm.</p>` : '<p class="muted">Bạn chưa làm bài kiểm tra nào.</p>';
+}
+
+/* ============ LỚP HỌC CỦA TÔI: chỉ học viên đã ghi danh ============ */
+function renderLopToi(){
+  const root = $('#lct-root'), ng = s=>s?s.slice(0,10).split('-').reverse().join('/'):'', T = {co:['Có mặt','g'],muon:['Đi muộn','o'],phep:['Vắng phép','o'],vang:['Vắng','r']}, K = [['nghe','Nghe'],['doc','Đọc'],['viet','Viết'],['noi','Nói']];
+  if(!SESSION){ root.innerHTML = loginPrompt('Học viên lớp ami đăng nhập bằng email và mật khẩu được cấp.'); return; }
+  if(!MYLOP.length){ root.innerHTML = '<div class="empty"><h2>Bạn chưa có lớp</h2><p class="muted">Mục này dành cho học viên đã đăng ký khóa học của ami.</p><a class="btn btn-red" href="#khoa-hoc">Xem khóa học</a></div>'; return; }
+  const kpi = (v,t)=>`<div><b>${v}</b><span>${t}</span></div>`, vn = x=>Number(x).toLocaleString('vi-VN',{maximumFractionDigits:1});
+  root.innerHTML = MYLOP.map(l=>{
+    const B = l.buoi.map((b,i)=>({...b,so:i+1})), a = B.filter(b=>b.tt), co = a.filter(b=>b.tt==='co'||b.tt==='muon').length, bt = a.filter(b=>b.bai_tap||b.btvn), nop = bt.filter(b=>b.btvn).length;
+    const tong = x=>K.every(([k])=>x[k]!=null)?K.reduce((s,[k])=>s+Number(x[k]),0):null, D = l.diem.map(tong).filter(x=>x!=null), dang = l.trang_thai==='Đang học';
+    const lich = l.lich.length?l.lich.map(x=>`${x.thu==8?'Chủ nhật':'Thứ '+x.thu} ${esc(x.tu)}–${esc(x.den)}`).join(' · '):esc(l.lich_cu||'Chưa có lịch');
+    return `<article class="lct"><div class="lct-h"><div><div class="eyebrow">Lớp học của tôi</div><h2>Lớp ${esc(l.lop)}</h2><p class="muted">${esc([l.level,l.ten].filter(Boolean).join(' · '))}${l.gv?' · Giáo viên '+esc(l.gv):''}<br>${lich}${l.bd?'<br>Khai giảng '+ng(l.bd):''}</p></div>${dang?`<a class="btn btn-red" href="phong.html?lop=${encodeURIComponent(l.lop)}">Vào phòng học</a>`:`<span class="lct-t o">${esc(l.trang_thai)}</span>`}</div>
+    <div class="lct-k">${kpi(B.length+(l.so_buoi?'/'+l.so_buoi:''),'Buổi lớp đã học')}${kpi(a.length?co+'/'+a.length:'—','Buổi bạn có mặt')}${kpi(bt.length?nop+'/'+bt.length:'—','Bài tập đã nộp')}${kpi(D.length?vn(D.reduce((s,x)=>s+x,0)/D.length):'—','Điểm trung bình /100')}</div>
+    <h3>Điểm danh</h3>${B.length?`<div class="board-wrap"><table class="sc-table"><thead><tr><th>Buổi</th><th>Ngày</th><th>Bài học</th><th>Bài tập về nhà</th><th>Điểm danh</th></tr></thead><tbody>${B.slice().reverse().map(b=>`<tr><td>${b.so}</td><td>${ng(b.ngay)}</td><td>${esc(b.noi_dung||'—')}</td><td>${esc(b.bai_tap||'—')}${b.tt&&(b.bai_tap||b.btvn)?` <span class="lct-t ${b.btvn?'g':'o'}">${b.btvn?'Đã nộp':'Chưa nộp'}</span>`:''}</td><td>${b.tt?`<span class="lct-t ${T[b.tt][1]}">${T[b.tt][0]}</span>`:'—'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Lớp chưa học buổi nào. Sau mỗi buổi, điểm danh và bài tập sẽ hiện ở đây.</p>'}
+    <h3>Điểm kiểm tra</h3>${l.diem.length?`<div class="board-wrap"><table class="sc-table"><thead><tr><th>Bài</th><th>Ngày</th>${K.map(([,n])=>`<th>${n} /25</th>`).join('')}<th>Tổng /100</th></tr></thead><tbody>${l.diem.slice().reverse().map(x=>`<tr><td>${esc(x.ten)}</td><td>${ng(x.ngay)}</td>${K.map(([k])=>`<td>${x[k]==null?'—':vn(x[k])}</td>`).join('')}<td><b>${tong(x)==null?'—':vn(tong(x))}</b></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Chưa có bài kiểm tra.</p>'}</article>`; }).join('')+'<p class="lct-l"><a href="hoc.html">Học thêm với app miễn phí →</a><a href="#diem">Điểm các bài test trên web →</a></p>';
 }
 
 /* ============ GIÁO VIÊN: CHẤM BÀI & BẢNG ĐIỂM ============ */
@@ -2153,11 +2188,22 @@ function downloadCSV(){
 }
 
 /* ============ ĐĂNG NHẬP ============ */
+let MYLOP = [];   // các lớp học viên đã ghi danh; rỗng với khách và người tự học
 const ROLE_LABEL = {admin:'Quản trị', teacher:'Giáo viên', student:'Học viên'};
 function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('show'), 4500); }
 function errBox(e){ return `<div class="note-box err-box">Có lỗi: ${esc(e && e.message || e)}</div>`; }
-function loginPrompt(msg){ return `<div class="empty"><h2>Cần đăng nhập</h2><p class="muted">${msg}</p><button class="btn btn-red" data-login>Đăng nhập bằng Google</button></div>`; }
-async function login(){
+function loginPrompt(msg){ return `<div class="empty"><h2>Cần đăng nhập</h2><p class="muted">${msg}</p><button class="btn btn-red" data-login>Đăng nhập</button></div>`; }
+function login(){ $('#dn').hidden = false; $('#dn-e').textContent = ''; document.body.style.overflow = 'hidden'; $('#dn-u').focus(); }
+function dongDN(){ $('#dn').hidden = true; document.body.style.overflow = ''; $('#dn-p').value = ''; }
+$('#dn-x').onclick = dongDN; $('#dn').onclick = e=>{ if(e.target.id==='dn') dongDN(); }; $('#dn-g').onclick = ()=>loginGoogle();
+document.addEventListener('keydown', e=>{ if($('#dn').hidden) return; if(e.key==='Escape') dongDN();
+  if(e.key==='Tab'){ const a = [...document.querySelectorAll('#dn button,#dn input')], i = a.indexOf(document.activeElement); if(e.shiftKey && i<=0){ e.preventDefault(); a[a.length-1].focus(); } else if(!e.shiftKey && i===a.length-1){ e.preventDefault(); a[0].focus(); } } });
+$('#dn-f').onsubmit = async e=>{ e.preventDefault(); const u = $('#dn-u').value.trim().toLowerCase(), b = $('#dn-ok'); b.disabled = true; $('#dn-e').textContent = '';
+  try{ const {data,error} = await sb.auth.signInWithPassword({email: u.includes('@') ? u : u+'@hocvien.ami-institut.com', password: $('#dn-p').value});
+    if(error){ $('#dn-e').textContent = /invalid/i.test(error.message) ? 'Email hoặc mật khẩu chưa đúng.' : 'Chưa đăng nhập được: '+error.message; return; }
+    SESSION = data.session; dongDN(); await loadContext(); if(MYLOP.length && /^(#home)?$/.test(location.hash)) location.hash = '#lop-cua-toi'; else route();
+  }catch(x){ $('#dn-e').textContent = 'Mất kết nối, bạn thử lại nhé.'; } finally{ b.disabled = false; } };
+async function loginGoogle(){
   if(!sb){ toast('Chưa kết nối Supabase: điền SUPABASE_URL và SUPABASE_ANON_KEY ở phần CẤU HÌNH trong code.'); return; }
   try{ sessionStorage.setItem('ami_back', location.hash); }catch(e){}
   const {error} = await sb.auth.signInWithOAuth({provider:'google', options:{redirectTo: location.origin + location.pathname}});
@@ -2170,13 +2216,13 @@ function renderAuth(){
     const name = CTX.name || SESSION.user.email || '?';
     box.innerHTML = `<div class="userchip"><button class="avatar" id="u-btn" aria-label="Tài khoản">${esc(name.trim()[0].toUpperCase())}</button>
       <div class="udd" id="u-dd"><div class="u-name">${esc(name)}</div><div class="muted sm">${esc(CTX.email||'')} · ${ROLE_LABEL[CTX.role]||''}</div>
-      <a href="phong.html">🎥 Vào lớp học</a>
-      ${CTX.role==='student'?'<a href="#diem">📊 Điểm của tôi</a>':''}${['admin','teacher'].includes(CTX.role)?'<a href="quan-ly.html">🗂️ Quản lý lớp</a><a href="#cham-bai">✍️ Chấm bài &amp; bảng điểm</a>':''}
+      ${MYLOP.length?'<a href="#lop-cua-toi">🎓 Lớp học của tôi</a>':''}
+      ${CTX.role==='student'?'<a href="#diem">📊 Điểm của tôi</a>':''}${['admin','teacher'].includes(CTX.role)?'<a href="quan-ly.html">🗂️ Quản lý lớp học</a><a href="#cham-bai">✍️ Chấm bài &amp; bảng điểm</a>':''}
       <button id="u-out">Đăng xuất</button></div></div>`;
     $('#u-btn').onclick = e=>{ e.stopPropagation(); $('#u-dd').classList.toggle('open'); };
     $('#u-out').onclick = async ()=>{ await sb.auth.signOut(); toast('Đã đăng xuất.'); };
   }
-  $('#nav-diem').style.display = SESSION && CTX.role==='student' ? '' : 'none';
+  $('#nav-lop').style.display = SESSION && MYLOP.length ? '' : 'none';
   document.body.classList.toggle('la-gv',!!SESSION && ['admin','teacher'].includes(CTX.role));
   $('#nav-staff').style.display = $('#nav-ql').style.display = SESSION && ['admin','teacher'].includes(CTX.role) ? '' : 'none';
 }
@@ -2189,7 +2235,9 @@ async function loadContext(){
   CATALOG = null;
   if(sb && SESSION){ const {data,error} = await sb.rpc('my_context'); CTX = (!error && data) ? data : {role:'guest', classes:[]}; if(error) console.warn(error); }
   else CTX = {role:'guest', classes:[]};
-  renderAuth();
+  let lop = [];
+  if(sb && SESSION && !['admin','teacher'].includes(CTX.role)){ const {data,error} = await sb.rpc('ql_cua_toi'); if(error) console.warn(error); else lop = data||[]; }
+  MYLOP = lop; renderAuth();
 }
 async function initAuth(){
   renderAuth();
@@ -2252,6 +2300,7 @@ function route(){
   if(view==='tai-lieu') renderLib();
   if(view==='lesson') openLesson(h);
   if(view==='diem') renderMyScores();
+  if(view==='lop-cua-toi') renderLopToi();
   if(view==='cham-bai') renderStaff();
   $('#menu').classList.remove('open');
   window.scrollTo(0,0);
