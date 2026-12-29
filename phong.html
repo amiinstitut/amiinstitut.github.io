@@ -37,6 +37,12 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .pbar{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:10px;padding:9px;border-radius:38px}
 .rb{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.72);display:flex;align-items:center;justify-content:center;padding:0;flex:none}
 .off{background:#ffd5da!important;color:#a00d26!important}
+.lf{display:flex;flex-direction:column;gap:14px}.lf h2{margin:8px 0 0;font-size:19px}.lf label,.fl{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.lf input,.fl select{height:50px;border:1px solid rgba(60,50,80,.3);border-radius:18px;padding:0 16px;font-size:16px;background:rgba(255,255,255,.75);width:100%;color:inherit}
+.kv{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.6);border-radius:18px;padding:10px 12px;font-size:14px;font-weight:400;line-height:1.4}.kv span{flex:1;min-width:0;overflow-wrap:anywhere}
+.mini{min-height:44px;padding:0 14px;border-radius:22px;background:var(--field);font-size:13px;font-weight:700;flex:none}
+.res{background:#fff;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px}.res pre{margin:0;font:inherit;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+#pre-n{margin:0;font-size:14px;font-weight:600;text-align:center}
 /* Trong lớp */
 #room{position:absolute;inset:0;overflow:hidden}
 .tile{position:absolute;overflow:hidden;background:#2b3444;border-radius:28px;box-shadow:0 10px 26px rgba(40,26,50,.22)}
@@ -79,8 +85,8 @@ aside.glass{background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,255
 .x{width:44px;height:44px;border-radius:50%;background:var(--field);display:flex;align-items:center;justify-content:center;padding:0}
 .list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.45}
 .ms b{font-size:13px}.ms div{background:var(--field);border-radius:6px 18px 18px 18px;padding:8px 14px;margin-top:4px;overflow-wrap:anywhere}
-form{display:flex;gap:8px}form input{flex:1;min-width:0;height:46px;border:1px solid rgba(60,50,80,.28);border-radius:23px;padding:0 16px;font-size:16px;background:var(--field)}
-form button{height:46px;padding:0 18px;border-radius:23px;font-size:14px;font-weight:700}
+#cf{display:flex;gap:8px}#cf input{flex:1;min-width:0;height:46px;border:1px solid rgba(60,50,80,.28);border-radius:23px;padding:0 16px;font-size:16px;background:var(--field)}
+#cf button{height:46px;padding:0 18px;border-radius:23px;font-size:14px;font-weight:700}
 .pp{display:flex;align-items:center;gap:10px;min-height:44px}.pp b{flex:1;font-weight:600}.pp small{font-size:12px}
 .soft{min-height:46px;border-radius:23px;background:var(--field);font-size:14px;font-weight:700}
 #toast{position:absolute;left:50%;top:86px;transform:translateX(-50%);background:#232b3a;color:#fff;font-size:14px;font-weight:600;line-height:1.45;padding:12px 18px;border-radius:20px;max-width:min(460px,calc(100% - 32px));z-index:9}
@@ -108,6 +114,8 @@ form button{height:46px;padding:0 18px;border-radius:23px;font-size:14px;font-we
     <div class="prev"><video id="pv" autoplay playsinline muted></video><div class="msg" id="pv-m">Đang mở camera…</div>
       <div class="pbar glass"><button class="rb" id="p-mic"></button><button class="rb" id="p-cam"></button><button class="big red" id="p-go">Vào lớp</button></div>
     </div>
+    <p id="pre-n" hidden>Buổi học được ghi hình để lưu lại cho lớp.</p>
+    <button class="quiet" id="pre-q" hidden>Quản lý tài khoản của lớp</button>
   </div>
 </section>
 
@@ -141,6 +149,9 @@ const SUPABASE_ANON_KEY = 'sb_publishable_bzno3NIIyWWx4zrvnh8nAw_Krs9QFHr';
 const MAX_NGUOI = 8;            // các máy gọi thẳng cho nhau, đông hơn sẽ giật
 const TURN_FN = '';             // tên Edge Function cấp TURN (Cloudflare); để trống = chỉ nối thẳng
 const ICE = [{urls:['stun:stun.cloudflare.com:3478','stun:stun.l.google.com:19302']}];
+const DRIVE_URL = '';           // link Web App "Lưu bản ghi" (luu-ban-ghi.gs)
+const DRIVE_LOP = ['FR05'];     // các lớp tự ghi hình và lưu lên Drive
+const MIEN = '@hocvien.ami-institut.com';
 const TEST_ROOM = 'PHONG-THU';  // phòng thử, chỉ giáo viên và quản trị vào được
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -175,10 +186,13 @@ async function start(){
   const staff = CTX.role !== 'student', L = (CTX.classes||[]).map(c=>({id:c.id, sub:[c.level, c.schedule].filter(Boolean).join(' · ')}));
   if(staff) L.push({id:TEST_ROOM, sub:'Chỉ giáo viên và quản trị vào được'});
   let w = wanted(); try{ w = w || sessionStorage.getItem('phong_lop') || ''; sessionStorage.removeItem('phong_lop'); }catch(e){}
+  const q = new URLSearchParams(location.search).get('quanly');
+  if(q && CTX.role==='admin') return manage(q);
   const hit = L.find(c=>c.id===w);
-  if(hit || L.length===1) return preJoin((hit||L[0]).id);
-  if(!L.length){
-    box(`<h1>Bạn chưa có lớp</h1><p>Gmail <b>${esc(CTX.email)}</b> chưa có tên trong lớp nào. Nhắn Zalo 0904 580 503 để ami thêm bạn, hoặc đăng nhập bằng Gmail khác.</p><button class="big red" id="out">Đổi tài khoản</button>`);
+  if(hit || (!w && L.length===1)) return preJoin((hit||L[0]).id);
+  if(w){ box(`<h1>Không vào được lớp ${esc(w)}</h1><p>Tài khoản <b>${esc(CTX.email.replace(MIEN,''))}</b> không có tên trong lớp này. Hãy đăng nhập bằng tài khoản ami đã cấp cho bạn.</p><button class="big red" id="out">Đổi tài khoản</button>`); }
+  else if(!L.length){
+    box(`<h1>Bạn chưa có lớp</h1><p>Tài khoản <b>${esc(CTX.email.replace(MIEN,''))}</b> chưa có tên trong lớp nào. Hãy dùng tài khoản ami đã cấp, hoặc nhắn Zalo 0904 580 503.</p><button class="big red" id="out">Đổi tài khoản</button>`);
   } else {
     box(`<h1>Chọn lớp</h1>${L.map(c=>`<button class="cls" data-c="${esc(c.id)}">${c.id===TEST_ROOM?'Phòng thử':'Lớp '+esc(c.id)}<small>${esc(c.sub)}</small></button>`).join('')}<button class="quiet" id="out">Đổi tài khoản</button>`);
     $$('[data-c]').forEach(b=>b.onclick=()=>preJoin(b.dataset.c));
@@ -186,10 +200,52 @@ async function start(){
   $('#out').onclick = async()=>{ await sb.auth.signOut({scope:'local'}); showLogin(); };
 }
 function showLogin(){
-  box(`<h1>Vào lớp học</h1><p>Đăng nhập bằng Gmail bạn đã đăng ký với ami. Giáo viên và học viên dùng chung nút này.</p><button class="big red" id="gg">Đăng nhập bằng Google</button>`);
+  const w = wanted() || (()=>{ try{ return sessionStorage.getItem('phong_lop') || ''; }catch(e){ return ''; } })();
+  box(`<h1>${w && w!==TEST_ROOM ? 'Vào lớp '+esc(w) : 'Vào lớp học'}</h1><p>Dùng tài khoản ami đã cấp cho bạn.</p>
+    <form id="lf" class="lf"><label>Tên đăng nhập<input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label>Mật khẩu<input id="lp" type="password" autocomplete="current-password" required></label><button class="big red">Đăng nhập</button></form>
+    <button class="quiet" id="gg">Giáo viên đăng nhập bằng Google</button>`);
+  $('#lf').onsubmit = async e=>{ e.preventDefault(); const b = $('#lf button'), u = $('#lu').value.trim().toLowerCase(); b.disabled = true;
+    const {error} = await sb.auth.signInWithPassword({email: u.includes('@') ? u : u + MIEN, password: $('#lp').value});
+    if(error){ b.disabled = false; toast(/invalid/i.test(error.message) ? 'Tên đăng nhập hoặc mật khẩu chưa đúng.' : error.message, 7000); return; }
+    start(); };
   $('#gg').onclick = async()=>{ try{ sessionStorage.setItem('phong_lop', wanted()); }catch(e){}
     const {error} = await sb.auth.signInWithOAuth({provider:'google', options:{redirectTo: location.origin + location.pathname}}); if(error) toast(error.message); };
 }
+
+/* ============ QUẢN TRỊ: CẤP TÀI KHOẢN CHO LỚP ============ */
+async function api(o){
+  const {data:{session}} = await sb.auth.getSession();
+  const r = await fetch(SUPABASE_URL+'/functions/v1/tai-khoan', {method:'POST', headers:{'Content-Type':'application/json', apikey:SUPABASE_ANON_KEY, Authorization:'Bearer '+(session && session.access_token)}, body:JSON.stringify(o)});
+  const j = await r.json().catch(()=>({})); if(!r.ok || j.error) throw new Error(j.error || j.message || 'Máy chủ không trả lời.'); return j;
+}
+const newPass = () => { const a = 'abcdefghjkmnpqrstuvwxyz23456789'; return [...crypto.getRandomValues(new Uint32Array(10))].map(n=>a[n%a.length]).join(''); };
+const linkOf = id => location.origin + location.pathname + '?lop=' + encodeURIComponent(id);
+async function manage(id){
+  if(!(CTX.classes||[]).some(c=>c.id===id)) id = (CTX.classes[0]||{}).id;
+  history.replaceState(null, '', location.pathname + '?quanly=' + encodeURIComponent(id));
+  box('<p>Đang tải danh sách…</p>');
+  let d; try{ d = await api({viec:'ds', lop:id}); }catch(e){ box(`<h1>Chưa tải được danh sách</h1><p>${esc(e.message)}</p><button class="big red" onclick="location.reload()">Thử lại</button>`); return; }
+  box(`<h1>Tài khoản lớp ${esc(id)}</h1>
+    <label class="fl">Lớp<select id="ql">${CTX.classes.map(c=>`<option ${c.id===id?'selected':''}>${esc(c.id)}</option>`).join('')}</select></label>
+    <div class="fl">Link vào lớp (không đổi)<div class="kv"><span>${esc(linkOf(id))}</span><button class="mini" id="cl">Chép</button></div></div>
+    <div class="fl">Học viên (${d.ds.length})</div>
+    ${d.ds.map((m,i)=>`<div class="kv"><span><b>${esc(m.name||m.user)}</b><br>${esc(m.user)}</span>${m.cap?`<button class="mini" data-rs="${i}">Đổi mật khẩu</button>`:''}<button class="mini" data-rm="${i}">Gỡ</button></div>`).join('') || '<p>Chưa có học viên nào.</p>'}
+    <div id="res" hidden></div>
+    <form id="af" class="lf"><h2>Thêm học viên</h2><label>Họ tên<input id="an" maxlength="80" required></label><label>Tên đăng nhập<input id="au" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="ví dụ: linh.fr05" required></label>
+    <label>Mật khẩu<input id="ap" autocomplete="off" minlength="8" value="${newPass()}" required></label><button class="big red">Tạo tài khoản</button></form>
+    <form id="hf" class="lf"><h2>Giáo viên phụ trách</h2><label>Gmail giáo viên<input id="he" type="email" value="${esc(d.teacher||'')}" placeholder="Để trống nếu chưa có"></label><button class="soft">Lưu giáo viên</button></form>
+    <button class="quiet" id="goin">Vào phòng học lớp ${esc(id)}</button>`);
+  const run = async (btn, o, ok)=>{ btn.disabled = true; try{ await api({lop:id, ...o}); await ok(); }catch(e){ toast(e.message, 8000); btn.disabled = false; } };
+  const show = (n, u, p)=>{ const s = `Lớp ${id} · ami Institut\nHọc viên: ${n}\nLink vào lớp: ${linkOf(id)}\nTên đăng nhập: ${u}\nMật khẩu: ${p}`; const r = $('#res'); r.hidden = false; r.className = 'res'; r.innerHTML = `<pre>${esc(s)}</pre><button class="mini" id="cp">Chép để gửi học viên</button><small>Mật khẩu chỉ hiện một lần.</small>`; $('#cp').onclick = ()=>copy(s); r.scrollIntoView({block:'center'}); };
+  $('#ql').onchange = e=>manage(e.target.value); $('#cl').onclick = ()=>copy(linkOf(id));
+  $('#goin').onclick = ()=>preJoin(id);
+  $('#af').onsubmit = e=>{ e.preventDefault(); const n = $('#an').value.trim(), u = $('#au').value.trim().toLowerCase(), p = $('#ap').value; run($('#af button'), {viec:'them', name:n, user:u, pass:p}, async()=>{ await manage(id); show(n,u,p); }); };
+  $('#hf').onsubmit = e=>{ e.preventDefault(); run($('#hf button'), {viec:'host', email:$('#he').value}, async()=>{ await manage(id); toast('Đã lưu giáo viên của lớp.'); }); };
+  $$('[data-rs]').forEach(b=>b.onclick=()=>{ const m = d.ds[b.dataset.rs]; if(!confirm('Đặt mật khẩu mới cho '+(m.name||m.user)+'? Mật khẩu cũ sẽ không dùng được nữa.')) return; const p = newPass(); run(b, {viec:'matkhau', user:m.user, pass:p}, ()=>{ b.disabled = false; show(m.name, m.user, p); }); });
+  $$('[data-rm]').forEach(b=>b.onclick=()=>{ const m = d.ds[b.dataset.rm]; if(confirm('Gỡ '+(m.name||m.user)+' khỏi lớp '+id+'? Học viên sẽ không vào phòng được nữa.')) run(b, {viec:'xoa', user:m.user}, ()=>manage(id)); });
+}
+const copy = s => navigator.clipboard.writeText(s).then(()=>toast('Đã chép.'), ()=>toast('Không chép được, bạn bôi đen rồi chép tay nhé.'));
 
 /* ============ CAMERA & MICRO ============ */
 const camC = () => ({width:{ideal:TEACH?960:640}, height:{ideal:TEACH?540:360}, frameRate:{ideal:20,max:24}, facingMode:'user'});
@@ -218,6 +274,7 @@ async function preJoin(id){
   $('#box').hidden = true; $('#pre').hidden = false;
   $('#pre-t').textContent = id===TEST_ROOM ? 'Phòng thử' : 'Lớp ' + id;
   $('#cname').textContent = $('#pre-t').textContent; paintPre();
+  $('#pre-n').hidden = !autoRec(); $('#pre-q').hidden = CTX.role!=='admin' || id===TEST_ROOM; $('#pre-q').onclick = ()=>{ ['cam','audio'].forEach(k=>{ if(T[k]){ T[k].onended = null; T[k].stop(); T[k] = null; } }); manage(id); };
   if(!navigator.mediaDevices){ $('#pv-m').textContent = 'Trình duyệt này không hỗ trợ gọi video. Hãy mở bằng Chrome hoặc Safari.'; $('#p-go').hidden = true; return; }
   await set('mic', true); await set('cam', true);
 }
@@ -259,7 +316,7 @@ let tq; function track(){ clearTimeout(tq); tq = setTimeout(()=>{ if(ch) ch.trac
 function enter(){
   joined = true; $('#lobby').hidden = true; $('#room').hidden = false; setV($('#pv'), null);
   try{ navigator.wakeLock && navigator.wakeLock.request('screen').then(w=>wake=w).catch(()=>{}); }catch(e){}
-  render(); setInterval(levels, 250);
+  render(); setInterval(levels, 250); setInterval(maybeAuto, 3000);
 }
 document.addEventListener('visibilitychange', ()=>{ if(joined && !document.hidden && navigator.wakeLock) navigator.wakeLock.request('screen').then(w=>wake=w).catch(()=>{}); });
 function sync(){
@@ -427,7 +484,7 @@ function drawPanel(){
 function addMsg(who, text){ msgs.push({who, text}); if(panel!=='chat') unread++; render(); }
 $('#cf').onsubmit = e=>{ e.preventDefault(); const t = $('#ci').value.trim(); if(!t) return; ch.send({type:'broadcast', event:'chat', payload:{who:ME.name, text:t}}); addMsg(ME.name, t); $('#ci').value = ''; };
 $('#muteall').onclick = ()=>{ ch.send({type:'broadcast', event:'mute', payload:{}}); toast('Đã tắt micro của học viên.'); };
-$('#copy').onclick = ()=>navigator.clipboard.writeText(location.href).then(()=>toast('Đã sao chép link. Học viên đăng nhập bằng Gmail đã đăng ký là vào được.'), ()=>toast(location.href, 12000));
+$('#copy').onclick = ()=>navigator.clipboard.writeText(location.href).then(()=>toast('Đã sao chép link. Học viên đăng nhập bằng tài khoản ami đã cấp.'), ()=>toast(location.href, 12000));
 
 /* ============ CHIA SẺ MÀN HÌNH ============ */
 async function toggleShare(){
@@ -443,29 +500,68 @@ let had = false; const _r = render; render = function(){ const now = !!sharer();
 
 /* ============ GHI HÌNH (giáo viên) ============
    Vẽ lớp lên khung 1280x720, trộn tiếng mọi người, ghi thẳng xuống file trên máy. */
-let REC = null;
+let REC = null, saving = null;
+const toDrive = () => !!DRIVE_URL && DRIVE_LOP.includes(ROOM);
+const autoRec = toDrive;
+async function driveOpen(name, type){
+  const {data:{session}} = await sb.auth.getSession();
+  const r = await fetch(DRIVE_URL, {method:'POST', body:JSON.stringify({token:session.access_token, lop:ROOM, name, type, origin:location.origin})}), j = await r.json();
+  if(!j.url) throw new Error(j.error || 'không có phản hồi');
+  return uploader(j.url);
+}
+/* Gửi dần từng khúc 4 MB trong lúc học, nên hết giờ chỉ còn khúc cuối */
+function uploader(url){
+  const K = 4*1024*1024; let buf = new Blob([]), pos = 0, job = Promise.resolve(), bad = false;
+  const put = (body, range) => fetch(url, {method:'PUT', headers:{'Content-Range':range}, body});
+  const where = async()=>{ const r = await put(null, 'bytes */*'); if(r.ok) return -1; const m = /-(\d+)/.exec(r.headers.get('Range')||''); return r.status===308 ? (m ? +m[1]+1 : 0) : null; };
+  const pump = async last => {
+    while(!bad && (last ? true : buf.size>=K)){
+      const n = Math.min(buf.size, K), fin = last && n===buf.size, part = buf.slice(0,n), from = pos, total = fin ? from+n : '*';
+      let ok = false;
+      for(let i=0; i<8 && !ok; i++){
+        try{
+          const at = i ? await where() : from;          // gửi lại đúng chỗ Drive đã nhận
+          if(at===-1 || (at!==null && at>=from+n && !fin)){ ok = true; break; }
+          const skip = at===null || at<from ? 0 : at-from;
+          const r = await put(part.slice(skip), n ? `bytes ${from+skip}-${from+n-1}/${total}` : `bytes */${total}`);
+          ok = fin ? r.ok : r.status===308;
+        }catch(e){ console.warn('drive', e); }
+        if(!ok) await new Promise(s=>setTimeout(s, Math.min(20000, 1000*2**i)));
+      }
+      if(!ok){ bad = true; toast('Không gửi tiếp được lên Drive. Bản ghi sẽ tải về máy khi dừng.', 9000); return; }
+      buf = buf.slice(n); pos += n; if(fin) return;
+    }
+  };
+  return {push(b){ if(bad) return; buf = new Blob([buf, b]); if(buf.size>=K) job = job.then(()=>pump(false)); }, async end(){ toast('Đang lưu nốt bản ghi lên Drive, đừng đóng tab…', 6e5); job = job.then(()=>pump(true)); await job; return !bad; }};
+}
+let autoDone = false;
+function maybeAuto(){ if(autoDone || !joined || !TEACH || !autoRec() || REC || innerWidth<760 || !window.MediaRecorder) return;
+  if(![...peers.values()].some(p=>p.state==='connected' && !p.info.teacher) || all().some(p=>p.info.rec)) return; autoDone = true; startRec(); }
 async function startRec(){
+  autoDone = true;
   const type = ['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4'].find(t=>MediaRecorder.isTypeSupported(t));
   if(!type){ toast('Trình duyệt này không ghi hình được. Hãy dùng Chrome trên máy tính.'); return; }
   const d = new Date(), z = n=>String(n).padStart(2,'0'), name = `${ROOM}_${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}_${z(d.getHours())}h${z(d.getMinutes())}.${type.includes('mp4')?'mp4':'webm'}`;
-  let file = null;
-  if(window.showSaveFilePicker){ try{ file = await (await showSaveFilePicker({suggestedName:name})).createWritable(); }catch(e){ if(e.name==='AbortError') return; console.warn(e); } }
+  let file = null, up = null;
+  if(toDrive()){ try{ up = await driveOpen(name, type.split(';')[0]); }catch(e){ console.warn(e); toast('Chưa nối được Drive ('+e.message+'). Bản ghi sẽ tải về máy khi dừng.', 9000); } }
+  else if(window.showSaveFilePicker){ try{ file = await (await showSaveFilePicker({suggestedName:name})).createWritable(); }catch(e){ if(e.name==='AbortError') return; console.warn(e); } }
   const cv = document.createElement('canvas'); cv.width = 1280; cv.height = 720;
   const ac = new AudioContext(), dest = ac.createMediaStreamDestination(); ac.resume();
   const st = new MediaStream([cv.captureStream(12).getVideoTracks()[0], dest.stream.getAudioTracks()[0]]);
-  const mr = new MediaRecorder(st, {mimeType:type, videoBitsPerSecond:700e3, audioBitsPerSecond:64e3});
+  const mr = new MediaRecorder(st, {mimeType:type, videoBitsPerSecond:450e3, audioBitsPerSecond:48e3});
   // đồng hồ chạy trong worker để không bị chậm khi giáo viên chuyển sang tab khác
   const wk = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),83)'])));
-  const R = REC = {cv, x:cv.getContext('2d'), ac, dest, mr, wk, file, name, type, parts:[], src:new Map(), chain:Promise.resolve()};
+  const R = REC = {cv, x:cv.getContext('2d'), ac, dest, mr, wk, file, up, name, type, parts:[], src:new Map(), chain:Promise.resolve()};
   wk.onmessage = ()=>paint(R);
-  mr.ondataavailable = e=>{ if(!e.data.size) return; if(R.file) R.chain = R.chain.then(()=>R.file.write(e.data)).catch(err=>{ console.warn(err); if(!R.err){ R.err = 1; toast('Không ghi tiếp được vào file, có thể ổ đĩa đầy.', 9000); } }); else R.parts.push(e.data); };
+  mr.ondataavailable = e=>{ if(!e.data.size) return; if(R.file) R.chain = R.chain.then(()=>R.file.write(e.data)).catch(err=>{ console.warn(err); if(!R.err){ R.err = 1; toast('Không ghi tiếp được vào file, có thể ổ đĩa đầy.', 9000); } }); else { R.parts.push(e.data); if(R.up) R.up.push(e.data); } };
   mr.onstop = async()=>{ wk.terminate(); ac.close(); await R.chain;
     if(R.file){ try{ await R.file.close(); toast('Đã lưu bản ghi vào máy: '+R.name, 9000); }catch(e){ toast('Lưu bản ghi bị lỗi.', 9000); } }
+    else if(R.up && await R.up.end()) toast('Đã lưu bản ghi lên Drive: '+R.name, 9000);
     else { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(R.parts, {type})); a.download = R.name; a.click(); toast('Đã tải bản ghi về máy.', 9000); }
     R.done && R.done(); };
-  mix(); paint(R); mr.start(4000); ME.rec = true; refresh(); toast('Đang ghi. Cả lớp đều thấy báo ghi hình. Đừng đóng tab này.');
+  mix(); paint(R); mr.start(4000); ME.rec = true; refresh(); toast(up ? 'Đang ghi và lưu dần lên Drive. Hết giờ, bấm Rời lớp để lưu nốt.' : 'Đang ghi. Cả lớp đều thấy báo ghi hình. Đừng đóng tab này.', 7000);
 }
-function stopRec(){ if(!REC) return Promise.resolve(); const R = REC; REC = null; ME.rec = false; refresh(); return new Promise(r=>{ R.done = r; R.mr.stop(); }); }
+function stopRec(){ if(!REC) return Promise.resolve(); const R = REC; REC = null; ME.rec = false; refresh(); saving = new Promise(r=>{ R.done = ()=>{ saving = null; r(); }; R.mr.stop(); }); return saving; }
 function mix(){
   const want = new Map(); if(T.audio) want.set(myId, T.audio); peers.forEach(p=>p.tr.audio && want.set(p.id, p.tr.audio));
   REC.src.forEach((s,id)=>{ if(want.get(id)!==s.t){ s.n.disconnect(); REC.src.delete(id); } });
@@ -490,12 +586,12 @@ function paint(R){
 /* ============ RỜI LỚP ============ */
 async function leave(){
   if(leaving) return; leaving = true;
-  if(REC) await stopRec();
+  if(REC || saving) await (REC ? stopRec() : saving);
   Object.values(T).forEach(t=>t && t.stop()); [...peers.keys()].forEach(id=>closePc(peers.get(id)));
   try{ await ch.send({type:'broadcast', event:'bye', payload:{id:myId}}); await ch.untrack(); await sb.removeChannel(ch); }catch(e){}
   location.reload();
 }
-addEventListener('beforeunload', e=>{ if(REC){ e.preventDefault(); e.returnValue = ''; } });
+addEventListener('beforeunload', e=>{ if(REC || saving){ e.preventDefault(); e.returnValue = ''; } });
 addEventListener('pagehide', ()=>{ if(ch && joined && !leaving){ ch.send({type:'broadcast', event:'bye', payload:{id:myId}}); ch.untrack(); } });
 start().catch(e=>{ console.error(e); box(`<h1>Chưa mở được phòng</h1><p>${esc(e.message)}</p><button class="big red" onclick="location.reload()">Thử lại</button>`); });
 </script>
