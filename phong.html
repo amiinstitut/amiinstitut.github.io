@@ -230,7 +230,7 @@ function setV(v, t){ const cur = v.srcObject && v.srcObject.getTracks()[0]; if(c
 $('#p-mic').onclick = ()=>set('mic', !ME.mic); $('#p-cam').onclick = ()=>set('cam', !ME.cam); $('#p-go').onclick = join;
 
 /* ============ VÀO PHÒNG ============ */
-let iceServers = ICE;
+let iceServers = ICE, tried = 0, dying = null;
 async function join(){
   const go = $('#p-go'); go.disabled = true; go.textContent = 'Đang vào…';
   if(TURN_FN){ try{ const {data} = await sb.functions.invoke(TURN_FN); if(data && data.iceServers) iceServers = ICE.concat(data.iceServers); }catch(e){ console.warn(e); } }
@@ -238,18 +238,19 @@ async function join(){
   if(!session) return showLogin();
   await sb.realtime.setAuth(session.access_token);
   ME.at = Date.now();
-  ch = sb.channel('phong:'+ROOM, {config:{private:true, broadcast:{self:false}, presence:{key:myId}}});
+  const c = ch = sb.channel('phong:'+ROOM, {config:{private:true, broadcast:{self:false}, presence:{key:myId}}});
   ch.on('presence', {event:'sync'}, sync)
     .on('broadcast', {event:'sig'}, ({payload})=>{ if(payload.to===myId) signal(payload).catch(e=>console.warn('sig', e)); })
     .on('broadcast', {event:'chat'}, ({payload})=>addMsg(String(payload.who).slice(0,80), String(payload.text).slice(0,1000)))
     .on('broadcast', {event:'mute'}, ()=>{ if(!TEACH && ME.mic){ set('mic', false); toast('Giáo viên vừa tắt micro cả lớp. Bấm Micro khi bạn muốn nói.'); } })
     .on('broadcast', {event:'bye'}, ({payload})=>drop(payload.id))
     .subscribe(async (st, err)=>{
+      if(c!==ch) return;
       if(st==='SUBSCRIBED'){ await ch.track(pub()); if(!joined) enter(); }
       else if((st==='CHANNEL_ERROR' || st==='TIMED_OUT') && !leaving){
         console.warn(st, err);
-        if(!joined){ go.disabled = false; go.textContent = 'Vào lớp'; toast('Chưa vào được phòng. '+(err && err.message ? err.message : 'Kiểm tra mạng rồi thử lại.'), 9000); sb.removeChannel(ch); }
-        else toast('Mất kết nối với phòng, đang nối lại…');
+        if(!joined && dying!==ch){ dying = ch; sb.removeChannel(ch); if(++tried < 4){ setTimeout(join, 2500); return; } tried = 0; go.disabled = false; go.textContent = 'Vào lớp'; toast('Chưa vào được phòng. '+(err && err.message ? err.message : 'Kiểm tra mạng rồi thử lại.'), 9000); }
+        else if(joined) toast('Mất kết nối với phòng, đang nối lại…');
       }
     });
 }
@@ -495,7 +496,7 @@ async function leave(){
   location.reload();
 }
 addEventListener('beforeunload', e=>{ if(REC){ e.preventDefault(); e.returnValue = ''; } });
-addEventListener('pagehide', ()=>{ if(ch && joined) ch.untrack(); });
+addEventListener('pagehide', ()=>{ if(ch && joined && !leaving){ ch.send({type:'broadcast', event:'bye', payload:{id:myId}}); ch.untrack(); } });
 start().catch(e=>{ console.error(e); box(`<h1>Chưa mở được phòng</h1><p>${esc(e.message)}</p><button class="big red" onclick="location.reload()">Thử lại</button>`); });
 </script>
 </body>
