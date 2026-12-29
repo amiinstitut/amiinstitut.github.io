@@ -46,7 +46,7 @@ td{padding:10px;border-top:1px solid var(--line);vertical-align:middle}.num{text
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}.day{padding:12px;min-height:150px}.day.now{outline:2px solid var(--red)}.day h2{font-size:14px;margin:0 0 8px}
 .ev{display:block;width:100%;text-align:left;border:0;border-radius:14px;padding:9px 11px;margin-bottom:8px;background:#fbdfe4;font-size:13px;line-height:1.4}.ev.done{background:var(--okbg)}.ev b{display:block;font-size:14px}
-dialog{border:0;padding:0;color:inherit;width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 32px);border-radius:28px;background:#fdfafb;box-shadow:0 30px 80px rgba(40,20,40,.35)}dialog::backdrop{background:rgba(35,28,45,.45)}
+dialog{position:fixed;inset:0;margin:auto;height:fit-content;overflow:auto;z-index:21;border:0;padding:0;color:inherit;width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 32px);border-radius:28px;background:#fdfafb;box-shadow:0 30px 80px rgba(40,20,40,.35)}#mask{position:fixed;inset:0;z-index:20;background:rgba(35,28,45,.45)}
 .dh{position:sticky;top:0;background:#fdfafb;display:flex;align-items:center;gap:12px;padding:16px 16px 10px 24px;z-index:2}.dh h1{flex:1;margin:0;font-size:21px;line-height:1.25}
 .x{width:44px;height:44px;border:0;border-radius:50%;background:var(--field);font-size:18px;flex:none}
 .dl{padding:4px 24px 24px;display:flex;flex-direction:column;gap:18px}
@@ -59,7 +59,7 @@ dialog{border:0;padding:0;color:inherit;width:min(720px,calc(100vw - 24px));max-
 .kn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .dd{padding:12px 0;border-top:1px solid var(--line);display:grid;gap:8px}.dd:first-child{border-top:0}
 .res{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--okbg);border-radius:18px;padding:14px 16px;font-size:14px}
-#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;border:0;margin:0;font-weight:600;font-size:14px;padding:13px 20px;border-radius:20px;width:max-content;max-width:min(520px,calc(100vw - 32px));inset-block-start:auto}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;border:0;margin:0;font-weight:600;font-size:14px;padding:13px 20px;border-radius:20px;width:max-content;max-width:min(520px,calc(100vw - 32px));z-index:30}
 #gate{max-width:460px;margin:12vh auto;border-radius:36px;padding:34px 30px;display:grid;gap:16px}#gate h1{margin:0;font-size:28px}#gate p{margin:0}
 @media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}.week{grid-template-columns:1fr}.day{min-height:0}.day.off{display:none}}
 @media(max-width:640px){header{padding:8px 10px 0}.bar{flex-wrap:wrap;gap:4px 10px;padding:12px 8px 8px 16px;border-radius:24px}#nav{order:3;flex-basis:100%}main{padding:18px 12px 60px}.ph h1{font-size:23px;flex-basis:100%}.ph .inp{flex:1;min-width:130px}.kpis{gap:10px}.kpi{padding:14px 15px}.kpi b{font-size:21px}.fg{grid-template-columns:1fr}.dl{padding:4px 16px 20px}.dh{padding-left:18px}.rowf{grid-template-columns:1fr 1fr 44px}.rowf.l>:first-child{grid-column:1/-1}#out{margin-left:auto}}
@@ -72,8 +72,9 @@ dialog{border:0;padding:0;color:inherit;width:min(720px,calc(100vw - 24px));max-
 <header><div class="bar glass"><a class="logo" href="index.html">ami <span>Institut</span></a><nav id="nav" aria-label="Mục quản lý"></nav><button class="btn sm" id="out">Đăng xuất</button></div></header>
 <main id="main"></main>
 </div>
-<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h1 id="dt"></h1><button class="x" id="dx" aria-label="Đóng">✕</button></div><div class="dl" id="db"></div></dialog>
-<div id="toast" role="status" popover="manual"></div>
+<div id="mask" hidden></div>
+<dialog id="dlg" aria-modal="true" aria-labelledby="dt"><div class="dh"><h1 id="dt"></h1><button class="x" id="dx" aria-label="Đóng">✕</button></div><div class="dl" id="db"></div></dialog>
+<div id="toast" role="status" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 'use strict';
@@ -93,7 +94,7 @@ const D8 = s=>{ const [y,m,d] = s.slice(0,10).split('-'); return new Date(+y,m-1
 const ngay = s=>s?s.slice(0,10).split('-').reverse().join('/'):'';
 const kd = s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
 const THU = {2:'Thứ 2',3:'Thứ 3',4:'Thứ 4',5:'Thứ 5',6:'Thứ 6',7:'Thứ 7',8:'Chủ nhật'}, thuCua = s=>D8(s).getDay()+1===1?8:D8(s).getDay()+1;
-let tt; function toast(m,ms=4500){ const t = $('#toast'); t.textContent = m; try{ t.hidePopover(); }catch(e){} t.showPopover(); clearTimeout(tt); tt = setTimeout(()=>{ try{ t.hidePopover(); }catch(e){} },ms); }
+let tt; function toast(m,ms=4500){ const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(()=>t.hidden = true,ms); }
 const loi = e=>{ const m = e.message||String(e); return /duplicate key.*ghi_danh/.test(m)?'Học viên đã có trong lớp này.':/ql_buoi_class_id_ngay/.test(m)?'Ngày này đã có buổi học.':/phieu_thu.*foreign|foreign.*phieu_thu/.test(m)?'Học viên đã có phiếu thu nên không xóa được. Hãy đổi trạng thái thành "Đã nghỉ".':/Failed to fetch/.test(m)?'Mất mạng, chưa lưu được. Hãy thử lại.':m; };
 async function q(p){ const {data,error} = await p; if(error) throw error; return data; }
 /* đọc hết bảng, mỗi lần 1000 dòng */
@@ -180,8 +181,8 @@ function vGV(){
 }
 
 /* ---------- Hộp thoại ---------- */
-function mo(t,html){ $('#dt').textContent = t; $('#db').innerHTML = html; if(!$('#dlg').open) $('#dlg').showModal(); $('#dlg').scrollTop = 0; }
-const dong = ()=>$('#dlg').close();
+function mo(t,html){ $('#dt').textContent = t; $('#db').innerHTML = html; if(!$('#dlg').open){ tu = document.activeElement; $('#dlg').show(); $('#mask').hidden = false; $('#app').inert = true; document.body.style.overflow = 'hidden'; } $('#dlg').scrollTop = 0; $('#dx').focus({preventScroll:true}); }
+let tu; const dong = ()=>{ $('#dlg').close(); $('#mask').hidden = true; $('#app').inert = false; document.body.style.overflow = ''; if(tu&&tu.isConnected) tu.focus(); };
 const f = (n,l,v='',o='',w='')=>`<label class="f ${w}">${l}<input name="${n}" value="${esc(v)}" ${o}></label>`;
 const fs = (n,l,opts,v)=>`<label class="f">${l}<select name="${n}">${opts.map(o=>{ const [a,b] = Array.isArray(o)?o:[o,o]; return `<option value="${esc(a)}" ${String(v??'')===String(a)?'selected':''}>${esc(b)}</option>`; }).join('')}</select></label>`;
 const ft = (n,l,v='')=>`<label class="f w">${l}<textarea name="${n}">${esc(v)}</textarea></label>`;
@@ -337,7 +338,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{ const i = e.target; if(i.matches('[data-tien]')) i.value = i.value?vt(i.value):''; if(i.id==='tim'){ S.tim = i.value; $('#bhv').innerHTML = bangHV(); } });
 document.addEventListener('change',e=>{ const k = e.target.dataset.s; if(k&&(k!=='thang'||e.target.value)){ S[k] = e.target.value; ve(); } });
-$('#dx').onclick = dong; $('#out').onclick = async()=>{ await sb.auth.signOut({scope:'local'}); location.reload(); };
+$('#dx').onclick = dong; document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('#dlg').open) dong(); }); $('#out').onclick = async()=>{ await sb.auth.signOut({scope:'local'}); location.reload(); };
 
 /* ---------- Mở trang ---------- */
 const cong = h=>{ $('#gate').hidden = false; $('#app').hidden = true; $('#gate').innerHTML = h; };
