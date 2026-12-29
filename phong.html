@@ -550,16 +550,17 @@ async function startRec(){
   const st = new MediaStream([cv.captureStream(12).getVideoTracks()[0], dest.stream.getAudioTracks()[0]]);
   const mr = new MediaRecorder(st, {mimeType:type, videoBitsPerSecond:450e3, audioBitsPerSecond:48e3});
   // đồng hồ chạy trong worker để không bị chậm khi giáo viên chuyển sang tab khác
-  const wk = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),83)'])));
-  const R = REC = {cv, x:cv.getContext('2d'), ac, dest, mr, wk, file, up, name, type, parts:[], src:new Map(), chain:Promise.resolve()};
-  wk.onmessage = ()=>paint(R);
+  const wk = new Worker(URL.createObjectURL(new Blob(['onmessage=e=>setTimeout(()=>postMessage(0),e.data)'])));
+  const R = REC = {cv, x:cv.getContext('2d', {alpha:false}), ac, dest, mr, wk, file, up, name, type, parts:[], src:new Map(), chain:Promise.resolve()};
+  // vẽ xong mới hẹn khung kế tiếp; máy chậm thì tự giảm số khung hình chứ không dồn lệnh
+  wk.onmessage = ()=>{ const a = performance.now(); try{ paint(R); }catch(e){ console.warn(e); } const d = performance.now()-a; wk.postMessage(Math.min(1000, Math.max(83-d, d*2))); };
   mr.ondataavailable = e=>{ if(!e.data.size) return; if(R.file) R.chain = R.chain.then(()=>R.file.write(e.data)).catch(err=>{ console.warn(err); if(!R.err){ R.err = 1; toast('Không ghi tiếp được vào file, có thể ổ đĩa đầy.', 9000); } }); else { R.parts.push(e.data); if(R.up) R.up.push(e.data); } };
   mr.onstop = async()=>{ wk.terminate(); ac.close(); await R.chain;
     if(R.file){ try{ await R.file.close(); toast('Đã lưu bản ghi vào máy: '+R.name, 9000); }catch(e){ toast('Lưu bản ghi bị lỗi.', 9000); } }
     else if(R.up && await R.up.end()) toast('Đã lưu bản ghi lên Drive: '+R.name, 9000);
     else { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(R.parts, {type})); a.download = R.name; a.click(); toast('Đã tải bản ghi về máy.', 9000); }
     R.done && R.done(); };
-  mix(); paint(R); mr.start(4000); ME.rec = true; refresh(); toast(up ? 'Đang ghi và lưu dần lên Drive. Hết giờ, bấm Rời lớp để lưu nốt.' : 'Đang ghi. Cả lớp đều thấy báo ghi hình. Đừng đóng tab này.', 7000);
+  mix(); paint(R); wk.postMessage(83); mr.start(4000); ME.rec = true; refresh(); toast(up ? 'Đang ghi và lưu dần lên Drive. Hết giờ, bấm Rời lớp để lưu nốt.' : 'Đang ghi. Cả lớp đều thấy báo ghi hình. Đừng đóng tab này.', 7000);
 }
 function stopRec(){ if(!REC) return Promise.resolve(); const R = REC; REC = null; ME.rec = false; refresh(); saving = new Promise(r=>{ R.done = ()=>{ saving = null; r(); }; R.mr.stop(); }); return saving; }
 function mix(){
