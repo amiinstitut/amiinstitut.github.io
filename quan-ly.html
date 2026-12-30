@@ -64,12 +64,29 @@ dialog{position:fixed;inset:0;margin:auto;height:fit-content;overflow:auto;z-ind
 @media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}.week{grid-template-columns:1fr}.day{min-height:0}.day.off{display:none}}
 @media(max-width:640px){header{padding:8px 10px 0}.bar{flex-wrap:wrap;gap:4px 10px;padding:12px 8px 8px 16px;border-radius:24px}#nav{order:3;flex-basis:100%}main{padding:18px 12px 60px}.ph h1{font-size:23px;flex-basis:100%}.ph .inp{flex:1;min-width:130px}.kpis{gap:10px}.kpi{padding:14px 15px}.kpi b{font-size:21px}.fg{grid-template-columns:1fr}.dl{padding:4px 16px 20px}.dh{padding-left:18px}.rowf{grid-template-columns:1fr 1fr 44px}.rowf.l>:first-child{grid-column:1/-1}#out{margin-left:auto}}
 @media print{body{background:#fff}}
+.bar{flex-direction:column;align-items:stretch;gap:8px;padding:12px 14px 10px 20px}
+.r1{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}.r1 .sp{flex:1}.adm{display:inline-flex;gap:8px}
+.q{flex:1;min-width:200px;max-width:340px;min-height:40px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.85);padding:0 16px;font-size:14px}
+.who{font-size:13px;color:var(--soft);white-space:nowrap}
+#nav{border-top:1px solid rgba(200,180,190,.35);padding-top:6px;min-width:0}
+.badge{display:inline-flex;min-width:20px;height:20px;border-radius:10px;background:var(--red);color:#fff;font-size:11px;font-weight:800;align-items:center;justify-content:center;margin-left:6px;padding:0 5px}
+#nav button[aria-current] .badge{background:#fff;color:var(--red)}
+.sub{display:inline-flex;gap:4px;padding:4px;border-radius:20px;margin:0 0 16px}
+.sub button{border:0;background:none;min-height:38px;padding:0 16px;border-radius:16px;font-weight:600;font-size:13.5px}
+.sub button[aria-pressed=true]{background:#fff;box-shadow:0 2px 8px rgba(60,30,60,.12);color:var(--red)}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+@media(max-width:640px){.r1{display:grid;grid-template-columns:1fr auto;gap:8px}.r1 .sp,.r1 .who,.r1 [data-a=reload]{display:none}.r1 .adm{grid-column:2;grid-row:1}.r1 .q{grid-column:1/-1;max-width:none;width:100%;min-width:0}#out{grid-column:1/-1;justify-self:end}.bar,#nav{max-width:100%}header{overflow:hidden}}
+
 </style>
 </head>
 <body>
 <div id="gate" class="glass"><p>Đang mở trang quản lý…</p></div>
 <div id="app" hidden>
-<header><div class="bar glass"><a class="logo" href="index.html">ami <span>Institut</span></a><nav id="nav" aria-label="Mục quản lý"></nav><button class="btn sm" id="out">Đăng xuất</button></div></header>
+<header><div class="bar glass"><div class="r1"><a class="logo" href="index.html">ami <span>Institut</span></a><span class="sp"></span>
+<span class="adm"><button class="btn sm pri" data-a="hvmoi">+ Học viên</button><button class="btn sm" data-a="lopmoi">+ Mở lớp</button></span>
+<input class="q adm" id="qq" type="search" placeholder="Tìm học viên, SĐT, mã lớp… (phím /)" aria-label="Tìm học viên">
+<button class="btn sm" data-a="reload" title="Tải lại dữ liệu" aria-label="Tải lại dữ liệu">⟳</button><span class="who" id="who"></span><button class="btn sm" id="out">Đăng xuất</button></div>
+<nav id="nav" aria-label="Mục quản lý"></nav></div></header>
 <main id="main"></main>
 </div>
 <div id="mask" hidden></div>
@@ -102,7 +119,9 @@ async function het(t,ord){ const L = []; for(let i=0;;i+=1000){ let r = sb.from(
 
 /* ---------- Dữ liệu ---------- */
 let CTX, AD = false, D = {}, tab = 'tq', S = {tim:'', lop:'', tt:'Đang học', thang:hom().slice(0,7), tuan:0};
-const TABS = ()=>AD ? [['tq','Tổng quan'],['hv','Học viên'],['lop','Lớp học'],['lich','Lịch học'],['hp','Học phí'],['gv','Giáo viên']] : [['lop','Lớp của tôi'],['lich','Lịch dạy']];
+const TABS = ()=>AD ? [['tq','Tổng quan'],['tv','Tư vấn'],['dt','Đào tạo'],['lich','Lịch & phòng'],['gv','Giáo viên'],['cd','Cài đặt']] : [['lop','Lớp của tôi'],['lich','Lịch dạy']];
+const SUB = {tv:[['ld','Tư vấn & ghi danh'],['hp','Học phí']],dt:[['lop','Lớp học'],['hv','Học viên']]}; let sub = {tv:'ld',dt:'lop'};
+const subNav = t=>`<div class="sub glass">${SUB[t].map(([k,n])=>`<button data-sub="${t}:${k}" aria-pressed="${sub[t]===k}">${n}</button>`).join('')}</div>`;
 const TTL = {'Đang học':'g','Bảo lưu':'o','Đã nghỉ':'r','Đã xong':'','Đã chuyển lớp':'','Sắp khai giảng':'o'}, tag = s=>`<span class="tag ${TTL[s]||''}">${esc(s)}</span>`;
 const DDN = {co:'Có mặt',muon:'Đi muộn',phep:'Vắng phép',vang:'Vắng'};
 async function tai(){
@@ -127,8 +146,9 @@ const buoiNgay = d=>D.lop.filter(l=>l.trang_thai!=='Đã xong').flatMap(l=>{ con
 
 /* ---------- Giao diện ---------- */
 function ve(){
-  $('#nav').innerHTML = TABS().map(([k,n])=>`<button data-tab="${k}" ${k===tab?'aria-current="page"':''}>${n}</button>`).join('');
-  $('#main').innerHTML = ({tq:vTQ,hv:vHV,lop:vLop,lich:vLich,hp:vHP,gv:vGV})[tab]();
+  const nTV = AD ? D.gd.filter(g=>conHoc(g)&&denHan(g,hom())).length : 0;
+  $('#nav').innerHTML = TABS().map(([k,n])=>`<button data-tab="${k}" ${k===tab?'aria-current="page"':''}>${n}${k==='tv'&&nTV?`<span class="badge" title="Học viên đến hạn đóng học phí">${nTV}</span>`:''}</button>`).join('');
+  $('#main').innerHTML = ({tq:vTQ,tv:vTV,dt:vDT,lop:vLop,lich:vLich,gv:vGV,cd:vCD})[tab]();
 }
 const kpi = (v,n)=>`<div class="card kpi"><b>${v}</b><span>${n}</span></div>`;
 const btn = (a,t,c='',x='')=>`<button class="btn ${c}" data-a="${a}" ${x}>${t}</button>`;
@@ -152,7 +172,7 @@ function vTQ(){
 }
 function dsHV(){ const t = kd(S.tim); return D.hv.filter(h=>(!t||kd([h.ho_ten,h.sdt,h.email,h.tai_khoan].join(' ')).includes(t)) && (!S.lop||h.gd.some(g=>g.class_id===S.lop)) && (!S.tt||(S.tt==='-'?!h.gd.length:h.gd.some(g=>g.trang_thai===S.tt&&(!S.lop||g.class_id===S.lop))))).sort((a,b)=>a.ho_ten.localeCompare(b.ho_ten,'vi')); }
 const optLop = (v,all)=>`${all?`<option value="">${all}</option>`:''}${D.lop.map(l=>`<option ${v===l.id?'selected':''}>${esc(l.id)}</option>`).join('')}`;
-function bangHV(){ const r = dsHV(); return `<div class="tw"><table><thead><tr><th>Học viên</th><th>Điện thoại</th><th>Lớp</th><th class="num">Còn phải đóng</th><th>Tài khoản</th></tr></thead><tbody>${r.map(h=>{ const no = h.gd.filter(conHoc).reduce((s,g)=>s+g.con,0); return `<tr><td>${lkHV(h)}</td><td>${esc(h.sdt||'—')}</td><td>${h.gd.map(g=>`${esc(g.class_id)} ${tag(g.trang_thai)}`).join('<br>')||'<span class="m">Chưa xếp lớp</span>'}</td><td class="num">${no?`<b>${tien(no)}</b>`:'<span class="tag g">Đủ</span>'}</td><td>${h.tai_khoan?esc(h.tai_khoan.replace(MIEN,'')):'<span class="tag o">Chưa cấp</span>'}</td></tr>`; }).join('')||'<tr><td colspan="5" class="empty">Không có học viên phù hợp.</td></tr>'}</tbody></table></div>`; }
+function bangHV(){ const r = dsHV(); return `<div class="tw"><table><thead><tr><th>Học viên</th><th>Điện thoại</th><th>Lớp</th><th class="num">Chuyên cần</th><th>Tài khoản</th></tr></thead><tbody>${r.map(h=>{ const a = D.dd.filter(d=>d.hoc_vien_id===h.id), c = a.filter(d=>d.trang_thai==='co'||d.trang_thai==='muon').length; return `<tr><td>${lkHV(h)}</td><td>${esc(h.sdt||'—')}</td><td>${h.gd.map(g=>`${esc(g.class_id)} ${tag(g.trang_thai)}`).join('<br>')||'<span class="m">Chưa xếp lớp</span>'}</td><td class="num">${a.length?Math.round(c/a.length*100)+'%':'—'}</td><td>${h.tai_khoan?esc(h.tai_khoan.replace(MIEN,'')):'<span class="tag o">Chưa cấp</span>'}</td></tr>`; }).join('')||'<tr><td colspan="5" class="empty">Không có học viên phù hợp.</td></tr>'}</tbody></table></div>`; }
 function vHV(){
   const co = new Set(D.hv.map(h=>(h.tai_khoan||'').toLowerCase())), lac = D.mem.filter(m=>!co.has(m.email.toLowerCase()));
   return `<div class="ph"><h1>Học viên</h1><input class="inp" id="tim" type="search" placeholder="Tìm tên, số điện thoại" aria-label="Tìm học viên" value="${esc(S.tim)}"><select class="inp" data-s="lop" aria-label="Lọc theo lớp">${optLop(S.lop,'Mọi lớp')}</select><select class="inp" data-s="tt" aria-label="Lọc theo trạng thái"><option value="">Mọi trạng thái</option>${['Đang học','Bảo lưu','Đã nghỉ','Đã xong'].map(x=>`<option ${S.tt===x?'selected':''}>${x}</option>`).join('')}<option value="-" ${S.tt==='-'?'selected':''}>Chưa xếp lớp</option></select>${btn('csv','Tải Excel (CSV)')}${btn('hvmoi','+ Học viên','pri')}</div>
@@ -165,7 +185,7 @@ function vLop(){
 }
 function vLich(){
   const h = hom(), t2 = them(h,2-thuCua(h)+S.tuan*7), ds = [0,1,2,3,4,5,6].map(i=>them(t2,i));
-  return `<div class="ph"><h1>Lịch tuần ${ngay(ds[0]).slice(0,5)} – ${ngay(ds[6])}</h1>${btn('tuan:-1','‹ Tuần trước')}${btn('tuan:0','Tuần này')}${btn('tuan:1','Tuần sau ›')}</div><div class="week">${ds.map(d=>{ const e = buoiNgay(d); return `<section class="card day ${d===h?'now':''} ${e.length?'':'off'}"><h2>${THU[thuCua(d)]} ${ngay(d).slice(0,5)}</h2>${e.map(x=>`<button class="ev ${x.b?'done':''}" data-a="dd:${esc(x.l.id)}:${d}"><b>${esc(x.l.id)}</b>${x.tu?x.tu+'–'+x.den:'Buổi bù'}<br>${AD?esc(tenGVL(x.l)):''}${x.b?'<br>Đã điểm danh':''}</button>`).join('')||'<span class="m">Trống</span>'}</section>`; }).join('')}</div>${ds.some(d=>buoiNgay(d).length)?'':'<p class="empty">Tuần này chưa có lớp. Lịch lấy từ phần Lịch học của từng lớp.</p>'}`;
+  return `<div class="ph"><h1>${AD?'Lịch & phòng · ':''}Tuần ${ngay(ds[0]).slice(0,5)} – ${ngay(ds[6])}</h1>${btn('tuan:-1','‹ Tuần trước')}${btn('tuan:0','Tuần này')}${btn('tuan:1','Tuần sau ›')}</div><div class="week">${ds.map(d=>{ const e = buoiNgay(d); return `<section class="card day ${d===h?'now':''} ${e.length?'':'off'}"><h2>${THU[thuCua(d)]} ${ngay(d).slice(0,5)}</h2>${e.map(x=>`<button class="ev ${x.b?'done':''}" data-a="dd:${esc(x.l.id)}:${d}"><b>${esc(x.l.id)}</b>${x.tu?x.tu+'–'+x.den:'Buổi bù'}<br>${AD?esc(tenGVL(x.l)):''}${x.b?'<br>Đã điểm danh':''}</button>`).join('')||'<span class="m">Trống</span>'}</section>`; }).join('')}</div>${ds.some(d=>buoiNgay(d).length)?'':'<p class="empty">Tuần này chưa có lớp. Lịch lấy từ phần Lịch học của từng lớp.</p>'}${AD?`<section class="card" style="margin-top:16px"><h2>Phòng học trực tuyến</h2><div class="rooms">${D.lop.filter(l=>l.trang_thai!=='Đã xong').map(l=>`<div class="box"><b>Phòng ${esc(l.id)}</b><div class="m">${esc(lichTxt(l))}</div><div style="margin-top:10px"><a class="btn sm" href="phong.html?lop=${encodeURIComponent(l.id)}" target="_blank" rel="noopener">Vào phòng ↗</a></div></div>`).join('')||'<div class="empty">Chưa có phòng.</div>'}</div></section>`:''}`;
 }
 function vHP(){
   const T = D.thu.filter(t=>t.ngay_thu.slice(0,7)===S.thang).reverse(), tong = T.filter(t=>!t.da_huy).reduce((s,t)=>s+t.so_tien,0), no = D.gd.filter(g=>conHoc(g)&&g.con), h = hom();
@@ -176,6 +196,26 @@ function vHP(){
   <section class="card"><h2>Phiếu thu tháng ${S.thang.slice(5)}/${S.thang.slice(0,4)}</h2><div class="tw"><table><thead><tr><th>Phiếu</th><th>Ngày</th><th>Học viên</th><th>Lớp</th><th>Hình thức</th><th class="num">Số tiền</th><th></th></tr></thead><tbody>${T.map(t=>{ const x = g(t.ghi_danh_id); return `<tr><td>${maP(t)}</td><td>${ngay(t.ngay_thu)}</td><td>${lkHV(x.hv)}</td><td>${esc(x.class_id)}</td><td>${esc(t.hinh_thuc)}</td><td class="num">${t.da_huy?`<s>${tien(t.so_tien)}</s>`:tien(t.so_tien)}</td><td>${t.da_huy?'<span class="tag r">Đã hủy</span>':btn('in:'+t.id,'In','sm')+' '+btn('huy:'+t.id,'Hủy','sm')}</td></tr>`; }).join('')||'<tr><td colspan="7" class="empty">Chưa có phiếu thu trong tháng này.</td></tr>'}</tbody></table></div></section>`;
 }
 const maP = t=>'PT'+String(t.id).padStart(4,'0');
+function vTV(){
+  if(sub.tv==='hp') return withSub('tv', vHP(), 'Tư vấn');
+  const h = hom(), m = h.slice(0,7), chua = D.hv.filter(x=>!x.gd.length).sort((a,b)=>a.ho_ten.localeCompare(b.ho_ten,'vi')), moi = D.gd.filter(g=>(g.ngay_vao||'').slice(0,7)===m), thu = D.thu.filter(t=>!t.da_huy&&t.ngay_thu.slice(0,7)===m).reduce((s,t)=>s+t.so_tien,0), han = D.gd.filter(conHoc).map(g=>[g,denHan(g,them(h,7))]).filter(x=>x[1]);
+  return `<div class="ph"><h1>Tư vấn</h1>${btn('csv','Tải Excel (CSV)')}${btn('hvmoi','+ Học viên','pri')}</div>${subNav('tv')}
+  <div class="kpis">${kpi(chua.length,'Đang tư vấn (chưa xếp lớp)')}${kpi(moi.length,'Ghi danh tháng này')}${kpi(tien(thu),'Doanh thu tháng này')}${kpi(han.length,'Đến hạn đóng trong 7 ngày')}</div>
+  <div class="g2"><section class="card"><h2>Đang tư vấn · chưa xếp lớp</h2>${chua.map(x=>`<div class="li"><div>${lkHV(x)}<div class="m">${esc(x.sdt||'Chưa có SĐT')}${x.muc_tieu?' · '+esc(x.muc_tieu):''}</div></div>${btn('hv:'+x.id,'Xếp lớp','sm')}</div>`).join('')||'<div class="empty">Không có học viên nào đang chờ xếp lớp.</div>'}</section>
+  <section class="card"><h2>Ghi danh tháng ${m.slice(5)}/${m.slice(0,4)}</h2>${moi.map(g=>`<div class="li"><div>${lkHV(g.hv)}<div class="m">${esc(g.class_id)} · ${tien(g.hoc_phi)}${g.con?' · còn '+tien(g.con):' · đã đóng đủ'}</div></div>${tag(g.trang_thai)}</div>`).join('')||'<div class="empty">Chưa có ghi danh mới trong tháng.</div>'}</section>
+  <section class="card"><h2>Đến hạn đóng học phí trong 7 ngày</h2>${han.map(([g,t])=>`<div class="li"><div>${lkHV(g.hv)}<div class="m">${esc(g.class_id)} · ${tien(t)}</div></div>${btn('thu:'+g.id,'Thu tiền','sm')}</div>`).join('')||'<div class="empty">Không có khoản nào đến hạn.</div>'}</section>
+  <section class="card"><h2>Còn phải thu</h2>${D.gd.filter(g=>conHoc(g)&&g.con).map(g=>`<div class="li"><div>${lkHV(g.hv)}<div class="m">${esc(g.class_id)} · còn ${tien(g.con)}</div></div>${btn('thu:'+g.id,'Thu tiền','sm')}</div>`).join('')||'<div class="empty">Mọi học viên đã đóng đủ 🎉</div>'}</section></div>`;
+}
+const withSub = (t,h,ti)=>{ h = h.replace(/<div class="ph"><h1>[^<]*<\/h1>/,`<div class="ph"><h1>${ti}</h1>`); const k = h.indexOf('</div>')+6; return h.slice(0,k)+subNav(t)+h.slice(k); };
+function vDT(){ return withSub('dt', sub.dt==='hv' ? vHV() : vLop(), 'Đào tạo'); }
+function vCD(){
+  const R = {admin:'Quản trị',teacher:'Giáo viên'};
+  return `<div class="ph"><h1>Cài đặt</h1></div><div class="g2">
+  <section class="card"><h2>Tài khoản được đăng nhập trang quản lý</h2>${D.staff.map(x=>`<div class="li"><div><b>${esc(x.full_name||x.email)}</b><div class="m">${esc(x.email)} · ${R[x.role]||esc(x.role||'')}</div></div></div>`).join('')||'<div class="empty">Chưa có tài khoản.</div>'}<p class="m">Giáo viên đăng nhập bằng Gmail đã gán khi mở hoặc sửa lớp.</p></section>
+  <section class="card"><h2>Phòng học trực tuyến</h2>${D.lop.map(l=>`<div class="li"><div><b>Phòng ${esc(l.id)}</b><div class="m">phong.html?lop=${esc(l.id)}</div></div><a class="btn sm" href="phong.html?lop=${encodeURIComponent(l.id)}" target="_blank" rel="noopener">Mở ↗</a></div>`).join('')||'<div class="empty">Chưa có lớp nào.</div>'}<p class="m">Mỗi lớp có một phòng cố định, link không đổi.</p></section>
+  <section class="card"><h2>Khoá học & học phí</h2>${[['Trọn gói A0 → A2',60,12000000],['A1',30,6000000],['A2',30,6000000],['B1',50,15000000]].map(([n,b,p])=>`<div class="li"><div><b>${n}</b><div class="m">${b} buổi</div></div><b>${tien(p)}</b></div>`).join('')}<p class="m">Học phí từng học viên nhập khi ghi danh vào lớp.</p></section>
+  <section class="card"><h2>Dữ liệu</h2><div class="li"><div><b>Tải danh sách học viên</b><div class="m">File CSV mở bằng Excel</div></div>${btn('csv','Tải CSV','sm')}</div><div class="li"><div><b>Tải lại dữ liệu</b><div class="m">Cập nhật thay đổi từ máy khác</div></div>${btn('reload','Tải lại','sm')}</div></section></div>`;
+}
 function vGV(){
   const E = [...new Set([...D.staff.map(s=>s.email.toLowerCase()),...D.lop.map(l=>l.gv).filter(Boolean)])].filter(e=>D.lop.some(l=>l.gv===e)||(D.staff.find(s=>s.email.toLowerCase()===e)||{}).role==='teacher'||D.buoi.some(b=>b.gv_email===e));
   return `<div class="ph"><h1>Giáo viên</h1><input class="inp" type="month" data-s="thang" aria-label="Tháng" value="${S.thang}"></div><section class="card"><div class="tw"><table><thead><tr><th>Giáo viên</th><th>Lớp phụ trách</th><th class="num">Buổi tháng ${S.thang.slice(5)}</th><th class="num">Thù lao/buổi</th><th class="num">Tổng thù lao</th><th></th></tr></thead><tbody>${E.map(e=>{ const x = D.gv.find(g=>g.email===e)||{}, n = D.buoi.filter(b=>b.gv_email===e&&b.tinh_cong&&b.ngay.slice(0,7)===S.thang).length; return `<tr><td><b>${esc(tenGV(e))}</b><div class="m">${esc(e)}${x.sdt?' · '+esc(x.sdt):''}</div></td><td>${D.lop.filter(l=>l.gv===e).map(l=>esc(l.id)).join(', ')||'—'}</td><td class="num">${n}</td><td class="num">${x.luong_buoi!=null?tien(x.luong_buoi):'<span class="m">Chưa nhập</span>'}</td><td class="num"><b>${x.luong_buoi!=null?tien(n*x.luong_buoi):'—'}</b></td><td>${btn('gv:'+esc(e),'Sửa','sm')}</td></tr>`; }).join('')||'<tr><td colspan="6" class="empty">Chưa có giáo viên. Thêm Gmail giáo viên khi mở hoặc sửa lớp.</td></tr>'}</tbody></table></div><p class="m">Buổi được tính khi đã điểm danh. Giáo viên đăng nhập trang này bằng Google để điểm danh lớp của mình.</p></section>`;
@@ -217,7 +257,7 @@ function moHV(id){
     ${g.thu.length?`<div class="tw" style="margin-top:8px"><table>${g.thu.map(t=>`<tr><td>${maP(t)}</td><td>${ngay(t.ngay_thu)}</td><td class="num">${t.da_huy?`<s>${tien(t.so_tien)}</s> <span class="tag r">Đã hủy</span>`:tien(t.so_tien)}</td><td class="num">${t.da_huy?'':btn('in:'+t.id,'In','sm')}</td></tr>`).join('')}</table></div>`:''}
     <div class="acts" style="padding-top:12px">${g.con?btn('thu:'+g.id,'Thu tiền','sm pri'):''}${btn('gd:'+g.id,'Trạng thái và học phí','sm')}${g.trang_thai==='Đang học'?btn('chuyen:'+g.id,'Chuyển lớp','sm'):''}</div></section>`; }).join('')}
   <div class="df" style="justify-content:flex-start">${btn('themlop:'+h.id,'+ Ghi danh thêm lớp','sm')}</div>
-  <section class="box"><h2>Tài khoản vào phòng học</h2><div id="tk">${tk?`Email đăng nhập: <b>${esc(tk)}</b><div class="m">${dangH?'Vào được phòng học của lớp đang học.':'Đang không học lớp nào nên không vào được phòng.'}</div>${tk.endsWith(MIEN)&&dangH?`<div class="acts" style="padding-top:10px">${btn('mk:'+h.id,'Đổi mật khẩu','sm')}</div>`:''}`:dangH?`<form id="ftk" class="fg">${f('u','Tên đăng nhập',goiY(h),'required pattern="[a-z0-9][a-z0-9._\\-]{2,29}" autocapitalize="none" autocomplete="off" title="3–30 chữ thường không dấu, số, dấu chấm hoặc gạch"')}${f('p','Mật khẩu',mkMoi(),'required minlength="8" autocomplete="off"')}${nut('Cấp tài khoản')}</form>`:'<span class="m">Ghi danh vào một lớp trước khi cấp tài khoản.</span>'}</div></section>
+  <section class="box"><h2>Tài khoản vào phòng học</h2><div id="tk">${tk?`Email đăng nhập: <b>${esc(tk)}</b><div class="m">${dangH?'Vào được phòng học của lớp đang học.':'Đang không học lớp nào nên không vào được phòng.'}</div>${tk.endsWith(MIEN)&&dangH?`<div class="acts" style="padding-top:10px">${btn('mk:'+h.id,'Đổi mật khẩu','sm')}</div>`:''}`:dangH?`<form id="ftk" class="fg">${f('u','Tên đăng nhập',goiY(h),'required pattern="[a-z0-9][a-z0-9._\\-]{2,29}" autocapitalize="none" autocomplete="off" title="3–30 chữ thường không dấu, số, dấu chấm hoặc gạch"')}${f('p','Mật khẩu','hoctiengphapami','required minlength="8" autocomplete="off"')}${nut('Cấp tài khoản')}</form>`:'<span class="m">Ghi danh vào một lớp trước khi cấp tài khoản.</span>'}</div></section>
   <form id="fm" class="fg">${ttin(h)}<div class="df w">${btn('xoahv:'+h.id,'Xóa hồ sơ','','type="button"')}<button class="btn pri">Lưu thông tin</button></div></form>`);
   $('#fm').onsubmit = async e=>{ e.preventDefault(); const v = val(e.target); if(await chay($('#fm .pri'),()=>q(sb.from('ql_hoc_vien').update(hvRow(v)).eq('id',h.id)),'Đã lưu.')) moHV(h.id); };
   const k = $('#ftk'); if(k) k.onsubmit = async e=>{ e.preventDefault(); const v = val(k), u = v.u.toLowerCase();
@@ -268,7 +308,7 @@ function moLop(id){
   const fm = $('#fm'); if(fm){ if(fm.teacher_email) fm.teacher_email.oninput = ()=>{ const s = D.staff.find(x=>x.email.toLowerCase()===fm.teacher_email.value.trim().toLowerCase()); fm.teacher_name.readOnly = !!s; if(s) fm.teacher_name.value = s.full_name||''; };
     fm.onsubmit = async e=>{ e.preventDefault(); const v = val(fm), lich = $$('#lichs .rowf').map(r=>({thu:+$('[data-thu]',r).value,tu:$('[data-tu]',r).value,den:$('[data-den]',r).value})).sort((a,b)=>a.thu-b.thu);
       if(lich.some(x=>!x.tu||!x.den||x.den<=x.tu)) return toast('Giờ kết thúc phải sau giờ bắt đầu.'); if(new Set(lich.map(x=>x.thu)).size<lich.length) return toast('Mỗi thứ chỉ ghi một lần.');
-      const ma = (id||v.id).toUpperCase(); if(await chay($('.pri[class*=btn]:not(a)',fm),()=>q(sb.rpc('ql_luu_lop',{p:{...v,id:ma,moi:!id,hoc_phi:v.hoc_phi?String(num(v.hoc_phi)):'',lich,schedule:lich.length?lichTxt({lich}):(l.cu||null)}})),id?'Đã lưu lớp.':'Đã mở lớp. Đang tạo thư mục Drive và Google Sheet…')) moLop(ma); }; }
+      const ma = (id||v.id).toUpperCase(); if(await chay($('.pri[class*=btn]:not(a)',fm),()=>q(sb.rpc('ql_luu_lop',{p:{...v,id:ma,moi:!id,hoc_phi:v.hoc_phi?String(num(v.hoc_phi)):'',lich,schedule:lich.length?lichTxt({lich}):(l.cu||null)}})),id?'Đã lưu lớp.':'Đã mở lớp. Link phòng học: '+linkP(ma))) moLop(ma); }; }
 }
 function moDD(id,d){
   const l = L(id), b = l.b.find(x=>x.ngay===d), hs = l.gd.filter(g=>(g.trang_thai==='Đang học'&&g.ngay_vao<=d)||(b&&D.dd.some(x=>x.buoi_id===b.id&&x.hoc_vien_id===g.hoc_vien_id))), cu = Object.fromEntries(D.dd.filter(x=>b&&x.buoi_id===b.id).map(x=>[x.hoc_vien_id,x]));
@@ -336,23 +376,25 @@ function moDiem(id,ten){
 /* ---------- Sự kiện ---------- */
 const A = {
   hv:id=>moHV(id), hvmoi:()=>moHVMoi(), nhan:(c,e)=>moHVMoi(D.mem.find(m=>m.class_id===c&&m.email===e)), lop:id=>moLop(id), lopmoi:()=>moLop(), dd:moDD, diem:(l,id)=>moDiem(l,id&&D.diem.find(x=>x.id==id).ten_bai), dongbo:id=>dongBo(id,true), thu:moThu, gd:moGD, chuyen:moChuyen, themlop:moThemLop, gv:moGV, csv, in:inPhieu,
+  reload:async(_,__,b)=>{ b.disabled = true; try{ await tai(); ve(); toast('Đã tải lại dữ liệu.'); }catch(e){ toast(loi(e)); } b.disabled = false; },
   chep:id=>chep(linkP(id)), tuan:n=>{ S.tuan = +n?S.tuan+ +n:0; ve(); },
   themdot:()=>$('#dots').insertAdjacentHTML('beforeend',dongDot()), themlich:()=>$('#lichs').insertAdjacentHTML('beforeend',dongLich()), xoadong:(_,__,b)=>b.closest('.rowf').remove(),
   huy:(id,_,b)=>{ const t = D.thu.find(x=>x.id==id); if(confirm(`Hủy phiếu ${maP(t)} (${tien(t.so_tien)})? Phiếu vẫn được lưu lại với dấu "Đã hủy".`)) chay(b,()=>q(sb.from('ql_phieu_thu').update({da_huy:true}).eq('id',t.id)),'Đã hủy phiếu.'); },
   xoahv:async(id,_,b)=>{ const h = H(id); if(confirm(`Xóa hẳn hồ sơ ${h.ho_ten}? Điểm danh của học viên cũng bị xóa và không khôi phục được.`)&&await chay(b,()=>q(sb.from('ql_hoc_vien').delete().eq('id',h.id)),'Đã xóa hồ sơ.')) dong(); },
   xoabai:async(id,_,b)=>{ const x = D.diem.find(d=>d.id==id); if(confirm(`Xóa bài "${x.ten_bai}" và điểm của cả lớp? Không khôi phục được.`)&&await chay(b,()=>q(sb.from('ql_diem').delete().eq('class_id',x.class_id).eq('ten_bai',x.ten_bai)),'Đã xóa bài.')) moLop(x.class_id); },
   xoabuoi:async(id,_,b)=>{ if(confirm('Xóa buổi học này cùng điểm danh? Không khôi phục được.')&&await chay(b,()=>q(sb.from('ql_buoi').delete().eq('id',id)),'Đã xóa buổi.')) dong(); },
-  mk:async(id,_,b)=>{ const h = H(id), g = h.gd.find(x=>x.trang_thai==='Đang học'), u = h.tai_khoan.replace(MIEN,''); if(!confirm(`Đặt mật khẩu mới cho ${h.ho_ten}? Mật khẩu cũ sẽ không dùng được nữa.`)) return; const p = mkMoi(); b.disabled = true; try{ await api({viec:'matkhau',lop:g.class_id,user:u,pass:p}); hienTK(h,u,p,g.class_id); }catch(e){ toast(e.message,8000); b.disabled = false; } }
+  mk:async(id,_,b)=>{ const h = H(id), g = h.gd.find(x=>x.trang_thai==='Đang học'), u = h.tai_khoan.replace(MIEN,''); if(!confirm(`Đặt lại mật khẩu cho ${h.ho_ten} về hoctiengphapami?`)) return; const p = 'hoctiengphapami'; b.disabled = true; try{ await api({viec:'matkhau',lop:g.class_id,user:u,pass:p}); hienTK(h,u,p,g.class_id); }catch(e){ toast(e.message,8000); b.disabled = false; } }
 };
 document.addEventListener('click',e=>{
+  const u = e.target.closest('[data-sub]'); if(u){ const [t,k] = u.dataset.sub.split(':'); sub[t] = k; ve(); return; }
   const t = e.target.closest('[data-tab]'); if(t){ tab = t.dataset.tab; history.replaceState(null,'','#'+tab); ve(); scrollTo(0,0); return; }
   const s = e.target.closest('[data-dd]'); if(s){ $$('[data-dd]',s.parentNode).forEach(b=>b.setAttribute('aria-pressed',b===s)); return; }
   const k = e.target.closest('[data-bt]'); if(k){ k.setAttribute('aria-pressed',k.getAttribute('aria-pressed')!=='true'); return; }
   const a = e.target.closest('[data-a]'); if(a){ const [n,x,y] = a.dataset.a.split(':'); A[n](x,y,a); }
 });
-document.addEventListener('input',e=>{ const i = e.target; if(i.matches('[data-tien]')) i.value = i.value?vt(i.value):''; if(i.id==='tim'){ S.tim = i.value; $('#bhv').innerHTML = bangHV(); } });
+document.addEventListener('input',e=>{ const i = e.target; if(i.id==='qq'){ S.tim = i.value; S.tt = ''; if(tab!=='dt'||sub.dt!=='hv'){ tab = 'dt'; sub.dt = 'hv'; ve(); const n = $('#qq'); n.focus(); } else $('#bhv').innerHTML = bangHV(); const t = $('#tim'); if(t) t.value = i.value; return; } if(i.matches('[data-tien]')) i.value = i.value?vt(i.value):''; if(i.id==='tim'){ S.tim = i.value; $('#bhv').innerHTML = bangHV(); } });
 document.addEventListener('change',e=>{ const k = e.target.dataset.s; if(k&&(k!=='thang'||e.target.value)){ S[k] = e.target.value; ve(); } });
-$('#dx').onclick = dong; document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('#dlg').open) dong(); }); $('#out').onclick = async()=>{ await sb.auth.signOut({scope:'local'}); location.reload(); };
+$('#dx').onclick = dong; document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('#dlg').open) dong(); if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&$('#qq')){ e.preventDefault(); $('#qq').focus(); } }); $('#out').onclick = async()=>{ await sb.auth.signOut({scope:'local'}); location.reload(); };
 
 /* ---------- Mở trang ---------- */
 const cong = h=>{ $('#gate').hidden = false; $('#app').hidden = true; $('#gate').innerHTML = h; };
@@ -364,6 +406,7 @@ async function start(){
   CTX = await q(sb.rpc('my_context')); AD = CTX.role==='admin';
   if(!AD&&CTX.role!=='teacher'){ cong(`<h1>Không có quyền xem</h1><p>Trang này chỉ dành cho quản trị và giáo viên. Bạn đang dùng tài khoản <b>${esc((CTX.email||'').replace(MIEN,''))}</b>.</p><a class="btn pri" href="phong.html">Vào phòng học</a><button class="btn" id="gg">Đổi tài khoản</button>`); return gg(); }
   await tai(); const h = location.hash.slice(1); tab = TABS().some(t=>t[0]===h)?h:TABS()[0][0];
+  $$('.adm').forEach(x=>x.hidden = !AD); $('#who').textContent = (CTX.email||'').replace(MIEN,'');
   $('#gate').hidden = true; $('#app').hidden = false; ve();
 }
 start().catch(e=>{ console.error(e); cong(`<h1>Chưa mở được trang</h1><p>${esc(loi(e))}</p><button class="btn pri" onclick="location.reload()">Thử lại</button>`); });
