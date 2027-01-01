@@ -84,6 +84,28 @@ footer{text-align:center;color:var(--ink-3);font-size:14px;padding:30px 0 50px}
 .sq{margin-top:10px}.sq .qt{font-weight:600}
 .ami{font-size:1.33em;line-height:1;letter-spacing:-.01em;text-transform:none}
 </style>
+
+<style id="ami-speak">
+.spk{display:grid;gap:14px}
+.spk .task{border:1px solid rgba(0,0,0,.08);border-radius:16px;padding:16px;background:rgba(255,255,255,.55)}
+.spk .task h3{margin:0 0 4px;font-size:18px}
+.spk .task p{margin:0 0 8px}
+.spk .ex{font-style:italic;color:var(--ink-3,#6b7280);font-size:14px;margin-bottom:12px}
+.spk .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.spk .rb{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;background:#C8102E;color:#fff;min-height:44px}
+.spk .rb.stop{background:#111}
+.spk .rb.ghost{background:transparent;color:inherit;border:1px solid rgba(0,0,0,.15)}
+.spk .rb .dot{width:10px;height:10px;border-radius:50%;background:#fff}
+.spk .rb.stop .dot{border-radius:2px;animation:spkb 1s infinite}
+@keyframes spkb{50%{opacity:.3}}
+.spk .tm{font-variant-numeric:tabular-nums;font-size:15px;color:var(--ink-3,#6b7280)}
+.spk .up{font-size:14px;color:var(--ink-3,#6b7280)}
+.spk .up label{text-decoration:underline;cursor:pointer}
+.spk .up input{display:none}
+.spk audio{width:100%;margin-top:12px}
+.spk .st{font-size:14px;margin-top:8px}
+.spk .st.ok{color:#15803d}.spk .st.no{color:#b91c1c}
+</style>
 </head>
 <body>
 <header><div class="wrap hd"><a class="logo" href="index.html"><i>a<b>.</b></i><span class="ami">ami</span> Institut</a><span class="timer" id="timer" title="Thời gian còn lại (gợi ý)">⏱ 60:00</span></div></header>
@@ -98,7 +120,7 @@ footer{text-align:center;color:var(--ink-3);font-size:14px;padding:30px 0 50px}
     <div><b>Đọc hiểu</b>5 câu · 15 phút</div>
     <div><b>Viết</b>160–180 từ · 30 phút</div>
     <div class="off"><b>Nghe</b>Sắp có</div>
-    <div class="off"><b>Nói</b>5 phút · qua Zoom</div>
+    <div><b>Nói</b>1 bài · tối đa 3 phút · ghi âm</div>
   </div>
 </div></div>
 
@@ -113,7 +135,7 @@ footer{text-align:center;color:var(--ink-3);font-size:14px;padding:30px 0 50px}
     </div>
   </div>
 
-  <div class="card"><div class="note">🎙 <b>Phần Nói</b> (5 phút): Bạn sẽ trò chuyện, trình bày ý kiến về một chủ đề quen thuộc cùng giáo viên <span class="ami">ami</span> trong buổi gặp ngắn qua Zoom. Phần <b>Nghe</b> sẽ được bổ sung sau. Hôm nay bạn làm 3 phần bên dưới.</div></div>
+  <div class="card"><div class="note">🎙 Bài test có <b>4 phần</b>. Phần cuối là <b>Nói</b>: bạn ghi âm ngay trên trang (nhớ cho phép micro) hoặc ghi bằng điện thoại rồi tải file lên. Nên làm ở nơi yên tĩnh, có tai nghe càng tốt.</div></div>
 
   <div class="card" id="p2">
     <div class="ph"><span class="n">1</span><div><h2>Grammaire et lexique</h2><small>Ngữ pháp & từ vựng · chọn một đáp án đúng</small></div></div>
@@ -133,16 +155,21 @@ footer{text-align:center;color:var(--ink-3);font-size:14px;padding:30px 0 50px}
     <div class="wc" id="wc">0 mot</div>
   </div>
 
+  <div class="card" id="p5">
+    <div class="ph"><span class="n">4</span><div><h2>Production orale</h2><small>Nói · ghi âm trực tiếp trên web (cần micro) hoặc tải lên file ghi âm từ điện thoại · giáo viên <span class="ami">ami</span> nghe và chấm</small></div></div>
+    <div class="spk" id="spk"></div>
+  </div>
+
   <div class="card" style="text-align:center">
     <button class="btn" type="submit" id="sb">Nộp bài test →</button>
     <div class="err" id="er" hidden></div>
-    <p style="color:var(--ink-3);font-size:14px;margin:12px 0 0">Nộp bài là bạn xem ngay điểm phần trắc nghiệm. Bài viết được gửi về <span class="ami">ami</span> để giáo viên chấm.</p>
+    <p style="color:var(--ink-3);font-size:14px;margin:12px 0 0">Nộp bài là bạn xem ngay điểm phần trắc nghiệm. Bài viết và bài nói được gửi về <span class="ami">ami</span> để giáo viên chấm và liên hệ tư vấn cho bạn.</p>
   </div>
 </form>
 
 <div class="wrap" id="ok" hidden><div class="card done"><div class="big">🎉</div><h2>Bạn đã nộp bài!</h2>
   <div class="score" id="sc"></div>
-  <p>Giáo viên <span class="ami">ami</span> sẽ chấm <b>bài viết</b> và liên hệ trong vòng 24 giờ để hẹn 5 phút làm phần <b>Nói</b> qua Zoom, rồi gửi kết quả đầy đủ cùng gợi ý lớp phù hợp.</p>
+  <p>Giáo viên <span class="ami">ami</span> sẽ chấm <b>bài viết</b> và nghe <b>bài nói</b> của bạn, rồi liên hệ trong vòng 24 giờ để gửi kết quả đầy đủ cùng gợi ý lớp phù hợp.</p>
   <p><button class="btn ghost" type="button" id="rv">Xem lại bài và đáp án</button></p>
   <p><a class="btn" href="index.html">Về trang chủ</a> <a class="btn ghost" href="hoc.html">Vào app học miễn phí</a></p></div></div>
 
@@ -214,6 +241,68 @@ const tick = setInterval(()=>{ left = Math.max(0, left-1); const m = Math.floor(
   if(!left){ clearInterval(tick); tm.textContent = '⏱ Hết giờ – hãy nộp bài'; } }, 1000);
 const t0 = Date.now();
 
+
+const TEST_URL = 'https://script.google.com/macros/s/AKfycbxexy_tYNVzRgW9k2CMf5a6GPmMC-UqrPPf6EAHBC4v50qqXilvRrN9V0CqpcBMvbIR/exec';
+const LEVEL = 'B1';
+const SPK = [{"t": "Donnez votre opinion", "d": "« Faut-il interdire les téléphones portables à l'école ? » Nêu quan điểm của bạn, đưa ra 2–3 lập luận có ví dụ và kết luận.", "ex": "À mon avis… D'abord… De plus… Par exemple… Cependant… En conclusion…", "max": 180}];
+const REC = SPK.map(()=>null);
+const fmt = s => String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const pickMime = () => { if(!window.MediaRecorder) return ''; for(const m of ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus']) if(MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m; return ''; };
+document.getElementById('spk').innerHTML = SPK.map((t,i)=>`<div class="task" data-i="${i}">
+  <h3>${SPK.length>1?'Tâche '+(i+1)+' · ':''}${esc(t.t)}</h3><p>${esc(t.d)}</p><div class="ex">Gợi ý: ${esc(t.ex)}</div>
+  <div class="ctl"><button type="button" class="rb" data-a="rec"><span class="dot"></span><span class="lb">Bắt đầu ghi âm</span></button>
+  <span class="tm">00:00 / ${fmt(t.max)}</span>
+  <span class="up">hoặc <label>tải file ghi âm<input type="file" accept="audio/*"></label></span></div>
+  <audio controls hidden></audio><div class="st" hidden></div></div>`).join('');
+function setRec(i, blob, how){
+  REC[i] = {blob, mime: blob.type || 'audio/webm'};
+  const box = document.querySelector(`.task[data-i="${i}"]`), au = box.querySelector('audio'), st = box.querySelector('.st');
+  if(au.dataset.u) URL.revokeObjectURL(au.dataset.u);
+  au.dataset.u = URL.createObjectURL(blob); au.src = au.dataset.u; au.hidden = false;
+  st.hidden = false; st.className = 'st ok'; st.textContent = `✓ Đã có bài nói (${how}, ${Math.round(blob.size/1024)} KB). Nghe lại để kiểm tra, muốn làm lại thì ghi âm lần nữa.`;
+  box.querySelector('.lb').textContent = 'Ghi âm lại';
+}
+let active = null;
+document.querySelectorAll('.spk .task').forEach(box=>{
+  const i = +box.dataset.i, btn = box.querySelector('[data-a="rec"]'), tm = box.querySelector('.tm'), st = box.querySelector('.st');
+  box.querySelector('input[type=file]').addEventListener('change', e=>{
+    const f = e.target.files[0]; if(!f) return;
+    if(f.size > 14*1024*1024){ st.hidden = false; st.className = 'st no'; st.textContent = 'File lớn quá (tối đa 14 MB). Bạn ghi ngắn lại hoặc nén file nhé.'; return; }
+    setRec(i, f, 'file tải lên'); e.target.value = '';
+  });
+  btn.addEventListener('click', async ()=>{
+    if(active && active.i === i){ active.stop(); return; }
+    if(active) active.stop();
+    if(!navigator.mediaDevices || !window.MediaRecorder){ st.hidden = false; st.className = 'st no'; st.textContent = 'Trình duyệt này chưa hỗ trợ ghi âm. Bạn ghi bằng ứng dụng ghi âm của điện thoại rồi bấm "tải file ghi âm".'; return; }
+    let stream;
+    try{ stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true}}); }
+    catch(err){ st.hidden = false; st.className = 'st no'; st.textContent = 'Chưa dùng được micro (bạn chưa cho phép hoặc máy không có micro). Hãy cho phép micro trên thanh địa chỉ, hoặc tải file ghi âm lên.'; return; }
+    const mime = pickMime(), mr = new MediaRecorder(stream, mime ? {mimeType: mime, audioBitsPerSecond: 48000} : undefined), parts = [];
+    let sec = 0; const max = SPK[i].max;
+    mr.ondataavailable = e => { if(e.data.size) parts.push(e.data); };
+    mr.onstop = () => { stream.getTracks().forEach(t=>t.stop()); clearInterval(iv); btn.classList.remove('stop'); active = null;
+      tm.textContent = fmt(sec) + ' / ' + fmt(max);
+      if(sec < 2 || !parts.length){ st.hidden = false; st.className = 'st no'; st.textContent = 'Bản ghi ngắn quá, bạn thử lại nhé.'; btn.querySelector('.lb').textContent = 'Bắt đầu ghi âm'; return; }
+      setRec(i, new Blob(parts, {type: (mr.mimeType || mime || 'audio/webm').split(';')[0]}), 'ghi trên web'); };
+    const iv = setInterval(()=>{ sec++; tm.textContent = fmt(sec) + ' / ' + fmt(max); if(sec >= max) mr.state !== 'inactive' && mr.stop(); }, 1000);
+    active = {i, stop: () => mr.state !== 'inactive' && mr.stop()};
+    mr.start(1000); btn.classList.add('stop'); btn.querySelector('.lb').textContent = 'Dừng ghi âm'; st.hidden = true;
+  });
+});
+const b64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(blob); });
+async function postJSON(o){ const r = await fetch(TEST_URL, {method:'POST', body: JSON.stringify(o)}); return r.json(); }
+async function upRecs(nm, ph, say){
+  const out = [];
+  for(let i=0;i<SPK.length;i++){
+    if(!REC[i]){ out.push(null); continue; }
+    say(`Đang gửi bài nói ${i+1}/${SPK.length}…`);
+    let res = null;
+    for(let k=0;k<2 && !(res && res.ok);k++){ try{ res = await postJSON({type:'audio', level:LEVEL, name:nm, phone:ph, task:i+1, mime:REC[i].mime, data: await b64(REC[i].blob)}); }catch(err){ res = {ok:false, error:String(err)}; } }
+    out.push(res && res.ok ? {url: res.url} : {error: (res && res.error) || 'không gửi được'});
+  }
+  return out;
+}
+const recNote = RL => RL.some(Boolean) ? '\nGhi âm: ' + RL.map((r,i)=> r ? `câu ${i+1}: ${r.url || 'LỖI ' + r.error}` : `câu ${i+1}: (không có)`).join(' · ') : '\nGhi âm: (không có)';
 document.getElementById('tf').addEventListener('submit', async e => {
   e.preventDefault();
   const er = document.getElementById('er'), nm = document.getElementById('nm').value.trim(), ph = document.getElementById('ph').value.trim();
@@ -226,7 +315,12 @@ document.getElementById('tf').addEventListener('submit', async e => {
   const note = `TEST B1 · Điểm tự chấm: ${AUTO1?'Nghe '+s1+'/10 · ':''}Ngữ pháp ${s2}/10 · Đọc hiểu ${s3}/10 · Email: ${document.getElementById('em').value.trim()||'-'} · Đã học: ${document.getElementById('lv').value.trim()||'-'} · Thời gian: ${mins} phút\n${N1?'P1 (nghe): '+p1+'\n':''}P2: ${p2}\nP3: ${p3}\nP4 – cần chấm (${words()} mots): ${wr.value.trim()}`;
   const b = document.getElementById('sb'); b.disabled = true; b.textContent = 'Đang gửi…'; er.hidden = true;
   try{
-    await fetch(FORM_URL, {method:'POST', mode:'no-cors', body: JSON.stringify({name:nm, phone:ph, course:'Test trình độ B1 (online)', time:new Date().toLocaleString('vi-VN'), note})});
+    if(!REC.some(Boolean) && !confirm('Bạn chưa ghi âm phần Nói. Vẫn nộp bài không có phần Nói?')){ b.disabled = false; b.textContent = 'Nộp bài test →'; return; }
+    const say = t => b.textContent = t;
+    const RL = await upRecs(nm, ph, say);
+    say('Đang gửi bài…');
+    try{ await postJSON({type:'result', level:LEVEL, name:nm, phone:ph, email:document.getElementById('em').value.trim(), studied:document.getElementById('lv').value.trim(), mins, s1: AUTO1 ? s1 : '', s2, s3, total: (AUTO1?s1:0)+s2+s3, writing: wr.value.trim(), words: words(), answers: `${N1?'P1 (nghe): '+p1+'\n':''}P2: ${p2}\nP3: ${p3}`, audio: RL}); }catch(err){ console.warn('sheet', err); }
+    await fetch(FORM_URL, {method:'POST', mode:'no-cors', body: JSON.stringify({name:nm, phone:ph, course:'Test trình độ B1 (online)', time:new Date().toLocaleString('vi-VN'), note: note + recNote(RL)})});
     clearInterval(tick); grade(s1, s2, s3);
   }catch(err){ b.disabled = false; b.textContent = 'Nộp bài test →'; er.hidden = false; er.textContent = 'Không gửi được, bạn kiểm tra mạng rồi thử lại nhé.'; }
 });
