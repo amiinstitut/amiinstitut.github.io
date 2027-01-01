@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex">
 <title>Phòng học · ami Institut</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@600&display=swap">
 <style>
-:root{--ink:#232b3a;--red:#b80f2b;--field:rgba(60,66,92,.12);--edge:20px}
+:root{--ink:#232b3a;--red:#b80f2b;--field:rgba(60,66,92,.12);--edge:16px}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);overflow:hidden;background:radial-gradient(circle at 90% 6%,#f79fc4 0,transparent 42%),radial-gradient(circle at 4% 26%,#a6b6f7 0,transparent 40%),radial-gradient(circle at 78% 104%,#ffc48c 0,transparent 40%),radial-gradient(circle at 18% 108%,#f3a3ad 0,transparent 38%),#f8e9ee}
@@ -19,10 +19,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2c55
 svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .glass{background:linear-gradient(135deg,rgba(255,255,255,.76),rgba(255,255,255,.5) 48%,rgba(255,255,255,.66));-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1.5px 1px #fff,inset 0 -1px 2px rgba(255,255,255,.7),inset 0 0 16px rgba(255,255,255,.4),0 14px 34px rgba(40,26,50,.24)}
 .red{background:linear-gradient(180deg,#d81f3e,#b80f2b);box-shadow:inset 0 1px 1px rgba(255,255,255,.6);color:#fff}
-.logo{font-weight:800;font-size:21px;line-height:1;white-space:nowrap}.logo span{color:#a80d26;font-size:16px}
+.logo{--w:28px;display:inline-flex;flex-direction:column;align-items:stretch;color:#1F2937;text-decoration:none;flex:none;font-size:var(--w)}.logo .w{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1em;line-height:.86;letter-spacing:-.03em;text-align:center;white-space:nowrap}.logo .d{position:relative}.logo .d>i{position:absolute;left:-.24em;top:.08em;width:.2em;height:.2em;border-radius:50%;background:#C8102E}.logo .b{height:.088em;border-radius:2px;background:#C8102E;margin-top:.04em}.logo .n{display:flex;justify-content:space-between;padding:0 .24em 0 .12em;font-family:Inter,system-ui,sans-serif;font-size:.25em;font-weight:600;line-height:1;margin-top:.45em}
 /* Trước khi vào lớp */
 #lobby{position:absolute;inset:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:22px;padding:24px 16px}
-#lobby .logo{font-size:36px}#lobby .logo span{font-size:28px}
+#lobby .logo{--w:58px}
 .card{width:100%;max-width:460px;border-radius:40px;padding:36px 32px;display:flex;flex-direction:column;gap:18px}
 .card h1{margin:0;font-size:30px;line-height:1.2}.card p{margin:0;font-size:16px;line-height:1.55}
 .big{min-height:56px;border-radius:28px;font-size:17px;font-weight:700;padding:0 26px}
@@ -31,7 +31,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .quiet{background:none;font-size:14px;font-weight:600;text-decoration:underline;min-height:44px}
 #pre h1{margin:0;font-size:32px;text-align:center}
 #pre{width:100%;max-width:800px;display:flex;flex-direction:column;gap:18px;align-items:center}
-.prev{position:relative;width:100%;aspect-ratio:16/10;min-height:320px;max-height:68vh;border-radius:40px;overflow:hidden;background:#2b3444;box-shadow:0 24px 60px rgba(40,26,50,.24)}
+.prev{position:relative;width:100%;aspect-ratio:16/10;min-height:300px;max-height:54vh;border-radius:40px;overflow:hidden;background:#2b3444;box-shadow:0 24px 60px rgba(40,26,50,.24)}
 .prev video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
 .prev .msg{position:absolute;inset:0 24px 90px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-weight:600;line-height:1.5}
 .pbar{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:10px;padding:9px;border-radius:38px}
@@ -39,10 +39,11 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .off{background:#ffd5da!important;color:#a00d26!important}
 .lf{display:flex;flex-direction:column;gap:14px}.lf h2{margin:8px 0 0;font-size:19px}.lf label,.fl{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
 .lf input,.fl select{height:50px;border:1px solid rgba(60,50,80,.3);border-radius:18px;padding:0 16px;font-size:16px;background:rgba(255,255,255,.75);width:100%;color:inherit}
-.kv{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.6);border-radius:18px;padding:10px 12px;font-size:14px;font-weight:400;line-height:1.4}.kv span{flex:1;min-width:0;overflow-wrap:anywhere}
-.mini{min-height:44px;padding:0 14px;border-radius:22px;background:var(--field);font-size:13px;font-weight:700;flex:none}
-.res{background:#fff;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px}.res pre{margin:0;font:inherit;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.dev{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px}.dev .fl{min-width:0}.dev select{height:46px;font-size:14px;text-overflow:ellipsis}
+.qs{display:flex;gap:6px 22px;flex-wrap:wrap;justify-content:center}a.quiet{color:inherit;display:inline-flex;align-items:center}
+a.big{color:inherit;display:flex;align-items:center;justify-content:center;text-decoration:none}
 #pre-n{margin:0;font-size:14px;font-weight:600;text-align:center}
+header .logo{--w:25px;margin-top:3px}
 /* Trong lớp */
 #room{position:absolute;inset:0;overflow:hidden}
 .tile{position:absolute;overflow:hidden;background:#2b3444;border-radius:28px;box-shadow:0 10px 26px rgba(40,26,50,.22)}
@@ -55,31 +56,32 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .ava b{width:64px;height:64px;border-radius:50%;background:#f3b9c1;color:#1f2937;font-size:26px;display:flex;align-items:center;justify-content:center}
 .tag{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);display:flex;align-items:center;gap:6px;background:rgba(24,28,42,.68);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 1px rgba(255,255,255,.45);color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:16px}
 .tag span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tag svg{flex:none;width:14px;height:14px;stroke-width:2.4}.tag .m0{color:#ff9aa8}
-.tile.full .tag{left:var(--edge);top:86px;bottom:auto}
+.tile.full .tag{left:var(--edge);top:70px;bottom:auto}
 .up{position:absolute;top:10px;left:10px;background:#ffd166;color:#3a2a00;font-size:12px;font-weight:700;padding:6px 10px;border-radius:14px}
-.tile.full .up{top:126px;left:var(--edge)}
+.tile.full .up{top:106px;left:var(--edge)}
 #share{position:absolute;border-radius:30px;overflow:hidden;background:#141a26;color:#fff;box-shadow:0 18px 44px rgba(40,26,50,.2)}
 #share video{width:100%;height:100%;object-fit:contain;display:block}
 #share .none,#wait{display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;font-size:17px;line-height:1.5;padding:24px}
 #share .none{position:absolute;inset:0}
-#wait{position:absolute;inset:84px 24px 120px}
+#wait{position:absolute;inset:70px 24px 96px}
 header{position:absolute;left:var(--edge);right:var(--edge);top:var(--edge);display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none;z-index:3}
 header>*{pointer-events:auto}
-.pill{height:52px;border-radius:26px;padding:0 16px;display:flex;align-items:center;gap:14px;font-size:15px;font-weight:700;white-space:nowrap}
+.pill{height:44px;border-radius:22px;padding:0 14px;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:700;white-space:nowrap}
 .hr{display:flex;gap:10px;align-items:center}
-.seg{border-radius:26px;padding:3px;display:flex}
-.seg button{height:44px;padding:0 16px;border-radius:22px;background:none;font-size:13px;font-weight:700;white-space:nowrap}
+.ib{width:44px;height:44px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;flex:none}
+.seg{border-radius:22px;padding:2px;display:flex}
+.seg button{height:38px;padding:0 13px;border-radius:19px;background:none;font-size:13px;font-weight:700;white-space:nowrap}
 .seg button[aria-pressed=true]{background:linear-gradient(180deg,#d81f3e,#b80f2b);color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 4px 12px rgba(184,15,43,.3)}
 .dot{width:10px;height:10px;border-radius:50%;background:#d81f3e;flex:none}
-#hand{position:absolute;left:var(--edge);bottom:32px;border-radius:24px;padding:13px 18px;font-size:14px;font-weight:700;z-index:3;max-width:260px}
-nav{position:absolute;left:50%;bottom:calc(var(--edge) + env(safe-area-inset-bottom));transform:translateX(-50%);border-radius:34px;padding:9px 14px;display:flex;gap:10px;z-index:3}
-nav button{width:68px;background:none;padding:0;font-size:12px;font-weight:600;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:4px}
-nav i{width:48px;height:46px;border-radius:23px;background:rgba(255,255,255,.62);box-shadow:inset 0 1px 1px rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center}
+#hand{position:absolute;left:var(--edge);bottom:var(--edge);border-radius:20px;padding:10px 15px;font-size:13px;font-weight:700;z-index:3;max-width:260px}
+nav{position:absolute;left:50%;bottom:calc(var(--edge) + env(safe-area-inset-bottom));transform:translateX(-50%);border-radius:28px;padding:7px 10px 6px;display:flex;gap:4px;z-index:3}
+nav button{width:58px;background:none;padding:0;font-size:11px;font-weight:600;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav i{width:40px;height:38px;border-radius:19px;background:rgba(255,255,255,.62);box-shadow:inset 0 1px 1px rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center}
 nav button[aria-pressed=true] i{background:#2b3444;color:#fff}
-#chatfab{position:absolute;right:var(--edge);bottom:32px;width:54px;height:54px;border-radius:27px;padding:0;display:flex;align-items:center;justify-content:center;z-index:3}
+#chatfab{position:absolute;right:var(--edge);bottom:var(--edge);width:46px;height:46px;border-radius:23px;padding:0;display:flex;align-items:center;justify-content:center;z-index:3}
 .bd{position:absolute;top:-4px;right:-2px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#c8102e;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
 nav .bw{position:relative}
-aside{position:absolute;right:var(--edge);bottom:100px;width:340px;height:min(440px,calc(100% - 196px));border-radius:32px;padding:16px;display:flex;flex-direction:column;gap:12px;z-index:5}
+aside{position:absolute;right:var(--edge);bottom:88px;width:330px;height:min(440px,calc(100% - 160px));border-radius:28px;padding:16px;display:flex;flex-direction:column;gap:12px;z-index:5}
 aside.glass{background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,255,255,.74) 48%,rgba(255,255,255,.82))}
 .ah{display:flex;justify-content:space-between;align-items:center;padding-left:4px}.ah h2{margin:0;font-size:18px}
 .x{width:44px;height:44px;border-radius:50%;background:var(--field);display:flex;align-items:center;justify-content:center;padding:0}
@@ -89,25 +91,39 @@ aside.glass{background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,255
 #cf button{height:46px;padding:0 18px;border-radius:23px;font-size:14px;font-weight:700}
 .pp{display:flex;align-items:center;gap:10px;min-height:44px}.pp b{flex:1;font-weight:600}.pp small{font-size:12px}
 .soft{min-height:46px;border-radius:23px;background:var(--field);font-size:14px;font-weight:700}
-#toast{position:absolute;left:50%;top:86px;transform:translateX(-50%);background:#232b3a;color:#fff;font-size:14px;font-weight:600;line-height:1.45;padding:12px 18px;border-radius:20px;max-width:min(460px,calc(100% - 32px));z-index:9}
+#toast{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:#232b3a;color:#fff;font-size:14px;font-weight:600;line-height:1.45;padding:12px 18px;border-radius:20px;max-width:min(460px,calc(100% - 32px));z-index:9}
 @media(max-width:759px){
  :root{--edge:12px}
- .logo.s{font-size:19px}.logo.s span{font-size:14px}
  #cname{display:none}.pill{padding:0 13px}.seg button{padding:0 9px}
- nav{gap:4px;padding:9px 10px}nav button{width:56px}
+ nav{gap:2px;padding:7px 8px 6px}nav button{width:52px}nav i{width:44px;height:40px}.ib{display:none}
  #chatfab{display:none}
- aside{left:12px;right:12px;top:76px;bottom:112px;width:auto;height:auto}
- #hand{left:auto;right:12px;bottom:auto;top:74px}
- .tile.full .tag{top:76px;max-width:46%}
+ .tile:not(.full) .tag{left:5px;bottom:5px;max-width:calc(100% - 10px);font-size:11px;padding:3px 8px;gap:4px;border-radius:11px}
+ aside{left:12px;right:12px;top:64px;bottom:92px;width:auto;height:auto}
+ #hand{left:auto;right:12px;bottom:auto;top:64px}
+ .tile.full .tag{top:64px;max-width:46%}.dev{grid-template-columns:1fr}
  #rec-chip{padding:0 12px}#rec-chip span:last-child{display:none}
 }
-@media(min-width:760px){nav .phone{display:none}}
+/* Khi chiếu bảng: nền tối, thu gọn thanh nút và camera để bảng chiếm nhiều nhất */
+body.bang{--ink:#fff;--field:rgba(255,255,255,.14);background:radial-gradient(circle at 88% 8%,#7a2745 0,transparent 42%),radial-gradient(circle at 6% 88%,#2d3f7a 0,transparent 44%),radial-gradient(circle at 60% 110%,#6b3a2a 0,transparent 36%),#171c27}
+.bang .glass{background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.1) 48%,rgba(255,255,255,.18));border-color:rgba(255,255,255,.32);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.5),0 10px 26px rgba(0,0,0,.28)}
+.bang aside.glass{background:rgba(32,37,52,.95)}.bang .logo{color:#fff}.bang .logo .b,.bang .logo .d>i{background:#f0405c}.bang .red,.bang .seg button[aria-pressed=true]{color:#fff}
+.bang nav i{background:rgba(255,255,255,.16)}.bang nav i.red{background:linear-gradient(180deg,#d81f3e,#b80f2b)}.bang nav button[aria-pressed=true] i{background:#fff;color:#2b3444}
+.bang #cf input{border-color:rgba(255,255,255,.3)}.bang #cf input::placeholder{color:#d5d9e4}
+.bang .tile:not(.full) .tag{left:5px;bottom:5px;max-width:calc(100% - 10px);font-size:11px;padding:3px 8px;gap:4px;border-radius:11px}.bang .tile .ava b{width:44px;height:44px;font-size:18px}.bang .tile .up{top:5px;left:5px;font-size:11px;padding:4px 7px;border-radius:10px}
+@media(min-width:760px){
+ body.bang{--edge:8px}.bang #share{border-radius:16px}
+ .bang .logo{--w:23px}.bang .pill,.bang .ib{height:40px}.bang .ib{width:40px}.bang .seg button{height:34px}
+ .bang nav{padding:5px 8px;gap:6px;border-radius:24px}.bang nav button{width:42px;gap:0}.bang nav i{width:42px;height:36px}
+ .bang nav button>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .bang #chatfab{width:44px;height:44px}.bang aside{bottom:64px;height:min(440px,calc(100% - 124px))}
+ .bang #toast{top:58px}
+}
 @media(prefers-reduced-transparency:reduce){.glass{background:#fff}}
 </style>
 </head>
 <body>
 <section id="lobby">
-  <div class="logo">ami <span>Institut</span></div>
+  <div class="logo" role="img" aria-label="ami Institut"><span class="w">amı<span class="d"><i></i></span></span><span class="b"></span><span class="n"><span>I</span><span>N</span><span>S</span><span>T</span><span>I</span><span>T</span><span>U</span><span>T</span></span></div>
   <div id="box" class="card glass"><p>Đang mở phòng học…</p></div>
   <div id="pre" hidden>
     <h1 id="pre-t"></h1>
@@ -115,16 +131,18 @@ aside.glass{background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,255
       <div class="pbar glass"><button class="rb" id="p-mic"></button><button class="rb" id="p-cam"></button><button class="big red" id="p-go">Vào lớp</button></div>
     </div>
     <p id="pre-n" hidden>Buổi học được ghi hình để lưu lại cho lớp.</p>
-    <button class="quiet" id="pre-q" hidden>Quản lý tài khoản của lớp</button>
+    <div class="dev" id="dev" hidden><label class="fl">Camera<select id="d-cam"></select></label><label class="fl">Micro<select id="d-mic"></select></label></div>
+    <div class="qs"><a class="quiet" id="pre-q" href="quan-ly.html#lop" hidden>Quản lý lớp học</a><a class="quiet" href="./">Về trang chủ</a></div>
   </div>
 </section>
 
 <section id="room" hidden>
   <main id="stage"><div id="wait" hidden></div><div id="share" hidden><video id="sv" autoplay playsinline muted></video><div class="none">Chưa ai chia sẻ màn hình.</div></div></main>
   <header>
-    <div class="pill glass"><div class="logo s">ami <span>Institut</span></div><span id="cname"></span></div>
+    <div class="pill glass"><div class="logo s" role="img" aria-label="ami Institut"><span class="w">amı<span class="d"><i></i></span></span><span class="b"></span><span class="n"><span>I</span><span>N</span><span>S</span><span>T</span><span>I</span><span>T</span><span>U</span><span>T</span></span></div><span id="cname"></span></div>
     <div class="hr"><div class="pill glass" id="rec-chip" role="status" hidden><span class="dot"></span><span>Đang ghi hình</span></div>
-    <div class="seg glass" role="group" aria-label="Bố cục"><button data-l="luoi">Lưới</button><button data-l="cogiao">Cô giáo</button><button data-l="tailieu">Tài liệu</button></div></div>
+    <div class="seg glass" role="group" aria-label="Bố cục"><button data-l="luoi">Lưới</button><button data-l="cogiao">Cô giáo</button><button data-l="tailieu">Tài liệu</button></div>
+    <button class="ib glass" id="fs" hidden></button></div>
   </header>
   <div id="hand" class="glass" role="status" hidden></div>
   <aside id="panel" class="glass" hidden>
@@ -159,7 +177,7 @@ const MIC = 'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0
 const IC = {mic:MIC, mic0:MIC+'M4 3l16 18', cam:CAM, cam0:CAM+'M3 3l18 18', share:'M3 5h18v12H3zM8 21h8M12 14V8M9 11l3-3 3 3',
   hand:'M7 12V6.5a1.5 1.5 0 0 1 3 0V11V4.5a1.5 1.5 0 0 1 3 0V11V5.5a1.5 1.5 0 0 1 3 0V12V8.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.5a6 6 0 0 1-5-2.7L4 14.5a1.5 1.5 0 0 1 2.4-1.8L7 13.5',
   rec:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', people:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.5-4 3-6 6.500-6s6 2 6.500 6M16 4.500a3.500 3.500 0 0 1 0 6M18 14.500c2 .8 3.200 2.700 3.500 5.500',
-  chat:'M4 5h16v11H9l-5 4z', out:'M10 4H5v16h5M15 8l4 4-4 4M19 12H9'};
+  chat:'M4 5h16v11H9l-5 4z', fs:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', fs0:'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5', out:'M10 4H5v16h5M15 8l4 4-4 4M19 12H9'};
 const svg = (d, n=22) => `<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
 let tt; function toast(m, ms=5000){ const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(()=>t.hidden = true, ms); }
 
@@ -185,9 +203,13 @@ async function start(){
   const staff = CTX.role !== 'student', L = (CTX.classes||[]).map(c=>({id:c.id, sub:[c.level, c.schedule].filter(Boolean).join(' · ')}));
   if(staff) L.push({id:TEST_ROOM, sub:'Chỉ giáo viên và quản trị vào được'});
   let w = wanted(); try{ w = w || sessionStorage.getItem('phong_lop') || ''; sessionStorage.removeItem('phong_lop'); }catch(e){}
-  const q = new URLSearchParams(location.search).get('quanly');
-  if(q && CTX.role==='admin') return manage(q);
+  if(CTX.role==='admin' && new URLSearchParams(location.search).has('quanly')) return location.replace('quan-ly.html#lop');
+  let roi = ''; try{ roi = sessionStorage.getItem('phong_roi') || ''; sessionStorage.removeItem('phong_roi'); }catch(e){}
   const hit = L.find(c=>c.id===w);
+  if(hit && roi===w){
+    box(`<h1>Bạn đã rời lớp</h1><button class="big red" id="again">Vào lại</button><a class="big cls" href="${staff?'quan-ly.html':'./#lop-cua-toi'}">${staff?'Quản lý lớp học':'Xem tiến độ của tôi'}</a><a class="quiet" style="justify-content:center" href="./">Về trang chủ</a>`);
+    $('#again').onclick = ()=>preJoin(w); return;
+  }
   if(hit || (!w && L.length===1)) return preJoin((hit||L[0]).id);
   if(w){ box(`<h1>Không vào được lớp ${esc(w)}</h1><p>Tài khoản <b>${esc(CTX.email.replace(MIEN,''))}</b> không có tên trong lớp này. Hãy đăng nhập bằng tài khoản ami đã cấp cho bạn.</p><button class="big red" id="out">Đổi tài khoản</button>`); }
   else if(!L.length){
@@ -200,57 +222,32 @@ async function start(){
 }
 function showLogin(){
   const w = wanted() || (()=>{ try{ return sessionStorage.getItem('phong_lop') || ''; }catch(e){ return ''; } })();
-  box(`<h1>${w && w!==TEST_ROOM ? 'Vào lớp '+esc(w) : 'Vào lớp học'}</h1><p>Dùng tài khoản ami đã cấp cho bạn.</p>
-    <form id="lf" class="lf"><label>Tên đăng nhập<input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+  box(`<h1>${w && w!==TEST_ROOM ? 'Vào lớp '+esc(w) : 'Vào lớp học'}</h1><p>Dùng email và mật khẩu ami đã cấp cho bạn.</p>
+    <form id="lf" class="lf"><label>Email<input id="lu" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required></label>
     <label>Mật khẩu<input id="lp" type="password" autocomplete="current-password" required></label><button class="big red">Đăng nhập</button></form>
-    <button class="quiet" id="gg">Giáo viên đăng nhập bằng Google</button>`);
+    <button class="quiet" id="gg">Đăng nhập bằng Google</button><a class="quiet" style="justify-content:center" href="./">Về trang chủ</a>`);
   $('#lf').onsubmit = async e=>{ e.preventDefault(); const b = $('#lf button'), u = $('#lu').value.trim().toLowerCase(); b.disabled = true;
     const {error} = await sb.auth.signInWithPassword({email: u.includes('@') ? u : u + MIEN, password: $('#lp').value});
-    if(error){ b.disabled = false; toast(/invalid/i.test(error.message) ? 'Tên đăng nhập hoặc mật khẩu chưa đúng.' : error.message, 7000); return; }
+    if(error){ b.disabled = false; toast(/invalid/i.test(error.message) ? 'Email hoặc mật khẩu chưa đúng.' : error.message, 7000); return; }
     start(); };
   $('#gg').onclick = async()=>{ try{ sessionStorage.setItem('phong_lop', wanted()); }catch(e){}
     const {error} = await sb.auth.signInWithOAuth({provider:'google', options:{redirectTo: location.origin + location.pathname}}); if(error) toast(error.message); };
 }
 
-/* ============ QUẢN TRỊ: CẤP TÀI KHOẢN CHO LỚP ============ */
-async function api(o){
-  const {data:{session}} = await sb.auth.getSession();
-  const r = await fetch(SUPABASE_URL+'/functions/v1/tai-khoan', {method:'POST', headers:{'Content-Type':'application/json', apikey:SUPABASE_ANON_KEY, Authorization:'Bearer '+(session && session.access_token)}, body:JSON.stringify(o)});
-  const j = await r.json().catch(()=>({})); if(!r.ok || j.error) throw new Error(j.error || j.message || 'Máy chủ không trả lời.'); return j;
-}
-const newPass = () => { const a = 'abcdefghjkmnpqrstuvwxyz23456789'; return [...crypto.getRandomValues(new Uint32Array(10))].map(n=>a[n%a.length]).join(''); };
-const linkOf = id => location.origin + location.pathname + '?lop=' + encodeURIComponent(id);
-async function manage(id){
-  if(!(CTX.classes||[]).some(c=>c.id===id)) id = (CTX.classes[0]||{}).id;
-  history.replaceState(null, '', location.pathname + '?quanly=' + encodeURIComponent(id));
-  box('<p>Đang tải danh sách…</p>');
-  let d; try{ d = await api({viec:'ds', lop:id}); }catch(e){ box(`<h1>Chưa tải được danh sách</h1><p>${esc(e.message)}</p><button class="big red" onclick="location.reload()">Thử lại</button>`); return; }
-  box(`<h1>Tài khoản lớp ${esc(id)}</h1>
-    <label class="fl">Lớp<select id="ql">${CTX.classes.map(c=>`<option ${c.id===id?'selected':''}>${esc(c.id)}</option>`).join('')}</select></label>
-    <div class="fl">Link vào lớp (không đổi)<div class="kv"><span>${esc(linkOf(id))}</span><button class="mini" id="cl">Chép</button></div></div>
-    <div class="fl">Học viên (${d.ds.length})</div>
-    ${d.ds.map((m,i)=>`<div class="kv"><span><b>${esc(m.name||m.user)}</b><br>${esc(m.user)}</span>${m.cap?`<button class="mini" data-rs="${i}">Đổi mật khẩu</button>`:''}<button class="mini" data-rm="${i}">Gỡ</button></div>`).join('') || '<p>Chưa có học viên nào.</p>'}
-    <div id="res" hidden></div>
-    <form id="af" class="lf"><h2>Thêm học viên</h2><label>Họ tên<input id="an" maxlength="80" required></label><label>Tên đăng nhập<input id="au" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="ví dụ: linh.fr05" required></label>
-    <label>Mật khẩu<input id="ap" autocomplete="off" minlength="8" value="${newPass()}" required></label><button class="big red">Tạo tài khoản</button></form>
-    <form id="hf" class="lf"><h2>Giáo viên phụ trách</h2><label>Gmail giáo viên<input id="he" type="email" value="${esc(d.teacher||'')}" placeholder="Để trống nếu chưa có"></label><button class="soft">Lưu giáo viên</button></form>
-    <button class="quiet" id="goin">Vào phòng học lớp ${esc(id)}</button>`);
-  const run = async (btn, o, ok)=>{ btn.disabled = true; try{ await api({lop:id, ...o}); await ok(); }catch(e){ toast(e.message, 8000); btn.disabled = false; } };
-  const show = (n, u, p)=>{ const s = `Lớp ${id} · ami Institut\nHọc viên: ${n}\nLink vào lớp: ${linkOf(id)}\nTên đăng nhập: ${u}\nMật khẩu: ${p}`; const r = $('#res'); r.hidden = false; r.className = 'res'; r.innerHTML = `<pre>${esc(s)}</pre><button class="mini" id="cp">Chép để gửi học viên</button><small>Mật khẩu chỉ hiện một lần.</small>`; $('#cp').onclick = ()=>copy(s); r.scrollIntoView({block:'center'}); };
-  $('#ql').onchange = e=>manage(e.target.value); $('#cl').onclick = ()=>copy(linkOf(id));
-  $('#goin').onclick = ()=>preJoin(id);
-  $('#af').onsubmit = e=>{ e.preventDefault(); const n = $('#an').value.trim(), u = $('#au').value.trim().toLowerCase(), p = $('#ap').value; run($('#af button'), {viec:'them', name:n, user:u, pass:p}, async()=>{ await manage(id); show(n,u,p); }); };
-  $('#hf').onsubmit = e=>{ e.preventDefault(); run($('#hf button'), {viec:'host', email:$('#he').value}, async()=>{ await manage(id); toast('Đã lưu giáo viên của lớp.'); }); };
-  $$('[data-rs]').forEach(b=>b.onclick=()=>{ const m = d.ds[b.dataset.rs]; if(!confirm('Đặt mật khẩu mới cho '+(m.name||m.user)+'? Mật khẩu cũ sẽ không dùng được nữa.')) return; const p = newPass(); run(b, {viec:'matkhau', user:m.user, pass:p}, ()=>{ b.disabled = false; show(m.name, m.user, p); }); });
-  $$('[data-rm]').forEach(b=>b.onclick=()=>{ const m = d.ds[b.dataset.rm]; if(confirm('Gỡ '+(m.name||m.user)+' khỏi lớp '+id+'? Học viên sẽ không vào phòng được nữa.')) run(b, {viec:'xoa', user:m.user}, ()=>manage(id)); });
-}
-const copy = s => navigator.clipboard.writeText(s).then(()=>toast('Đã chép.'), ()=>toast('Không chép được, bạn bôi đen rồi chép tay nhé.'));
-
 /* ============ CAMERA & MICRO ============ */
 const camC = () => ({width:{ideal:TEACH?960:640}, height:{ideal:TEACH?540:360}, frameRate:{ideal:20,max:24}, facingMode:'user'});
 const audC = {echoCancellation:true, noiseSuppression:true, autoGainControl:true};
+const chon = k => { try{ const id = localStorage.getItem('phong_'+k); return id ? {deviceId:{ideal:id}} : {}; }catch(e){ return {}; } };
+async function devices(){
+  let L = []; try{ L = await navigator.mediaDevices.enumerateDevices(); }catch(e){}
+  [['cam','videoinput'],['mic','audioinput']].forEach(([k,t])=>{ const s = $('#d-'+k), a = L.filter(d=>d.kind===t && d.deviceId), cur = T[k==='cam'?'cam':'audio'], id = cur && cur.getSettings().deviceId;
+    s.innerHTML = a.map((d,i)=>`<option value="${esc(d.deviceId)}" ${d.deviceId===id?'selected':''}>${esc(d.label || (k==='cam'?'Camera ':'Micro ')+(i+1))}</option>`).join(''); s.parentNode.hidden = a.length<2; });
+  $('#dev').hidden = $$('#dev .fl').every(x=>x.hidden);
+}
+['cam','mic'].forEach(k=>$('#d-'+k).onchange = async e=>{ try{ localStorage.setItem('phong_'+k, e.target.value); }catch(x){}
+  const t = k==='cam'?'cam':'audio', on = ME[k]; if(T[t]){ T[t].onended = null; T[t].stop(); T[t] = null; } if(on) await set(k, true); });
 async function grab(kind){
-  const s = await navigator.mediaDevices.getUserMedia(kind==='cam' ? {video:camC()} : {audio:audC});
+  const s = await navigator.mediaDevices.getUserMedia(kind==='cam' ? {video:{...camC(), ...chon('cam')}} : {audio:{...audC, ...chon('mic')}});
   const t = s.getTracks()[0];
   t.onended = ()=>{ if(T[kind==='cam'?'cam':'audio']===t){ toast(kind==='cam'?'Camera vừa bị ngắt.':'Micro vừa bị ngắt.'); set(kind, false); } };
   return t;
@@ -273,9 +270,9 @@ async function preJoin(id){
   $('#box').hidden = true; $('#pre').hidden = false;
   $('#pre-t').textContent = id===TEST_ROOM ? 'Phòng thử' : 'Lớp ' + id;
   $('#cname').textContent = $('#pre-t').textContent; paintPre();
-  $('#pre-n').hidden = !autoRec(); $('#pre-q').hidden = CTX.role!=='admin' || id===TEST_ROOM; $('#pre-q').onclick = ()=>{ ['cam','audio'].forEach(k=>{ if(T[k]){ T[k].onended = null; T[k].stop(); T[k] = null; } }); manage(id); };
+  $('#pre-n').hidden = !autoRec(); $('#pre-q').hidden = CTX.role!=='admin' || id===TEST_ROOM;
   if(!navigator.mediaDevices){ $('#pv-m').textContent = 'Trình duyệt này không hỗ trợ gọi video. Hãy mở bằng Chrome hoặc Safari.'; $('#p-go').hidden = true; return; }
-  await set('mic', true); await set('cam', true);
+  await set('mic', true); await set('cam', true); devices();
 }
 function paintPre(){
   const v = $('#pv'); setV(v, T.cam); v.hidden = !T.cam; $('#pv-m').hidden = !!T.cam;
@@ -434,9 +431,10 @@ function render(){
   const small = lesson ? A.filter(p=>p!==host && p.info.cam) : A;
   A.forEach(p=>{ const e = tile(p), vis = p===host || small.includes(p); e.hidden = !vis; e.classList.toggle('full', p===host); e.style.zIndex = p===host ? 0 : 1; if(p===host) e.style.cssText = 'inset:0;z-index:0'; });
   if(lesson) small.forEach((p,k)=>strip(p.el, k, small.length, W)); else grid(small, W);
+  const bang = layout==='tailieu'; document.body.classList.toggle('bang', bang);
   const S = $('#share'); S.hidden = layout!=='tailieu';
   const st = sh && (sh.me ? T.screen : sh.tr.screen); setV($('#sv'), st||null); $('#sv').hidden = !st; S.querySelector('.none').hidden = !!st;
-  S.style.cssText = W ? `left:20px;top:84px;bottom:116px;right:${small.length?228:20}px` : `left:12px;right:12px;top:76px;bottom:${small.length?238:112}px`;
+  S.style.cssText = W ? `left:8px;top:54px;bottom:62px;right:${small.length?146:8}px` : `left:12px;right:12px;top:64px;bottom:${small.length?182:92}px`;
   const wt = $('#wait'); wt.hidden = !(layout==='cogiao' && !host); wt.textContent = 'Giáo viên chưa vào lớp.';
   const hid = A.filter(p=>p.info.hand && p.el.hidden).map(p=>p.info.name); $('#hand').hidden = !hid.length; $('#hand').textContent = hid.join(', ')+' giơ tay';
   $('#rec-chip').hidden = !A.some(p=>p.info.rec);
@@ -444,13 +442,15 @@ function render(){
   dock(); if(panel) drawPanel();
 }
 function strip(e, k, n, W){
-  if(W){ const s = Math.max(4,n); e.style.cssText = `right:20px;width:196px;top:calc(84px + ${k} * (100% - 188px) / ${s});height:calc((100% - 188px) / ${s} - 12px);border-radius:26px;z-index:1`; return; }
+  if(W){   // camera 4:3, chỉ thu nhỏ thêm khi quá nhiều người
+    const b = layout==='tailieu', w = b?130:176, top = b?54:72, g = b?6:10, free = innerHeight-top-(b?62:88), c = Math.min(w*.75, (free+g)/n-g);
+    e.style.cssText = `right:${b?8:16}px;width:${w}px;top:${top+k*(c+g)}px;height:${c}px;border-radius:${b?14:22}px;z-index:1`; return; }
   const m = Math.min(n,4); if(k>=4){ e.hidden = true; return; }
   const w = `(100% - ${24+(m-1)*8}px) / ${m}`;
-  e.style.cssText = `left:calc(12px + ${k} * (${w} + 8px));width:calc(${w});max-width:200px;height:116px;bottom:112px;border-radius:22px;z-index:1`;
+  e.style.cssText = `left:calc(12px + ${k} * (${w} + 8px));width:calc(${w});max-width:120px;height:82px;bottom:92px;border-radius:16px;z-index:1`;
 }
 function grid(L, W){
-  const n = L.length, top = W?84:76, bot = W?112:104, g = 12, m = W?20:12;
+  const n = L.length, top = W?70:64, bot = W?90:92, g = 12, m = W?16:12;
   const cols = W ? (n<=1?1:n<=4?2:n<=6?3:4) : (n<=2?1:2), rows = Math.ceil(n/cols);
   const w = (innerWidth-2*m-g*(cols-1))/cols, h = (innerHeight-top-bot-g*(rows-1))/rows;
   L.forEach((p,i)=>{ const r = Math.floor(i/cols), inRow = r===rows-1 ? n-r*cols : cols, off = (innerWidth-(inRow*w+(inRow-1)*g))/2;
@@ -464,7 +464,7 @@ function dock(){
   if(W && TEACH && window.MediaRecorder) B.push(['rec', ME.rec?'Dừng ghi':'Ghi hình', IC.rec, ME.rec]);
   if(W) B.push(['people','Mọi người',IC.people,panel==='people']); else B.push(['chat','Chat',IC.chat,panel==='chat']);
   B.push(['out','Rời lớp',IC.out,0]);
-  const h = B.map(([k,n,d,on,off])=>`<button data-b="${k}" ${on?'aria-pressed="true"':''}><i class="bw ${off?'off':''} ${k==='out'?'red':''}">${svg(d)}${k==='chat'&&unread?`<span class="bd">${unread}</span>`:''}</i>${n}</button>`).join('');
+  const h = B.map(([k,n,d,on,off])=>`<button data-b="${k}" title="${n}" ${on?'aria-pressed="true"':''}><i class="bw ${off?'off':''} ${k==='out'?'red':''}">${svg(d,19)}${k==='chat'&&unread?`<span class="bd">${unread}</span>`:''}</i><span>${n}</span></button>`).join('');
   const D = $('#dock'); if(D._h!==h){ const f = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.b : ''; D.innerHTML = h; D._h = h; if(f){ const b = D.querySelector(`[data-b="${f}"]`); b && b.focus(); } }
   const b = $('#chatfab .bd'); b.hidden = !unread; b.textContent = unread; $('#chatfab').setAttribute('aria-label', unread?`Mở chat, ${unread} tin mới`:'Mở chat');
 }
@@ -473,6 +473,9 @@ $('#dock').onclick = e=>{ const b = e.target.closest('[data-b]'); if(!b) return;
 $$('[data-l]').forEach(b=>b.onclick=()=>{ layout = b.dataset.l; before = null; render(); });
 $('#chatfab').onclick = ()=>openP('chat'); $('#pn-x').onclick = ()=>openP(panel);
 addEventListener('resize', render);
+const fsB = $('#fs'); fsB.hidden = !document.fullscreenEnabled;
+const fsP = ()=>{ const on = !!document.fullscreenElement; fsB.innerHTML = svg(IC[on?'fs0':'fs'],18); fsB.title = on?'Thoát toàn màn hình':'Toàn màn hình'; fsB.setAttribute('aria-label', fsB.title); };
+fsB.onclick = ()=>(document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(()=>{}); document.addEventListener('fullscreenchange', fsP); fsP();
 function openP(k){ panel = panel===k ? '' : k; if(panel==='chat') unread = 0; $('#panel').hidden = !panel; $('#pn-l').textContent = ''; $('#pn-l')._n = -1; render(); if(panel==='chat') $('#ci').focus(); }
 function drawPanel(){
   const chat = panel==='chat', L = $('#pn-l'), A = all();
@@ -589,6 +592,7 @@ async function leave(){
   if(REC || saving) await (REC ? stopRec() : saving);
   Object.values(T).forEach(t=>t && t.stop()); [...peers.keys()].forEach(id=>closePc(peers.get(id)));
   try{ await ch.send({type:'broadcast', event:'bye', payload:{id:myId}}); await ch.untrack(); await sb.removeChannel(ch); }catch(e){}
+  try{ sessionStorage.setItem('phong_roi', ROOM); }catch(e){}
   location.reload();
 }
 addEventListener('beforeunload', e=>{ if(REC || saving){ e.preventDefault(); e.returnValue = ''; } });

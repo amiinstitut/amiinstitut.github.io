@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Quản lý lớp học · ami Institut</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@600&display=swap">
 <style>
 :root{--ink:#232b3a;--soft:#525c70;--red:#b80f2b;--line:#e3dbe0;--field:#f4eff2;--ok:#17673a;--okbg:#dcf2e4;--warn:#7a4b00;--warnbg:#ffedcc;--badbg:#ffe0e5}
 *{box-sizing:border-box}
@@ -17,7 +17,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .glass{background:linear-gradient(135deg,rgba(255,255,255,.84),rgba(255,255,255,.62) 48%,rgba(255,255,255,.76));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1.5px 1px #fff,0 10px 28px rgba(60,30,60,.1)}
 header{position:sticky;top:0;z-index:5;padding:12px 20px 0}
 .bar{max-width:1240px;margin:auto;border-radius:28px;padding:8px 10px 8px 20px;display:flex;align-items:center;gap:16px}
-.logo{font-weight:800;font-size:22px;line-height:1;white-space:nowrap;text-decoration:none;color:inherit}.logo span{color:#a80d26;font-size:17px}
+.logo{--w:28px;display:inline-flex;flex-direction:column;align-items:stretch;color:#1F2937;text-decoration:none;flex:none;font-size:var(--w)}.logo .w{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1em;line-height:.86;letter-spacing:-.03em;text-align:center;white-space:nowrap}.logo .d{position:relative}.logo .d>i{position:absolute;left:-.24em;top:.08em;width:.2em;height:.2em;border-radius:50%;background:#C8102E}.logo .b{height:.088em;border-radius:2px;background:#C8102E;margin-top:.04em}.logo .n{display:flex;justify-content:space-between;padding:0 .24em 0 .12em;font-family:Inter,system-ui,sans-serif;font-size:.25em;font-weight:600;line-height:1;margin-top:.45em}
 #nav{flex:1;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 #nav button{border:0;background:none;min-height:44px;padding:0 15px;border-radius:22px;font-weight:600;font-size:14px;white-space:nowrap}
 #nav button[aria-current]{background:linear-gradient(180deg,#d81f3e,#b80f2b);color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.6)}
@@ -82,7 +82,7 @@ dialog{position:fixed;inset:0;margin:auto;height:fit-content;overflow:auto;z-ind
 <body>
 <div id="gate" class="glass"><p>Đang mở trang quản lý…</p></div>
 <div id="app" hidden>
-<header><div class="bar glass"><div class="r1"><a class="logo" href="index.html">ami <span>Institut</span></a><span class="sp"></span>
+<header><div class="bar glass"><div class="r1"><a class="logo" href="index.html" aria-label="ami Institut, về trang chủ"><span class="w">amı<span class="d"><i></i></span></span><span class="b"></span><span class="n"><span>I</span><span>N</span><span>S</span><span>T</span><span>I</span><span>T</span><span>U</span><span>T</span></span></a><span class="sp"></span>
 <span class="adm"><button class="btn sm pri" data-a="hvmoi">+ Học viên</button><button class="btn sm" data-a="lopmoi">+ Mở lớp</button></span>
 <input class="q adm" id="qq" type="search" placeholder="Tìm học viên, SĐT, mã lớp… (phím /)" aria-label="Tìm học viên">
 <button class="btn sm" data-a="reload" title="Tải lại dữ liệu" aria-label="Tải lại dữ liệu">⟳</button><span class="who" id="who"></span><button class="btn sm" id="out">Đăng xuất</button></div>
