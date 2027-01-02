@@ -13920,7 +13920,7 @@ function fetchAudio(text){
   return ACACHE.get(k);
 }
 const prefetch = list => { if(TTS_URL) list.slice(0, 12).forEach(t=>fetchAudio(t)); };
-/* File giọng đọc ami (tạo sẵn bằng Piper, lưu ở Supabase Storage) */
+/* File giọng đọc ami (giọng nữ Chatterbox, lưu ở Supabase Storage) */
 const akey = t => String(t).replace(/\(e\)/g,'').replace(/[’ʼ]/g,"'").replace(/…/g,'').replace(/\s+/g,' ').trim();
 const VBASE = SUPABASE_URL ? SUPABASE_URL.replace(/\/$/,'') + '/storage/v1/object/public/audio/' : '';
 let VMAP = {};
@@ -13971,7 +13971,7 @@ function voiceModal(){
       <select id="vsel">${frVoices.map(v=>`<option value="${esc(v.name)}" ${v===frVoice?'selected':''}>${esc(short(v))} · ${esc(v.lang)}</option>`).join('')}</select>
       <div class="seg" style="margin-top:12px">${[[.7,'Chậm'],[.9,'Vừa'],[1,'Bình thường']].map(([r,l])=>`<button class="${(S.rate||.9)===r?'on':''}" data-rate2="${r}">${l}</button>`).join('')}</div>`
     : (TTS_URL || Object.keys(VMAP).length) ? '<p class="muted sm">Từ vựng và câu mẫu dùng giọng Pháp chuẩn của <span class="ami">ami</span>. Câu nào chưa có thì dùng giọng trên máy.</p>' : `<p style="color:var(--red);font-weight:600">Máy/trình duyệt này chưa có giọng đọc tiếng Pháp, nên web tạm không phát âm để tránh đọc sai bằng giọng tiếng Anh.</p>`}
-    ${help}<div class="acts">${frVoices.length?'<button class="btn" id="vtest">▶ Nghe thử</button>':''}<button class="btn pri" data-x>Xong</button></div></div>`;
+    ${Object.keys(VMAP).length ? '<p class="muted sm" style="font-size:12px;margin-top:8px">Giọng đọc <span class="ami">ami</span> tạo bằng Chatterbox từ mẫu giọng Multilingual LibriSpeech (CC BY 4.0).</p>' : ''}${help}<div class="acts">${frVoices.length?'<button class="btn" id="vtest">▶ Nghe thử</button>':''}<button class="btn pri" data-x>Xong</button></div></div>`;
   document.body.appendChild(bg);
   bg.onclick = e => { if(e.target===bg || e.target.closest('[data-x]')){ bg.remove(); renderTop(); } };
   const sel = bg.querySelector('#vsel');
@@ -15305,76 +15305,16 @@ async function pAdmin(m){
   voiceGen($('#main'));
 }
 
-/* ---------- Quản trị: tạo giọng đọc bằng Piper (chạy ngay trong trình duyệt, miễn phí) ---------- */
-const PIPER_VOICE = 'fr_FR-siwis-medium';
+/* ---------- Quản trị: thông tin giọng đọc ami (chỉ xem) ----------
+   Giọng nữ tạo bằng Chatterbox trên Kaggle (notebook trong thư mục tts/ của repo),
+   file ở Supabase Storage › audio › nu/ (câu dự phòng ở du-phong/), danh sách trong audio/manifest.json. */
 async function voiceGen(m){
   const box = document.createElement('div'); box.className = 'card'; box.style.marginTop = '18px'; m.appendChild(box);
   await loadVoiceMap();
-  const missing = () => AUDIO_PHRASES.filter(t => !VMAP[akey(t)]);
-  const ui = (msg='') => {
-    const miss = missing().length, have = AUDIO_PHRASES.length - miss;
-    box.innerHTML = `<h3 style="margin:0 0 8px">Giọng đọc <span class="ami">ami</span></h3>
-      <p class="muted sm" style="margin:0 0 12px">Tạo file giọng Pháp (giọng Piper "siwis", mã nguồn mở, miễn phí) cho toàn bộ từ vựng và câu mẫu, lưu lên Supabase. Mọi học viên trên mọi máy đều nghe cùng một giọng. Chạy một lần mất khoảng 5–15 phút, cứ để tab mở.</p>
-      <div class="ginfo" style="margin-bottom:12px"><span class="pill g">Đã có ${have}</span><span class="pill a">Còn thiếu ${miss}</span><span class="pill b">Tổng ${AUDIO_PHRASES.length} câu</span></div>
-      <div class="acts" style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" id="vgTest">${ic('vol','ic-red')} Nghe thử giọng</button><button class="btn pri" id="vgRun" ${miss?'':'disabled'}>Tạo ${miss} câu còn thiếu</button><button class="btn" id="vgAll">Tạo lại tất cả</button></div>
-      <div id="vgMsg" class="muted sm" style="margin-top:12px">${msg}</div><div class="bar" style="margin-top:8px;height:8px;background:var(--line);border-radius:9px;overflow:hidden"><i id="vgBar" style="display:block;height:100%;width:0;background:var(--green)"></i></div>`;
-    $('#vgTest').onclick = () => test();
-    $('#vgRun').onclick = () => run(missing());
-    $('#vgAll').onclick = () => modal('Tạo lại toàn bộ giọng đọc?', `Sẽ tạo lại ${AUDIO_PHRASES.length} câu, mất khoảng 10–15 phút.`, 'Tạo lại', () => run(AUDIO_PHRASES.slice()));
-  };
-  let lib = null;
-  const PIPER_ESM = 'https://cdn.jsdelivr.net/npm/@mintplex-labs/piper-tts-web@1.0.5/+esm';
-  const libs = async () => {
-    if(lib) return lib;
-    // Lấy đúng phiên bản onnxruntime mà thư viện đang dùng để tải file .wasm khớp phiên bản
-    const src = await fetch(PIPER_ESM).then(r=>r.text()).catch(()=>'');
-    const ov = (src.match(/onnxruntime-web@([0-9.]+)/) || [])[1] || '1.27.0';
-    const [T, L] = await Promise.all([import(PIPER_ESM), import('https://cdn.jsdelivr.net/npm/@breezystack/lamejs@1.2.7/+esm')]);
-    await T.TtsSession.create({voiceId:PIPER_VOICE, wasmPaths:{onnxWasm:`https://cdn.jsdelivr.net/npm/onnxruntime-web@${ov}/dist/`, piperData:T.WASM_BASE + '.data', piperWasm:T.WASM_BASE + '.wasm'}, progress:p => p && p.total && msg(`Đang tải giọng… ${Math.round(p.loaded*100/p.total)}%`)});
-    return (lib = [T, L]);
-  };
-  const msg = t => { const e = $('#vgMsg'); if(e) e.textContent = t; };
-  const toMp3 = async (wav, L) => {
-    const buf = await wav.arrayBuffer(), dv = new DataView(buf);
-    let off = 12, rate = 22050, data = null;
-    while(off < dv.byteLength - 8){ const id = String.fromCharCode(dv.getUint8(off),dv.getUint8(off+1),dv.getUint8(off+2),dv.getUint8(off+3)), sz = dv.getUint32(off+4, true);
-      if(id === 'fmt ') rate = dv.getUint32(off+12, true); if(id === 'data'){ data = new Int16Array(buf.slice(off+8, off+8+sz)); break; } off += 8 + sz + (sz & 1); }
-    const enc = new L.Mp3Encoder(1, rate, 48), out = [];
-    for(let i = 0; i < data.length; i += 1152){ const c = enc.encodeBuffer(data.subarray(i, i+1152)); if(c.length) out.push(new Uint8Array(c)); }
-    const e = enc.flush(); if(e.length) out.push(new Uint8Array(e));
-    return new Blob(out, {type:'audio/mpeg'});
-  };
-  const hash = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(PIPER_VOICE + '|' + t)))].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('');
-  const synth = async (text, progress) => { const [T, L] = await libs(); const wav = await T.predict({text, voiceId:PIPER_VOICE}, progress); return toMp3(wav, L); };
-  async function test(){
-    try{ msg('Đang tải giọng (lần đầu khoảng 60 MB)…');
-      const mp3 = await synth('Bonjour ! Je m’appelle Léa. J’habite à Paris.', p => p && p.total && msg(`Đang tải giọng… ${Math.round(p.loaded*100/p.total)}%`));
-      msg('Đang phát thử.'); const a = audioEl(); a.src = URL.createObjectURL(mp3); a.playbackRate = 1; a.play();
-    }catch(e){ msg('Lỗi: ' + e.message); }
-  }
-  let busy = false;
-  async function run(list){
-    if(busy) return; busy = true; $$('#vgRun,#vgAll,#vgTest').forEach(b=>b.disabled = true);
-    const files = Object.assign({}, VMAP); let done = 0, err = 0, t0 = Date.now();
-    const saveMan = () => sb.storage.from('audio').upload('manifest.json', new Blob([JSON.stringify({voice:PIPER_VOICE, updated:new Date().toISOString(), files})], {type:'application/json'}), {upsert:true, contentType:'application/json', cacheControl:'60'});
-    try{
-      for(const t of list){
-        const k = akey(t), name = 'p-' + (await hash(k)) + '.mp3';
-        try{
-          const mp3 = await synth(k, p => p && p.total && msg(`Đang tải giọng… ${Math.round(p.loaded*100/p.total)}%`));
-          const {error} = await sb.storage.from('audio').upload(name, mp3, {upsert:true, contentType:'audio/mpeg', cacheControl:'31536000'});
-          if(error) throw error; files[k] = name;
-        }catch(e){ err++; console.warn(k, e); if(err > 20) throw new Error('Lỗi quá nhiều lần: ' + (e.message||e)); }
-        done++; const el = $('#vgBar'); if(el) el.style.width = Math.round(done*100/list.length) + '%';
-        const left = Math.round((Date.now()-t0)/done*(list.length-done)/1000);
-        msg(`Đã tạo ${done}/${list.length} câu${err?` · lỗi ${err}`:''} · còn khoảng ${left>90?Math.round(left/60)+' phút':left+' giây'} · ${k}`);
-        if(done % 25 === 0) await saveMan();
-      }
-      const {error} = await saveMan(); if(error) throw error;
-      VMAP = files; busy = false; ui(`Xong! Đã tạo ${done - err} câu${err?`, lỗi ${err} câu (bấm lại để tạo tiếp)`:''}.`); renderTop();
-    }catch(e){ busy = false; VMAP = files; ui('Dừng lại: ' + (e.message||e) + '. Bấm "Tạo câu còn thiếu" để làm tiếp.'); }
-  }
-  ui();
+  const miss = AUDIO_PHRASES.filter(t => !VMAP[akey(t)]).length, have = AUDIO_PHRASES.length - miss;
+  box.innerHTML = `<h3 style="margin:0 0 8px">Giọng đọc <span class="ami">ami</span></h3>
+    <p class="muted sm" style="margin:0 0 12px">Giọng nữ tiếng Pháp (Chatterbox, mẫu giọng Multilingual LibriSpeech · CC BY 4.0), lưu ở Supabase. Câu mới chưa có giọng sẽ tạm đọc bằng giọng trên máy; muốn thêm giọng cho câu mới thì chạy lại notebook trong thư mục <code>tts/</code> trên Kaggle.</p>
+    <div class="ginfo"><span class="pill g">Đã có ${have}</span><span class="pill a">Chưa có ${miss}</span><span class="pill b">Tổng ${AUDIO_PHRASES.length} câu</span></div>`;
 }
 
 /* ---------- Khởi động ---------- */
